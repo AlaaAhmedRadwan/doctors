@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">طبيب</string>
+    <string name="action_settings">Settings</string>
+    <!-- Strings used for fragments for navigation -->
+    <string name="first_fragment_label">First Fragment</string>
+    <string name="second_fragment_label">Second Fragment</string>
+    <string name="login_fragment_label">Login Fragment</string>
+
+    <string name="next">Next</string>
+    <string name="previous">Previous</string>
+    <string name="error_field_required">مطلوب</string>
+    <string name="error_email_not_matched">ايميل غير صحيح</string>
+    <string name="error_password_length">يجب ان يتضمن اكثرمن %d احرف</string>
+    <string name="error_phone_invalid">رقم هاتف غير صحيح</string>
+    <string name="splash_text">HEART CARE</string>
+    <string name="login">دخول</string>
+    <string name="forgot_password">نسيت كلمة السر؟</string>
+    <string name="email">البريد الالكتروني</string>
+    <string name="enterEmail">Enter your email address</string>
+    <string name="password">Password</string>
+    <string name="sign_in">Sign In</string>
+    <string name="login_your_acc">Login your account</string>
+    <string name="enterPw">Enter your password</string>
+    <string name="don_t_have_an_account">Don\'t have an account?</string>
+    <string name="sign_up">Sign up</string>
+    <string name="frist_name">First Name</string>
+    <string name="lastName">Last Name</string>
+    <string name="mobile">Mobile Number</string>
+    <string name="enterLastName">Rnter your last name</string>
+    <string name="enterFirstName">Enter your first name</string>
+    <string name="enterMobileNum">Please enter your mobile number</string>
+    <string name="hospital_id">Please Add ID</string>
+    <string name="confirmPW">Confirm password</string>
+</resources>

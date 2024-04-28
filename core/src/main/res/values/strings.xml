@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="NoInternetConnection" translatable="false">No Internet Connection</string>
+    <string name="failedConnection">No internet connection, please check connection and try again</string>
+    <string name="timeoutExceeded">Timeout exceeded while waiting for loading, make sure you are connected to the internet</string>
+    <string name="errorOccurred">error occurred, please try again</string>
+    <string name="un_authorized" translatable="false">un authorized</string>
+    <string name="missing_data">The data entered is incorrect</string>
+    <string name="missing_response">The response is incorrect</string>
+
+
+    <string name="vendor_primary_color" translatable="false">#f01a22</string>
+    <string name="vendor_secondary_color" translatable="false">#f01a22</string>
+    <string name="vendor_text_color" translatable="false">#ffffff</string>
+</resources>

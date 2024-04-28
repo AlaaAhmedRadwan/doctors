@@ -1,0 +1,44 @@
+package com.codesroots.data.repo
+
+
+import android.util.Log
+import com.codesroots.core.local.SharedPrefEncryptionUtil
+import com.codesroots.core.local.SharedPrefEncryptionUtil.Companion.PREF_USER
+import com.codesroots.core.network.DataState
+import com.codesroots.core.network.executeRemoteAPI
+import com.codesroots.data.models.LoginResponse
+import com.codesroots.data.models.User
+import com.codesroots.data.models.auth.LoginRequest
+
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.withContext
+import javax.inject.Inject
+
+class AuthRepositoryImpl @Inject constructor(
+    private val remoteDataSource: AuthDataSourceImpl,
+    private val prefUtil: SharedPrefEncryptionUtil
+) : IAuthRepository {
+
+    override suspend fun login(requestBody: LoginRequest): Flow<DataState<LoginResponse>> =
+        withContext(Dispatchers.IO) {
+            executeRemoteAPI {
+                val dataStateLogin = remoteDataSource.login(requestBody)
+                // Save user data in shared pref
+                dataStateLogin.data?.let {
+                    prefUtil.isLogged(true)
+                }
+                Log.d("TAG", "logindataStateLogin: $dataStateLogin")
+                dataStateLogin
+            }
+        }
+
+//    override suspend fun signup(requestBody: SignUpRequestBody): Flow<DataState<Boolean>> =
+//        withContext(Dispatchers.IO) {
+//            executeRemoteAPI {
+//                remoteDataSource.signup(requestBody)
+//            }
+//        }
+
+
+}

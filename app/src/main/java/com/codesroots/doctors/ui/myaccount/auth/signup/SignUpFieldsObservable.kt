@@ -1,0 +1,109 @@
+package com.codesroots.doctors.ui.myaccount.auth.signup
+
+import androidx.databinding.BaseObservable
+import androidx.databinding.Bindable
+import com.codesroots.doctors.BR
+
+class SignUpFieldsObservable : BaseObservable() {
+    private var userName: String? = null
+    private var firstName: String? = null
+    private var lastName: String? = null
+    private var mobileNumber: String? = null
+    private var email: String? = null
+    private var password: String? = null
+    private var invitationCode: String? = null
+
+    private var userNameError: String? = null
+    private var emailError: String? = null
+    private var id: String? = null
+
+    @Bindable
+    fun getUserName(): String? {
+        return userName
+    }
+    @Bindable
+    fun getID(): String? {
+        return id
+    }
+    @Bindable
+    fun getFirstName(): String? {
+        return firstName
+    }
+
+    @Bindable
+    fun getLastName(): String? {
+        return lastName
+    }
+
+    @Bindable
+    fun getEmail(): String? {
+        return email
+    }
+
+    @Bindable
+    fun getPassword(): String? {
+        return password
+    }
+
+    fun setUserName(userName: String?) {
+        this.userName = userName
+        notifyPropertyChanged(BR.userName)
+    }
+
+    fun setFirstName(firstName: String?) {
+        this.firstName = firstName
+        notifyPropertyChanged(BR.firstName)
+    }
+
+    fun setLastName(lastName: String?) {
+        this.lastName = lastName
+        notifyPropertyChanged(BR.lastName)
+    }
+
+    fun setEmail(email: String?) {
+        this.email = email
+        notifyPropertyChanged(BR.email)
+    }
+
+
+    fun setPassword(password: String?) {
+        this.password = password
+        notifyPropertyChanged(BR.password)
+    }
+
+    @Bindable
+    fun getMobileNumber(): String? {
+        return mobileNumber
+    }
+
+    fun setMobileNumber(mobileNumber: String?) {
+        this.mobileNumber = mobileNumber
+        notifyPropertyChanged(BR.mobileNumber)
+    }
+
+    @Bindable
+    fun getInvitationCode(): String? {
+        return invitationCode
+    }
+
+    fun setInvitationCode(invitationCode: String?) {
+        this.invitationCode = invitationCode
+        notifyPropertyChanged(BR.invitationCode)
+    }
+
+    @Bindable
+    fun getUserNameError(): String? = userNameError
+
+    fun setUserNameError(usernameError: String?) {
+        this.userNameError = usernameError
+        notifyPropertyChanged(BR.userNameError)
+    }
+
+    @Bindable
+    fun getEmailError(): String? = emailError
+
+    fun setEmailError(emailError: String?) {
+        this.emailError = emailError
+        notifyPropertyChanged(BR.emailError)
+    }
+}

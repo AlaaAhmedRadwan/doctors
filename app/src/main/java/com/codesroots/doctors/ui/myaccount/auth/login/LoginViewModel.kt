@@ -1,0 +1,92 @@
+package com.codesroots.doctors.ui.myaccount.auth.login
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.codesroots.core.local.SharedPrefEncryptionUtil
+import com.codesroots.data.models.auth.LoginRequest
+import com.codesroots.doctors.ui.myaccount.auth.login.uistate.LoginMessageState
+import com.codesroots.doctors.ui.myaccount.auth.login.uistate.LoginUiState
+import com.codesroots.domain.usecase.LoginUseCase
+
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.launch
+import javax.inject.Inject
+
+@HiltViewModel
+class LoginViewModel @Inject constructor(
+
+   public  val loginUseCase: LoginUseCase,
+   // private val continueWithGoogleUseCase: ContinueWithGoogleUseCase,
+) : ViewModel() {
+
+    private var viewModelJob: Job? = null
+
+    val intentChannel = Channel<LoginIntent>(Channel.UNLIMITED)
+
+    private val _uiState = MutableStateFlow(LoginUiState())
+    val uiState: SharedFlow<LoginUiState> = _uiState.asSharedFlow()
+
+    init {
+        processIntent()
+    }
+
+    private fun processIntent() {
+        viewModelScope.launch {
+            intentChannel.consumeAsFlow().collect {
+                when (it) {
+                    is LoginIntent.UserMessageShown -> userMessageShown()
+                    is LoginIntent.Login -> login(it.username, it.password)
+                   // is LoginIntent.ContinueWithGoogle -> continueWithGoogle(it.googleSignInAccount)
+                }
+            }
+        }
+    }
+
+//    private fun continueWithGoogle(googleSignInAccount: GoogleSignInAccount) {
+//        viewModelJob = viewModelScope.launch {
+//            continueWithGoogleUseCase(
+//                googleSignInAccount
+//            ).collect { response ->
+//                _uiState.update { currentUiState ->
+//                    currentUiState.copy(
+//                        isLoadingFullScreen = response.loading,
+//                        userMessage = LoginMessageState(response.errorEntity),
+//                        user = response.data,
+//                    )
+//                }
+//            }
+//        }
+//    }
+    private fun login(username: String, password: String) {
+        viewModelJob = viewModelScope.launch {
+            loginUseCase(
+                LoginRequest(
+                    username,
+                    password
+                )
+            ).collect { response ->
+                _uiState.update { currentUiState ->
+                    currentUiState.copy(
+                        isLoadingFullScreen = response.loading,
+                        userMessage = LoginMessageState(response.errorEntity),
+                        user = response.data,
+                    )
+                }
+            }
+        }
+    }
+
+    private fun userMessageShown() {
+        _uiState.update { currentUiState ->
+            currentUiState.copy(userMessage = null)
+        }
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        viewModelJob?.cancel()
+    }
+}

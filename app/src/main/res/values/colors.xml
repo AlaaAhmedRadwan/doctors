@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+        <color name="purple_200">#E4E4E4</color>
+        <color name="purple_500">#DFF1DB</color>
+        <color name="purple_700">#FFFFFFFF</color>
+        <color name="teal_200">#449720</color>
+        <color name="teal_700">#2B4CD7</color>
+        <color name="black">#FF000000</color>
+        <color name="white">#FFFFFFFF</color>
+        <color name="primary_color">#01395E</color>
+
+        <color name="dark_gray">#3f4554</color>
+
+        <color name="chinese_white">#dff1db</color>
+        <color name="anti_flash_white">#f2f2f2</color>
+        <color name="gray">#a9a9a9</color>
+        <color name="black_2">#000001</color>
+        <color name="light_gray">#f1f4fd</color>
+        <color name="light_gray2">#d2d1d6</color>
+        <color name="light_gray3">#d6d4d5</color>
+        <color name="light_gray4">#ced1da</color>
+        <color name="coral_red">#F44336</color>
+
+
+        <color name="red">#E53935</color>
+        <color name="button_pressed_color">#E53935</color>
+        <color name="button_normal_color">#DEF5F4</color>
+        <color name="rusty_red">#de313d</color>
+        <color name="green">#509b54</color>
+        <color name="yellow_green">#3fad14</color>
+        <color name="yellow_green2">#3bac04</color>
+        <color name="wageningen_green">#2db030</color>
+        <color name="gold">#f5aa35</color>
+        <color name="blue">#3866de</color>
+        <color name="han_blue">#4264c3</color>
+        <color name="queen_blue">#3c5f9f</color>
+        <color name="royal_blue">#3866de</color>
+        <color name="blue_yonder">#5166a7</color>
+        <color name="alice_blue">#eff3fd</color>
+        <color name="light_yellow">#fff9ed</color>
+
+        <color name="light_green">#dff1db</color>
+        <color name="lotion">#fafafa</color>
+        <color name="yellow">#feed00</color>
+        <color name="vivid_yellow">#ffe506</color>
+        <color name="middle_yellow">#feec04</color>
+        <color name="aureolin">#FEEE00</color>
+        <color name="aureolin2">#f5ec08</color>
+        <color name="light_yellow2">#faf29d</color>
+        <color name="police_blue">#394F66</color>
+        <color name="gainsboro">#DBDBDB</color>
+        <color name="vivid_gamboge">#FF9900</color>
+        <color name="vivid_gamboge_opacity50">#80FF9900</color>
+        <color name="vampire_black">#06060F</color>
+        <color name="vampire_black2">#0b0b0b</color>
+        <color name="davys_grey">#5A5A5A</color>
+        <color name="dark_charcoal">#313131</color>
+        <color name="slate_gray">#797d8b</color>
+        <color name="dim_gray">#67666b</color>
+        <color name="taupe_gray">#87878f</color>
+        <color name="granite_gray">#63666d</color>
+        <color name="philippine_gray">#8d8e90</color>
+        <color name="spanish_gray">#939498</color>
+        <color name="bright_gray">#e9ecf3</color>
+        <color name="davy_grey">#515457</color>
+        <color name="arsenic">#3d3d49</color>
+        <color name="arsenic2">#3d424d</color>
+        <color name="arsenic3">#3a3d4f</color>
+        <color name="arsenic4">#3F3F49</color>
+        <color name="chinese_black">#131313</color>
+        <color name="platinum">#e1e0e5</color>
+        <color name="platinum2">#e5e5e5</color>
+        <color name="liver">#5a3722</color>
+        <color name="milk">#fefef4</color>
+        <color name="onyx">#333940</color>
+        <color name="onyx2">#333940</color>
+        <color name="roman_silver">#868990</color>
+        <color name="azure">#f4fcff</color>
+        <color name="outer_space">#404553</color>
+        <color name="outer_space2">#48494e</color>
+        <color name="light_slate_gray">#7e859b</color>
+        <color name="cultered">#f3f4f8</color>
+        <color name="auro_metal_saurus">#767a83</color>
+        <color name="cool_grey">#8d909f</color>
+        <color name="silver">#aaaab5</color>
+        <color name="silver2">#DADAE6</color>
+        <color name="alice_blue2">#f1f4fd</color>
+        <color name="metallic_silver">#a5a9ac</color>
+        <color name="gunmetal">#2e3139</color>
+        <color name="ceil">#96a2ca</color>
+        <color name="arsenic5">#414453</color>
+        <color name="arsenic6">#3f4551</color>
+        <color name="manatee">#989eae</color>
+        <color name="fire_brick">#c01b17</color>
+        <color name="new_blue_attribute">#0e5aa7</color>
+        <color name="vendor_primary_color">#3866de</color>
+        <color name="vendor_secondary_color">#f5ec08</color>
+        <color name="vendor_text_color">#ffffff</color>
+        <color name="colorPrimaryDark">#000000</color>
+    <color name="your_sign_up_text_color">#7C73C3</color>
+
+</resources>

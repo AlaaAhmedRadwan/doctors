@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="failedConnection">لا يوجد اتصال بالإنترنت , يرجي التحقق و اعادة المحاولة</string>
+    <string name="timeoutExceeded">التحميل زاد عن المتوقع , يرجي المحاولة في وقت لاحق</string>
+    <string name="errorOccurred">حدث خطأ غير متوقع , يرجي المحاولة في وقت لاحق</string>
+    <string name="missing_data">البيانات التي تم ادخالها غير صحيحة</string>
+    <string name="missing_response">البيانات المستقبله غير صحيحة</string>
+</resources>

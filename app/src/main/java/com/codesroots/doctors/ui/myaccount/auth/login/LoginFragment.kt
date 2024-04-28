@@ -1,0 +1,117 @@
+package com.codesroots.doctors.ui.myaccount.auth.login
+
+import android.content.ContentValues.TAG
+import android.os.Bundle
+import android.util.Log
+import androidx.fragment.app.Fragment
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.Toast
+import androidx.core.os.bundleOf
+import androidx.fragment.app.setFragmentResult
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.navigation.NavController
+import androidx.navigation.fragment.findNavController
+import com.codesroots.doctor.util.Constants.REGISTER_TOKEN_REQUEST
+import com.codesroots.doctor.util.Constants.REGISTER_TOKEN_SELECTED
+import com.codesroots.doctors.R
+import com.codesroots.doctors.base.BaseFragment
+import com.codesroots.doctors.ui.myaccount.auth.login.LoginViewModel
+import com.codesroots.doctors.databinding.LoginFragmentBinding
+import dagger.hilt.android.AndroidEntryPoint
+
+import kotlinx.coroutines.launch
+
+/**
+ * A simple [Fragment] subclass as the default destination in the navigation.
+ */
+
+@AndroidEntryPoint
+class LoginFragment : Fragment() {
+    private lateinit var navController: NavController
+    private var _binding: LoginFragmentBinding? = null
+     private val viewModel: LoginViewModel by viewModels()
+    // This property is only valid between onCreateView and
+    // onDestroyView.
+    private val binding get() = _binding!!
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+
+        _binding = LoginFragmentBinding.inflate(inflater, container, false)
+
+        binding.apply {
+            loginFieldsObservable = LoginFieldsObservable()
+        }
+
+
+        return binding.root
+
+    }
+    private fun observeUiState() {
+        viewLifecycleOwner.lifecycleScope.launchWhenStarted {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.uiState
+                    .collect {
+//                        onLoading(it.isLoading)
+//                        onFullScreenLoading(it.isLoadingFullScreen)
+//                        onMessageError(it.userMessage?.message)
+//                        handleError(it.userMessage?.errorEntity)?.let {
+//                            lifecycleScope.launch {
+//                                viewModel.intentChannel.send(LoginIntent.UserMessageShown)
+//                            }
+//                        }
+//                        Log.i(
+//                            TAG,
+//                            "observeUiState: ${it.userMessage}"
+//                        )
+//                        observeLoginResponse(it.user)
+                    }
+            }
+        }
+    }
+    private fun observeLoginResponse(user: com.codesroots.data.models.LoginResponse?) {
+        user?.let {
+            if (it.status?.equals("false") == true) {
+                setFragmentResult(
+                    REGISTER_TOKEN_REQUEST, bundleOf(
+                        REGISTER_TOKEN_SELECTED to 0
+                    )
+                )
+                navController.popBackStack()
+            } else Toast.makeText(context,it.message, Toast.LENGTH_SHORT).show()
+        }
+    }
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        binding.loginBtn.setOnClickListener {
+        findNavController().navigate(R.id.action_FirstFragment_to_SecondFragment)
+          login()
+          //  observeUiState()
+        }
+    }
+    private fun login() {
+
+        binding.loginFieldsObservable?.apply {
+            lifecycleScope.launch {
+
+                    LoginIntent.Login(
+                        getUsername()?.trim() ?: "",
+                        getPassword()?.trim() ?: ""
+                    )
+
+            }
+        }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
+}
