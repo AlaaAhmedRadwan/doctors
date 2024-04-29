@@ -71,7 +71,7 @@ dependencies {
     implementation ("com.squareup.retrofit2:retrofit:2.9.0")
     implementation ("com.squareup.retrofit2:converter-gson:2.9.0")
     implementation("com.jakewharton.retrofit:retrofit2-kotlinx-serialization-converter:0.8.0")
-
+    implementation ("io.github.chaosleung:pinview:1.4.4")
 }
 // Allow references to generated code
 kapt {

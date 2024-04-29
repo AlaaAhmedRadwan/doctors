@@ -22,7 +22,18 @@
         tools:layout="@layout/sign_up_fragment">
 
         <action
-            android:id="@+id/action_SecondFragment_to_FirstFragment"
-            app:destination="@id/LoginFragment" />
+            android:id="@+id/action_SignUpFragmentToOTPFragment"
+            app:destination="@id/OTPFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/OTPFragment"
+        android:name="com.codesroots.doctors.ui.myaccount.auth.otp.OTPFragment"
+        tools:layout="@layout/otp_fragment">
+
+        <action
+            android:id="@+id/action_FirstFragment_to_SecondFragment"
+            app:destination="@id/OTPFragment" />
+
     </fragment>
 </navigation>

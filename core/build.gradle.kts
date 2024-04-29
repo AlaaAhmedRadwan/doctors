@@ -66,6 +66,8 @@ dependencies {
     kapt ("com.google.dagger:hilt-android-compiler:2.28-alpha")
 
 
+
+
     // Easy Permissions
     api("pub.devrel:easypermissions:3.0.0")
     //ApolloGraphQL

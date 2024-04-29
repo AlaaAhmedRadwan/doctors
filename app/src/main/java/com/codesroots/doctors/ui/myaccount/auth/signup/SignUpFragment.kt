@@ -10,6 +10,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
 import com.codesroots.doctor.ui.myaccount.auth.signup.SignUpIntent
 import com.codesroots.doctors.R
 import com.codesroots.doctors.databinding.LoginFragmentBinding
@@ -56,8 +57,8 @@ class SignUpFragment : Fragment() {
         }
 
         binding.loginBtn.setOnClickListener {
-     //       findNavController().navigate(R.id.action_FirstFragment_to_SecondFragment)
-            signUp()
+            findNavController().navigate(R.id.action_SignUpFragmentToOTPFragment)
+     //       signUp()
         }
     }
     private fun signUp() {

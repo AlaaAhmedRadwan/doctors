@@ -1,0 +1,150 @@
+<!-- activity_login.xml -->
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:context=".ui.myaccount.auth.login.LoginFragment">
+
+    <data>
+
+        <variable
+            name="signupFieldsObservable"
+            type="com.codesroots.doctors.ui.myaccount.auth.signup.SignUpFieldsObservable" />
+
+    </data>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/white"
+
+        >
+
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/white"
+            android:orientation="vertical">
+            <!-- Image positioned halfway inside and halfway outside -->
+
+
+            <TextView
+                android:id="@+id/textViewCheckMessage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp"
+                android:text="Check the message we sent"
+                android:textColor="#000000"
+                android:textSize="@dimen/_18sdp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/textViewVerificationCode"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="We have sent a verification code"
+                android:textColor="#808080"
+                android:textSize="16sp"
+                app:layout_constraintEnd_toEndOf="@+id/textViewCheckMessage"
+                app:layout_constraintStart_toStartOf="@+id/textViewCheckMessage"
+                app:layout_constraintTop_toBottomOf="@+id/textViewCheckMessage" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/otpImageView"
+                android:layout_width="@dimen/_220sdp"
+                android:layout_height="@dimen/_220sdp"
+                android:src="@drawable/otp_img"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/textViewVerificationCode" />
+
+            <com.chaos.view.PinView
+                android:id="@+id/pinview"
+                style="@style/PinWidget.PinView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="8dp"
+                android:cursorVisible="true"
+                android:gravity="center"
+                android:inputType="number"
+                android:itemBackground="@color/white"
+                android:textSize="@dimen/_24sdp"
+                app:hideLineWhenFilled="false"
+                app:itemCount="4"
+                app:lineColor="@drawable/pin_background"
+                app:cursorColor="@color/red"
+                app:itemHeight="@dimen/_55sdp"
+                app:itemRadius="@dimen/_14sdp"
+                app:itemWidth="@dimen/_55sdp"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/otpImageView" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/timerLayout"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                app:layout_constraintEnd_toEndOf="@+id/pinview"
+                app:layout_constraintStart_toStartOf="@+id/pinview"
+                app:layout_constraintTop_toBottomOf="@+id/pinview">
+
+                <TextView
+                    android:id="@+id/timerTextView"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="code expires in: "
+                    android:textColor="#808080"
+                    android:textSize="16sp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/timerCounter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="03:13"
+                    android:textColor="@color/red"
+                    android:textSize="16sp"
+                    app:layout_constraintStart_toEndOf="@+id/timerTextView"
+                    app:layout_constraintTop_toTopOf="@+id/timerTextView" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/show_otp"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:layout_marginLeft="@dimen/_24sdp"
+                android:layout_marginTop="16dp"
+                android:layout_marginRight="@dimen/_24sdp"
+                android:background="@drawable/login_button_background"
+                android:backgroundTint="@color/primary_color"
+                android:text="Verification"
+                android:textColor="@color/white"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/timerLayout" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/resend_otp"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:layout_marginLeft="@dimen/_24sdp"
+                android:layout_marginTop="16dp"
+                android:layout_marginRight="@dimen/_24sdp"
+                android:background="@drawable/otp_button_background"
+                android:text="Resend Code"
+                android:textColor="@color/primary_color"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/show_otp" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.core.widget.NestedScrollView>
+</layout>
