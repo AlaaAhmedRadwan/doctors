@@ -1,0 +1,54 @@
+<!-- activity_login.xml -->
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:context=".ui.myaccount.auth.login.LoginFragment">
+
+    <data>
+
+        <variable
+            name="signupFieldsObservable"
+            type="com.codesroots.doctors.ui.myaccount.auth.signup.SignUpFieldsObservable" />
+
+    </data>
+
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/_8sdp"
+        android:background="@drawable/info_rounded_background"
+        android:padding="16dp">
+
+        <ImageView
+            android:id="@+id/image_view"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/_200sdp"
+            android:layout_centerHorizontal="true"
+            android:src="@drawable/done"
+            android:scaleType="centerCrop"
+            android:layout_marginBottom="16dp"/>
+
+        <TextView
+            android:id="@+id/text_view"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/image_view"
+            android:text="@string/your_id"
+            android:textSize="18sp"
+            android:gravity="center"
+            android:layout_marginTop="16dp"/>
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/add_patient"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/text_view"
+            android:background="@drawable/login_button_background"
+            android:backgroundTint="@color/primary_color"
+            android:text="@string/add_patient_info"
+            android:textColor="@color/white"
+            android:layout_marginTop="16dp"/>
+
+    </RelativeLayout>
+</layout>

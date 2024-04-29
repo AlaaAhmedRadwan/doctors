@@ -34,7 +34,7 @@ class OTPFragment : Fragment() {
         val countdownDurationInMillis: Long = 60000 // Change this according to your requirement
 
         binding.apply {
-       //     loginFieldsObservable = LoginFieldsObservable()
+            //     loginFieldsObservable = LoginFieldsObservable()
         }
 
         // Create and start the countdown timer
@@ -62,10 +62,14 @@ class OTPFragment : Fragment() {
         binding.apply {
             signupFieldsObservable = SignUpFieldsObservable()
         }
+        binding.verificationBtn.setOnClickListener {
+            val popupFragment = PopupFragment()
+            popupFragment.show(requireFragmentManager(), "PopupFragment")
 
+        }
         binding.resendOtp.setOnClickListener {
 
-               findNavController().navigate(R.id.action_FirstFragment_to_SecondFragment)
+            findNavController().navigate(R.id.action_FirstFragment_to_SecondFragment)
 
         }
     }

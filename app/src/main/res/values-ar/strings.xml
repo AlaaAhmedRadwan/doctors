@@ -6,6 +6,9 @@
     <string name="first_fragment_label">First Fragment</string>
     <string name="second_fragment_label">Second Fragment</string>
     <string name="login_fragment_label">Login Fragment</string>
+    <string name="man">رجل</string>
+    <string name="woman">امرأة</string>
+    <string name="choose_gender">جنسك</string>
 
     <string name="next">Next</string>
     <string name="previous">Previous</string>
@@ -29,7 +32,20 @@
     <string name="mobile">Mobile Number</string>
     <string name="enterLastName">Rnter your last name</string>
     <string name="enterFirstName">Enter your first name</string>
+    <string name="have_an_account">Already have an account ?</string>
+
     <string name="enterMobileNum">Please enter your mobile number</string>
     <string name="hospital_id">Please Add ID</string>
     <string name="confirmPW">Confirm password</string>
+    <string name="patient_info">معلومات المريض</string>
+    <string name="birth_of_date">تاريخ ميلاد</string>
+    <string name="enter_birth_date">أضف تاريخ ميلادك</string>
+    <string name="mitral_status">Mitral status</string>
+    <string name="gender">الجنس</string>
+    <string name="address">العنوان</string>
+    <string name="enter_address">ادخل عنوانك</string>
+    <string name="save">حفظ</string>
+    <string name="height">الطول</string>
+    <string name="add_patient_info">Add Patient info</string>
+    <string name="your_id">Your Id is : 105</string>
 </resources>

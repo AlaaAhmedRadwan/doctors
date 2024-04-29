@@ -116,7 +116,7 @@
             </androidx.constraintlayout.widget.ConstraintLayout>
 
             <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/show_otp"
+                android:id="@+id/verification_btn"
                 android:layout_width="match_parent"
                 android:layout_height="60dp"
                 android:layout_marginLeft="@dimen/_24sdp"
@@ -142,7 +142,7 @@
                 android:textColor="@color/primary_color"
                 app:layout_constraintLeft_toLeftOf="parent"
                 app:layout_constraintRight_toRightOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/show_otp" />
+                app:layout_constraintTop_toBottomOf="@+id/verification_btn" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 

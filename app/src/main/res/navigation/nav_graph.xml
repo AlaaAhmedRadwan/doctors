@@ -33,7 +33,26 @@
 
         <action
             android:id="@+id/action_FirstFragment_to_SecondFragment"
-            app:destination="@id/OTPFragment" />
+            app:destination="@id/LoginFragment" />
+        <action
+            android:id="@+id/action_popup_to_AddPatient"
+            app:destination="@id/AddPatientFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/popupAddPatient"
+        android:name="com.codesroots.doctors.ui.myaccount.auth.otp.PopupFragment"
+        tools:layout="@layout/popup_add_patient">
+
+
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/AddPatientFragment"
+        android:name="com.codesroots.doctors.ui.myaccount.auth.addpatient.AddPatientFragment"
+        tools:layout="@layout/add_patient_fragment">
+
 
     </fragment>
 </navigation>
