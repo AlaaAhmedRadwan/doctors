@@ -5,6 +5,7 @@ import androidx.databinding.Bindable
 import com.codesroots.doctors.BR
 
 class SignUpFieldsObservable : BaseObservable() {
+
     private var userName: String? = null
     private var firstName: String? = null
     private var lastName: String? = null
@@ -12,7 +13,6 @@ class SignUpFieldsObservable : BaseObservable() {
     private var email: String? = null
     private var password: String? = null
     private var invitationCode: String? = null
-
     private var userNameError: String? = null
     private var emailError: String? = null
     private var id: String? = null

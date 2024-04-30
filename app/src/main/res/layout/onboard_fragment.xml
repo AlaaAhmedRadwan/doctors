@@ -1,0 +1,27 @@
+<!-- activity_login.xml -->
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:context=".ui.myaccount.auth.login.LoginFragment">
+
+    <data>
+        <variable
+            name="signupFieldsObservable"
+            type="com.codesroots.doctors.ui.myaccount.auth.signup.SignUpFieldsObservable" />
+    </data>
+
+    <!-- slider_item.xml -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!-- ViewPager2 for Slider -->
+        <androidx.viewpager2.widget.ViewPager2
+            android:id="@+id/viewPager"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

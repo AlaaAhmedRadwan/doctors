@@ -1,0 +1,92 @@
+package com.codesroots.doctors.ui.myaccount.auth.onboard
+
+import ImageSliderAdapter
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.fragment.app.Fragment
+import androidx.viewpager2.widget.ViewPager2
+import com.codesroots.doctors.R
+import com.codesroots.doctors.databinding.OnboardFragmentBinding
+import com.codesroots.doctors.ui.myaccount.auth.signup.SignUpFieldsObservable
+
+
+/**
+ * A simple [Fragment] subclass as the default destination in the navigation.
+ */
+class OnBoardFragment : Fragment() {
+    private var _binding: OnboardFragmentBinding? = null
+
+    private val binding get() = _binding!!
+    private lateinit var viewPager: ViewPager2
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+
+        _binding = OnboardFragmentBinding.inflate(inflater, container, false)
+        viewPager = binding.viewPager
+
+        // Sample images
+        val imageList = listOf(
+            R.drawable.board2,
+            R.drawable.board1,
+            R.drawable.test
+        )
+
+        val dashList = listOf(
+            R.drawable.dash1,
+            R.drawable.dash2,
+            R.drawable.dash3
+        )
+        val titleList = listOf(
+            requireActivity().getString(R.string.board_title1),
+            requireActivity().getString(R.string.board_title2),
+            requireActivity().getString(R.string.board_title3)
+        )
+
+        val textList = listOf(
+            requireActivity().getString(R.string.board_text1),
+            requireActivity().getString(R.string.board_text2),
+            requireActivity().getString(R.string.board_text3)
+        )
+
+        val buttonList = listOf(
+            requireActivity().getString(R.string.next),
+            requireActivity().getString(R.string.next),
+            requireActivity().getString(R.string.start)
+        )
+
+        // Set up ViewPager2 with adapter
+        val adapter = ImageSliderAdapter(imageList, dashList, titleList,textList,buttonList)
+
+        viewPager.adapter = adapter
+
+        binding.apply {
+            //     loginFieldsObservable = LoginFieldsObservable()
+        }
+
+
+
+        return binding.root
+
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        binding.apply {
+            signupFieldsObservable = SignUpFieldsObservable()
+        }
+
+
+    }
+
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+
+        _binding = null
+    }
+}

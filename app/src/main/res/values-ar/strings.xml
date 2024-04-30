@@ -10,7 +10,6 @@
     <string name="woman">امرأة</string>
     <string name="choose_gender">جنسك</string>
 
-    <string name="next">Next</string>
     <string name="previous">Previous</string>
     <string name="error_field_required">مطلوب</string>
     <string name="error_email_not_matched">ايميل غير صحيح</string>
@@ -20,6 +19,21 @@
     <string name="login">دخول</string>
     <string name="forgot_password">نسيت كلمة السر؟</string>
     <string name="email">البريد الالكتروني</string>
+
+    <string name="board_title1">الآلاف من المتخصصين</string>
+    <string name="board_title2">نصيحة أقرب الأطباء</string>
+    <string name="board_title3">احصل على تذكير الدواء الخاص بك</string>
+
+    <string name="board_text1">احصل على الاستشارة الطبية وخدمة العلاج من طبيب متخصص في أي وقت.</string>
+    <string name="board_text2">العثور على أفضل طبيب وتحديد موعد</string>
+    <string name="board_text3">نحن نساعدك على الحصول على تذكير بوقت الدواء</string>
+
+    <string name="next">التالي</string>
+
+    <string name="start">البدء</string>
+
+
+
     <string name="enterEmail">Enter your email address</string>
     <string name="password">Password</string>
     <string name="sign_in">Sign In</string>
@@ -48,4 +62,13 @@
     <string name="height">الطول</string>
     <string name="add_patient_info">Add Patient info</string>
     <string name="your_id">Your Id is : 105</string>
+    <string name="images">Images</string>
+    <string name="labs">Labs</string>
+    <string name="report">Report</string>
+    <string name="edit_profile">Edit Profile</string>
+    <string name="history">History</string>
+    <string name="about_app">About App</string>
+    <string name="contact_us">Contact Us</string>
+    <string name="delete_acc">Delete Acc</string>
+    <string name="log_out">Logout</string>
 </resources>

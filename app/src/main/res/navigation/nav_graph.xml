@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/LoginFragment">
+    app:startDestination="@id/OnBoardFragment">
 
     <fragment
         android:id="@+id/LoginFragment"
@@ -55,4 +55,12 @@
 
 
     </fragment>
+    <fragment
+        android:id="@+id/OnBoardFragment"
+        android:name="com.codesroots.doctors.ui.myaccount.auth.onboard.OnBoardFragment"
+        tools:layout="@layout/onboard_fragment">
+
+
+    </fragment>
+
 </navigation>
