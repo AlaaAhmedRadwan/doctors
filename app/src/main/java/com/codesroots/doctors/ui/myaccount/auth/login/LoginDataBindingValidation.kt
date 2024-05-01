@@ -50,7 +50,13 @@ object LoginDataBindingValidation {
     @SuppressLint("UseCompatLoadingForDrawables")
     @JvmStatic
     @BindingAdapter("username", "password", "active_color", "inactive_color")
-    fun loginEnabled(view: TextView, username: String?, password: String?, activeColor: String,inActiveColor: String?) {
+    fun loginEnabled(
+        view: TextView,
+        username: String?,
+        password: String?,
+        activeColor: String,
+        inActiveColor: String?
+    ) {
         if (username == null || password == null) {
             view.isEnabled = false
             return

@@ -1,7 +1,7 @@
 package com.codesroots.doctors.ui.myaccount.auth.signup
 
 sealed interface SignUpIntent {
-    object UserMessageShown : SignUpIntent
+    data object UserMessageShown : SignUpIntent
     data class SignUp(
         val first_name: String,
         val last_name: String,

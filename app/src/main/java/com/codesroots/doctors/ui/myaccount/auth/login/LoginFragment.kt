@@ -27,7 +27,7 @@ import kotlinx.coroutines.launch
  * A simple [Fragment] subclass as the default destination in the navigation.
  */
 
-@AndroidEntryPoint
+
 class LoginFragment : BaseFragment(false) {
     private lateinit var navController: NavController
     private var _binding: LoginFragmentBinding? = null
@@ -100,7 +100,6 @@ class LoginFragment : BaseFragment(false) {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
         binding.loginBtn.setOnClickListener {
 //        findNavController().navigate(R.id.action_FirstFragment_to_SecondFragment)
             login()

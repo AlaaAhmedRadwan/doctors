@@ -22,6 +22,16 @@
         tools:layout="@layout/sign_up_fragment">
 
         <action
+            android:id="@+id/action_SignUpFragmentToNextFragment"
+            app:destination="@id/NextSignUpFragment" />
+    </fragment>
+
+      <fragment
+        android:id="@+id/NextSignUpFragment"
+        android:name="com.codesroots.doctors.ui.myaccount.auth.signup.NextSignUpFragment"
+        tools:layout="@layout/next_sign_up_fragment">
+
+        <action
             android:id="@+id/action_SignUpFragmentToOTPFragment"
             app:destination="@id/OTPFragment" />
     </fragment>

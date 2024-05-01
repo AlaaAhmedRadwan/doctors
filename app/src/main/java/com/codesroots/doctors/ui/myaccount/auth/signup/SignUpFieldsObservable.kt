@@ -5,21 +5,21 @@ import androidx.databinding.Bindable
 import com.codesroots.doctors.BR
 
 class SignUpFieldsObservable : BaseObservable() {
-
-    private var userName: String? = null
+    private var username: String? = null
     private var firstName: String? = null
     private var lastName: String? = null
     private var mobileNumber: String? = null
     private var email: String? = null
     private var password: String? = null
     private var invitationCode: String? = null
+    private var nationalID: String? = null
     private var userNameError: String? = null
     private var emailError: String? = null
     private var id: String? = null
 
     @Bindable
     fun getUserName(): String? {
-        return userName
+        return username
     }
     @Bindable
     fun getID(): String? {
@@ -29,6 +29,7 @@ class SignUpFieldsObservable : BaseObservable() {
     fun getFirstName(): String? {
         return firstName
     }
+
 
     @Bindable
     fun getLastName(): String? {
@@ -44,9 +45,13 @@ class SignUpFieldsObservable : BaseObservable() {
     fun getPassword(): String? {
         return password
     }
+    @Bindable
+    fun getNationalID(): String? {
+        return nationalID
+    }
 
-    fun setUserName(userName: String?) {
-        this.userName = userName
+    fun setUserName(username: String?) {
+        this.username = username
         notifyPropertyChanged(BR.userName)
     }
 
@@ -69,6 +74,11 @@ class SignUpFieldsObservable : BaseObservable() {
     fun setPassword(password: String?) {
         this.password = password
         notifyPropertyChanged(BR.password)
+    }
+
+    fun setNationalID(nationalID: String?) {
+        this.nationalID = nationalID
+        notifyPropertyChanged(BR.nationalID)
     }
 
     @Bindable

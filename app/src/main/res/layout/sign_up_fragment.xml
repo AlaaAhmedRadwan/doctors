@@ -265,7 +265,7 @@
                     app:layout_constraintTop_toTopOf="@+id/checkBoxAgree" />
 
                 <androidx.appcompat.widget.AppCompatButton
-                    android:id="@+id/login_Btn"
+                    android:id="@+id/next_Btn"
                     android:layout_width="0dp"
                     android:layout_height="@dimen/_45sdp"
                     android:layout_marginTop="32dp"
@@ -285,7 +285,7 @@
                     android:layout_marginTop="32dp"
                     android:gravity="center"
                     android:orientation="horizontal"
-                    app:layout_constraintTop_toBottomOf="@+id/login_Btn"
+                    app:layout_constraintTop_toBottomOf="@+id/next_Btn"
                     tools:layout_editor_absoluteX="16dp">
 
                     <!-- "Don't have an account?" TextView -->

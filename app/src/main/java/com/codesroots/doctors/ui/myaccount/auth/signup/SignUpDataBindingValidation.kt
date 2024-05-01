@@ -139,7 +139,7 @@ object SignUpDataBindingValidation {
         "active_color",
         "inactive_color"
     )
-    fun buttonViewEnabled(
+    fun signupEnabled(
         view: TextView,
         firstName: String?,
         lastName: String?,

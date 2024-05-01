@@ -8,7 +8,7 @@ plugins {
 
 android {
     namespace = "com.codesroots.data"
-    compileSdk = 33
+    compileSdk = 34
     buildFeatures {
         buildConfig = true
     }
