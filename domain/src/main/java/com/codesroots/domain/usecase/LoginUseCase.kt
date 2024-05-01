@@ -1,6 +1,6 @@
 package com.codesroots.domain.usecase
 
-import com.codesroots.data.models.auth.LoginRequest
+import com.codesroots.data.models.request.auth.login.LoginRequest
 import com.codesroots.data.repo.IAuthRepository
 
 

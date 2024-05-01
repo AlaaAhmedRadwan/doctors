@@ -8,14 +8,10 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
-import com.codesroots.doctor.ui.myaccount.auth.signup.SignUpIntent
 import com.codesroots.doctors.R
-import com.codesroots.doctors.databinding.LoginFragmentBinding
 import com.codesroots.doctors.databinding.SignUpFragmentBinding
-import com.codesroots.doctors.ui.myaccount.auth.signup.SignUpFieldsObservable
 import kotlinx.coroutines.launch
 
 /**
@@ -65,16 +61,16 @@ class SignUpFragment : Fragment() {
         binding.signupFieldsObservable?.apply {
             lifecycleScope.launch {
 //                viewModel.intentChannel.send(
-                    SignUpIntent.SignUp(
-                        firstName = getFirstName()?.trim() ?: "",
-                        lastName = getLastName()?.trim() ?: "",
-                        mobileNumber =   getMobileNumber()?.trim()?:"",
-                        email = getEmail()?.trim() ?: "",
-                        password = getPassword()?.trim() ?: "",
-                        username = getUserName()?.trim() ?: "",
-                        id = getID()?.trim() ?: "",
-                        invitationCode = getInvitationCode()?.trim() ?: "",
-                    )
+                SignUpIntent.SignUp(
+                    first_name = getFirstName()?.trim() ?: "",
+                    last_name = getLastName()?.trim() ?: "",
+                    username = getLastName()?.trim() ?: "",
+                    mobile =   getMobileNumber()?.trim()?:"",
+                    email = getEmail()?.trim() ?: "",
+                    userGroup = getEmail()?.trim() ?: "",
+                    nationalId = getEmail()?.trim() ?: "",
+                    password = getPassword()?.trim() ?: "",
+                )
                // )
             }
         }

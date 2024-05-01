@@ -13,8 +13,6 @@ import com.codesroots.doctors.R
 import com.google.android.material.textfield.TextInputLayout
 
 object LoginDataBindingValidation {
-
-
     @JvmStatic
     @BindingAdapter("usernameValidator")
     fun usernameValidator(inputLayout: TextInputLayout, username: String?) {
@@ -65,12 +63,14 @@ object LoginDataBindingValidation {
             view.disable(inActiveColor)
         } else {
             view.isEnabled = true
-            view.background = context.getDrawable(R.drawable.bg_view_blue)
+            view.background = context.getDrawable(R.drawable.login_button_background)
+
+
             try {
                 view.backgroundTintList =
                     ColorStateList.valueOf(Color.parseColor(activeColor))
             } catch (e: Exception) {
-                view.background = context.getDrawable(R.drawable.bg_view_blue)
+                view.background = context.getDrawable(R.drawable.login_button_background)
             }
         }
     }

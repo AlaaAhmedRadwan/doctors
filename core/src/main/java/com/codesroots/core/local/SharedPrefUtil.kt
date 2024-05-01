@@ -26,9 +26,24 @@ public class SharedPrefEncryptionUtil @Inject constructor(
         const val PREF_TRANSLATION = "mall-translation"
         const val PREF_ATTRIBUTES = "mall-attributes"
         private const val PREF_TEXT_COLOR = "mall-text-color"
-
+//        const val PREF_DOMAIN = "mall-vendor_domain"
+//        const val PREF_CONTACT = "mall-vendor_contact"
+//        const val PREF_LOGO = "mall-logo"
+//        const val PREF_COUNTRY_CODE = "mall-country-code"
+//        const val PREF_HELP_CENTER = "mall-help-center"
+//        const val PREF_EMAIL_SUPPORT = "mall-email-support"
+//        const val PREF_HOT_LINE = "mall-hot-line"
+//        const val PREF_GOOGLE_PLAY = "mall-google-play"
+//        const val PREF_APP_STORE = "mall-app-store"
         const val PREF_CURRENCY = "mall-currency"
-
+//        private const val PREF_CATEGORY_THEME = "mall-category_theme"
+//        private const val PREF_SUB_CATEGORY_THEME = "mall-subcategory_theme"
+//        private const val PREF_DISABLE_STORE = "mall-disable-store"
+//        private const val PREF_NAVIGATION_THEME = "mall-navigation-theme"
+//        private const val PREF_SPLASH_LOGO = "mall-splash-logo"
+//        private const val PREF_FACEBOOK_PIXEL_APP_ID = "mall-facebook-pixel-app-id"
+//        private const val PREF_FACEBOOK_PIXEL_CLIENT_TOKEN = "mall-facebook-pixel-client-token"
+//        private const val PREF_HAS_TAKE_AWAY = "mall-has-take-away"
     }
 
 
@@ -57,7 +72,9 @@ public class SharedPrefEncryptionUtil @Inject constructor(
     }
     fun isLogged(): Boolean =
         sharedPreferences.getBoolean(PREF_LOGGED, false)
-
+//
+//    fun isDefaultAddressSelected(): Boolean =
+//        getDefaultAddress() != null
 
     fun setToken(token: String)  =
         sharedPreferences
@@ -110,7 +127,11 @@ public class SharedPrefEncryptionUtil @Inject constructor(
             .apply()
     }
 
-
+    fun getPrimaryColor() =
+        sharedPreferences.getString(
+            PREF_PRIMARY_COLOR,
+            context.getString(R.string.vendor_primary_color)
+        )
 
     fun setSecondaryColor(secondaryColor: String?) {
         sharedPreferences
@@ -119,7 +140,11 @@ public class SharedPrefEncryptionUtil @Inject constructor(
             .apply()
     }
 
-
+    fun getSecondaryColor() =
+        sharedPreferences.getString(
+            PREF_SECONDARY_COLOR,
+            context.getString(R.string.vendor_secondary_color)
+        )
 
     fun setTextColor(textColor: String?) {
         sharedPreferences
@@ -128,11 +153,220 @@ public class SharedPrefEncryptionUtil @Inject constructor(
             .apply()
     }
 
+    fun getTextColor() =
+        sharedPreferences.getString(
+            PREF_TEXT_COLOR,
+            context.getString(R.string.vendor_secondary_color)
+        )
+
+
+//    fun setAttributes(data: VendorAttributesResponseIndex) {
+//        sharedPreferences
+//            .edit()
+//            .putString(PREF_ATTRIBUTES, gson.toJson(data).toString())
+//            .apply()
+//    }
+//
+//    fun getAttributes(): VendorAttributesResponseIndex? {
+//        val data = sharedPreferences.getString(PREF_ATTRIBUTES, "")
+//        if (data.isNullOrEmpty())
+//            return null
+//        return gson.fromJson(data, VendorAttributesResponseIndex::class.java)
+//    }
+//    fun setLogo(logo: String?) {
+//        sharedPreferences
+//            .edit()
+//            .putString(PREF_LOGO, logo)
+//            .apply()
+//    }
+//
+//    fun getLogo() =
+//        sharedPreferences.getString(PREF_LOGO, "")
+//
+//    fun setDomain(domain: String?) {
+//        sharedPreferences
+//            .edit()
+//            .putString(PREF_DOMAIN, domain)
+//            .apply()
+//    }
+//
+//    fun getDomain() =
+//        sharedPreferences.getString(PREF_DOMAIN, "")
+//
+//    fun setContact(contact: String?) {
+//        sharedPreferences
+//            .edit()
+//            .putString(PREF_CONTACT, contact)
+//            .apply()
+//    }
+//
+//    fun getContact() =
+//        sharedPreferences.getString(PREF_CONTACT, "")
+//
+//    fun setCountryCode(contact: String?) {
+//        sharedPreferences
+//            .edit()
+//            .putString(PREF_COUNTRY_CODE, contact)
+//            .apply()
+//    }
+//
+//    fun getCountryCode() =
+//        sharedPreferences.getString(PREF_COUNTRY_CODE, "")
+//
+//    fun setHelpCenter(contact: String?) {
+//        sharedPreferences
+//            .edit()
+//            .putString(PREF_HELP_CENTER, contact)
+//            .apply()
+//    }
+//
+//    fun getHelpCenter() =
+//        sharedPreferences.getString(PREF_HELP_CENTER, "")
+//
+//    fun setEmailSupport(contact: String?) {
+//        sharedPreferences
+//            .edit()
+//            .putString(PREF_EMAIL_SUPPORT, contact)
+//            .apply()
+//    }
+//
+//    fun getEmailSupport() =
+//        sharedPreferences.getString(PREF_EMAIL_SUPPORT, "")
+//
+//    fun setHotLine(contact: String?) {
+//        sharedPreferences
+//            .edit()
+//            .putString(PREF_HOT_LINE, contact)
+//            .apply()
+//    }
+//
+//    fun getHotLine() =
+//        sharedPreferences.getString(PREF_HOT_LINE, "")
+//
+//    fun setGooglePlay(contact: String?) {
+//        sharedPreferences
+//            .edit()
+//            .putString(PREF_GOOGLE_PLAY, contact)
+//            .apply()
+//    }
+//
+//    fun getGooglePlay() =
+//        sharedPreferences.getString(PREF_GOOGLE_PLAY, "")
+//
+//    fun setAppStore(contact: String?) {
+//        sharedPreferences
+//            .edit()
+//            .putString(PREF_APP_STORE, contact)
+//            .apply()
+//    }
+//
+//    fun getAppStore() =
+//        sharedPreferences.getString(PREF_APP_STORE, "")
+//
     fun setCurrency(currency: String?) {
         sharedPreferences
             .edit()
             .putString(PREF_CURRENCY, currency)
             .apply()
     }
+//
+//    fun setDisableStore(disableStore: Boolean?) {
+//        sharedPreferences
+//            .edit()
+//            .putBoolean(PREF_DISABLE_STORE, disableStore ?: false)
+//            .apply()
+//    }
+//
+//    fun getCurrency() =
+//        sharedPreferences.getString(PREF_CURRENCY, "")
+//
+//    fun setCategoryTheme(theme: String?) {
+//        sharedPreferences
+//            .edit()
+//            .putString(PREF_CATEGORY_THEME, theme)
+//            .apply()
+//    }
+//
+//    fun setNavigationTheme(theme: String?) {
+//        sharedPreferences
+//            .edit()
+//            .putString(PREF_NAVIGATION_THEME, theme)
+//            .apply()
+//    }
+//
+//    fun getCategoryTheme() =
+//        sharedPreferences.getString(PREF_CATEGORY_THEME, "")
+//
+//    fun getNavigationTheme() =
+//        sharedPreferences.getString(PREF_NAVIGATION_THEME, "")
+//
+//    fun setSubCategoryTheme(theme: String?) {
+//        sharedPreferences
+//            .edit()
+//            .putString(PREF_SUB_CATEGORY_THEME, theme)
+//            .apply()
+//    }
+//
+//    fun getSubCategoryTheme() =
+//        sharedPreferences.getString(PREF_SUB_CATEGORY_THEME, "")
+//
+//    fun getDisableStore() =
+//        sharedPreferences.getBoolean(PREF_DISABLE_STORE, false)
+//
+    fun getInActiveColor(): String = "#ced1da"
+//
+//    fun setSplashLogo(logo: String?) {
+//        sharedPreferences
+//            .edit()
+//            .putString(PREF_SPLASH_LOGO, logo)
+//            .apply()
+//    }
+//
+//    fun getSplashLogo() =
+//        sharedPreferences.getString(PREF_SPLASH_LOGO, "")
+//
+//
+//    fun setFacebookAppId(id: String?) {
+//        sharedPreferences
+//            .edit()
+//            .putString(PREF_FACEBOOK_PIXEL_APP_ID, id)
+//            .apply()
+//    }
+//
+//    fun getFacebookId() =
+//        sharedPreferences.getString(PREF_FACEBOOK_PIXEL_APP_ID, "") ?: ""
+//
+//
+//    fun setFacebookClientToken(token: String?) {
+//        sharedPreferences
+//            .edit()
+//            .putString(PREF_FACEBOOK_PIXEL_CLIENT_TOKEN, token)
+//            .apply()
+//    }
+//
+//    fun setFacebookClientToken() =
+//        sharedPreferences.getString(PREF_FACEBOOK_PIXEL_CLIENT_TOKEN, "") ?: ""
+//
+//    fun setHasTakeAway(value: Boolean?) {
+//        sharedPreferences
+//            .edit()
+//            .putBoolean(PREF_HAS_TAKE_AWAY, value ?: false)
+//            .apply()
+//    }
 
+//    fun isHasTakeAway() =
+//        sharedPreferences.getBoolean(PREF_HAS_TAKE_AWAY, false)
+//    fun setTranslation(translationResponse: GetTranslationResponse) {
+//        sharedPreferences
+//            .edit()
+//            .putString(PREF_TRANSLATION, gson.toJson(translationResponse).toString())
+//            .apply()
+//    }
+//
+//    fun getTranslation(): GetTranslationResponse? {
+//        val translationResponse = sharedPreferences.getString(PREF_TRANSLATION, "")
+//        if (translationResponse.isNullOrEmpty())
+//            return null
+//        return gson.fromJson(translationResponse, GetTranslationResponse::class.java)
+//    }
 }

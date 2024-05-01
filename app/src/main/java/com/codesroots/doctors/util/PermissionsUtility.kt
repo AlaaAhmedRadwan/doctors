@@ -14,10 +14,10 @@ import com.codesroots.doctors.R
 import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.GoogleApiAvailability
 import pub.devrel.easypermissions.EasyPermissions
+import javax.inject.Inject
 
 
-class PermissionsUtility(val context: Context) {
-
+class PermissionsUtility @Inject constructor (val context: Context) {
     fun hasLocationPermissions() =
         EasyPermissions.hasPermissions(
             context,

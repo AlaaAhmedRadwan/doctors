@@ -1,11 +1,13 @@
 package com.codesroots.doctors.ui.myaccount.auth.login.uistate
 
-import com.codesroots.domain.entity.auth.User
+import com.codesroots.data.models.response.auth.login.LoginResponse
 
 
 data class LoginUiState(
     val isLoading: Boolean = false,
+    val status: Int = 0,
+    val message: String ?=null,
     val isLoadingFullScreen: Boolean = false,
     val userMessage: LoginMessageState? = null,
-    val user: com.codesroots.data.models.LoginResponse? = null
+    val user: LoginResponse? = null
 )

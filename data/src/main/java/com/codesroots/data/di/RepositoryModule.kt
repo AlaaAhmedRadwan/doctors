@@ -21,7 +21,4 @@ object RepositoryModule {
         sharedPrefUtil: SharedPrefEncryptionUtil
     ) =
         AuthRepositoryImpl(remoteDataSource, sharedPrefUtil)
-
-
-
 }

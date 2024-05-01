@@ -9,12 +9,15 @@ import androidx.navigation.ui.navigateUp
 import androidx.navigation.ui.setupActionBarWithNavController
 import android.view.Menu
 import android.view.MenuItem
+import android.view.View
 import com.codesroots.doctors.databinding.ActivityMainBinding
+import com.codesroots.doctors.databinding.ProgressBarBinding
 import dagger.hilt.android.AndroidEntryPoint
+import java.util.Locale
 
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
-
+    private lateinit var progressBarBinding: ProgressBarBinding
     private lateinit var appBarConfiguration: AppBarConfiguration
     private lateinit var binding: ActivityMainBinding
 
@@ -30,12 +33,18 @@ class MainActivity : AppCompatActivity() {
         appBarConfiguration = AppBarConfiguration(navController.graph)
         setupActionBarWithNavController(navController, appBarConfiguration)
 
-        binding.fab.setOnClickListener { view ->
-            Snackbar.make(view, "Replace with your own action", Snackbar.LENGTH_LONG)
-                .setAction("Action", null).show()
-        }
+//        binding.fab.setOnClickListener { view ->
+//            Snackbar.make(view, "Replace with your own action", Snackbar.LENGTH_LONG)
+//                .setAction("Action", null).show()
+//        }
     }
-
+    fun changeLocale(locale: String) {
+        Locale.setDefault(Locale(locale))
+    }
+    fun displayLoading(show: Boolean) {
+        if (show) progressBarBinding.progress.visibility = View.VISIBLE
+        else progressBarBinding.progress.visibility = View.GONE
+    }
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         // Inflate the menu; this adds items to the action bar if it is present.
         menuInflater.inflate(R.menu.menu_main, menu)
@@ -56,5 +65,18 @@ class MainActivity : AppCompatActivity() {
         val navController = findNavController(R.id.nav_host_fragment_content_main)
         return navController.navigateUp(appBarConfiguration)
                 || super.onSupportNavigateUp()
+    }
+    fun setupNavigationTitles(titles: List<String>) {
+        for (i in 0..4){
+            binding.activityMainBottomNavigationView.menu.getItem(i).title = titles[i]
+        }
+
+    }
+    fun displayMenu(show: Boolean) {
+        if (show) {
+            binding.activityMainBottomNavigationView.visibility = View.VISIBLE
+        } else {
+            binding.activityMainBottomNavigationView.visibility = View.GONE
+        }
     }
 }

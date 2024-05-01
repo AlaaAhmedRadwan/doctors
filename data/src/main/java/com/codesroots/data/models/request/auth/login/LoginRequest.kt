@@ -1,4 +1,4 @@
-package com.codesroots.data.models.auth
+package com.codesroots.data.models.request.auth.login
 
 data class LoginRequest(
     val username: String,

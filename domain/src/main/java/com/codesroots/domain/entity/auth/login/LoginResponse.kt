@@ -1,4 +1,4 @@
-package com.codesroots.data.models
+package com.codesroots.domain.entity.auth.login
 
 data class LoginResponse(
     val `data`: LoginData?=null,

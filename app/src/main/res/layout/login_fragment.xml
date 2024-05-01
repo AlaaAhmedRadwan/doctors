@@ -8,7 +8,13 @@
         <variable
             name="loginFieldsObservable"
             type="com.codesroots.doctors.ui.myaccount.auth.login.LoginFieldsObservable" />
+        <variable
+            name="active_color"
+            type="String" />
 
+        <variable
+            name="inactive_color"
+            type="String" />
     </data>
 <androidx.core.widget.NestedScrollView
     android:layout_width="match_parent"
@@ -143,6 +149,10 @@
             android:layout_height="@dimen/_45sdp"
             android:layout_marginTop="32dp"
             android:layout_marginEnd="8dp"
+            app:password="@{loginFieldsObservable.password}"
+            app:active_color="@{active_color}"
+            app:inactive_color="@{inactive_color}"
+            app:username="@{loginFieldsObservable.username}"
             android:background="@drawable/login_button_background"
             android:backgroundTint="#DEF5F4"
             android:text="@string/sign_in"
@@ -244,6 +254,7 @@
 
             <!-- "Sign up" TextView -->
             <TextView
+                android:id="@+id/sign_up"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"

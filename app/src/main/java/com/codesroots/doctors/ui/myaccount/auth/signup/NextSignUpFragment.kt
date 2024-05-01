@@ -1,21 +1,12 @@
 package com.codesroots.doctors.ui.myaccount.auth.signup
 
 import android.os.Bundle
-import android.text.Spannable
-import android.text.SpannableString
-import android.text.style.UnderlineSpan
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
 import androidx.lifecycle.lifecycleScope
-import com.codesroots.doctor.ui.myaccount.auth.signup.SignUpIntent
-import com.codesroots.doctors.R
-import com.codesroots.doctors.databinding.LoginFragmentBinding
 import com.codesroots.doctors.databinding.NextSignUpFragmentBinding
-import com.codesroots.doctors.databinding.SignUpFragmentBinding
-import com.codesroots.doctors.ui.myaccount.auth.signup.SignUpFieldsObservable
 import kotlinx.coroutines.launch
 
 /**
@@ -60,14 +51,14 @@ class NextSignUpFragment : Fragment() {
             lifecycleScope.launch {
 //                viewModel.intentChannel.send(
                     SignUpIntent.SignUp(
-                        firstName = getFirstName()?.trim() ?: "",
-                        lastName = getLastName()?.trim() ?: "",
-                        mobileNumber =   getMobileNumber()?.trim()?:"",
+                        first_name = getFirstName()?.trim() ?: "",
+                        last_name = getLastName()?.trim() ?: "",
+                        username = getLastName()?.trim() ?: "",
+                        mobile =   getMobileNumber()?.trim()?:"",
                         email = getEmail()?.trim() ?: "",
+                        userGroup = getEmail()?.trim() ?: "",
+                        nationalId = getEmail()?.trim() ?: "",
                         password = getPassword()?.trim() ?: "",
-                        username = getUserName()?.trim() ?: "",
-                        id = getID()?.trim() ?: "",
-                        invitationCode = getInvitationCode()?.trim() ?: "",
                     )
                // )
             }

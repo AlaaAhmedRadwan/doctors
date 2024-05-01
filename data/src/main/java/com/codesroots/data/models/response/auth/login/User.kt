@@ -1,4 +1,4 @@
-package com.codesroots.data.models
+package com.codesroots.data.models.response.auth.login
 
 data class User(
     val email: String?=null,

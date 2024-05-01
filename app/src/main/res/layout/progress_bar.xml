@@ -6,17 +6,12 @@
 
     </data>
 
-    <ProgressBar
-        android:id="@+id/progress"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"/>
-<!--    <com.github.ybq.android.spinkit.SpinKitView-->
-<!--        android:id="@+id/progress"-->
-<!--        style="@style/SpinKitView.Large.Pulse"-->
-<!--        android:layout_width="wrap_content"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:layout_gravity="center"-->
-<!--        android:visibility="invisible"-->
-<!--        app:SpinKit_Color="@color/vendor_primary_color" />-->
 
+    <com.github.ybq.android.spinkit.SpinKitView
+        android:id="@+id/progress"
+        style="@style/SpinKitView.Large.Circle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        app:SpinKit_Color="@color/colorAccent" />
 </layout>

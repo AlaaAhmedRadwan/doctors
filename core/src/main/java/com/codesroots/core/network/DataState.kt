@@ -7,6 +7,7 @@ data class DataState<out T>(
     val status: Status = Status.INACTIVE,
     val loading: Boolean = false,
     val data: T? = null,
+    val message: String? = null,
     val errorEntity: ErrorEntity? = null
 ) {
 

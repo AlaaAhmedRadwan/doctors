@@ -1,13 +1,15 @@
 package com.codesroots.data.repo
 
 import com.codesroots.core.network.DataState
-import com.codesroots.data.models.LoginResponse
-import com.codesroots.data.models.User
-import com.codesroots.data.models.auth.LoginRequest
+import com.codesroots.data.models.response.auth.login.LoginResponse
+import com.codesroots.data.models.request.auth.login.LoginRequest
+import com.codesroots.data.models.request.auth.signup.SignupRequest
+import com.codesroots.data.models.response.auth.signup.SignupResponse
 
 import kotlinx.coroutines.flow.Flow
 
 interface IAuthRepository {
     suspend fun login(requestBody: LoginRequest): Flow<DataState<LoginResponse>>
+    suspend fun signup(requestBody: SignupRequest): Flow<DataState<SignupResponse>>
 
 }

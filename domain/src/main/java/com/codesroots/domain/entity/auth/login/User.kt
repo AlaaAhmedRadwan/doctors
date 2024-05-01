@@ -1,4 +1,4 @@
-package com.codesroots.domain.entity.auth
+package com.codesroots.domain.entity.auth.login
 
 data class User(
     val email: String?=null,

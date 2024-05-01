@@ -1,7 +1,10 @@
 plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")
-    kotlin("kapt")
+    id("kotlin-parcelize")
+    id ("org.jetbrains.kotlin.android")
+    id ("kotlin-android")
+    id ("kotlin-kapt")
+    id ("dagger.hilt.android.plugin")
 
 }
 
@@ -57,9 +60,12 @@ dependencies {
     implementation("androidx.navigation:navigation-ui-ktx:2.7.7")
 
     implementation(project(mapOf("path" to ":domain")))
-    implementation(project(mapOf("path" to ":core")))
+
+    // Easy Permissions
+    api("pub.devrel:easypermissions:3.0.0")
 
     implementation(project(mapOf("path" to ":data")))
+    implementation(project(mapOf("path" to ":core")))
     implementation("com.google.android.gms:play-services-base:18.4.0")
 
     testImplementation("junit:junit:4.13.2")
@@ -72,7 +78,15 @@ dependencies {
     implementation ("com.squareup.retrofit2:converter-gson:2.9.0")
     implementation("com.jakewharton.retrofit:retrofit2-kotlinx-serialization-converter:0.8.0")
     implementation ("io.github.chaosleung:pinview:1.4.4")
+    // Hilt
 
+    implementation ("com.google.dagger:hilt-android:2.51.1")
+    kapt ("com.google.dagger:hilt-compiler:2.51.1")
+
+    // UI
+
+    implementation ("com.github.ybq:Android-SpinKit:1.4.0")
+    implementation ("com.airbnb.android:lottie:3.4.0")
 
 }
 // Allow references to generated code

@@ -61,15 +61,11 @@ dependencies {
 
     api ("com.jakewharton.retrofit:retrofit2-kotlin-coroutines-adapter:0.9.2")
     // Hilt
-    api("com.google.dagger:hilt-android:2.42")
-
-    kapt ("com.google.dagger:hilt-android-compiler:2.28-alpha")
-
+    implementation ("com.google.dagger:hilt-android:2.51.1")
+    kapt ("com.google.dagger:hilt-compiler:2.51.1")
 
 
 
-    // Easy Permissions
-    api("pub.devrel:easypermissions:3.0.0")
     //ApolloGraphQL
     implementation("com.apollographql.apollo3:apollo-runtime:3.7.2")
 
@@ -87,4 +83,6 @@ dependencies {
     // optional: if you just want the generated models and parsers and write your own HTTP code/cache code, you can remove apollo-runtime
     // and use apollo-api instead
     implementation("com.apollographql.apollo3:apollo-api:3.7.2")
+
+
 }

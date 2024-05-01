@@ -2,6 +2,7 @@ package com.codesroots.domain.di
 
 import com.codesroots.data.repo.AuthRepositoryImpl
 import com.codesroots.domain.usecase.LoginUseCase
+import com.codesroots.domain.usecase.SignupUseCase
 
 import dagger.Module
 import dagger.Provides
@@ -16,4 +17,11 @@ object UseCaseModule {
     @Provides
     fun provideLoginUseCase(repository: AuthRepositoryImpl) =
         LoginUseCase(repository)
+
+    @Singleton
+    @Provides
+    fun provideSignUpUseCase(repository: AuthRepositoryImpl) =
+        SignupUseCase(repository)
+
+
 }

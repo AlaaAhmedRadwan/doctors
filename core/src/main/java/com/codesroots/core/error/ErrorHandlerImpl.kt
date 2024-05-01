@@ -19,8 +19,9 @@ import java.net.HttpURLConnection
 import java.net.SocketTimeoutException
 import java.net.UnknownHostException
 import java.util.concurrent.TimeoutException
+import javax.inject.Inject
 
-class ErrorHandlerImpl constructor(private val context: Context) : ErrorHandler {
+class ErrorHandlerImpl @Inject constructor(private val context: Context) : ErrorHandler {
 
     override fun getError(throwable: Throwable): ErrorEntity {
         return when (throwable) {

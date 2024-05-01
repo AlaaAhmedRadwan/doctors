@@ -3,12 +3,12 @@ package com.codesroots.data.repo
 
 import android.util.Log
 import com.codesroots.core.local.SharedPrefEncryptionUtil
-import com.codesroots.core.local.SharedPrefEncryptionUtil.Companion.PREF_USER
 import com.codesroots.core.network.DataState
 import com.codesroots.core.network.executeRemoteAPI
-import com.codesroots.data.models.LoginResponse
-import com.codesroots.data.models.User
-import com.codesroots.data.models.auth.LoginRequest
+import com.codesroots.data.models.response.auth.login.LoginResponse
+import com.codesroots.data.models.request.auth.login.LoginRequest
+import com.codesroots.data.models.request.auth.signup.SignupRequest
+import com.codesroots.data.models.response.auth.signup.SignupResponse
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -33,12 +33,12 @@ class AuthRepositoryImpl @Inject constructor(
             }
         }
 
-//    override suspend fun signup(requestBody: SignUpRequestBody): Flow<DataState<Boolean>> =
-//        withContext(Dispatchers.IO) {
-//            executeRemoteAPI {
-//                remoteDataSource.signup(requestBody)
-//            }
-//        }
+    override suspend fun signup(requestBody: SignupRequest): Flow<DataState<SignupResponse>> =
+        withContext(Dispatchers.IO) {
+            executeRemoteAPI {
+                remoteDataSource.signup(requestBody)
+            }
+        }
 
 
 }

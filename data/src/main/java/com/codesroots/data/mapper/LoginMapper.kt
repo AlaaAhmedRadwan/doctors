@@ -1,15 +1,15 @@
 package com.codesroots.data.mapper
 
 import com.codesroots.core.mapping.Mapper
-import com.codesroots.data.models.LoginResponse
-import com.codesroots.data.models.User
+import com.codesroots.data.models.response.auth.login.LoginResponse
 
 
 class LoginMapper: Mapper<LoginResponse, LoginResponse> {
     override fun map(input: LoginResponse): LoginResponse = with(input){
         LoginResponse(
-            data =  data
-
+            data =  data,
+            message = message,
+            status = status
         )
     }
 }

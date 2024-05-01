@@ -2,8 +2,8 @@ package com.codesroots.doctors.ui.myaccount.auth.login
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.codesroots.core.local.SharedPrefEncryptionUtil
-import com.codesroots.data.models.auth.LoginRequest
+
+import com.codesroots.data.models.request.auth.login.LoginRequest
 import com.codesroots.doctors.ui.myaccount.auth.login.uistate.LoginMessageState
 import com.codesroots.doctors.ui.myaccount.auth.login.uistate.LoginUiState
 import com.codesroots.domain.usecase.LoginUseCase
@@ -17,9 +17,8 @@ import javax.inject.Inject
 
 @HiltViewModel
 class LoginViewModel @Inject constructor(
-
-   public  val loginUseCase: LoginUseCase,
-   // private val continueWithGoogleUseCase: ContinueWithGoogleUseCase,
+    val loginUseCase: LoginUseCase,
+    // private val continueWithGoogleUseCase: ContinueWithGoogleUseCase,
 ) : ViewModel() {
 
     private var viewModelJob: Job? = null
@@ -39,13 +38,13 @@ class LoginViewModel @Inject constructor(
                 when (it) {
                     is LoginIntent.UserMessageShown -> userMessageShown()
                     is LoginIntent.Login -> login(it.username, it.password)
-                   // is LoginIntent.ContinueWithGoogle -> continueWithGoogle(it.googleSignInAccount)
+                    // is LoginIntent.ContinueWithGoogle -> continueWithGoogle(it.googleSignInAccount)
                 }
             }
         }
     }
 
-//    private fun continueWithGoogle(googleSignInAccount: GoogleSignInAccount) {
+    //    private fun continueWithGoogle(googleSignInAccount: GoogleSignInAccount) {
 //        viewModelJob = viewModelScope.launch {
 //            continueWithGoogleUseCase(
 //                googleSignInAccount
@@ -73,6 +72,7 @@ class LoginViewModel @Inject constructor(
                         isLoadingFullScreen = response.loading,
                         userMessage = LoginMessageState(response.errorEntity),
                         user = response.data,
+                        message = response.data?.message
                     )
                 }
             }
