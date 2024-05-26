@@ -42,6 +42,9 @@ class HomeFragment : Fragment() {
         binding.cardViewImages.setOnClickListener {
             findNavController().navigate(R.id.action_home_to_images)
         }
+     binding.notifications.setOnClickListener {
+            findNavController().navigate(R.id.action_home_to_notifications)
+        }
 
         return binding.root
 

@@ -96,6 +96,11 @@
         <action
             android:id="@+id/action_home_to_images"
             app:destination="@id/ImagesFragment" />
+
+        <action
+            android:id="@+id/action_home_to_notifications"
+            app:destination="@id/NotificationFragment" />
+
     </fragment>
     <fragment
         android:id="@+id/ImagesFragment"
@@ -112,9 +117,46 @@
  </fragment>
     <fragment
         android:id="@+id/ProfileFragment"
-        android:name="com.codesroots.doctors.ui.myaccount.profile.ProfileFragment"
-
+        android:name="com.codesroots.doctors.ui.myaccount.morefragment.MoreFragment"
         tools:layout="@layout/profile_fragment">
+        <action
+            android:id="@+id/action_more_to_about_app"
+            app:destination="@id/AboutAppFragment" />
+
+       <action
+            android:id="@+id/action_more_to_contact_us"
+            app:destination="@id/ContactUsFragment" />
+       <action
+            android:id="@+id/action_more_to_patient"
+            app:destination="@id/PatientInfoFragment" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/NotificationFragment"
+        android:name="com.codesroots.doctors.ui.notificationsfragment.NotificationFragment"
+
+        tools:layout="@layout/notifications_fragment">
  </fragment>
+
+    <fragment
+        android:id="@+id/PatientInfoFragment"
+        android:name="com.codesroots.doctors.ui.myaccount.patientinfofragment.PatientInfoFragment"
+
+        tools:layout="@layout/patient_info_fragment">
+ </fragment>
+
+    <fragment
+        android:id="@+id/AboutAppFragment"
+        android:name="com.codesroots.doctors.ui.myaccount.aboutappfragment.AboutAppFragment"
+        tools:layout="@layout/fragment_about_app">
+ </fragment>
+
+       <fragment
+        android:id="@+id/ContactUsFragment"
+        android:name="com.codesroots.doctors.ui.myaccount.contactusfragment.ContactUsFragment"
+        tools:layout="@layout/contact_us_fragment">
+ </fragment>
+
 
 </navigation>

@@ -80,4 +80,5 @@
     <string name="vital">Vital</string>
     <string name="welcome_user">Welcome </string>
     <string name="add_reminder">Add Reminder</string>
+    <string name="message">message</string>
 </resources>

@@ -75,6 +75,7 @@
                             app:layout_constraintTop_toTopOf="parent" />
                         <!-- ImageView for Logo or Illustration -->
                         <ImageView
+                            android:id="@+id/notifications"
                             android:layout_width="@dimen/_16sdp"
                             android:layout_height="@dimen/_16sdp"
                             android:layout_marginTop="8dp"

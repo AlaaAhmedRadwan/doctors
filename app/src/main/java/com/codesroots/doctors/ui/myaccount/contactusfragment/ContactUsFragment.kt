@@ -1,7 +1,6 @@
-package com.codesroots.doctors.ui.myaccount.profile
+package com.codesroots.doctors.ui.myaccount.contactusfragment
 
 import android.os.Bundle
-import android.os.CountDownTimer
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -9,17 +8,12 @@ import androidx.fragment.app.Fragment
 import androidx.navigation.NavController
 import androidx.navigation.fragment.findNavController
 import com.codesroots.doctors.R
-import com.codesroots.doctors.databinding.OtpFragmentBinding
-import com.codesroots.doctors.databinding.ProfileFragmentBinding
-import com.codesroots.doctors.ui.myaccount.auth.signup.SignUpFieldsObservable
+import com.codesroots.doctors.databinding.ContactUsFragmentBinding
+import com.codesroots.doctors.databinding.FragmentAboutAppBinding
+import com.codesroots.doctors.databinding.HomeFragmentBinding
 
-
-/**
- * A simple [Fragment] subclass as the default destination in the navigation.
- */
-class ProfileFragment : Fragment() {
-
-    private var _binding: ProfileFragmentBinding? = null
+class ContactUsFragment :Fragment(){
+    private var _binding: ContactUsFragmentBinding? = null
 
 
     private val binding get() = _binding!!
@@ -31,14 +25,16 @@ class ProfileFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View? {
 
-        _binding = ProfileFragmentBinding.inflate(inflater, container, false)
+        _binding = ContactUsFragmentBinding.inflate(inflater, container, false)
 
         binding.apply {
             //     loginFieldsObservable = LoginFieldsObservable()
         }
 
 
-
+        binding.backButton.setOnClickListener {
+            findNavController().navigateUp()
+        }
 
         return binding.root
 
@@ -55,4 +51,5 @@ class ProfileFragment : Fragment() {
 
         _binding = null
     }
+
 }
