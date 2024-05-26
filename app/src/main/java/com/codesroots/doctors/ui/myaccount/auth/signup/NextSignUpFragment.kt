@@ -1,15 +1,20 @@
 package com.codesroots.doctors.ui.myaccount.auth.signup
 
 import android.os.Bundle
+import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.codesroots.core.local.SharedPrefEncryptionUtil
+import com.codesroots.core.models.SignupValidationError
+import com.codesroots.core.utils.Constants
 import com.codesroots.data.models.get_translation.GetTranslationResponse
 import com.codesroots.data.models.response.auth.signup.SignupResponse
 import com.codesroots.doctors.R
@@ -20,14 +25,20 @@ import kotlinx.coroutines.launch
 /**
  * A simple [Fragment] subclass as the default destination in the navigation.
  */
-class NextSignUpFragment :BaseFragment(false){
+class NextSignUpFragment : BaseFragment(false) {
 
     private var _binding: NextSignUpFragmentBinding? = null
     private val viewModel: SignUpViewModel by viewModels()
-
+    private lateinit var signupFieldsObservable: SignUpFieldsObservable
     // This property is only valid between onCreateView and
     // onDestroyView.
     private val binding get() = _binding!!
+    var firstName: String? = null
+    var lastName: String? = null
+    var username: String? = null
+    var mobile: String? = null
+    var email: String? = null
+
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -35,14 +46,51 @@ class NextSignUpFragment :BaseFragment(false){
     ): View? {
 
         _binding = NextSignUpFragmentBinding.inflate(inflater, container, false)
+        firstName = arguments?.getString("firstName")
+        lastName = arguments?.getString("lastName")
+        username = arguments?.getString("username")
+        mobile = arguments?.getString("mobile")
+        email = arguments?.getString("email")
+
 
         binding.apply {
             signupFieldsObservable = SignUpFieldsObservable()
         }
-
+        observeUiState()
         return binding.root
 
     }
+
+    private fun observeUiState() {
+        viewLifecycleOwner.lifecycleScope.launchWhenStarted {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.uiState
+                    .collect {
+                        onLoading(it.isLoading)
+                        onFullScreenLoading(it.isLoadingFullScreen)
+                        onMessageError(it.userMessage?.message)
+                        handleError(it.userMessage?.errorEntity)?.let {
+                            lifecycleScope.launch {
+                                viewModel.intentChannel.send(SignUpIntent.UserMessageShown)
+                            }
+                        }
+                        observeSignUpResult(it.signupResult)
+                        observeSignupResponseError(it.userMessage?.errorEntity?.errorResponse?.validationError)
+                        Log.i(Constants.TAG, "observeUiState: ${it.userMessage}")
+                    }
+            }
+        }
+    }
+    private fun observeSignupResponseError(response: SignupValidationError?) {
+        response?.let {
+            signupFieldsObservable.setUserNameError(null)
+            signupFieldsObservable.setEmailError(null)
+
+            signupFieldsObservable.setUserNameError(response.username?.firstOrNull()?.message)
+            signupFieldsObservable.setEmailError(response.email?.firstOrNull()?.message)
+        }
+    }
+
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -51,25 +99,48 @@ class NextSignUpFragment :BaseFragment(false){
         }
 
         binding.loginBtn.setOnClickListener {
-            findNavController().navigate(R.id.action_SignUpFragmentToOTPFragment)
-           completeSignUp()
+            completeSignUp()
         }
     }
+
+    private fun observeSignUpResult(signupResult: SignupResponse?) {
+        signupResult?.let {
+            try {
+
+
+            if (it.status  == 200) {
+//                findNavController().popBackStack()
+                findNavController().navigate(R.id.action_SignUpFragmentToOTPFragment)
+
+                Toast.makeText(
+                    requireContext(),
+                    it.message,
+                    Toast.LENGTH_SHORT
+                ).show()
+            } else
+                onMessageError(it.message)
+
+        }catch (e:Exception){
+
+        }
+        }
+    }
+
     private fun completeSignUp() {
         binding.signupFieldsObservable?.apply {
             lifecycleScope.launch {
-              viewModel.intentChannel.send(
+                viewModel.intentChannel.send(
                     SignUpIntent.SignUp(
-                        first_name = getFirstName()?.trim() ?: "",
-                        last_name = getLastName()?.trim() ?: "",
-                        username = getLastName()?.trim() ?: "",
-                        mobile =   getMobileNumber()?.trim()?:"",
-                        email = getEmail()?.trim() ?: "",
-                        userGroup = getEmail()?.trim() ?: "",
-                        nationalId = getEmail()?.trim() ?: "",
+                        first_name = firstName?.trim() ?: "",
+                        last_name = lastName?.trim() ?: "",
+                        username = "username4"?.trim() ?: "",
+                        mobile = mobile?.trim() ?: "",
+                        email = email?.trim() ?: "",
+                        userGroup = "653279ad4d239a1c71f88baf",
+                        nationalId = getNationalID()?.trim() ?: "",
                         password = getPassword()?.trim() ?: "",
                     )
-             )
+                )
             }
         }
     }

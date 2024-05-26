@@ -29,7 +29,7 @@ import kotlinx.coroutines.launch
 
 
 class LoginFragment : BaseFragment(false) {
-    private lateinit var navController: NavController
+
     private var _binding: LoginFragmentBinding? = null
     private val viewModel: LoginViewModel by viewModels()
 

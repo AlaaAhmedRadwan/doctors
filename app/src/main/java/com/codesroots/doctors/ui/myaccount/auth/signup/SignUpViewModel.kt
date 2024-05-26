@@ -59,8 +59,8 @@ class SignUpViewModel @Inject constructor(
         email: String,
         password: String,
         username: String,
+        nationalId: String,
         userGroup: String,
-        invitationCode: String
     ) {
         viewModelJob = viewModelScope.launch {
             signupUseCase(
@@ -70,9 +70,9 @@ class SignUpViewModel @Inject constructor(
                     last_name = lastName,
                     mobile = mobileNumber,
                     password = password,
-                    userGroup = username,
+                    userGroup = userGroup,
                     username = username,
-                    nationalId = invitationCode
+                    nationalId = nationalId
                 )
             ).collect { response ->
                 _uiState.update { currentUiState ->

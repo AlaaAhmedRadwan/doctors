@@ -23,6 +23,8 @@ import com.codesroots.data.models.response.auth.signup.SignupResponse
 import com.codesroots.doctors.R
 import com.codesroots.doctors.base.BaseFragment
 import com.codesroots.doctors.databinding.SignUpFragmentBinding
+import com.codesroots.doctors.ui.myaccount.auth.login.LoginIntent
+import com.codesroots.doctors.ui.myaccount.auth.signup.SignUpDataBindingValidation.passwordValidator
 import kotlinx.coroutines.launch
 
 /**
@@ -31,8 +33,6 @@ import kotlinx.coroutines.launch
 
 class SignUpFragment : BaseFragment(false) {
     private var _binding: SignUpFragmentBinding? = null
-    private val viewModel: SignUpViewModel by viewModels()
-    private lateinit var signupFieldsObservable: SignUpFieldsObservable
 
     private val binding get() = _binding!!
 
@@ -41,91 +41,52 @@ class SignUpFragment : BaseFragment(false) {
         savedInstanceState: Bundle?
     ): View? {
         _binding = SignUpFragmentBinding.inflate(inflater, container, false)
-
-
         binding.apply {
             signupFieldsObservable = SignUpFieldsObservable()
+            activeColor = "#00909A"
+            inactiveColor = "#DEF5F4"
         }
-        observeUiState()
+
         val textViewTerms = binding.textViewTerms
-        val spannableString = SpannableString("terms of use")
+        val spannableString = SpannableString(requireContext().getString(R.string.terms))
         spannableString.setSpan(UnderlineSpan(), 0, spannableString.length, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
         textViewTerms.text = spannableString
-        textViewTerms.setOnClickListener {
-            // Handle click event for terms of use
-        }
+
         return binding.root
-
     }
-
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
-
         binding.nextBtn.setOnClickListener {
-            signUp()
-           findNavController().navigate(R.id.action_SignUpFragmentToNextFragment)
-        }
-    }
-    private fun observeUiState() {
-        viewLifecycleOwner.lifecycleScope.launchWhenStarted {
-            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.uiState
-                    .collect {
-                        onLoading(it.isLoading)
-                        onFullScreenLoading(it.isLoadingFullScreen)
-                        onMessageError(it.userMessage?.message)
-                        handleError(it.userMessage?.errorEntity)?.let {
-                            lifecycleScope.launch {
-                                viewModel.intentChannel.send(SignUpIntent.UserMessageShown)
-                            }
-                        }
-                        observeSignUpResult(it.signupResult)
-                        observeSignupResponseError(it.userMessage?.errorEntity?.errorResponse?.validationError)
-                        Log.i(TAG, "observeUiState: ${it.userMessage}")
-                    }
-            }
-        }
-    }
-    private fun observeSignupResponseError(response: SignupValidationError?) {
-        response?.let {
-            signupFieldsObservable.setUserNameError(null)
-            signupFieldsObservable.setEmailError(null)
+            if (binding.checkBoxAgree.isChecked){
+                signUp()
+            }else{
 
-            signupFieldsObservable.setUserNameError(response.username?.firstOrNull()?.message)
-            signupFieldsObservable.setEmailError(response.email?.firstOrNull()?.message)
-        }
-    }
-    private fun observeSignUpResult(signupResult: SignupResponse?) {
-        signupResult?.let {
-            if (it.data!=null) {
-                findNavController().popBackStack()
                 Toast.makeText(
                     requireContext(),
-                    prefUtil.getModelData(PREF_TRANSLATION, GetTranslationResponse::class.java)?.header?.auth_modal_sign_up_success_message,
+                    requireContext().getText(R.string.check),
                     Toast.LENGTH_SHORT
                 ).show()
-            } else
-                onMessageError(prefUtil.getModelData(PREF_TRANSLATION, GetTranslationResponse::class.java)?.header?.auth_modal_sign_up_failed_message)
+            }
+
+
         }
     }
+
+
     private fun signUp() {
+        // Get all the required data
         binding.signupFieldsObservable?.apply {
-            lifecycleScope.launch {
-            //   viewModel.intentChannel.send(
-                SignUpIntent.SignUp(
-                    first_name = getFirstName()?.trim() ?: "",
-                    last_name = getLastName()?.trim() ?: "",
-                    username = getLastName()?.trim() ?: "",
-                    mobile =   getMobileNumber()?.trim()?:"",
-                    email = getEmail()?.trim() ?: "",
-                    userGroup = "653279ad4d239a1c71f88baf",
-                    nationalId = getNationalID()?.trim() ?: "",
-                    password = getPassword()?.trim() ?: "",
-                )
-          //     )
-            }
+            val action = SignUpFragmentDirections.actionSignUpFragmentToNextFragment(
+                firstName = getFirstName()?.trim() ?: "",
+                lastName = getLastName()?.trim() ?: "",
+                username = getUserName()?.trim() ?: "",
+                mobile =  getMobileNumber()?.trim() ?: "",
+                userGroup = "653279ad4d239a1c71f88baf",
+                email = getEmail()?.trim() ?: "",
+            )
+            findNavController().navigate(action)
         }
+        // Navigate to the next fragment and pass the data
     }
 
     override fun onDestroyView() {

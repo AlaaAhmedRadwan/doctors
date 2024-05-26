@@ -1,0 +1,304 @@
+<!-- res/layout/fragment_add_medicine_reminder.xml -->
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <!-- Data binding variables -->
+    </data>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:background="@color/white"
+        android:padding="16dp">
+
+        <!-- Title TextView -->
+        <TextView
+            android:id="@+id/textViewTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:paddingBottom="16dp"
+            android:text="Add Medicine Reminder"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <!-- Third TextView -->
+        <TextView
+            android:id="@+id/textViewLabel3"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Select Time"
+            android:textSize="16sp" />
+
+        <!-- Time Spinner with Image -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal"
+            android:background="@drawable/spinner_background"
+
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/medicine_ic"
+
+                android:layout_marginStart="8dp" />
+
+            <Spinner
+                android:id="@+id/spinnerMedicine"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:padding="12dp" />
+        </LinearLayout>
+
+        <!-- Horizontal Layout for Label 1 and Label 2 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal">
+
+            <!-- First TextView -->
+            <TextView
+                android:id="@+id/textViewLabel1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Amount"
+                android:textSize="16sp" />
+
+            <!-- Second TextView -->
+            <TextView
+                android:id="@+id/textViewLabel2"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:text="How long?"
+                android:textSize="16sp" />
+        </LinearLayout>
+
+        <!-- Horizontal Layout for Medicine Spinner and Dosage Spinner -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <!-- Medicine Spinner with Image -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="horizontal"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:background="@drawable/spinner_background"
+
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/tablet_ic"
+                    android:layout_marginStart="8dp" />
+
+                <Spinner
+                    android:id="@+id/spinnerAmount"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:padding="12dp" />
+            </LinearLayout>
+
+            <!-- Dosage Spinner with Image -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="horizontal"
+                android:background="@drawable/spinner_background"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_clock"
+                    android:layout_marginStart="8dp" />
+
+                <Spinner
+                    android:id="@+id/spinnerDays"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:padding="12dp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Horizontal Layout for Additional TextView and Spinner/TextBox -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal">
+
+            <!-- Fourth TextView -->
+            <TextView
+                android:id="@+id/textViewLabel4"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Notification"
+                android:textSize="16sp" />
+
+            <!-- Fifth TextView -->
+            <TextView
+                android:id="@+id/textViewLabel5"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Repeat Every"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:textSize="16sp" />
+        </LinearLayout>
+
+        <!-- Horizontal Layout for New Spinner and EditText -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <!-- Additional EditText with Image -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:background="@drawable/spinner_background"
+                android:padding="12dp">
+
+                <ImageView
+                    android:id="@+id/imageViewMedicine"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_clock"
+                    android:layout_marginEnd="8dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="9:20 am" />
+            </LinearLayout>
+
+            <!-- Additional Spinner with Image -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="horizontal"
+                android:background="@drawable/spinner_background"
+
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/repeat_ic"
+                    android:layout_marginStart="8dp" />
+
+                <Spinner
+                    android:id="@+id/spinnerRepeats"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:padding="12dp" />
+            </LinearLayout>
+        </LinearLayout>
+        <!-- Notes TextView -->
+        <TextView
+            android:id="@+id/textViewNotes"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Notes"
+            android:textSize="16sp" />
+
+        <!-- Notes Layout with Image and EditText -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@drawable/spinner_background"
+            android:padding="12dp">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_notes"
+                android:layout_marginEnd="8dp" />
+
+            <EditText
+                android:id="@+id/editTextNotes"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="Enter notes"
+                android:background="@android:color/transparent"
+                android:padding="12dp" />
+        </LinearLayout>
+        <!-- Medicine Image TextView -->
+        <TextView
+            android:id="@+id/textViewMedicineImage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Medicine image"
+            android:textSize="16sp" />
+
+        <!-- Dashed TextView for Image Upload -->
+        <TextView
+            android:id="@+id/textViewImageUpload"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:padding="16dp"
+            android:background="@drawable/dashed_border"
+            android:text="No Image Uploaded\nTap Here To Upload Your Image"
+            android:textColor="@android:color/darker_gray"
+            android:textSize="14sp" />
+        <!-- ImageView for uploaded image -->
+        <ImageView
+            android:id="@+id/imageViewUploaded"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:layout_marginTop="8dp"
+            android:scaleType="centerCrop"
+            android:visibility="gone" />
+
+        <!-- Add Record Button -->
+        <TextView
+            android:id="@+id/buttonAddRecord"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:textAlignment="center"
+            android:padding="@dimen/_12sdp"
+            android:backgroundTint="@color/primary_color"
+            android:background="@drawable/bg_view_blue"
+            android:text="Add Record"
+            android:textColor="@android:color/white"
+            android:textSize="16sp" />
+    </LinearLayout>
+</layout>

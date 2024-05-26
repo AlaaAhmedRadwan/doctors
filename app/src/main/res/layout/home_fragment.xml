@@ -1,0 +1,702 @@
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:context=".ui.myaccount.auth.login.LoginFragment">
+
+    <data>
+        <!-- Data binding variables -->
+    </data>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/white">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/white">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/constraintLayout1"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_170sdp"
+                android:background="@drawable/background_with_shadow"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <!-- Top Container with User Information -->
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/constraintLayout2"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_130sdp"
+                    android:background="@drawable/background_container"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <!-- Text Views for User Information -->
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <!-- Welcome Message -->
+                        <TextView
+                            android:id="@+id/welcome"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="24dp"
+                            android:layout_marginTop="8dp"
+                            android:text="@string/welcome_user"
+                            android:textAlignment="viewStart"
+                            android:textColor="@android:color/white"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+                        <!-- Welcome Message -->
+                        <TextView
+                            android:id="@+id/username"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="  ALAA RADWAN"
+                            android:textAlignment="viewStart"
+                            android:textColor="@android:color/white"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            app:layout_constraintStart_toEndOf="@+id/welcome"
+                            app:layout_constraintTop_toTopOf="parent" />
+                        <!-- ImageView for Logo or Illustration -->
+                        <ImageView
+                            android:layout_width="@dimen/_16sdp"
+                            android:layout_height="@dimen/_16sdp"
+                            android:layout_marginTop="8dp"
+                            android:layout_marginEnd="16dp"
+                            android:scaleType="fitXY"
+                            android:src="@drawable/notification"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+                        <!-- Gender and Age -->
+                        <TextView
+                            android:id="@+id/gender"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            android:text="Gender: Male"
+                            android:textColor="@android:color/white"
+                            android:textSize="16sp"
+                            app:layout_constraintStart_toStartOf="@+id/textView10"
+                            app:layout_constraintTop_toBottomOf="@+id/welcome" />
+                        <!-- Gender and Age -->
+                        <TextView
+                            android:id="@+id/age"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text=" Age: 30"
+                            android:textColor="@android:color/white"
+                            android:textSize="16sp"
+                            app:layout_constraintStart_toEndOf="@+id/gender"
+                            app:layout_constraintTop_toTopOf="@+id/gender" />
+
+                        <!-- ID -->
+                        <TextView
+                            android:id="@+id/textView"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="ID: 123456789"
+                            android:textColor="@android:color/white"
+                            android:textSize="16sp"
+                            app:layout_constraintEnd_toEndOf="@+id/textView10"
+                            app:layout_constraintStart_toStartOf="@+id/textView10"
+                            app:layout_constraintTop_toBottomOf="@+id/age" />
+
+                        <!-- Phone Number -->
+                        <TextView
+                            android:id="@+id/textView10"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="24dp"
+                            android:layout_marginTop="8dp"
+                            android:text="Phone: +1234567890"
+                            android:textColor="@android:color/white"
+                            android:textSize="16sp"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@+id/textView" />
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <!-- Background Container with Shadow -->
+
+                <!-- Text View for Diagnosis -->
+                <TextView
+                    android:id="@+id/textView7"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="DX: Heart Attack"
+                    android:textColor="@android:color/black"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/constraintLayout2" />
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/dropdown_ic"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/textView7"
+                    app:layout_constraintTop_toBottomOf="@+id/constraintLayout2" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardView"
+                android:layout_width="@dimen/_85sdp"
+                android:layout_height="@dimen/_115sdp"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="90dp"
+                app:cardCornerRadius="@dimen/_8sdp"
+                app:cardElevation="24dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <!-- ImageView for Logo or Illustration -->
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/board2"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/constraintLayout1" />
+
+            </androidx.cardview.widget.CardView>
+
+
+            <!-- Main ConstraintLayout -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/constraintLayout"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:paddingHorizontal="@dimen/_10sdp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/cardView">
+
+                <!-- Row 1 -->
+                <TextView
+                    android:id="@+id/textView1"
+                    android:layout_width="@dimen/_64sdp"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:padding="8dp"
+                    android:text="BP"
+                    app:layout_constraintBottom_toTopOf="@+id/textView1Box"
+                    app:layout_constraintHorizontal_chainStyle="packed"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/textView1Box"
+                    android:layout_width="@dimen/_64sdp"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/colored_bg"
+                    android:padding="8dp"
+                    android:text="120/40"
+                    android:textAlignment="center"
+                    android:textColor="@android:color/black"
+                    app:layout_constraintEnd_toEndOf="@id/textView1"
+                    app:layout_constraintStart_toStartOf="@id/textView1"
+                    app:layout_constraintTop_toBottomOf="@id/textView1" />
+
+                <View
+                    android:id="@+id/verticalLine1"
+                    android:layout_width="1dp"
+                    android:layout_height="0dp"
+                    android:layout_marginHorizontal="@dimen/_10sdp"
+
+                    android:background="@android:color/black"
+                    app:layout_constraintBottom_toBottomOf="@id/textView1Box"
+                    app:layout_constraintStart_toEndOf="@id/textView1"
+                    app:layout_constraintTop_toTopOf="@id/textView1" />
+
+                <TextView
+                    android:id="@+id/textView2"
+                    android:layout_width="@dimen/_64sdp"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:padding="8dp"
+                    android:text="HR"
+                    app:layout_constraintBottom_toTopOf="@+id/textView2Box"
+                    app:layout_constraintEnd_toStartOf="@id/textView3"
+                    app:layout_constraintHorizontal_chainStyle="packed"
+                    app:layout_constraintStart_toEndOf="@id/verticalLine1"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/textView2Box"
+                    android:layout_width="@dimen/_64sdp"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/colored_bg"
+                    android:backgroundTint="#05E39C"
+                    android:padding="8dp"
+                    android:text="120/40"
+
+                    android:textAlignment="center"
+                    android:textColor="@android:color/black"
+                    app:layout_constraintEnd_toEndOf="@id/textView2"
+                    app:layout_constraintStart_toStartOf="@id/textView2"
+                    app:layout_constraintTop_toBottomOf="@id/textView2" />
+
+                <View
+                    android:id="@+id/verticalLine2"
+                    android:layout_width="1dp"
+                    android:layout_height="0dp"
+                    android:layout_marginHorizontal="@dimen/_10sdp"
+                    android:background="@android:color/black"
+                    app:layout_constraintBottom_toBottomOf="@id/textView2Box"
+                    app:layout_constraintEnd_toStartOf="@+id/textView3Box"
+                    app:layout_constraintStart_toEndOf="@id/textView2"
+                    app:layout_constraintTop_toTopOf="@id/textView2" />
+
+                <TextView
+                    android:id="@+id/textView3"
+                    android:layout_width="@dimen/_64sdp"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:padding="8dp"
+                    android:text="SATS"
+                    app:layout_constraintBottom_toTopOf="@+id/textView3Box"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_chainStyle="packed"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/textView3Box"
+                    android:layout_width="@dimen/_64sdp"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/colored_bg"
+                    android:backgroundTint="#FF1F00"
+                    android:padding="8dp"
+                    android:text="120/40"
+                    android:textAlignment="center"
+                    android:textColor="@android:color/black"
+                    app:layout_constraintEnd_toEndOf="@id/textView3"
+                    app:layout_constraintTop_toBottomOf="@id/textView3" />
+
+                <View
+                    android:id="@+id/horizontalLine1"
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_marginVertical="@dimen/_8sdp"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginEnd="16dp"
+                    android:background="@android:color/black"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/textView3Box" />
+
+                <!-- Row 2 -->
+                <TextView
+                    android:id="@+id/textView4"
+                    android:layout_width="@dimen/_64sdp"
+                    android:layout_height="wrap_content"
+
+                    android:gravity="center"
+                    android:padding="8dp"
+                    android:text="WT"
+                    app:layout_constraintBottom_toTopOf="@+id/textView4Box"
+                    app:layout_constraintHorizontal_chainStyle="packed"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/horizontalLine1" />
+
+                <TextView
+                    android:id="@+id/textView4Box"
+                    android:layout_width="@dimen/_64sdp"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/colored_bg"
+                    android:backgroundTint="#05E39C"
+                    android:padding="8dp"
+                    android:text="120/40"
+
+                    android:textAlignment="center"
+                    android:textColor="@android:color/black"
+                    app:layout_constraintEnd_toEndOf="@id/textView4"
+                    app:layout_constraintStart_toStartOf="@id/textView4"
+                    app:layout_constraintTop_toBottomOf="@id/textView4" />
+
+                <View
+                    android:id="@+id/verticalLine3"
+                    android:layout_width="1dp"
+                    android:layout_height="0dp"
+                    android:layout_marginHorizontal="@dimen/_10sdp"
+
+                    android:layout_marginTop="8dp"
+                    android:background="@android:color/black"
+                    app:layout_constraintBottom_toBottomOf="@id/textView4Box"
+                    app:layout_constraintStart_toEndOf="@id/textView4"
+                    app:layout_constraintTop_toTopOf="@id/textView4" />
+
+                <TextView
+                    android:id="@+id/textView5"
+                    android:layout_width="@dimen/_64sdp"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:padding="8dp"
+                    android:text="R.B.S"
+                    app:layout_constraintBottom_toTopOf="@+id/textView5Box"
+                    app:layout_constraintEnd_toStartOf="@id/textView6"
+                    app:layout_constraintHorizontal_chainStyle="packed"
+                    app:layout_constraintStart_toEndOf="@id/verticalLine3"
+                    app:layout_constraintTop_toBottomOf="@id/horizontalLine1" />
+
+                <TextView
+                    android:id="@+id/textView5Box"
+                    android:layout_width="@dimen/_64sdp"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/colored_bg"
+                    android:backgroundTint="#05E39C"
+                    android:padding="8dp"
+                    android:text="120/40"
+
+                    android:textAlignment="center"
+                    android:textColor="@android:color/black"
+                    app:layout_constraintEnd_toEndOf="@id/textView5"
+                    app:layout_constraintStart_toStartOf="@id/textView5"
+                    app:layout_constraintTop_toBottomOf="@id/textView5" />
+
+                <View
+                    android:id="@+id/verticalLine4"
+                    android:layout_width="1dp"
+                    android:layout_height="0dp"
+                    android:layout_marginHorizontal="@dimen/_10sdp"
+
+                    android:layout_marginTop="8dp"
+                    android:background="@android:color/black"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/textView5"
+                    app:layout_constraintTop_toTopOf="@id/textView5" />
+
+                <TextView
+                    android:id="@+id/textView6"
+                    android:layout_width="@dimen/_64sdp"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:padding="8dp"
+
+                    android:text="F/B"
+                    app:layout_constraintBottom_toTopOf="@+id/textView6Box"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_chainStyle="packed"
+                    app:layout_constraintTop_toBottomOf="@id/horizontalLine1" />
+
+                <TextView
+                    android:id="@+id/textView6Box"
+                    android:layout_width="@dimen/_64sdp"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/colored_bg"
+                    android:backgroundTint="#FFEC8A"
+                    android:padding="8dp"
+                    android:text="120/40"
+                    android:textAlignment="center"
+                    android:textColor="@android:color/black"
+                    app:layout_constraintEnd_toEndOf="@id/textView6"
+                    app:layout_constraintTop_toBottomOf="@id/textView6" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="16dp"
+                app:layout_constraintBottom_toTopOf="@+id/fab"
+                app:layout_constraintTop_toBottomOf="@+id/constraintLayout">
+
+                <!-- CardView 1 (Vitals) -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardViewVitals"
+                    android:layout_width="@dimen/_110sdp"
+                    android:layout_height="@dimen/_110sdp"
+                    android:layout_margin="8dp"
+                    app:cardCornerRadius="24dp"
+                    app:cardElevation="4dp"
+                    app:layout_constraintEnd_toStartOf="@+id/cardViewMedications"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/vital_bg"
+                        android:padding="16dp">
+
+                        <ImageView
+                            android:id="@+id/imageViewVitals"
+                            android:layout_width="64dp"
+                            android:layout_height="64dp"
+                            android:layout_marginTop="8dp"
+                            android:src="@drawable/vitals_ic"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <TextView
+                            android:id="@+id/textViewVitals"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:text="Vitals"
+                            android:textAlignment="center"
+                            android:textSize="16sp"
+                            app:layout_constraintEnd_toEndOf="@+id/imageViewVitals"
+                            app:layout_constraintStart_toStartOf="@+id/imageViewVitals"
+                            app:layout_constraintTop_toBottomOf="@+id/imageViewVitals" />
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- CardView 2 (Medications) -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardViewMedications"
+                    android:layout_width="@dimen/_110sdp"
+                    android:layout_height="@dimen/_110sdp"
+                    android:layout_margin="8dp"
+                    app:cardCornerRadius="24dp"
+                    app:cardElevation="4dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/cardViewVitals"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/medication_bg"
+                        android:padding="16dp">
+
+                        <ImageView
+                            android:id="@+id/imageViewMedications"
+                            android:layout_width="64dp"
+                            android:layout_height="64dp"
+                            android:layout_marginTop="8dp"
+                            android:src="@drawable/medication_ic"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <TextView
+                            android:id="@+id/textViewMedications"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Medications"
+                            android:textAlignment="center"
+                            android:textSize="16sp"
+                            app:layout_constraintEnd_toEndOf="@+id/imageViewMedications"
+                            app:layout_constraintStart_toStartOf="@+id/imageViewMedications"
+                            app:layout_constraintTop_toBottomOf="@+id/imageViewMedications" />
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- Row 2 -->
+
+                <!-- CardView 3 (Images) -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardViewImages"
+                    android:layout_width="@dimen/_110sdp"
+                    android:layout_height="@dimen/_110sdp"
+                    android:layout_margin="8dp"
+                    android:layout_marginTop="16dp"
+                    app:cardCornerRadius="24dp"
+                    app:cardElevation="4dp"
+                    app:layout_constraintEnd_toStartOf="@+id/cardViewLabs"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/cardViewVitals">
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/images_bg"
+                        android:padding="16dp">
+
+                        <ImageView
+                            android:id="@+id/imageViewImages"
+                            android:layout_width="64dp"
+                            android:layout_height="64dp"
+                            android:src="@drawable/images_ic"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <TextView
+                            android:id="@+id/textViewImages"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:text="Images"
+                            android:textAlignment="center"
+                            android:textSize="16sp"
+                            app:layout_constraintEnd_toEndOf="@+id/imageViewImages"
+                            app:layout_constraintStart_toStartOf="@+id/imageViewImages"
+                            app:layout_constraintTop_toBottomOf="@+id/imageViewImages" />
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- CardView 4 (Labs) -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardViewLabs"
+                    android:layout_width="@dimen/_110sdp"
+                    android:layout_height="@dimen/_110sdp"
+                    android:layout_margin="8dp"
+                    android:layout_marginTop="16dp"
+                    app:cardCornerRadius="24dp"
+                    app:cardElevation="4dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/cardViewImages"
+                    app:layout_constraintTop_toBottomOf="@id/cardViewMedications">
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/labs_bg"
+                        android:padding="16dp">
+
+                        <ImageView
+                            android:id="@+id/imageViewLabs"
+                            android:layout_width="64dp"
+                            android:layout_height="64dp"
+                            android:layout_marginTop="8dp"
+                            android:src="@drawable/labs_ic"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <TextView
+                            android:id="@+id/textViewLabs"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:text="Labs"
+                            android:textAlignment="center"
+                            android:textSize="16sp"
+                            app:layout_constraintEnd_toEndOf="@+id/imageViewLabs"
+                            app:layout_constraintStart_toStartOf="@+id/imageViewLabs"
+                            app:layout_constraintTop_toBottomOf="@+id/imageViewLabs" />
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- Row 3 -->
+
+                <!-- CardView 5 (Appointments) -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardViewAppointments"
+                    android:layout_width="@dimen/_110sdp"
+                    android:layout_height="@dimen/_110sdp"
+                    android:layout_margin="8dp"
+                    android:layout_marginTop="16dp"
+                    app:cardCornerRadius="24dp"
+                    app:cardElevation="4dp"
+                    app:layout_constraintEnd_toStartOf="@+id/cardViewReports"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/cardViewImages">
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/appointment_bg"
+                        android:padding="16dp">
+
+                        <ImageView
+                            android:id="@+id/imageViewAppointments"
+                            android:layout_width="64dp"
+                            android:layout_height="64dp"
+                            android:layout_marginTop="8dp"
+                            android:src="@drawable/appointment_ic"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <TextView
+                            android:id="@+id/textViewAppointments"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Appointments"
+                            android:textAlignment="center"
+                            android:textSize="16sp"
+                            app:layout_constraintEnd_toEndOf="@+id/imageViewAppointments"
+                            app:layout_constraintStart_toStartOf="@+id/imageViewAppointments"
+                            app:layout_constraintTop_toBottomOf="@+id/imageViewAppointments" />
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- CardView 6 (Reports) -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardViewReports"
+                    android:layout_width="@dimen/_110sdp"
+                    android:layout_height="@dimen/_110sdp"
+                    android:layout_margin="8dp"
+                    android:layout_marginTop="16dp"
+                    app:cardCornerRadius="24dp"
+                    app:cardElevation="4dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/cardViewAppointments"
+                    app:layout_constraintTop_toBottomOf="@id/cardViewLabs">
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/report_bg"
+                        android:padding="16dp">
+
+                        <ImageView
+                            android:id="@+id/imageViewReports"
+                            android:layout_width="64dp"
+                            android:layout_height="64dp"
+                            android:layout_marginTop="8dp"
+                            android:src="@drawable/report_ic"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <TextView
+                            android:id="@+id/textViewReports"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Reports"
+                            android:textAlignment="center"
+                            android:textSize="16sp"
+                            app:layout_constraintEnd_toEndOf="@+id/imageViewReports"
+                            app:layout_constraintStart_toStartOf="@+id/imageViewReports"
+                            app:layout_constraintTop_toBottomOf="@+id/imageViewReports" />
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                </androidx.cardview.widget.CardView>
+
+
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/fab"
+                android:layout_width="@dimen/_50sdp"
+                android:layout_height="@dimen/_50sdp"
+                android:layout_margin="16dp"
+                android:src="@drawable/chat_ic"
+                android:translationZ="3dp"
+
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintRight_toRightOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    </androidx.core.widget.NestedScrollView>
+</layout>

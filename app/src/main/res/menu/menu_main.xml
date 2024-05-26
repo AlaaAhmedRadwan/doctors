@@ -1,10 +1,27 @@
-<menu xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    tools:context="com.codesroots.doctors.MainActivity">
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
     <item
-        android:id="@+id/action_settings"
-        android:orderInCategory="100"
-        android:title="@string/action_settings"
-        app:showAsAction="never" />
+        android:id="@+id/navigation_home"
+        android:icon="@drawable/menu_home_selector"
+        android:title="@string/home" />
+
+    <item
+        android:id="@+id/AppointmentFragment"
+        android:icon="@drawable/appointment_menu_selector"
+        android:title="@string/appointment" />
+
+    <item
+        android:id="@+id/vitalsFragment"
+        android:icon="@drawable/vital_home_selector"
+        android:title="@string/vital" />
+
+    <item
+        android:id="@+id/medicationsFragment"
+        android:icon="@drawable/medication_menu_selector"
+        android:title="@string/medication" />
+
+    <item
+        android:id="@+id/moreFragment"
+        android:icon="@drawable/more_menu_selector"
+        android:title="@string/more" />
 </menu>

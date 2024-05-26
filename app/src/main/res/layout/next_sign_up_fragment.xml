@@ -19,7 +19,6 @@
 
         >
 
-
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
@@ -90,7 +89,7 @@
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/textInputLayoutHospitalID"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                    firstNameValidator="@{signupFieldsObservable.firstName}"
+                    firstNameValidator="@{signupFieldsObservable.nationalID}"
                     android:layout_width="match_parent"
                      android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
@@ -103,7 +102,6 @@
                     app:errorIconTint="@color/red"
                     app:errorTextColor="@color/red"
                     app:hintEnabled="false"
-
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/tvHospitalID">
@@ -115,7 +113,7 @@
                         android:background="@drawable/blue_rounded_edittext_background"
                         android:hint="@string/hospital_id"
                         android:inputType="textEmailAddress"
-                        android:text="@={signupFieldsObservable.firstName}" />
+                        android:text="@={signupFieldsObservable.nationalID}" />
                 </com.google.android.material.textfield.TextInputLayout>
 
 
@@ -132,7 +130,7 @@
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/inputLayoutPassword"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                    mobileNumberValidator="@{signupFieldsObservable.mobileNumber}"
+                    passwordValidator="@{signupFieldsObservable.password}"
                     android:layout_width="match_parent"
                      android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
@@ -156,7 +154,7 @@
                         android:background="@drawable/blue_rounded_edittext_background"
                         android:hint="@string/password"
                         android:inputType="phone"
-                        android:text="@={signupFieldsObservable.mobileNumber}" />
+                        android:text="@={signupFieldsObservable.password}" />
 
                 </com.google.android.material.textfield.TextInputLayout>
 
@@ -173,8 +171,7 @@
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/inputLayoutConfirmPassword"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                    emailValidator="@{signupFieldsObservable.email}"
-                    emailValidatorError="@{signupFieldsObservable.emailError}"
+                    passwordValidator="@{signupFieldsObservable.password}"
                     android:layout_width="match_parent"
                      android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
@@ -198,7 +195,7 @@
                         android:background="@drawable/blue_rounded_edittext_background"
                         android:hint="@string/confirmPW"
                         android:inputType="textEmailAddress"
-                        android:text="@={signupFieldsObservable.email}" />
+                        android:text="@={signupFieldsObservable.password}" />
 
                 </com.google.android.material.textfield.TextInputLayout>
 

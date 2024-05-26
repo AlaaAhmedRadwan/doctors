@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/LoginFragment">
+    app:startDestination="@id/HomeFragment">
 
     <fragment
         android:id="@+id/LoginFragment"
@@ -20,13 +20,32 @@
         android:name="com.codesroots.doctors.ui.myaccount.auth.signup.SignUpFragment"
         android:label="@string/second_fragment_label"
         tools:layout="@layout/sign_up_fragment">
-
         <action
-            android:id="@+id/action_SignUpFragmentToNextFragment"
-            app:destination="@id/NextSignUpFragment" />
-    </fragment>
+            android:id="@+id/action_signUpFragment_to_nextFragment"
+            app:destination="@id/NextSignUpFragment">
+            <argument
+                android:name="firstName"
+                app:argType="string" />
+            <argument
+                android:name="lastName"
+                app:argType="string" />
+            <argument
+                android:name="username"
+                app:argType="string" />
+            <argument
+                android:name="mobile"
+                app:argType="string" />
+            <argument
+                android:name="userGroup"
+                app:argType="string" />
+            <argument
+                android:name="email"
+                app:argType="string" />
+            <!-- Add more arguments as needed -->
+        </action>
 
-      <fragment
+    </fragment>
+    <fragment
         android:id="@+id/NextSignUpFragment"
         android:name="com.codesroots.doctors.ui.myaccount.auth.signup.NextSignUpFragment"
         tools:layout="@layout/next_sign_up_fragment">
@@ -35,7 +54,6 @@
             android:id="@+id/action_SignUpFragmentToOTPFragment"
             app:destination="@id/OTPFragment" />
     </fragment>
-
     <fragment
         android:id="@+id/OTPFragment"
         android:name="com.codesroots.doctors.ui.myaccount.auth.otp.OTPFragment"
@@ -48,7 +66,6 @@
             android:id="@+id/action_popup_to_AddPatient"
             app:destination="@id/AddPatientFragment" />
     </fragment>
-
     <fragment
         android:id="@+id/popupAddPatient"
         android:name="com.codesroots.doctors.ui.myaccount.auth.otp.PopupFragment"
@@ -57,7 +74,6 @@
 
 
     </fragment>
-
     <fragment
         android:id="@+id/AddPatientFragment"
         android:name="com.codesroots.doctors.ui.myaccount.auth.addpatient.AddPatientFragment"
@@ -72,5 +88,33 @@
 
 
     </fragment>
+    <fragment
+        android:id="@+id/HomeFragment"
+        android:name="com.codesroots.doctors.ui.home.HomeFragment"
+
+        tools:layout="@layout/home_fragment">
+        <action
+            android:id="@+id/action_home_to_images"
+            app:destination="@id/ImagesFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/ImagesFragment"
+        android:name="com.codesroots.doctors.ui.imagesfragment.ImagesFragment"
+
+        tools:layout="@layout/images_fragment">
+
+    </fragment>
+    <fragment
+        android:id="@+id/MedicationFragment"
+        android:name="com.codesroots.doctors.ui.medicationfragments.MedicationFragment"
+
+        tools:layout="@layout/medications_fragment">
+ </fragment>
+    <fragment
+        android:id="@+id/ProfileFragment"
+        android:name="com.codesroots.doctors.ui.myaccount.profile.ProfileFragment"
+
+        tools:layout="@layout/profile_fragment">
+ </fragment>
 
 </navigation>

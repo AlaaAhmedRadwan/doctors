@@ -134,8 +134,6 @@ object SignUpDataBindingValidation {
         "lastName",
         "mobileNumber",
         "email",
-        "userName",
-        "password",
         "active_color",
         "inactive_color"
     )
@@ -145,12 +143,10 @@ object SignUpDataBindingValidation {
         lastName: String?,
         mobileNumber: String?,
         email: String?,
-        userName: String?,
-        password: String?,
         activeColor: String,
         inActiveColor: String
     ) {
-        if (firstName == null || lastName == null || mobileNumber == null || email == null || password == null || userName == null) {
+        if (firstName == null || lastName == null || mobileNumber == null || email == null) {
             view.isEnabled = false
             return
         }
@@ -161,13 +157,9 @@ object SignUpDataBindingValidation {
             || TextUtils.isEmpty(lastName)
             || TextUtils.isEmpty(mobileNumber)
             || TextUtils.isEmpty(email)
-            || TextUtils.isEmpty(password)
-            || TextUtils.isEmpty(userName)
         ) {
             view.disable(inActiveColor)
         } else if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-            view.disable(inActiveColor)
-        } else if (password.length < MIN_PASSWORD_LENGTH) {
             view.disable(inActiveColor)
         } else {
 

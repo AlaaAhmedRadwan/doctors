@@ -32,6 +32,7 @@
 
     <string name="start">البدء</string>
 
+    <string name="check">يرجى التحقق من شروط الاستخدام</string>
 
 
     <string name="enterEmail">Enter your email address</string>
@@ -71,4 +72,12 @@
     <string name="contact_us">Contact Us</string>
     <string name="delete_acc">Delete Acc</string>
     <string name="log_out">Logout</string>
+    <string name="terms">terms of use</string>
+    <string name="home">home</string>
+    <string name="appointment">Appointment</string>
+    <string name="more">More</string>
+    <string name="medication">medication</string>
+    <string name="vital">Vital</string>
+    <string name="welcome_user">   اهلا بك</string>
+    <string name="add_reminder">Add Reminder</string>
 </resources>
