@@ -1,10 +1,12 @@
-package com.codesroots.data.repo
+package com.codesroots.data.repo.auth
 
 import com.codesroots.core.network.DataState
 import com.codesroots.data.models.response.auth.login.LoginResponse
 import com.codesroots.data.models.request.auth.login.LoginRequest
 import com.codesroots.data.models.request.auth.signup.SignupRequest
+
 import com.codesroots.data.models.response.auth.signup.SignupResponse
+
 
 import kotlinx.coroutines.flow.Flow
 

@@ -6,7 +6,7 @@ import com.codesroots.core.local.SharedPrefEncryptionUtil
 import com.codesroots.data.models.request.auth.signup.SignupRequest
 import com.codesroots.doctors.ui.myaccount.auth.signup.uistate.SignUpMessageState
 import com.codesroots.doctors.ui.myaccount.auth.signup.uistate.SignUpUiState
-import com.codesroots.domain.usecase.SignupUseCase
+import com.codesroots.domain.usecase.auth.SignupUseCase
 
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job

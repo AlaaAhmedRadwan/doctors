@@ -1,4 +1,4 @@
-package com.codesroots.data.repo
+package com.codesroots.data.repo.auth
 
 
 import android.util.Log
@@ -39,6 +39,8 @@ class AuthRepositoryImpl @Inject constructor(
                 remoteDataSource.signup(requestBody)
             }
         }
+
+
 
 
 }

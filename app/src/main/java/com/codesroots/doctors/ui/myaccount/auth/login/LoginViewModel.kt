@@ -6,7 +6,8 @@ import androidx.lifecycle.viewModelScope
 import com.codesroots.data.models.request.auth.login.LoginRequest
 import com.codesroots.doctors.ui.myaccount.auth.login.uistate.LoginMessageState
 import com.codesroots.doctors.ui.myaccount.auth.login.uistate.LoginUiState
-import com.codesroots.domain.usecase.LoginUseCase
+
+import com.codesroots.domain.usecase.auth.LoginUseCase
 
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job

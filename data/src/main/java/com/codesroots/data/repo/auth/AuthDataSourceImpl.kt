@@ -1,4 +1,4 @@
-package com.codesroots.data.repo
+package com.codesroots.data.repo.auth
 
 
 import android.content.Context
@@ -13,7 +13,6 @@ import com.codesroots.data.models.request.auth.signup.SignupRequest
 import com.codesroots.data.models.response.auth.signup.SignupResponse
 import com.codesroots.data.remote.ApiService
 import dagger.hilt.android.qualifiers.ApplicationContext
-import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 
 class AuthDataSourceImpl @Inject constructor(
@@ -26,5 +25,7 @@ class AuthDataSourceImpl @Inject constructor(
 
     override suspend fun signup(requestBody: SignupRequest): DataState<SignupResponse> =
         getResultRemote(SignupMapper()) { apiService.signUp(body = requestBody) }
+
+
 
 }

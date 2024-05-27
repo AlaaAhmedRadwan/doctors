@@ -1,7 +1,7 @@
-package com.codesroots.domain.usecase
+package com.codesroots.domain.usecase.auth
 
 import com.codesroots.data.models.request.auth.signup.SignupRequest
-import com.codesroots.data.repo.IAuthRepository
+import com.codesroots.data.repo.auth.IAuthRepository
 
 
 

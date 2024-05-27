@@ -3,7 +3,7 @@
     <!-- Background with rounded corners -->
     <item>
         <shape android:shape="rectangle">
-            <solid android:color="@android:color/transparent" />
+            <solid android:color="#C0DFF8" />
             <corners android:radius="@dimen/_16sdp" /> <!-- Adjust the radius as needed -->
         </shape>
     </item>

@@ -1,13 +1,17 @@
 package com.codesroots.data.remote
 
 
+import com.codesroots.data.GraphqlQueryRequest
 import com.codesroots.data.models.response.auth.login.LoginResponse
 import com.codesroots.data.models.request.auth.login.LoginRequest
 import com.codesroots.data.models.request.auth.signup.SignupRequest
+
 import com.codesroots.data.models.response.auth.signup.SignupResponse
+import com.codesroots.data.models.response.vitalsigns.VitalSignsData
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.POST
+import retrofit2.http.Url
 
 interface ApiService {
     @POST("users/login")
@@ -20,6 +24,11 @@ interface ApiService {
         @Body body: SignupRequest
     ): Response<SignupResponse>
 
+    @POST
+    suspend fun getVitals(
+        @Url url: String = "https://imake-app.com:4001/graphql",
+        @Body body: GraphqlQueryRequest
+    ): Response<VitalSignsData>
 
 
 }

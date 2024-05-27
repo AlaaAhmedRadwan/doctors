@@ -1,8 +1,8 @@
 package com.codesroots.data.di
 
 import com.codesroots.core.local.SharedPrefEncryptionUtil
-import com.codesroots.data.repo.AuthDataSourceImpl
-import com.codesroots.data.repo.AuthRepositoryImpl
+import com.codesroots.data.repo.auth.AuthDataSourceImpl
+import com.codesroots.data.repo.auth.AuthRepositoryImpl
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn

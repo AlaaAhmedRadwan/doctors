@@ -16,6 +16,7 @@ android {
         minSdk = 24
 
         buildConfigField("String", "BASE_URL", "\"https://imake-app.com:4001/api/\"")
+        buildConfigField("String", "BASE_GRAPHQL", "\"https://imake-app.com:4001/graphql\"")
 
         multiDexEnabled = true
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

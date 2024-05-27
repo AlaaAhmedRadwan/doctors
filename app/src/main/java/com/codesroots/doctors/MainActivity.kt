@@ -84,7 +84,7 @@ class MainActivity : AppCompatActivity(), BottomNavigationView.OnNavigationItemS
                 true
             }
             R.id.vitalsFragment -> {
-                navController.navigate(R.id.MedicationFragment)
+                navController.navigate(R.id.VitalFragment)
                 true
             }
             R.id.medicationsFragment -> {
