@@ -7,8 +7,8 @@
             <padding android:bottom="2dp" />
             <solid android:color="#11000000" />
             <corners
-                android:bottomLeftRadius="@dimen/_32sdp"
-                android:bottomRightRadius="@dimen/_32sdp" />
+                android:bottomLeftRadius="@dimen/_36sdp"
+                android:bottomRightRadius="@dimen/_36sdp" />
         </shape>
     </item>
 
@@ -18,8 +18,8 @@
             <padding android:bottom="2dp" />
             <solid android:color="#1A000000" />
             <corners
-                android:bottomLeftRadius="@dimen/_32sdp"
-                android:bottomRightRadius="@dimen/_32sdp" />
+                android:bottomLeftRadius="@dimen/_36sdp"
+                android:bottomRightRadius="@dimen/_36sdp" />
         </shape>
     </item>
 
@@ -29,8 +29,8 @@
             <padding android:bottom="2dp" />
             <solid android:color="#22000000" />
             <corners
-                android:bottomLeftRadius="@dimen/_32sdp"
-                android:bottomRightRadius="@dimen/_32sdp" />
+                android:bottomLeftRadius="@dimen/_36sdp"
+                android:bottomRightRadius="@dimen/_36sdp" />
         </shape>
     </item>
 
@@ -40,8 +40,8 @@
             <padding android:bottom="2dp" />
             <solid android:color="#2A000000" />
             <corners
-                android:bottomLeftRadius="@dimen/_32sdp"
-                android:bottomRightRadius="@dimen/_32sdp" />
+                android:bottomLeftRadius="@dimen/_36sdp"
+                android:bottomRightRadius="@dimen/_36sdp" />
         </shape>
     </item>
 
@@ -51,8 +51,8 @@
             <padding android:bottom="0dp" />
             <solid android:color="#33000000" />
             <corners
-                android:bottomLeftRadius="@dimen/_32sdp"
-                android:bottomRightRadius="@dimen/_32sdp" />
+                android:bottomLeftRadius="@dimen/_36sdp"
+                android:bottomRightRadius="@dimen/_36sdp" />
         </shape>
     </item>
 
@@ -62,8 +62,8 @@
             <padding android:bottom="0dp" />
             <solid android:color="#3A000000" />
             <corners
-                android:bottomLeftRadius="@dimen/_32sdp"
-                android:bottomRightRadius="@dimen/_32sdp" />
+                android:bottomLeftRadius="@dimen/_36sdp"
+                android:bottomRightRadius="@dimen/_36sdp" />
         </shape>
     </item>
 
@@ -73,8 +73,8 @@
             <padding android:bottom="0dp" />
             <solid android:color="#44000000" />
             <corners
-                android:bottomLeftRadius="@dimen/_32sdp"
-                android:bottomRightRadius="@dimen/_32sdp" />
+                android:bottomLeftRadius="@dimen/_36sdp"
+                android:bottomRightRadius="@dimen/_36sdp" />
         </shape>
     </item>
 
@@ -83,8 +83,8 @@
         <shape>
             <solid android:color="#FFBA4E" />
             <corners
-                android:bottomLeftRadius="@dimen/_32sdp"
-                android:bottomRightRadius="@dimen/_32sdp" />
+                android:bottomLeftRadius="@dimen/_36sdp"
+                android:bottomRightRadius="@dimen/_36sdp" />
         </shape>
     </item>
 

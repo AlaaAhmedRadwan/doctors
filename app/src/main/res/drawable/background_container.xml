@@ -3,8 +3,8 @@
     <solid android:color="#01395E" /> <!-- Background color -->
 
     <corners
-        android:bottomLeftRadius="@dimen/_32sdp"
-        android:bottomRightRadius="@dimen/_32sdp"
+        android:bottomLeftRadius="@dimen/_36sdp"
+        android:bottomRightRadius="@dimen/_36sdp"
 
         android:topLeftRadius="0dp"
         android:topRightRadius="0dp" />
