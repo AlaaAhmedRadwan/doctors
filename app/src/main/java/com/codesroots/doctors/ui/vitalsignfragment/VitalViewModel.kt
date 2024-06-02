@@ -3,6 +3,7 @@ package com.codesroots.doctors.ui.vitalsignfragment
 import GetVitalRequest
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.codesroots.core.error.ErrorEntity
 
 import com.codesroots.doctors.ui.myaccount.auth.login.uistate.VitalMessageState
 import com.codesroots.doctors.ui.vitalsignfragment.uistate.VitalUiState
@@ -44,22 +45,35 @@ class VitalViewModel @Inject constructor(
     }
 
 
-    private fun vital(dateFrom: String, dateTo: String) {
+
+
+    fun vital(dateFrom: String, dateTo: String) {
+        viewModelJob?.cancel() // Cancel any previous job before starting a new one
         viewModelJob = viewModelScope.launch {
-            vitalUseCase(
-              GetVitalRequest(dateFrom = dateFrom,dateTo =dateTo).buildRequestBody()
-            ).collect { response ->
+            try {
+                val requestBody = GetVitalRequest(dateFrom, dateTo).buildRequestBody()
+                vitalUseCase(requestBody).collect { response ->
+                    _uiState.update { currentUiState ->
+                        currentUiState.copy(
+                            isLoadingFullScreen = response.loading,
+                            userMessage = VitalMessageState(response.errorEntity),
+                            data = response.data,
+                            message = response.message
+                        )
+                    }
+                }
+            } catch (e: Exception) {
+                // Handle exceptions and update UI state accordingly
                 _uiState.update { currentUiState ->
                     currentUiState.copy(
-                        isLoadingFullScreen = response.loading,
-                        userMessage = VitalMessageState(response.errorEntity),
-                        data = response.data,
-                        message = response.message
+
                     )
                 }
             }
         }
     }
+
+
 
     private fun userMessageShown() {
         _uiState.update { currentUiState ->

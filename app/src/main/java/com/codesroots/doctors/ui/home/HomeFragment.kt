@@ -9,6 +9,7 @@ import androidx.fragment.app.Fragment
 import androidx.navigation.NavController
 import androidx.navigation.fragment.findNavController
 import com.codesroots.doctors.R
+import com.codesroots.doctors.base.BaseFragment
 import com.codesroots.doctors.databinding.HomeFragmentBinding
 import com.codesroots.doctors.databinding.OtpFragmentBinding
 import com.codesroots.doctors.databinding.ProfileFragmentBinding
@@ -18,7 +19,7 @@ import com.codesroots.doctors.ui.myaccount.auth.signup.SignUpFieldsObservable
 /**
  * A simple [Fragment] subclass as the default destination in the navigation.
  */
-class HomeFragment : Fragment() {
+class HomeFragment : BaseFragment(true) {
 
     private var _binding: HomeFragmentBinding? = null
 

@@ -85,6 +85,8 @@ class LoginFragment : BaseFragment(false) {
                         Snackbar.make(it1, it.message.toString(), Snackbar.LENGTH_LONG)
                             .show()
                     }
+                    findNavController().navigate(R.id.action_Login_to_Home)
+
 //                setFragmentResult(
 //                    REGISTER_TOKEN_REQUEST, bundleOf(
 //                        REGISTER_TOKEN_SELECTED to 0
@@ -101,7 +103,6 @@ class LoginFragment : BaseFragment(false) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         binding.loginBtn.setOnClickListener {
-//        findNavController().navigate(R.id.action_FirstFragment_to_SecondFragment)
             login()
             //  observeUiState()
         }

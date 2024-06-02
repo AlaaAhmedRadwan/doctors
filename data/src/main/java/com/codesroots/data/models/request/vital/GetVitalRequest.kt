@@ -1,28 +1,36 @@
-import com.codesroots.data.GraphqlQueryRequest
+import com.codesroots.data.GraphqlRequest
 import com.google.gson.annotations.SerializedName
 
-
-class GetVitalRequest(
+data class GetVitalRequest(
     @SerializedName("date_from")
     val dateFrom: String,
     @SerializedName("date_to")
     val dateTo: String
 ) {
-    fun buildRequestBody(): GraphqlQueryRequest {
+    fun buildRequestBody(): GraphqlRequest<GetVitalRequest> {
         val query = """
-            query GetVitalsReport(${'$'}dateFrom: String!, ${'$'}dateTo: String!) {
-                Vitals(Function: "report", date_Eq: ${'$'}dateFrom, date_In: ${'$'}dateTo) {
-                    id
-                    beats
-                    date
-                    fluids
-                    oxygen
-                    pressure
-                }
+        {
+            Vitals(Function: "report") {
+                id
+                beats
+                date
+                fluids
+                oxygen
+                pressure
             }
+        }
         """
 
-        return GraphqlQueryRequest(query)
+        return GraphqlRequest(query,this)
     }
 }
+
+
+
+
+
+
+
+
+
 

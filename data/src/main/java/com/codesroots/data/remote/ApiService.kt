@@ -1,7 +1,9 @@
 package com.codesroots.data.remote
 
 
+import GetVitalRequest
 import com.codesroots.data.GraphqlQueryRequest
+import com.codesroots.data.GraphqlRequest
 import com.codesroots.data.models.response.auth.login.LoginResponse
 import com.codesroots.data.models.request.auth.login.LoginRequest
 import com.codesroots.data.models.request.auth.signup.SignupRequest
@@ -27,7 +29,7 @@ interface ApiService {
     @POST
     suspend fun getVitals(
         @Url url: String = "https://imake-app.com:4001/graphql",
-        @Body body: GraphqlQueryRequest
+        @Body body: GraphqlRequest<GetVitalRequest>
     ): Response<VitalSignsData>
 
 

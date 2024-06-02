@@ -77,8 +77,8 @@ class VitalsSignsFragment : BaseFragment(true) {
     }
     private fun observeVitalResponse(data: VitalSignsData?) {
         data?.let {
-            if (it.data.vitals.isNullOrEmpty()) {
-                adapter.submitList(data.data.vitals)
+            if (!it.data?.Vitals.isNullOrEmpty()) {
+                adapter.submitList(data.data?.Vitals)
 
                     view?.let { it1 ->
                         Snackbar.make(it1, "data success", Snackbar.LENGTH_LONG)

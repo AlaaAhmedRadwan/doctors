@@ -1,11 +1,13 @@
 package com.codesroots.data.repo.vital
 
 
+import GetVitalRequest
 import android.content.Context
 import com.codesroots.core.error.ErrorHandlerImpl
 import com.codesroots.core.network.BaseDataSource
 import com.codesroots.core.network.DataState
 import com.codesroots.data.GraphqlQueryRequest
+import com.codesroots.data.GraphqlRequest
 import com.codesroots.data.mapper.LoginMapper
 import com.codesroots.data.mapper.SignupMapper
 import com.codesroots.data.mapper.VitalSignMapper
@@ -28,7 +30,7 @@ class VitalDataSourceImpl @Inject constructor(
 ) : BaseDataSource(context, errorHandler), IVitalDataSource {
 
 
-    override suspend fun getVital(requestBody: GraphqlQueryRequest): DataState<VitalSignsData> =
+    override suspend fun getVital(requestBody: GraphqlRequest<GetVitalRequest>): DataState<VitalSignsData> =
         getResultRemote(VitalSignMapper()) { apiService.getVitals(body = requestBody) }
 
 }

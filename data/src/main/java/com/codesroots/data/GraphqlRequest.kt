@@ -1,9 +1,9 @@
 package com.codesroots.data
 
 
-class GraphqlRequest<M> (
+class GraphqlRequest<T> (
     val query: String,
-    val variables: M
+    val variables: T
 )
 
 class GraphqlQueryRequest (
