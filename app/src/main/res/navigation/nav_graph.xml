@@ -116,6 +116,11 @@
         tools:layout="@layout/medications_fragment">
  </fragment>
     <fragment
+        android:id="@+id/AppointmentsFragment"
+        android:name="com.codesroots.doctors.ui.appointmentsfragment.AppointmentsFragment"
+        tools:layout="@layout/appointments_fragment">
+ </fragment>
+    <fragment
         android:id="@+id/VitalFragment"
         android:name="com.codesroots.doctors.ui.vitalsignsfragment.VitalsSignsFragment"
         tools:layout="@layout/vital_signs_fragment">

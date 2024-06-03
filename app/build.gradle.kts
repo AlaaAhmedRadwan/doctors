@@ -90,6 +90,8 @@ dependencies {
     implementation ("com.airbnb.android:lottie:3.4.0")
     implementation ("de.hdodenhof:circleimageview:3.1.0")
 
+    implementation ("com.github.zhpanvip:viewpagerindicator:1.2.3")
+
 }
 // Allow references to generated code
 kapt {

@@ -80,7 +80,7 @@ class MainActivity : AppCompatActivity(), BottomNavigationView.OnNavigationItemS
                 true
             }
             R.id.AppointmentFragment -> {
-                navController.navigate(R.id.MedicationFragment)
+                navController.navigate(R.id.AppointmentsFragment)
                 true
             }
             R.id.vitalsFragment -> {
