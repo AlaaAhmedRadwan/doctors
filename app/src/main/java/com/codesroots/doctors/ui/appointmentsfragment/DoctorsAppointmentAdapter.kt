@@ -2,17 +2,16 @@ package com.codesroots.doctors.ui.categoryfragment
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.navigation.findNavController
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.codesroots.data.models.response.appointments.Doctorz
 import com.codesroots.doctors.databinding.ItemAppointmentDoctorBinding
 
-import com.codesroots.doctors.databinding.ItemDoctorCategoryBinding
-
 class DoctorsAppointmentAdapter(
     private val onItemClick: (Doctorz) -> Unit
-) : ListAdapter<Doctorz, DoctorsAppointmentAdapter.CategoryViewHolder>(Companion) {
+) : ListAdapter<Doctorz, DoctorsAppointmentAdapter.DoctorViewHolder>(Companion) {
 
     companion object : DiffUtil.ItemCallback<Doctorz>() {
         override fun areItemsTheSame(oldItem: Doctorz, newItem: Doctorz): Boolean {
@@ -24,27 +23,24 @@ class DoctorsAppointmentAdapter(
         }
     }
 
-    private var selectedPosition = RecyclerView.NO_POSITION
-
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): CategoryViewHolder {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): DoctorViewHolder {
         val binding = ItemAppointmentDoctorBinding.inflate(LayoutInflater.from(parent.context), parent, false)
-        return CategoryViewHolder(binding) {
+
+        return DoctorViewHolder(binding) {
             onItemClick(currentList[it])
-            val previousPosition = selectedPosition
-            selectedPosition = it
-            notifyItemChanged(previousPosition)
-            notifyItemChanged(selectedPosition)
+//            val action = DoctorListFragmentDirections.actionDoctorListFragmentToDoctorDetailsFragment(currentList[it].id)
+//            binding.root.findNavController().navigate(action)
         }
     }
 
-    override fun onBindViewHolder(holder: CategoryViewHolder, position: Int) {
+    override fun onBindViewHolder(holder: DoctorViewHolder, position: Int) {
         val item = currentList[position]
         item?.let {
             holder.bind(it)
         }
     }
 
-    inner class CategoryViewHolder(
+    inner class DoctorViewHolder(
         private val itemBinding: ItemAppointmentDoctorBinding,
         onItemClick: (Int) -> Unit
     ) : RecyclerView.ViewHolder(itemBinding.root) {
@@ -57,8 +53,7 @@ class DoctorsAppointmentAdapter(
 
         fun bind(item: Doctorz) {
             itemBinding.doctorNameTextView.text = item.last_name
-
-
+            // Bind other views as necessary, such as specialization, time, price, etc.
         }
     }
 }

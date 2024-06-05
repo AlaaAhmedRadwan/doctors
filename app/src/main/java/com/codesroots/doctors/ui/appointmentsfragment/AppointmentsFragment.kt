@@ -30,13 +30,16 @@ class AppointmentsFragment : BaseFragment(true) {
 
     private val categoryAdapter by lazy {
         CategoryAdapter { categoryItem ->
-            // Handle category item click
         }
     }
 
     private val doctorsAdapter by lazy {
         DoctorsAppointmentAdapter { categoryItem ->
-            // Handle category item click
+            val action =
+                AppointmentsFragmentDirections.actionDoctorListFragmentToDoctorDetailsFragment(
+                    categoryItem.id!!
+                )
+            findNavController().navigate(action)
         }
     }
     private val binding get() = _binding!!

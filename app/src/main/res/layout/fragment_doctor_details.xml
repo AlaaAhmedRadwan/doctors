@@ -225,7 +225,8 @@
                 android:text="Biography"
                 android:textSize="18sp"
                 android:background="?attr/selectableItemBackground"
-                android:onClick="@{() -> handler.onBiographyClick()}"
+
+
                 app:layout_constraintTop_toBottomOf="@id/specialitiesRecyclerView"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent" />
@@ -250,7 +251,6 @@
                 android:text="Certification"
                 android:textSize="18sp"
                 android:background="?attr/selectableItemBackground"
-                android:onClick="@{() -> handler.onCertificationClick()}"
                 app:layout_constraintTop_toBottomOf="@id/biographyDescription"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent" />
@@ -275,7 +275,6 @@
                 android:text="Contact"
                 android:textSize="18sp"
                 android:background="?attr/selectableItemBackground"
-                android:onClick="@{() -> handler.onContactClick()}"
                 app:layout_constraintTop_toBottomOf="@id/certificationDescription"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent" />

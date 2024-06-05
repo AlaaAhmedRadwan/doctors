@@ -119,12 +119,19 @@
         android:id="@+id/AppointmentsFragment"
         android:name="com.codesroots.doctors.ui.appointmentsfragment.AppointmentsFragment"
         tools:layout="@layout/appointments_fragment">
+        <action
+            android:id="@+id/action_doctorListFragment_to_doctorDetailsFragment"
+            app:destination="@id/DoctorDetailsFragment" />
  </fragment>
 
        <fragment
         android:id="@+id/DoctorDetailsFragment"
         android:name="com.codesroots.doctors.ui.doctordetailsfragment.DoctorDetailsFragment"
         tools:layout="@layout/fragment_doctor_details">
+
+           <argument
+               android:name="doctorId"
+               app:argType="string" />
  </fragment>
 
 
