@@ -1,9 +1,11 @@
 package com.codesroots.doctors.ui.appointmentsfragment
 
+import FilterDoctorsFragment
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Spinner
 import androidx.navigation.NavController
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -52,9 +54,10 @@ class AppointmentsFragment : BaseFragment(true) {
     )
 
     val doctors = listOf(
-        Doctorz("Advanced Heart Failure and structural heart disease ", last_name = "Hossam",
+        Doctorz(
+            "Advanced Heart Failure and structural heart disease ", last_name = "Hossam",
         ),
-        Doctorz("Advanced Heart Failure and structural heart disease ", last_name = "Alaa" ),
+        Doctorz("Advanced Heart Failure and structural heart disease ", last_name = "Alaa"),
         // Add more categories
     )
 
@@ -67,6 +70,7 @@ class AppointmentsFragment : BaseFragment(true) {
 
         val imageSliderAdapter = ImageSliderAdapter(images)
         binding.imageViewPager.adapter = imageSliderAdapter
+
 
 
         binding.indicator.apply {
@@ -98,6 +102,9 @@ class AppointmentsFragment : BaseFragment(true) {
         categoryAdapter.submitList(categories)
         doctorsAdapter.submitList(doctors)
 
+        binding.filterIcon.setOnClickListener {
+            openFilterDoctorsFragment()
+        }
         binding.categoryRecyclerView.apply {
             layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
             adapter = categoryAdapter
@@ -114,6 +121,12 @@ class AppointmentsFragment : BaseFragment(true) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+    }
+
+
+    fun openFilterDoctorsFragment() {
+        val openFilterDoctorsFragment = FilterDoctorsFragment()
+        openFilterDoctorsFragment.show(childFragmentManager, "openFilterDoctorsFragment")
     }
 
 

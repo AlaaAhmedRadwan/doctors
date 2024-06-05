@@ -91,6 +91,7 @@ dependencies {
     implementation ("de.hdodenhof:circleimageview:3.1.0")
 
     implementation ("com.github.zhpanvip:viewpagerindicator:1.2.3")
+    implementation ("com.google.android.flexbox:flexbox:3.0.0")
 
 }
 // Allow references to generated code
