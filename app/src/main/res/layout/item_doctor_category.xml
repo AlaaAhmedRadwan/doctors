@@ -15,7 +15,7 @@
         android:padding="8dp"
         android:layout_margin="@dimen/_8sdp"
         android:gravity="center"
-        android:background="@drawable/category_background_selector">
+        android:background="@drawable/blue_rounded_edittext_background">
 
         <TextView
             android:id="@+id/categoryTextView"
@@ -24,6 +24,7 @@
             android:paddingHorizontal="16dp"
             android:paddingVertical="8dp"
             android:text="@{category.name}"
+
             android:textColor="@color/category_text_selector"
             android:textSize="14sp" />
     </LinearLayout>

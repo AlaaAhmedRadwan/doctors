@@ -9,10 +9,12 @@ import com.codesroots.data.models.request.auth.login.LoginRequest
 import com.codesroots.data.models.request.auth.signup.SignupRequest
 
 import com.codesroots.data.models.response.auth.signup.SignupResponse
+import com.codesroots.data.models.response.doctordetails.DoctorDetailsData
 import com.codesroots.data.models.response.vitalsigns.VitalSignsData
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.POST
+import retrofit2.http.Path
 import retrofit2.http.Url
 
 interface ApiService {
@@ -20,6 +22,10 @@ interface ApiService {
     suspend fun login(
         @Body body: LoginRequest
     ): Response<LoginResponse>
+    @POST("doctors/doctorDetails")
+    suspend fun getDoctorDetails(
+        @Path("id") doctorId: String
+    ): Response<DoctorDetailsData>
 
     @POST("users/createUser")
     suspend fun signUp(

@@ -28,6 +28,10 @@ object UseCaseModule {
     @Provides
     fun provideVitalUseCase(repository: VitalRepositoryImpl) =
         VitalUseCase(repository)
+ @Singleton
+    @Provides
+    fun provideDoctorDetailsUseCase(repository: VitalRepositoryImpl) =
+        VitalUseCase(repository)
 
 
 }
