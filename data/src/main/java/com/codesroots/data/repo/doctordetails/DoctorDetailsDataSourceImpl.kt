@@ -11,6 +11,7 @@ import com.codesroots.data.mapper.doctordetails.DoctorDetailsMapper
 import com.codesroots.data.models.response.auth.login.LoginResponse
 import com.codesroots.data.models.request.auth.login.LoginRequest
 import com.codesroots.data.models.request.auth.signup.SignupRequest
+import com.codesroots.data.models.request.doctordetails.DoctorDetailsRequest
 import com.codesroots.data.models.response.auth.signup.SignupResponse
 import com.codesroots.data.models.response.doctordetails.DoctorDetailsData
 import com.codesroots.data.remote.ApiService
@@ -23,7 +24,7 @@ class DoctorDetailsDataSourceImpl @Inject constructor(
     @ApplicationContext context: Context,
     errorHandler: ErrorHandlerImpl
 ) : BaseDataSource(context, errorHandler), IDoctorDetailsDataSource {
-    override suspend fun doctorDetails(id: String): DataState<DoctorDetailsData> =
+    override suspend fun doctorDetails(id:  DoctorDetailsRequest): DataState<DoctorDetailsData> =
         getResultRemote(DoctorDetailsMapper()) { apiService.getDoctorDetails(id) }
 
 

@@ -92,6 +92,8 @@ dependencies {
 
     implementation ("com.github.zhpanvip:viewpagerindicator:1.2.3")
     implementation ("com.google.android.flexbox:flexbox:3.0.0")
+    implementation ("android.arch.navigation:navigation-fragment-ktx:1.0.0")
+    implementation ("com.google.android.gms:play-services-maps:18.0.2")
 
 }
 // Allow references to generated code

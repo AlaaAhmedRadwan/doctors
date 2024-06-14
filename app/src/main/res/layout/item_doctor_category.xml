@@ -23,9 +23,8 @@
             android:layout_height="wrap_content"
             android:paddingHorizontal="16dp"
             android:paddingVertical="8dp"
-            android:text="@{category.name}"
 
-            android:textColor="@color/category_text_selector"
+            android:textColor="@color/black"
             android:textSize="14sp" />
     </LinearLayout>
 </layout>

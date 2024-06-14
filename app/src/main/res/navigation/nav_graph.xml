@@ -122,7 +122,9 @@
         <action
             android:id="@+id/action_doctorListFragment_to_doctorDetailsFragment"
             app:destination="@id/DoctorDetailsFragment" />
- </fragment>
+
+
+    </fragment>
 
        <fragment
         android:id="@+id/DoctorDetailsFragment"
@@ -130,7 +132,7 @@
         tools:layout="@layout/fragment_doctor_details">
 
            <argument
-               android:name="doctorId"
+               android:name="doctorDetailsRequestJson"
                app:argType="string" />
  </fragment>
 

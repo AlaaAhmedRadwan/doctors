@@ -10,6 +10,7 @@ import androidx.navigation.NavController
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.viewpager2.widget.ViewPager2
+import com.codesroots.data.models.request.doctordetails.DoctorDetailsRequest
 import com.codesroots.data.models.response.appointments.Category
 import com.codesroots.data.models.response.appointments.CategoryItem
 import com.codesroots.data.models.response.appointments.Data
@@ -22,6 +23,7 @@ import com.codesroots.doctors.databinding.ContactUsFragmentBinding
 import com.codesroots.doctors.ui.categoryfragment.CategoryAdapter
 import com.codesroots.doctors.ui.categoryfragment.DoctorsAppointmentAdapter
 import com.google.android.material.tabs.TabLayoutMediator
+import com.google.gson.Gson
 import com.zhpan.indicator.enums.IndicatorSlideMode
 import com.zhpan.indicator.enums.IndicatorStyle
 
@@ -35,13 +37,14 @@ class AppointmentsFragment : BaseFragment(true) {
 
     private val doctorsAdapter by lazy {
         DoctorsAppointmentAdapter { categoryItem ->
+            val doctorDetailsRequest = DoctorDetailsRequest("659dd73da053d5c2d12db6ce")
+            val doctorDetailsRequestJson = Gson().toJson(doctorDetailsRequest)
             val action =
-                AppointmentsFragmentDirections.actionDoctorListFragmentToDoctorDetailsFragment(
-                    categoryItem.id!!
-                )
+                AppointmentsFragmentDirections.actionDoctorListFragmentToDoctorDetailsFragment(doctorDetailsRequestJson)
             findNavController().navigate(action)
         }
     }
+
     private val binding get() = _binding!!
 
     private val images = listOf(

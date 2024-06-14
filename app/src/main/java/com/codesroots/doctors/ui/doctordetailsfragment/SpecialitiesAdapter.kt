@@ -1,36 +1,54 @@
-package com.codesroots.doctors.ui.doctordetails
-
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.recyclerview.widget.DiffUtil
+import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import com.codesroots.data.models.response.doctordetails.Data
 import com.codesroots.doctors.databinding.ItemDoctorCategoryBinding
 
 
-class SpecialitiesAdapter(
-    private val specialities: List<String>,
-    private val onItemClick: (String) -> Unit
-) : RecyclerView.Adapter<SpecialitiesAdapter.SpecialityViewHolder>() {
 
-    private var selectedPosition = -1
+class SpecialitiesAdapter(
+    private val onItemClick: (Data) -> Unit
+) : ListAdapter<Data, SpecialitiesAdapter.SpecialityViewHolder>(Companion) {
+
+    companion object : DiffUtil.ItemCallback<Data>() {
+        override fun areItemsTheSame(oldItem: Data, newItem: Data): Boolean {
+            return oldItem.id == newItem.id
+        }
+
+        override fun areContentsTheSame(oldItem: Data, newItem: Data): Boolean {
+            return oldItem == newItem
+        }
+    }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): SpecialityViewHolder {
         val binding = ItemDoctorCategoryBinding.inflate(LayoutInflater.from(parent.context), parent, false)
-        return SpecialityViewHolder(binding)
+        return SpecialityViewHolder(binding) {
+            onItemClick(currentList[it])
+        }
     }
 
     override fun onBindViewHolder(holder: SpecialityViewHolder, position: Int) {
-        holder.bind(specialities[position], position)
+        val item = currentList[position]
+        item?.let {
+            holder.bind(it)
+        }
     }
 
-    override fun getItemCount(): Int = specialities.size
-
     inner class SpecialityViewHolder(
-        private val binding: ItemDoctorCategoryBinding
-    ) : RecyclerView.ViewHolder(binding.root) {
+        private val itemBinding: ItemDoctorCategoryBinding,
+        onItemClick: (Int) -> Unit
+    ) : RecyclerView.ViewHolder(itemBinding.root) {
 
-        fun bind(speciality: String, position: Int) {
-            binding.categoryTextView.text = speciality
+        init {
+            itemBinding.root.setOnClickListener {
+                onItemClick(adapterPosition)
+            }
+        }
 
+        fun bind(speciality: Data) {
+            itemBinding.categoryTextView.text = speciality.biography
         }
     }
 }

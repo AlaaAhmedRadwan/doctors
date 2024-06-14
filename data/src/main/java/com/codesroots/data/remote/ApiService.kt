@@ -7,6 +7,7 @@ import com.codesroots.data.GraphqlRequest
 import com.codesroots.data.models.response.auth.login.LoginResponse
 import com.codesroots.data.models.request.auth.login.LoginRequest
 import com.codesroots.data.models.request.auth.signup.SignupRequest
+import com.codesroots.data.models.request.doctordetails.DoctorDetailsRequest
 
 import com.codesroots.data.models.response.auth.signup.SignupResponse
 import com.codesroots.data.models.response.doctordetails.DoctorDetailsData
@@ -23,8 +24,7 @@ interface ApiService {
         @Body body: LoginRequest
     ): Response<LoginResponse>
     @POST("doctors/doctorDetails")
-    suspend fun getDoctorDetails(
-        @Path("id") doctorId: String
+    suspend fun getDoctorDetails(@Body body:DoctorDetailsRequest
     ): Response<DoctorDetailsData>
 
     @POST("users/createUser")

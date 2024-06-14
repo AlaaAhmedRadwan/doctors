@@ -8,6 +8,7 @@ import com.codesroots.core.network.executeRemoteAPI
 import com.codesroots.data.models.response.auth.login.LoginResponse
 import com.codesroots.data.models.request.auth.login.LoginRequest
 import com.codesroots.data.models.request.auth.signup.SignupRequest
+import com.codesroots.data.models.request.doctordetails.DoctorDetailsRequest
 import com.codesroots.data.models.response.auth.signup.SignupResponse
 import com.codesroots.data.models.response.doctordetails.DoctorDetailsData
 
@@ -20,7 +21,7 @@ class DoctorDetailsRepositoryImpl @Inject constructor(
     private val remoteDataSource: DoctorDetailsDataSourceImpl,
 
 ) : IDoctorDetailsRepository {
-    override suspend fun doctorDetails(id: String): Flow<DataState<DoctorDetailsData>>  =
+    override suspend fun doctorDetails(id: DoctorDetailsRequest): Flow<DataState<DoctorDetailsData>>  =
         withContext(Dispatchers.IO) {
             executeRemoteAPI {
                 remoteDataSource.doctorDetails(id)
