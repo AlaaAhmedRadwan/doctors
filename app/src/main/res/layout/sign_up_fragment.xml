@@ -205,6 +205,46 @@
                         android:text="@={signupFieldsObservable.mobileNumber}" />
 
                 </com.google.android.material.textfield.TextInputLayout>
+              <TextView
+                    android:id="@+id/tvUserName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="@string/user_name"
+                    android:textColor="@color/black"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/inputLayoutMobile" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/inputUserName"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    mobileNumberValidator="@{signupFieldsObservable.userName}"
+                    android:layout_width="match_parent"
+                     android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:background="@android:color/transparent"
+                    app:boxStrokeErrorColor="@color/coral_red"
+                    app:endIconMode="clear_text"
+                    app:endIconTint="@color/spanish_gray"
+                    app:errorIconTint="@color/red"
+                    app:errorTextColor="@color/red"
+                    app:hintEnabled="false"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvUserName">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/enterUserName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/blue_rounded_edittext_background"
+                        android:hint="@string/user_name"
+                        android:inputType="textPersonName"
+                        android:text="@={signupFieldsObservable.userName}" />
+
+                </com.google.android.material.textfield.TextInputLayout>
 
                 <TextView
                     android:id="@+id/tvEmail"
@@ -214,7 +254,7 @@
                     android:text="@string/email"
                     android:textColor="@color/black"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/inputLayoutMobile" />
+                    app:layout_constraintTop_toBottomOf="@+id/inputUserName" />
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/inputLayoutEmail"

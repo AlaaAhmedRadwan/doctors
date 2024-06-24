@@ -11,6 +11,7 @@ class SignUpFieldsObservable : BaseObservable() {
     private var mitralStatus: String? = null
     private var mobileNumber: String? = null
     private var email: String? = null
+    private var address: String? = null
     private var password: String? = null
     private var invitationCode: String? = null
     private var nationalID: String? = null
@@ -45,6 +46,10 @@ class SignUpFieldsObservable : BaseObservable() {
     fun getEmail(): String? {
         return email
     }
+    @Bindable
+    fun getAddress(): String? {
+        return address
+    }
 
     @Bindable
     fun getPassword(): String? {
@@ -72,6 +77,10 @@ class SignUpFieldsObservable : BaseObservable() {
 
     fun setEmail(email: String?) {
         this.email = email
+        notifyPropertyChanged(BR.email)
+    }
+    fun setAddress(address: String?) {
+        this.address = address
         notifyPropertyChanged(BR.email)
     }
 

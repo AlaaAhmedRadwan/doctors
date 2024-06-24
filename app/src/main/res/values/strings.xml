@@ -87,4 +87,5 @@
     <string name="cardiology">General cardiology</string>
     <string name="remember_me">Remember Me</string>
     <string name="complete">Complete</string>
+    <string name="user_name">User Name</string>
 </resources>

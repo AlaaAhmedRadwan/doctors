@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Deepest Shadow Layer -->
+    <item>
+        <shape>
+            <padding android:bottom="2dp" />
+            <solid android:color="#11000000" />
+            <corners
+                android:bottomLeftRadius="@dimen/_16sdp"
+                android:bottomRightRadius="@dimen/_16sdp" />
+        </shape>
+    </item>
+
+    <!-- Deeper Shadow Layer -->
+    <item>
+        <shape>
+            <padding android:bottom="2dp" />
+            <solid android:color="#1A000000" />
+            <corners
+                android:bottomLeftRadius="@dimen/_16sdp"
+                android:bottomRightRadius="@dimen/_16sdp" />
+        </shape>
+    </item>
+
+    <!-- Deep Shadow Layer -->
+    <item>
+        <shape>
+            <padding android:bottom="2dp" />
+            <solid android:color="#22000000" />
+            <corners
+                android:bottomLeftRadius="@dimen/_16sdp"
+                android:bottomRightRadius="@dimen/_16sdp" />
+        </shape>
+    </item>
+
+    <!-- Medium-Deep Shadow Layer -->
+    <item>
+        <shape>
+            <padding android:bottom="2dp" />
+            <solid android:color="#2A000000" />
+            <corners
+                android:bottomLeftRadius="@dimen/_16sdp"
+                android:bottomRightRadius="@dimen/_16sdp" />
+        </shape>
+    </item>
+
+    <!-- Medium Shadow Layer -->
+    <item>
+        <shape>
+            <padding android:bottom="0dp" />
+            <solid android:color="#33000000" />
+            <corners
+                android:bottomLeftRadius="@dimen/_16sdp"
+                android:bottomRightRadius="@dimen/_16sdp" />
+        </shape>
+    </item>
+
+    <!-- Light-Shadow Layer -->
+    <item>
+        <shape>
+            <padding android:bottom="0dp" />
+            <solid android:color="#3A000000" />
+            <corners
+                android:bottomLeftRadius="@dimen/_16sdp"
+                android:bottomRightRadius="@dimen/_16sdp" />
+        </shape>
+    </item>
+
+    <!-- Lightest Shadow Layer -->
+    <item>
+        <shape>
+            <padding android:bottom="0dp" />
+            <solid android:color="#44000000" />
+            <corners
+                android:bottomLeftRadius="@dimen/_16sdp"
+                android:bottomRightRadius="@dimen/_16sdp" />
+        </shape>
+    </item>
+
+    <!-- Background Layer -->
+    <item>
+        <shape>
+            <solid android:color="@color/white" />
+            <corners
+                android:bottomLeftRadius="@dimen/_16sdp"
+                android:bottomRightRadius="@dimen/_16sdp" />
+        </shape>
+    </item>
+
+</layer-list>

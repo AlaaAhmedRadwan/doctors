@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.viewpager2.widget.ViewPager2
 import com.codesroots.doctors.R
+import com.codesroots.doctors.base.BaseFragment
 import com.codesroots.doctors.databinding.OnboardFragmentBinding
 import com.codesroots.doctors.ui.myaccount.auth.signup.SignUpFieldsObservable
 
@@ -15,7 +16,7 @@ import com.codesroots.doctors.ui.myaccount.auth.signup.SignUpFieldsObservable
 /**
  * A simple [Fragment] subclass as the default destination in the navigation.
  */
-class OnBoardFragment : Fragment() {
+class OnBoardFragment : BaseFragment(false) {
     private var _binding: OnboardFragmentBinding? = null
 
     private val binding get() = _binding!!
@@ -33,7 +34,7 @@ class OnBoardFragment : Fragment() {
         val imageList = listOf(
             R.drawable.board2,
             R.drawable.board1,
-            R.drawable.test
+            R.drawable.onboardbg1
         )
 
         val dashList = listOf(

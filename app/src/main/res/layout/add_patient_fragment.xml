@@ -30,7 +30,7 @@
                 android:id="@+id/constraintLayoutTop"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_100sdp"
-                android:background="@drawable/add_record_bg"
+                android:background="@drawable/signup_bg"
                 app:layout_constraintTop_toTopOf="parent">
 
                 <ImageView
@@ -140,8 +140,7 @@
                         android:layout_height="wrap_content"
                         android:background="@drawable/blue_rounded_edittext_background"
                         android:hint="@string/mitral_status"
-                        android:inputType="text"
-                      />
+                        android:inputType="text" />
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <TextView
@@ -224,8 +223,6 @@
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/inputLayoutAddress"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                    emailValidator="@{signupFieldsObservable.email}"
-                    emailValidatorError="@{signupFieldsObservable.emailError}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
@@ -249,7 +246,7 @@
                         android:background="@drawable/blue_rounded_edittext_background"
                         android:hint="@string/enter_address"
                         android:inputType="text"
-                        android:text="@={signupFieldsObservable.email}" />
+                         />
 
                 </com.google.android.material.textfield.TextInputLayout>
 

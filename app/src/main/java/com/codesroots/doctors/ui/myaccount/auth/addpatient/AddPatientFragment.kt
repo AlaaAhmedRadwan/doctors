@@ -51,8 +51,7 @@ class AddPatientFragment : Fragment() {
         }
 
         binding.save.setOnClickListener {
-
-
+            findNavController().navigate(R.id.action_AddPatientFragment_to_OnBoardFragment)
         }
     }
 

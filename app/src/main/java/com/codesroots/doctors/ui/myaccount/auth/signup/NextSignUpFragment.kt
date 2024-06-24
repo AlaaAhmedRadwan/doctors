@@ -56,6 +56,9 @@ class NextSignUpFragment : BaseFragment(false) {
         binding.apply {
             signupFieldsObservable = SignUpFieldsObservable()
         }
+        binding.ivBack.setOnClickListener {
+            findNavController().navigateUp()
+        }
         observeUiState()
         return binding.root
 
@@ -133,7 +136,7 @@ class NextSignUpFragment : BaseFragment(false) {
                     SignUpIntent.SignUp(
                         first_name = firstName?.trim() ?: "",
                         last_name = lastName?.trim() ?: "",
-                        username = "username6"?.trim() ?: "",
+                        username = username?.trim() ?: "",
                         mobile = mobile?.trim() ?: "",
                         email = email?.trim() ?: "",
                         userGroup = "653279ad4d239a1c71f88baf",

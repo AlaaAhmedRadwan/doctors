@@ -39,14 +39,26 @@ class HomeFragment : BaseFragment(true) {
             //     loginFieldsObservable = LoginFieldsObservable()
         }
 
+        binding.notifications.setOnClickListener {
+            findNavController().navigate(R.id.action_home_to_notifications)
+        }
+        binding.cardViewVitals.setOnClickListener {
+            findNavController().navigate(R.id.action_home_to_vitals)
+        }
+        binding.cardViewMedications.setOnClickListener {
+            findNavController().navigate(R.id.action_home_to_medication)
+        }
+        binding.cardViewImages.setOnClickListener {
+            findNavController().navigate(R.id.action_home_to_images)
+        }
 
         binding.cardViewImages.setOnClickListener {
             findNavController().navigate(R.id.action_home_to_images)
         }
-     binding.notifications.setOnClickListener {
-            findNavController().navigate(R.id.action_home_to_notifications)
-        }
 
+        binding.cardViewAppointments.setOnClickListener {
+            findNavController().navigate(R.id.action_home_to_appointments)
+        }
         return binding.root
 
     }

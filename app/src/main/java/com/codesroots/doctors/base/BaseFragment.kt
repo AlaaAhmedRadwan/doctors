@@ -41,6 +41,7 @@ open class BaseFragment constructor(val showMenu: Boolean) : Fragment(), IBaseFr
 
     @Inject
     lateinit var prefUtil: SharedPrefEncryptionUtil
+
 //    private val firebaseAnalytics: FirebaseAnalytics by lazy {
 //        FirebaseAnalytics.getInstance(requireContext())
 //    }

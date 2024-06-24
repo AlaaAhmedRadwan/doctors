@@ -56,6 +56,13 @@ class SignUpFragment : BaseFragment(false) {
     }
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        binding.ivBack.setOnClickListener {
+            findNavController().navigateUp()
+        }
+        binding.notHaveAcc.setOnClickListener {
+            findNavController().navigateUp()
+
+        }
         binding.nextBtn.setOnClickListener {
             if (binding.checkBoxAgree.isChecked){
                 signUp()

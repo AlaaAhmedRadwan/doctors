@@ -8,13 +8,14 @@ import androidx.fragment.app.Fragment
 import androidx.navigation.NavController
 import androidx.navigation.fragment.findNavController
 import com.codesroots.doctors.R
+import com.codesroots.doctors.base.BaseFragment
 import com.codesroots.doctors.databinding.ProfileFragmentBinding
 
 
 /**
  * A simple [Fragment] subclass as the default destination in the navigation.
  */
-class MoreFragment : Fragment() {
+class MoreFragment : BaseFragment(false) {
 
     private var _binding: ProfileFragmentBinding? = null
 
@@ -41,8 +42,12 @@ class MoreFragment : Fragment() {
         binding.contactUsLayout.setOnClickListener {
             findNavController().navigate(R.id.action_more_to_contact_us)
         }
-     binding.patientInfoLayout.setOnClickListener {
+        binding.patientInfoLayout.setOnClickListener {
             findNavController().navigate(R.id.action_more_to_patient)
+        }
+        binding.logOutBtn.setOnClickListener {
+            prefUtil.setToken("")
+            findNavController().navigate(R.id.action_more_to_login)
         }
 
         return binding.root

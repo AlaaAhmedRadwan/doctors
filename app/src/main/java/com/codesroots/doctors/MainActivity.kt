@@ -28,12 +28,7 @@ class MainActivity : AppCompatActivity(), BottomNavigationView.OnNavigationItemS
         progressBarBinding = ProgressBarBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-
-
-        val navController = findNavController(R.id.nav_host_fragment_content_main)
-
         binding.activityMainBottomNavigationView.setOnNavigationItemSelectedListener(this)
-
 
     }
 

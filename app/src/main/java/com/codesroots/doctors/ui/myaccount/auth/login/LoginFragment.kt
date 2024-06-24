@@ -47,8 +47,9 @@ class LoginFragment : BaseFragment(false) {
             loginFieldsObservable = LoginFieldsObservable()
             activeColor = "#FFFFFF"
             inactiveColor = "#FFFFFF"
-            checkBox.isChecked
+
         }
+
         observeUiState()
 
         return binding.root
@@ -81,6 +82,12 @@ class LoginFragment : BaseFragment(false) {
     private fun observeLoginResponse(user: LoginResponse?) {
         user?.let {
             if (!it.data?.token.isNullOrEmpty()) {
+                if (binding.checkBox.isChecked){
+                    prefUtil.setToken(it.data?.token!!)
+                }else{
+                    prefUtil.setToken("")
+                }
+
                 if (it.message != null)
                     view?.let { it1 ->
                         Snackbar.make(it1, it.message.toString(), Snackbar.LENGTH_LONG)

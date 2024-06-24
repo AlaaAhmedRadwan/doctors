@@ -11,13 +11,16 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.navigation.fragment.findNavController
+import com.codesroots.core.local.SharedPrefEncryptionUtil
 import com.codesroots.doctors.base.BaseFragment
+import javax.inject.Inject
 
 
 class SplashScreenFragment : BaseFragment(false) {
 
     private var _binding: SplashFragmentBinding? = null
     private val binding get() = _binding!!
+
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -30,9 +33,14 @@ class SplashScreenFragment : BaseFragment(false) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        Handler(Looper.getMainLooper()).postDelayed({
-            findNavController().navigate(R.id.action_splashScreenFragment_to_nextFragment)
-        }, 3000) // 3000 milliseconds delay
+        if (prefUtil.getToken().isNullOrEmpty()){
+            Handler(Looper.getMainLooper()).postDelayed({
+                findNavController().navigate(R.id.action_splashScreenFragment_to_nextFragment)
+            }, 3000) // 3000 milliseconds delay
+        }else{
+            findNavController().navigate(R.id.action_splashScreenFragment_to_homeFragment)
+        }
+
     }
 
     override fun onDestroyView() {
