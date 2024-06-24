@@ -45,8 +45,9 @@ class LoginFragment : BaseFragment(false) {
 
         binding.apply {
             loginFieldsObservable = LoginFieldsObservable()
-            activeColor = "#00909A"
-            inactiveColor = "#DEF5F4"
+            activeColor = "#FFFFFF"
+            inactiveColor = "#FFFFFF"
+            checkBox.isChecked
         }
         observeUiState()
 

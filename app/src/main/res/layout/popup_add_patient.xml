@@ -45,7 +45,6 @@
             android:layout_height="wrap_content"
             android:layout_below="@id/text_view"
             android:background="@drawable/login_button_background"
-            android:backgroundTint="@color/primary_color"
             android:text="@string/add_patient_info"
             android:textColor="@color/white"
             android:layout_marginTop="16dp"/>

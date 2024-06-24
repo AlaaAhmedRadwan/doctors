@@ -31,8 +31,9 @@
                 android:layout_height="@dimen/_100sdp"
                 android:layout_marginTop="@dimen/_48sdp"
                 android:adjustViewBounds="true"
-                android:background="@drawable/circle_background"
+                android:background="@drawable/logo_bg"
                 android:src="@drawable/logo"
+                android:scaleType="centerCrop"
                 android:translationZ="3dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -43,7 +44,7 @@
                 android:id="@+id/constraintLayoutTop"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_100sdp"
-                android:background="@drawable/top_background_shadow"
+                android:background="@drawable/signup_bg"
                 app:layout_constraintTop_toTopOf="parent">
 
                 <ImageView
@@ -206,8 +207,8 @@
                     android:layout_height="@dimen/_45sdp"
                     android:layout_marginTop="32dp"
                     android:background="@drawable/login_button_background"
-                    android:backgroundTint="@color/primary_color"
-                    android:text="@string/next"
+
+                    android:text="@string/complete"
                     android:textColor="@color/white"
                     app:layout_constraintEnd_toEndOf="@+id/inputLayoutConfirmPassword"
                     app:layout_constraintStart_toStartOf="@+id/inputLayoutConfirmPassword"

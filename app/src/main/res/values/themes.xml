@@ -2,20 +2,26 @@
     <!-- Base application theme. -->
     <style name="Base.Theme.Doctors" parent="Theme.Material3.DayNight.NoActionBar">
         <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorPrimary">@color/primary_color</item>
+
     </style>
+
     <style name="BottomNavigationView" parent="@style/TextAppearance.AppCompat.Caption">
         <item name="android:textSize">10sp</item>
     </style>
+
     <style name="Theme.Doctors" parent="Base.Theme.Doctors" />
+
     <style name="Filters.Style.Criteria.SliderSectionItem.SliderLabel" parent="Widget.MaterialComponents.Tooltip">
         <item name="backgroundTint">@color/primary_color</item>
-        <item name="android:textAppearance">@style/Filters.TextAppearance.Criteria.SliderSectionItem.SliderLabel</item>
+        <item name="android:textAppearance">
+            @style/Filters.TextAppearance.Criteria.SliderSectionItem.SliderLabel
+        </item>
     </style>
 
     <style name="Filters.TextAppearance.Criteria.SliderSectionItem.SliderLabel" parent="TextAppearance.MaterialComponents.Tooltip">
         <item name="android:textColor">?colorSurface</item>
-<!--        <item name="fontFamily">@font/cosma_make_it_sans</item>-->
-<!--        <item name="android:fontFamily">@font/cosma_make_it_sans</item>-->
+        <!--        <item name="fontFamily">@font/cosma_make_it_sans</item>-->
+        <!--        <item name="android:fontFamily">@font/cosma_make_it_sans</item>-->
     </style>
 </resources>

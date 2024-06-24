@@ -85,4 +85,6 @@
     <string name="search">search...</string>
     <string name="specialities">Specialities</string>
     <string name="cardiology">General cardiology</string>
+    <string name="remember_me">Remember Me</string>
+    <string name="complete">Complete</string>
 </resources>

@@ -27,7 +27,7 @@
         <color name="selected_background">#E5F2FF</color>
         <color name="unselected_background">#F7F7F7</color>
         <color name="button_pressed_color">#E53935</color>
-        <color name="button_normal_color">#DEF5F4</color>
+        <color name="button_normal_color">#F6F8FE</color>
         <color name="rusty_red">#de313d</color>
         <color name="green">#509b54</color>
         <color name="yellow_green">#3fad14</color>

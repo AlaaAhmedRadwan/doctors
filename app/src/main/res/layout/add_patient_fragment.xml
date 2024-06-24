@@ -65,7 +65,7 @@
                 app:layout_constraintTop_toBottomOf="@+id/constraintLayoutTop">
 
                 <TextView
-                    android:id="@+id/tvEmailAddress"
+                    android:id="@+id/tvBirthDate"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/birth_of_date"
@@ -74,14 +74,13 @@
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/textInputLayoutEmail"
+                    android:id="@+id/textInputLayoutBirthDate"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     firstNameValidator="@{signupFieldsObservable.firstName}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
                     android:layout_marginTop="16dp"
-
                     android:layout_marginEnd="16dp"
                     android:background="@android:color/transparent"
                     app:boxStrokeErrorColor="@color/coral_red"
@@ -89,15 +88,13 @@
                     app:endIconTint="@color/spanish_gray"
                     app:errorIconTint="@color/red"
                     app:errorTextColor="@color/red"
-
                     app:hintEnabled="false"
-
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/tvEmailAddress">
+                    app:layout_constraintTop_toBottomOf="@+id/tvBirthDate">
 
                     <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/editTextEmail"
+                        android:id="@+id/editTextEmailBirthDate"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:background="@drawable/blue_rounded_edittext_background"
@@ -107,19 +104,19 @@
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <TextView
-                    android:id="@+id/tvLastName"
+                    android:id="@+id/tvMitralStatus"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:text="@string/mitral_status"
                     android:textColor="@color/black"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/textInputLayoutEmail" />
+                    app:layout_constraintTop_toBottomOf="@+id/textInputLayoutBirthDate" />
 
                 <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/inputLayoutLastName"
+                    android:id="@+id/inputLayoutMitralStatus"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                    lastNameValidator="@{signupFieldsObservable.lastName}"
+                    lastNameValidator="@{signupFieldsObservable.mitralStatus}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
@@ -135,16 +132,16 @@
                     app:hintEnabled="false"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/tvLastName">
+                    app:layout_constraintTop_toBottomOf="@+id/tvMitralStatus">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/editTextPassword"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:background="@drawable/blue_rounded_edittext_background"
-                        android:hint="@string/password"
-                        android:inputType="textEmailAddress"
-                        android:text="@={signupFieldsObservable.lastName}" />
+                        android:hint="@string/mitral_status"
+                        android:inputType="text"
+                      />
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <TextView
@@ -156,7 +153,7 @@
                     android:text="@string/gender"
                     android:textColor="@color/black"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/inputLayoutLastName" />
+                    app:layout_constraintTop_toBottomOf="@+id/inputLayoutMitralStatus" />
 
                 <Spinner
                     android:id="@+id/inputLayoutMobile"
@@ -181,7 +178,7 @@
                     android:text="@string/height"
                     android:textColor="@color/black"
                     app:layout_constraintStart_toStartOf="@+id/inputLayoutHeight"
-                    app:layout_constraintTop_toBottomOf="@+id/inputLayoutLastName" />
+                    app:layout_constraintTop_toBottomOf="@+id/inputLayoutMitralStatus" />
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/inputLayoutHeight"
@@ -264,7 +261,6 @@
                     android:layout_marginTop="32dp"
                     android:layout_marginEnd="8dp"
                     android:background="@drawable/login_button_background"
-                    android:backgroundTint="@color/primary_color"
                     android:text="@string/save"
                     android:textColor="@color/white"
                     app:layout_constraintEnd_toEndOf="@+id/inputLayoutAddress"

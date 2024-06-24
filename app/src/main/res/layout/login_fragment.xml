@@ -22,7 +22,7 @@
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/primary_color"
+        android:background="@drawable/login_bg"
 
         >
 
@@ -30,7 +30,6 @@
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@color/primary_color"
             android:orientation="vertical"
             android:padding="16dp">
 
@@ -40,9 +39,22 @@
                 android:layout_height="wrap_content"
                 android:text="@string/sign_in"
                 android:textColor="@color/white"
+                android:textSize="@dimen/_14sdp"
+                android:textStyle="bold"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
+
+            <ImageView
+                android:id="@+id/ivBack"
+                android:layout_width="@dimen/_24sdp"
+                android:layout_height="@dimen/_24sdp"
+                android:layout_marginStart="16dp"
+                android:src="@drawable/left_ic"
+                app:layout_constraintBottom_toBottomOf="@+id/tvSignIn"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/tvSignIn" />
+            <!-- TextView at the top of the ConstraintLayout -->
 
             <TextView
                 android:id="@+id/tvLogin"
@@ -138,12 +150,40 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="end"
-                android:layout_marginTop="@dimen/_8sdp"
+                android:layout_marginTop="16dp"
                 android:text="@string/forgot_password"
                 android:textColor="@color/red"
+                app:layout_constraintBottom_toBottomOf="@+id/checkBox"
                 app:layout_constraintEnd_toEndOf="@+id/inputLayoutPassword"
                 app:layout_constraintTop_toBottomOf="@+id/inputLayoutPassword" />
 
+            <TextView
+                android:id="@+id/rememberMeTv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:layout_marginStart="16dp"
+                android:text="@string/remember_me"
+                android:textColor="@color/white"
+                app:layout_constraintBottom_toBottomOf="@+id/checkBox"
+                app:layout_constraintStart_toEndOf="@+id/checkBox"
+                app:layout_constraintTop_toTopOf="@+id/checkBox" />
+
+            <CheckBox
+                android:id="@+id/checkBox"
+                android:layout_width="@dimen/_20sdp"
+                android:layout_height="@dimen/_20sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginTop="16dp"
+                android:scaleX="1"
+                android:scaleY="1"
+                android:layout_marginRight="15dp"
+                android:layout_marginEnd="15dp"
+                android:background="@drawable/custom_checkbox"
+                android:button="@android:color/transparent"
+                app:layout_constraintStart_toStartOf="@+id/inputLayoutPassword"
+                app:layout_constraintTop_toBottomOf="@+id/inputLayoutPassword" />
             <TextView
                 android:id="@+id/login_Btn"
                 android:layout_width="0dp"

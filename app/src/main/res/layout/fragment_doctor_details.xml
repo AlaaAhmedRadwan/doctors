@@ -46,17 +46,7 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent">
 
-                <!-- ImageView at the Top -->
-                <ImageView
-                    android:id="@+id/doctorImageView"
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/_250sdp"
-                    android:scaleType="fitXY"
-                    android:src="@drawable/doctor_img"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="@+id/opacityLayout"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+
 
 
                 <!-- Opacity Layout on top of ImageView -->
@@ -65,8 +55,8 @@
                     android:id="@+id/opacityLayout"
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
-                    android:alpha="0.1"
-                    android:background="@android:color/black"
+                    android:translationZ="3dp"
+                    android:background="@drawable/bottom_opacity_gradient"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
@@ -78,6 +68,7 @@
                     android:id="@+id/info"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:translationZ="3dp"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent">
@@ -136,8 +127,6 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="16dp"
-                        android:layout_marginTop="24dp"
-                        android:layout_marginBottom="8dp"
                         android:text="350 LE"
 
                         android:textColor="@color/white"
@@ -151,7 +140,9 @@
                     <LinearLayout
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
                         android:layout_marginEnd="16dp"
+                        android:layout_marginBottom="8dp"
                         android:orientation="horizontal"
                         app:layout_constraintBottom_toBottomOf="@id/price"
                         app:layout_constraintEnd_toEndOf="parent"
@@ -185,6 +176,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
+                    android:translationZ="3dp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent">
@@ -224,6 +216,18 @@
                         app:layout_constraintTop_toTopOf="parent" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+                    <ImageView
+                        android:id="@+id/doctorImageView"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/_250sdp"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/doctor_img"
+                        app:layout_constraintEnd_toEndOf="@+id/opacityLayout"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 

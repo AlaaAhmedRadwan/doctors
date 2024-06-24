@@ -46,7 +46,7 @@
     <string name="frist_name">First Name</string>
     <string name="lastName">Last Name</string>
     <string name="mobile">Mobile Number</string>
-    <string name="enterLastName">Rnter your last name</string>
+    <string name="enterLastName">Enter your last name</string>
     <string name="enterFirstName">Enter your first name</string>
     <string name="have_an_account">Already have an account ?</string>
     <string name="enterMobileNum">Please enter your mobile number</string>
@@ -85,4 +85,6 @@
     <string name="search">search...</string>
     <string name="specialities">Specialities</string>
     <string name="cardiology">General cardiology</string>
+    <string name="remember_me">Remember Me</string>
+    <string name="complete">Complete</string>
 </resources>

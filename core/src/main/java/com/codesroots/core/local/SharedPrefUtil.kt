@@ -26,24 +26,9 @@ public class SharedPrefEncryptionUtil @Inject constructor(
         const val PREF_TRANSLATION = "mall-translation"
         const val PREF_ATTRIBUTES = "mall-attributes"
         private const val PREF_TEXT_COLOR = "mall-text-color"
-//        const val PREF_DOMAIN = "mall-vendor_domain"
-//        const val PREF_CONTACT = "mall-vendor_contact"
-//        const val PREF_LOGO = "mall-logo"
-//        const val PREF_COUNTRY_CODE = "mall-country-code"
-//        const val PREF_HELP_CENTER = "mall-help-center"
-//        const val PREF_EMAIL_SUPPORT = "mall-email-support"
-//        const val PREF_HOT_LINE = "mall-hot-line"
-//        const val PREF_GOOGLE_PLAY = "mall-google-play"
-//        const val PREF_APP_STORE = "mall-app-store"
+
         const val PREF_CURRENCY = "mall-currency"
-//        private const val PREF_CATEGORY_THEME = "mall-category_theme"
-//        private const val PREF_SUB_CATEGORY_THEME = "mall-subcategory_theme"
-//        private const val PREF_DISABLE_STORE = "mall-disable-store"
-//        private const val PREF_NAVIGATION_THEME = "mall-navigation-theme"
-//        private const val PREF_SPLASH_LOGO = "mall-splash-logo"
-//        private const val PREF_FACEBOOK_PIXEL_APP_ID = "mall-facebook-pixel-app-id"
-//        private const val PREF_FACEBOOK_PIXEL_CLIENT_TOKEN = "mall-facebook-pixel-client-token"
-//        private const val PREF_HAS_TAKE_AWAY = "mall-has-take-away"
+
     }
 
 

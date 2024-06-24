@@ -3,8 +3,17 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/LoginFragment">
+    app:startDestination="@id/splashScreenFragment">
 
+    <fragment
+        android:id="@+id/splashScreenFragment"
+        android:name="com.codesroots.doctors.ui.splashscreen.SplashScreenFragment"
+        android:label="Splash Screen"
+        tools:layout="@layout/splash_fragment" >
+        <action
+            android:id="@+id/action_splashScreenFragment_to_nextFragment"
+            app:destination="@id/LoginFragment" />
+    </fragment>
     <fragment
         android:id="@+id/LoginFragment"
         android:name="com.codesroots.doctors.ui.myaccount.auth.login.LoginFragment"
@@ -18,6 +27,7 @@
             android:id="@+id/action_Login_to_Home"
             app:destination="@id/HomeFragment" />
     </fragment>
+
     <fragment
         android:id="@+id/SignUpFragment"
         android:name="com.codesroots.doctors.ui.myaccount.auth.signup.SignUpFragment"

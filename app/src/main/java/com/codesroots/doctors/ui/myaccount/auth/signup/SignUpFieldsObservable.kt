@@ -8,6 +8,7 @@ class SignUpFieldsObservable : BaseObservable() {
     private var username: String? = null
     private var firstName: String? = null
     private var lastName: String? = null
+    private var mitralStatus: String? = null
     private var mobileNumber: String? = null
     private var email: String? = null
     private var password: String? = null
@@ -34,6 +35,10 @@ class SignUpFieldsObservable : BaseObservable() {
     @Bindable
     fun getLastName(): String? {
         return lastName
+    }
+    @Bindable
+    fun getMitralStatus(): String? {
+        return mitralStatus
     }
 
     @Bindable
