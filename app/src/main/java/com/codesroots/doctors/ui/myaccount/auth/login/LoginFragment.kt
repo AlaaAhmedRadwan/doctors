@@ -45,8 +45,8 @@ class LoginFragment : BaseFragment(false) {
 
         binding.apply {
             loginFieldsObservable = LoginFieldsObservable()
-            activeColor = "#FFFFFF"
-            inactiveColor = "#FFFFFF"
+            activeColor = "#0132A1"
+            inactiveColor = "#0132A1"
 
         }
 

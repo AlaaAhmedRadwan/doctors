@@ -1,6 +1,7 @@
 package com.codesroots.doctors.ui.myaccount.auth.login.uistate
 
 import com.codesroots.data.models.response.auth.login.LoginResponse
+import com.codesroots.data.models.response.forgotpassword.ForgotPasswordResponse
 
 
 data class LoginUiState(
@@ -9,5 +10,6 @@ data class LoginUiState(
     val message: String ?=null,
     val isLoadingFullScreen: Boolean = false,
     val userMessage: LoginMessageState? = null,
-    val user: LoginResponse? = null
+    val user: LoginResponse? = null,
+    val forgotPasswordResponse: ForgotPasswordResponse? = null
 )

@@ -5,10 +5,12 @@ import android.util.Log
 import com.codesroots.core.local.SharedPrefEncryptionUtil
 import com.codesroots.core.network.DataState
 import com.codesroots.core.network.executeRemoteAPI
+import com.codesroots.data.models.request.auth.forgotpassword.ForgotPasswordRequest
 import com.codesroots.data.models.response.auth.login.LoginResponse
 import com.codesroots.data.models.request.auth.login.LoginRequest
 import com.codesroots.data.models.request.auth.signup.SignupRequest
 import com.codesroots.data.models.response.auth.signup.SignupResponse
+import com.codesroots.data.models.response.forgotpassword.ForgotPasswordResponse
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -37,6 +39,13 @@ class AuthRepositoryImpl @Inject constructor(
         withContext(Dispatchers.IO) {
             executeRemoteAPI {
                 remoteDataSource.signup(requestBody)
+            }
+        }
+
+   override suspend fun forgotPassword(requestBody: ForgotPasswordRequest): Flow<DataState<ForgotPasswordResponse>> =
+        withContext(Dispatchers.IO) {
+            executeRemoteAPI {
+                remoteDataSource.forgotPassword(requestBody)
             }
         }
 

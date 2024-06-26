@@ -1,24 +1,39 @@
 package com.codesroots.doctors.ui.myaccount.auth.otp
 
+import android.content.ContentValues
 import android.os.Bundle
 import android.os.CountDownTimer
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.fragment.findNavController
+import com.codesroots.data.models.response.auth.login.LoginResponse
+import com.codesroots.data.models.response.forgotpassword.ForgotPasswordResponse
 import com.codesroots.doctors.R
+import com.codesroots.doctors.base.BaseFragment
 import com.codesroots.doctors.databinding.OtpFragmentBinding
+import com.codesroots.doctors.ui.myaccount.auth.login.LoginIntent
+import com.codesroots.doctors.ui.myaccount.auth.login.LoginViewModel
 import com.codesroots.doctors.ui.myaccount.auth.signup.SignUpFieldsObservable
+import com.google.android.material.snackbar.Snackbar
+import kotlinx.coroutines.launch
 
 
 /**
  * A simple [Fragment] subclass as the default destination in the navigation.
  */
-class OTPFragment : Fragment() {
+class OTPFragment : BaseFragment(false) {
 
     private var _binding: OtpFragmentBinding? = null
+    private val viewModel: LoginViewModel by viewModels()
 
     private var countDownTimer: CountDownTimer? = null
 
@@ -52,11 +67,55 @@ class OTPFragment : Fragment() {
             }
         }.start() // Start the countdown timer
 
-
+        observeUiState()
         return binding.root
 
     }
+    private fun observeUiState() {
+        viewLifecycleOwner.lifecycleScope.launchWhenStarted {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.uiState
+                    .collect {
+                        onLoading(it.isLoading)
+                        onFullScreenLoading(it.isLoadingFullScreen)
+                        onMessageError(it.user?.message)
+                        handleError(it.userMessage?.errorEntity)?.let {
+                            lifecycleScope.launch {
+                                viewModel.intentChannel.send(LoginIntent.UserMessageShown)
+                            }
+                        }
+                        Log.i(
+                            ContentValues.TAG,
+                            "observeUiState: ${it.user?.message}"
+                        )
+                        observeResponse(it.forgotPasswordResponse)
+                    }
+            }
+        }
+    }
+    private fun observeResponse(data: ForgotPasswordResponse?) {
+        data?.let {
+            if (it!=null) {
 
+            }
+           else {
+                if (it.message != null)
+                    Toast.makeText(requireContext(), it.message, Toast.LENGTH_SHORT).show()
+            }
+
+    }
+    }
+    private fun forgotPassword() {
+            lifecycleScope.launch {
+                viewModel.intentChannel.send(
+                    LoginIntent.ForgotPassword(
+                         "",
+
+                    )
+                )
+
+        }
+    }
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         binding.apply {
