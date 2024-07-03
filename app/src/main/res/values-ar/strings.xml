@@ -95,4 +95,7 @@
     <string name="user_name">User Name</string>
     <string name="invalid">invalid</string>
     <string name="download_report">Download report</string>
+    <string name="delete">Delete</string>
+    <string name="edit">Edit</string>
+    <string name="reorder">Reorder</string>
 </resources>

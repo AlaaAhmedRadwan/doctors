@@ -111,10 +111,9 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:background="@drawable/login_button_background"
-                android:backgroundTint="@color/primary_color"
                 android:padding="@dimen/_8sdp"
                 android:text="Apply Filter"
-                android:textAlignment="center"
+                android:gravity="center"
                 android:textColor="@color/white"
                 android:textStyle="bold" />
 

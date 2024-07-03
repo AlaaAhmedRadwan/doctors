@@ -5,17 +5,21 @@
     <data>
         <!-- Data binding variables -->
     </data>
+<androidx.core.widget.NestedScrollView
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+
         android:background="@color/white">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/constraintLayout3"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_110sdp"
-            android:background="@drawable/top_bar_bg"
+            android:background="@drawable/signup_bg"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
@@ -26,7 +30,7 @@
                 android:layout_width="@dimen/_32sdp"
                 android:layout_height="@dimen/_32sdp"
                 android:layout_marginEnd="16dp"
-                android:src="@drawable/notification_ic2"
+                android:src="@drawable/tablet_ic"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
@@ -59,16 +63,13 @@
         <!-- Reminder Button with Rounded Corners -->
         <TextView
             android:id="@+id/reminderButton"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/_140sdp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="64dp"
             android:layout_marginTop="16dp"
-            android:layout_marginEnd="64dp"
-            android:background="@drawable/rounded_button"
+            android:background="@drawable/login_button_background"
+            android:gravity="center"
             android:text="@string/add_reminder"
-            android:textAlignment="center"
             android:textColor="@android:color/white"
-            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/constraintLayout3" />
 
@@ -79,6 +80,8 @@
             android:layout_marginStart="16dp"
             android:layout_marginTop="16dp"
             android:layout_marginEnd="16dp"
+            android:textStyle="bold"
+            android:textSize="@dimen/_12sdp"
             android:text="Medicine Reminder"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -87,18 +90,20 @@
         <androidx.recyclerview.widget.RecyclerView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_margin="@dimen/_8sdp"
             tools:itemCount="3"
             tools:listitem="@layout/item_medicine_reminder"
             app:layout_constraintTop_toBottomOf="@+id/textView8" />
 
         <ImageView
-            android:layout_width="@dimen/_64sdp"
-            android:layout_height="@dimen/_64sdp"
+            android:layout_width="@dimen/_48sdp"
+            android:layout_height="@dimen/_48sdp"
             android:layout_marginEnd="16dp"
             android:layout_marginBottom="16dp"
             android:src="@drawable/chat_ic"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.core.widget.NestedScrollView>
 
 </layout>
