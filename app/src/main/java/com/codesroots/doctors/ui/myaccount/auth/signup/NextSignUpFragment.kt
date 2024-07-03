@@ -20,6 +20,7 @@ import com.codesroots.data.models.response.auth.signup.SignupResponse
 import com.codesroots.doctors.R
 import com.codesroots.doctors.base.BaseFragment
 import com.codesroots.doctors.databinding.NextSignUpFragmentBinding
+import com.codesroots.doctors.ui.myaccount.auth.otp.PopupFragment
 import kotlinx.coroutines.launch
 
 /**
@@ -55,6 +56,7 @@ class NextSignUpFragment : BaseFragment(false) {
 
         binding.apply {
             signupFieldsObservable = SignUpFieldsObservable()
+
         }
         binding.ivBack.setOnClickListener {
             findNavController().navigateUp()
@@ -88,7 +90,6 @@ class NextSignUpFragment : BaseFragment(false) {
         response?.let {
             signupFieldsObservable.setUserNameError(null)
             signupFieldsObservable.setEmailError(null)
-
             signupFieldsObservable.setUserNameError(response.username?.firstOrNull()?.message)
             signupFieldsObservable.setEmailError(response.email?.firstOrNull()?.message)
         }
@@ -100,8 +101,7 @@ class NextSignUpFragment : BaseFragment(false) {
         binding.apply {
             signupFieldsObservable = SignUpFieldsObservable()
         }
-
-        binding.loginBtn.setOnClickListener {
+        binding.completeBtn.setOnClickListener {
             completeSignUp()
         }
     }
@@ -109,12 +109,9 @@ class NextSignUpFragment : BaseFragment(false) {
     private fun observeSignUpResult(signupResult: SignupResponse?) {
         signupResult?.let {
             try {
-
-
             if (it.status  == 200) {
-//                findNavController().popBackStack()
-                findNavController().navigate(R.id.action_SignUpFragmentToOTPFragment)
-
+                val popupFragment = PopupFragment()
+                popupFragment.show(requireFragmentManager(), "PopupFragment")
                 Toast.makeText(
                     requireContext(),
                     it.message,

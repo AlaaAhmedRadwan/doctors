@@ -94,6 +94,7 @@ dependencies {
     implementation ("com.google.android.flexbox:flexbox:3.0.0")
     implementation ("android.arch.navigation:navigation-fragment-ktx:1.0.0")
     implementation ("com.google.android.gms:play-services-maps:18.0.2")
+    implementation ("com.github.PhilJay:MPAndroidChart:v3.1.0")
 
 }
 // Allow references to generated code

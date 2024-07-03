@@ -13,6 +13,7 @@ class SignUpFieldsObservable : BaseObservable() {
     private var email: String? = null
     private var address: String? = null
     private var password: String? = null
+    private var rePassword: String? = null
     private var invitationCode: String? = null
     private var nationalID: String? = null
     private var userNameError: String? = null
@@ -55,6 +56,11 @@ class SignUpFieldsObservable : BaseObservable() {
     fun getPassword(): String? {
         return password
     }
+
+    @Bindable
+    fun getRePassword(): String? {
+        return rePassword
+    }
     @Bindable
     fun getNationalID(): String? {
         return nationalID
@@ -88,6 +94,11 @@ class SignUpFieldsObservable : BaseObservable() {
     fun setPassword(password: String?) {
         this.password = password
         notifyPropertyChanged(BR.password)
+    }
+
+    fun setRePassword(rePassword: String?) {
+        this.rePassword = rePassword
+        notifyPropertyChanged(BR.rePassword)
     }
 
     fun setNationalID(nationalID: String?) {

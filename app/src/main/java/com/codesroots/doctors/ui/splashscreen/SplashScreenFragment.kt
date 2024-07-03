@@ -33,12 +33,18 @@ class SplashScreenFragment : BaseFragment(false) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        if (prefUtil.getToken().isNullOrEmpty()){
+        if (prefUtil.getToken().isNullOrEmpty()) {
             Handler(Looper.getMainLooper()).postDelayed({
-                findNavController().navigate(R.id.action_splashScreenFragment_to_nextFragment)
+                if (prefUtil.isFirstTime()) {
+                    prefUtil.isFirstTime(false)
+                    findNavController().navigate(R.id.action_splashScreenFragment_to_onBoardingFragment)
+                } else
+                    findNavController().navigate(R.id.action_splashScreenFragment_to_nextFragment)
             }, 3000) // 3000 milliseconds delay
-        }else{
-            findNavController().navigate(R.id.action_splashScreenFragment_to_homeFragment)
+        } else {
+            Handler(Looper.getMainLooper()).postDelayed({
+                findNavController().navigate(R.id.action_splashScreenFragment_to_homeFragment)
+            }, 3000)
         }
 
     }

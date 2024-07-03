@@ -14,6 +14,9 @@
             android:id="@+id/action_splashScreenFragment_to_nextFragment"
             app:destination="@id/LoginFragment" />
         <action
+            android:id="@+id/action_splashScreenFragment_to_onBoardingFragment"
+            app:destination="@id/OnBoardFragment" />
+        <action
             android:id="@+id/action_splashScreenFragment_to_homeFragment"
             app:destination="@id/HomeFragment" />
     </fragment>
@@ -29,6 +32,9 @@
         <action
             android:id="@+id/action_Login_to_Home"
             app:destination="@id/HomeFragment" />
+        <action
+            android:id="@+id/action_LoginToOTPFragment"
+            app:destination="@id/OTPFragment" />
     </fragment>
 
     <fragment
@@ -67,8 +73,8 @@
         tools:layout="@layout/next_sign_up_fragment">
 
         <action
-            android:id="@+id/action_SignUpFragmentToOTPFragment"
-            app:destination="@id/OTPFragment" />
+            android:id="@+id/action_popup_to_AddPatient"
+            app:destination="@id/AddPatientFragment" />
     </fragment>
     <fragment
         android:id="@+id/OTPFragment"
@@ -78,9 +84,7 @@
         <action
             android:id="@+id/action_FirstFragment_to_SecondFragment"
             app:destination="@id/LoginFragment" />
-        <action
-            android:id="@+id/action_popup_to_AddPatient"
-            app:destination="@id/AddPatientFragment" />
+
     </fragment>
     <fragment
         android:id="@+id/popupAddPatient"
@@ -89,19 +93,25 @@
 
     </fragment>
     <fragment
+        android:id="@+id/VitalSignsFragment"
+        android:name="com.codesroots.doctors.ui.vitalsignsfragment.VitalSignsFragment"
+        tools:layout="@layout/vital_signs_fragment">
+
+    </fragment>
+    <fragment
         android:id="@+id/AddPatientFragment"
         android:name="com.codesroots.doctors.ui.myaccount.auth.addpatient.AddPatientFragment"
         tools:layout="@layout/add_patient_fragment">
-        <action
-            android:id="@+id/action_AddPatientFragment_to_OnBoardFragment"
-            app:destination="@id/OnBoardFragment" />
+
 
     </fragment>
     <fragment
         android:id="@+id/OnBoardFragment"
         android:name="com.codesroots.doctors.ui.myaccount.auth.onboard.OnBoardFragment"
         tools:layout="@layout/onboard_fragment">
-
+        <action
+            android:id="@+id/action_OnBoardFragment_to_Login"
+            app:destination="@id/LoginFragment" />
     </fragment>
     <fragment
         android:id="@+id/HomeFragment"
@@ -163,8 +173,13 @@
 
     <fragment
         android:id="@+id/VitalFragment"
-        android:name="com.codesroots.doctors.ui.vitalsignsfragment.VitalsSignsFragment"
+        android:name="com.codesroots.doctors.ui.vitalsignsfragment.VitalSignsFragment"
         tools:layout="@layout/vital_signs_fragment">
+    </fragment>
+    <fragment
+        android:id="@+id/ReportsFragment"
+        android:name="com.codesroots.doctors.ui.reportsfragment.ReportsFragment"
+        tools:layout="@layout/reports_fragment">
     </fragment>
     <fragment
         android:id="@+id/ProfileFragment"

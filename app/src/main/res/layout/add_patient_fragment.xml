@@ -7,8 +7,8 @@
     <data>
 
         <variable
-            name="signupFieldsObservable"
-            type="com.codesroots.doctors.ui.myaccount.auth.signup.SignUpFieldsObservable" />
+            name="patientFieldsObservable"
+            type="com.codesroots.doctors.ui.myaccount.auth.addpatient.AddPatientFieldsObservable" />
 
     </data>
 
@@ -47,10 +47,10 @@
                     android:id="@+id/tvSignIn"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
                     android:text="@string/patient_info"
                     android:textColor="@color/white"
                     android:textSize="@dimen/_16sdp"
+                    app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
@@ -76,7 +76,8 @@
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/textInputLayoutBirthDate"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                    firstNameValidator="@{signupFieldsObservable.firstName}"
+                    birthDateValidator="@{patientFieldsObservable.birthDay}"
+                    birthDateValidatorError="@{patientFieldsObservable.birthDayError}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
@@ -100,7 +101,7 @@
                         android:background="@drawable/blue_rounded_edittext_background"
                         android:hint="@string/enter_birth_date"
                         android:inputType="textEmailAddress"
-                        android:text="@={signupFieldsObservable.firstName}" />
+                        android:text="@={patientFieldsObservable.birthDay}" />
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <TextView
@@ -116,7 +117,8 @@
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/inputLayoutMitralStatus"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                    lastNameValidator="@{signupFieldsObservable.mitralStatus}"
+                    mitralStatusValidator="@{patientFieldsObservable.mitralStatus}"
+                    mitralStatusValidatorError="@{patientFieldsObservable.mitralStatusError}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
@@ -140,12 +142,12 @@
                         android:layout_height="wrap_content"
                         android:background="@drawable/blue_rounded_edittext_background"
                         android:hint="@string/mitral_status"
+                        android:text="@={patientFieldsObservable.mitralStatus}"
                         android:inputType="text" />
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <TextView
                     android:id="@+id/tvMobile"
-
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
@@ -182,7 +184,9 @@
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/inputLayoutHeight"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                    lastNameValidator="@{signupFieldsObservable.lastName}"
+                    heightValidator="@{patientFieldsObservable.height}"
+                    heightValidatorError="@{patientFieldsObservable.heightError}"
+
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
@@ -206,7 +210,7 @@
                         android:background="@drawable/blue_rounded_edittext_background"
                         android:hint="@string/height"
                         android:inputType="textEmailAddress"
-                        android:text="@={signupFieldsObservable.lastName}" />
+                        android:text="@={patientFieldsObservable.height}" />
                 </com.google.android.material.textfield.TextInputLayout>
 
 
@@ -225,6 +229,9 @@
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    addressValidator="@{patientFieldsObservable.address}"
+                    addressValidatorError="@{patientFieldsObservable.addressError}"
+
                     android:layout_marginStart="16dp"
                     android:layout_marginTop="16dp"
                     android:layout_marginEnd="16dp"
@@ -245,6 +252,7 @@
                         android:layout_height="wrap_content"
                         android:background="@drawable/blue_rounded_edittext_background"
                         android:hint="@string/enter_address"
+                        android:text="@{patientFieldsObservable.address}"
                         android:inputType="text"
                          />
 

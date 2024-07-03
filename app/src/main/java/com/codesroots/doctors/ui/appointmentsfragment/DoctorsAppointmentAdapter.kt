@@ -1,8 +1,7 @@
-package com.codesroots.doctors.ui.categoryfragment
+package com.codesroots.doctors.ui.appointmentsfragment
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import androidx.navigation.findNavController
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView

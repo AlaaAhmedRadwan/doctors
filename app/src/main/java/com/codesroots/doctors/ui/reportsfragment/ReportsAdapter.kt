@@ -1,16 +1,16 @@
-package com.codesroots.doctors.ui.vitalsignfragment
+package com.codesroots.doctors.ui.reportsfragment
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.codesroots.data.models.response.vitalsigns.VitalSign
+import com.codesroots.data.models.response.reports.VitalSign
 import com.codesroots.doctors.databinding.ItemVitalSignsBinding
 
-class VitalsSignsAdapter(
+class ReportsAdapter(
     private val onItemClick: (VitalSign) -> Unit
-) : ListAdapter<VitalSign, VitalsSignsAdapter.VitalsSignsViewHolder>(Companion) {
+) : ListAdapter<VitalSign, ReportsAdapter.VitalsSignsViewHolder>(Companion) {
 
     companion object : DiffUtil.ItemCallback<VitalSign>() {
         override fun areItemsTheSame(oldItem: VitalSign, newItem: VitalSign): Boolean {

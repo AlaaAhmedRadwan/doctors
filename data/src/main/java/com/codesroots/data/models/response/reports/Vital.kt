@@ -1,4 +1,4 @@
-package com.codesroots.data.models.response.vitalsigns
+package com.codesroots.data.models.response.reports
 
 data class VitalSign(
     val beats: Int?=null,

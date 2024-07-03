@@ -2,7 +2,6 @@ package com.codesroots.data.remote
 
 
 import GetVitalRequest
-import com.codesroots.data.GraphqlQueryRequest
 import com.codesroots.data.GraphqlRequest
 import com.codesroots.data.models.request.auth.forgotpassword.ForgotPasswordRequest
 import com.codesroots.data.models.response.auth.login.LoginResponse
@@ -13,11 +12,10 @@ import com.codesroots.data.models.request.doctordetails.DoctorDetailsRequest
 import com.codesroots.data.models.response.auth.signup.SignupResponse
 import com.codesroots.data.models.response.doctordetails.DoctorDetailsData
 import com.codesroots.data.models.response.forgotpassword.ForgotPasswordResponse
-import com.codesroots.data.models.response.vitalsigns.VitalSignsData
+import com.codesroots.data.models.response.reports.VitalSignsData
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.POST
-import retrofit2.http.Path
 import retrofit2.http.Url
 
 interface ApiService {

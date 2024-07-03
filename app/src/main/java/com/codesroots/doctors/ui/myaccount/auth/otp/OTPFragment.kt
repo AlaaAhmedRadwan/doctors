@@ -34,11 +34,10 @@ class OTPFragment : BaseFragment(false) {
 
     private var _binding: OtpFragmentBinding? = null
     private val viewModel: LoginViewModel by viewModels()
-
+    var code: String? = null
     private var countDownTimer: CountDownTimer? = null
 
     private val binding get() = _binding!!
-    private lateinit var navController: NavController
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -46,6 +45,7 @@ class OTPFragment : BaseFragment(false) {
     ): View? {
 
         _binding = OtpFragmentBinding.inflate(inflater, container, false)
+
         val countdownDurationInMillis: Long = 60000 // Change this according to your requirement
 
         binding.apply {
@@ -68,9 +68,41 @@ class OTPFragment : BaseFragment(false) {
         }.start() // Start the countdown timer
 
         observeUiState()
+
+        binding.verificationBtn.setOnClickListener {
+            if (code != null) {
+                if (code == binding.pinview.text.toString()) {
+
+                    findNavController().navigate(R.id.action_FirstFragment_to_SecondFragment)
+                }else
+                {
+                    Toast.makeText(requireContext(), "otp is incorrect", Toast.LENGTH_SHORT)
+                        .show()
+                }
+            } else {
+                Toast.makeText(requireContext(), "please send your email", Toast.LENGTH_SHORT)
+                    .show()
+
+            }
+
+        }
+        binding.sendCode.setOnClickListener {
+            if (!binding.editTextEmail.text.isNullOrEmpty()) {
+                forgotPassword()
+
+            } else {
+                Toast.makeText(requireContext(), "please send your email", Toast.LENGTH_SHORT)
+                    .show()
+
+            }
+        }
+        binding.resendOtp.setOnClickListener {
+            forgotPassword()
+        }
         return binding.root
 
     }
+
     private fun observeUiState() {
         viewLifecycleOwner.lifecycleScope.launchWhenStarted {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -93,44 +125,38 @@ class OTPFragment : BaseFragment(false) {
             }
         }
     }
+
     private fun observeResponse(data: ForgotPasswordResponse?) {
         data?.let {
-            if (it!=null) {
-
-            }
-           else {
+            if (it != null) {
+                Toast.makeText(requireContext(), it.message, Toast.LENGTH_SHORT).show()
+                code = it.message
+            } else {
                 if (it.message != null)
                     Toast.makeText(requireContext(), it.message, Toast.LENGTH_SHORT).show()
             }
 
+        }
     }
-    }
-    private fun forgotPassword() {
-            lifecycleScope.launch {
-                viewModel.intentChannel.send(
-                    LoginIntent.ForgotPassword(
-                         "",
 
-                    )
+    private fun forgotPassword() {
+        lifecycleScope.launch {
+            viewModel.intentChannel.send(
+                LoginIntent.ForgotPassword(
+                    binding.editTextEmail.text.toString(),
                 )
+            )
 
         }
     }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         binding.apply {
             signupFieldsObservable = SignUpFieldsObservable()
         }
-        binding.verificationBtn.setOnClickListener {
-            val popupFragment = PopupFragment()
-            popupFragment.show(requireFragmentManager(), "PopupFragment")
 
-        }
-        binding.resendOtp.setOnClickListener {
 
-            findNavController().navigate(R.id.action_FirstFragment_to_SecondFragment)
-
-        }
     }
 
 

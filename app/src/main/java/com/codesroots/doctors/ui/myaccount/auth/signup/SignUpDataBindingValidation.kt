@@ -10,12 +10,16 @@ import android.widget.TextView
 import androidx.databinding.BindingAdapter
 import com.codesroots.doctor.util.Constants.MIN_PASSWORD_LENGTH
 import com.codesroots.doctors.R
+import com.codesroots.doctors.ui.myaccount.auth.login.LoginDataBindingValidation
+
 
 import com.google.android.material.textfield.TextInputLayout
 import java.util.regex.Pattern
 
+data class PasswordValidation(var password: String?, var rePassword: String?)
 
 object SignUpDataBindingValidation {
+
     @JvmStatic
     @BindingAdapter("userNameValidator", "usernameValidatorError")
     fun userNameValidator(inputLayout: TextInputLayout, userName: String?, userNameError: String?) {
@@ -41,6 +45,19 @@ object SignUpDataBindingValidation {
     fun firstNameValidator(inputLayout: TextInputLayout, firstName: String?) {
         firstName?.let {
             if (TextUtils.isEmpty(firstName)) {
+                inputLayout.isErrorEnabled = true
+                inputLayout.error = inputLayout.context.getString(R.string.error_field_required)
+            } else {
+                inputLayout.isErrorEnabled = false
+                inputLayout.error = null
+            }
+        }
+    }
+    @JvmStatic
+    @BindingAdapter("nationalIDValidator")
+    fun nationalIDValidator(inputLayout: TextInputLayout, nationalID: String?) {
+        nationalID?.let {
+            if (TextUtils.isEmpty(nationalID)) {
                 inputLayout.isErrorEnabled = true
                 inputLayout.error = inputLayout.context.getString(R.string.error_field_required)
             } else {
@@ -107,6 +124,7 @@ object SignUpDataBindingValidation {
         }
     }
 
+
     @JvmStatic
     @BindingAdapter("passwordValidator")
     fun passwordValidator(inputLayout: TextInputLayout, password: String?) {
@@ -127,6 +145,25 @@ object SignUpDataBindingValidation {
         }
     }
 
+    @JvmStatic
+    @BindingAdapter("rePasswordValidator")
+    fun rePasswordValidator(inputLayout: TextInputLayout, rePassword: String?) {
+        rePassword?.let {
+            if (TextUtils.isEmpty(rePassword)) {
+                inputLayout.isErrorEnabled = true
+                inputLayout.error = inputLayout.context.getString(R.string.error_field_required)
+            } else if (rePassword!!.length < MIN_PASSWORD_LENGTH) {
+                inputLayout.isErrorEnabled = true
+                inputLayout.error = inputLayout.context.getString(
+                    R.string.error_password_length,
+                    MIN_PASSWORD_LENGTH
+                )
+            }else {
+                inputLayout.isErrorEnabled = false
+                inputLayout.error = null
+            }
+        }
+    }
     @SuppressLint("UseCompatLoadingForDrawables")
     @JvmStatic
     @BindingAdapter(
@@ -158,24 +195,49 @@ object SignUpDataBindingValidation {
             || TextUtils.isEmpty(mobileNumber)
             || TextUtils.isEmpty(email)
         ) {
-            view.disable(inActiveColor)
+            view.disable()
         } else if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-            view.disable(inActiveColor)
+            view.disable()
         } else {
 
             view.isEnabled = true
             try {
-                view.backgroundTintList =
-                    ColorStateList.valueOf(Color.parseColor(activeColor))
+                view.background = context.getDrawable(R.drawable.login_button_background)
+
             } catch (e: Exception) {
-                view.background = context.getDrawable(R.drawable.bg_view_blue)
+                view.background = context.getDrawable(R.drawable.login_button_background)
             }
         }
     }
 
+
     @SuppressLint("UseCompatLoadingForDrawables")
-    private fun View.disable(inActiveColor: String?) {
+    @JvmStatic
+    @BindingAdapter("nationalID", "password", "rePassword")
+    fun completeSignupEnabled(
+        view: TextView,
+        nationalID: String?,
+        password: String?,
+        rePassword: String?,
+    ) {
+        if (nationalID == null || password == null ||rePassword == null ) {
+            view.isEnabled = false
+            return
+        }
+        val context = view.context
+
+        if (TextUtils.isEmpty(nationalID) || TextUtils.isEmpty(password) || password!=rePassword) {
+            view.isEnabled = false
+
+        } else if (password.length < MIN_PASSWORD_LENGTH) {
+            view.isEnabled = false
+        } else {
+            view.isEnabled = true
+            view.background = context.getDrawable(R.drawable.login_button_background)
+        }
+    }
+    @SuppressLint("UseCompatLoadingForDrawables")
+    private fun View.disable() {
         isEnabled = false
-        backgroundTintList = ColorStateList.valueOf(Color.parseColor(inActiveColor))
     }
 }

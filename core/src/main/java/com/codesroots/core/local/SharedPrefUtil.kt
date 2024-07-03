@@ -14,6 +14,7 @@ public class SharedPrefEncryptionUtil @Inject constructor(
 ) {
     companion object {
         const val PREF_TOKEN = "mall-prefs-token"
+        const val PREF_FIRST_VISIT =  ""
         const val PREF_USER = "mall-prefs-user"
         const val PREF_USER_ID = "mall-prefs-user-id"
         const val PREF_CART_CODE = "mall-prefs-cart_code"
@@ -68,7 +69,14 @@ public class SharedPrefEncryptionUtil @Inject constructor(
             .apply()
     fun getToken(): String =
         sharedPreferences.getString(PREF_TOKEN, "").toString()
-
+    fun isFirstTime(): Boolean =
+        sharedPreferences.getBoolean(PREF_FIRST_VISIT, true)
+    fun isFirstTime(isFirstTime: Boolean) {
+        sharedPreferences
+            .edit()
+            .putBoolean(PREF_FIRST_VISIT, isFirstTime)
+            .apply()
+    }
     fun updateCartCode(code: String) =
         sharedPreferences
             .edit()

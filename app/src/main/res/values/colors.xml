@@ -8,7 +8,7 @@
         <color name="teal_700">#2B4CD7</color>
         <color name="black">#FF000000</color>
         <color name="white">#FFFFFFFF</color>
-        <color name="primary_color">#01395E</color>
+        <color name="primary_color">#002280</color>
 
         <color name="dark_gray">#3f4554</color>
 
@@ -36,7 +36,7 @@
         <color name="gold">#f5aa35</color>
         <color name="blue">#3866de</color>
         <color name="han_blue">#4264c3</color>
-        <color name="queen_blue">#0DACB7</color>
+        <color name="queen_blue">#2E3E5C</color>
         <color name="royal_blue">#3866de</color>
         <color name="blue_yonder">#5166a7</color>
         <color name="alice_blue">#eff3fd</color>

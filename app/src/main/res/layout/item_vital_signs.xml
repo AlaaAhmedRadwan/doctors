@@ -5,7 +5,7 @@
     <data>
         <variable
             name="data"
-            type="com.codesroots.data.models.response.vitalsigns.VitalSign" />
+            type="com.codesroots.data.models.response.reports.VitalSign" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout

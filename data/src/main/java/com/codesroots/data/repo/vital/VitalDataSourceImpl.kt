@@ -9,7 +9,7 @@ import com.codesroots.core.network.DataState
 import com.codesroots.data.GraphqlRequest
 import com.codesroots.data.mapper.VitalSignMapper
 
-import com.codesroots.data.models.response.vitalsigns.VitalSignsData
+import com.codesroots.data.models.response.reports.VitalSignsData
 import com.codesroots.data.remote.ApiService
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject

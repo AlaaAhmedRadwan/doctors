@@ -9,7 +9,9 @@
         <variable
             name="signupFieldsObservable"
             type="com.codesroots.doctors.ui.myaccount.auth.signup.SignUpFieldsObservable" />
-
+        <variable
+            name="passwordValidation"
+            type="com.codesroots.doctors.ui.myaccount.auth.signup.PasswordValidation" />
     </data>
 
     <androidx.core.widget.NestedScrollView
@@ -90,7 +92,7 @@
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/textInputLayoutHospitalID"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                    firstNameValidator="@{signupFieldsObservable.nationalID}"
+                    nationalIDValidator="@{signupFieldsObservable.nationalID}"
                     android:layout_width="match_parent"
                      android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
@@ -172,9 +174,9 @@
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/inputLayoutConfirmPassword"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                    passwordValidator="@{signupFieldsObservable.password}"
                     android:layout_width="match_parent"
-                     android:layout_height="wrap_content"
+                    rePasswordValidator="@{signupFieldsObservable.rePassword}"
+                    android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
                     android:layout_marginTop="16dp"
                     android:layout_marginEnd="16dp"
@@ -196,24 +198,26 @@
                         android:background="@drawable/blue_rounded_edittext_background"
                         android:hint="@string/confirmPW"
                         android:inputType="textEmailAddress"
-                        android:text="@={signupFieldsObservable.password}" />
+                        android:text="@={signupFieldsObservable.rePassword}" />
 
                 </com.google.android.material.textfield.TextInputLayout>
 
 
-                <androidx.appcompat.widget.AppCompatButton
-                    android:id="@+id/login_Btn"
+                <TextView
+                    android:id="@+id/complete_Btn"
                     android:layout_width="0dp"
                     android:layout_height="@dimen/_45sdp"
                     android:layout_marginTop="32dp"
                     android:background="@drawable/login_button_background"
-
                     android:text="@string/complete"
+                    android:gravity="center"
                     android:textColor="@color/white"
+                    app:password="@{signupFieldsObservable.password}"
+                    app:rePassword="@{signupFieldsObservable.rePassword}"
+                    app:nationalID="@{signupFieldsObservable.nationalID}"
                     app:layout_constraintEnd_toEndOf="@+id/inputLayoutConfirmPassword"
                     app:layout_constraintStart_toStartOf="@+id/inputLayoutConfirmPassword"
                     app:layout_constraintTop_toBottomOf="@+id/inputLayoutConfirmPassword" />
-
 
 
             </androidx.constraintlayout.widget.ConstraintLayout>

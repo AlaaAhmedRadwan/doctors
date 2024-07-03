@@ -3,6 +3,7 @@ package com.codesroots.domain.di
 import com.codesroots.data.repo.auth.AuthRepositoryImpl
 import com.codesroots.data.repo.doctordetails.DoctorDetailsRepositoryImpl
 import com.codesroots.data.repo.vital.VitalRepositoryImpl
+import com.codesroots.domain.usecase.auth.ForgotPasswordUseCase
 import com.codesroots.domain.usecase.auth.LoginUseCase
 import com.codesroots.domain.usecase.auth.SignupUseCase
 import com.codesroots.domain.usecase.doctordetails.DoctorDetailsUseCase
@@ -34,6 +35,10 @@ object UseCaseModule {
     @Provides
     fun provideDoctorDetailsUseCase(repository: DoctorDetailsRepositoryImpl) =
      DoctorDetailsUseCase(repository)
+ @Singleton
+    @Provides
+    fun provideForgotPasswordUseCase(repository: AuthRepositoryImpl) =
+     ForgotPasswordUseCase(repository)
 
 
 }

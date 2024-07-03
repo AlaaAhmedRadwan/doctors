@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
 import androidx.viewpager2.widget.ViewPager2
 import com.codesroots.doctors.R
 import com.codesroots.doctors.base.BaseFragment
@@ -32,18 +33,24 @@ class OnBoardFragment : BaseFragment(false) {
 
         // Sample images
         val imageList = listOf(
+            R.drawable.onboardbg1,
             R.drawable.board2,
-            R.drawable.board1,
-            R.drawable.onboardbg1
+            R.drawable.board3,
+            R.drawable.board4,
+            R.drawable.board6
         )
 
         val dashList = listOf(
             R.drawable.dash1,
             R.drawable.dash2,
+            R.drawable.dash2,
+            R.drawable.dash2,
             R.drawable.dash3
         )
         val titleList = listOf(
             requireActivity().getString(R.string.board_title1),
+            requireActivity().getString(R.string.board_title2),
+            requireActivity().getString(R.string.board_title2),
             requireActivity().getString(R.string.board_title2),
             requireActivity().getString(R.string.board_title3)
         )
@@ -51,17 +58,29 @@ class OnBoardFragment : BaseFragment(false) {
         val textList = listOf(
             requireActivity().getString(R.string.board_text1),
             requireActivity().getString(R.string.board_text2),
+            requireActivity().getString(R.string.board_text2),
+            requireActivity().getString(R.string.board_text2),
             requireActivity().getString(R.string.board_text3)
         )
 
         val buttonList = listOf(
             requireActivity().getString(R.string.next),
             requireActivity().getString(R.string.next),
+            requireActivity().getString(R.string.next),
+            requireActivity().getString(R.string.next),
             requireActivity().getString(R.string.start)
         )
 
         // Set up ViewPager2 with adapter
-        val adapter = ImageSliderAdapter(imageList, dashList, titleList,textList,buttonList)
+        val adapter = ImageSliderAdapter(onItemClick = {
+            if (it > 3){
+                findNavController().navigate(R.id.action_OnBoardFragment_to_Login)
+            }else {
+                viewPager.currentItem++
+            }
+
+        },imageList, dashList, titleList,textList,buttonList)
+
 
         viewPager.adapter = adapter
 

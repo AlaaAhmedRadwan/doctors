@@ -5,10 +5,9 @@ import GetVitalRequest
 import com.codesroots.core.local.SharedPrefEncryptionUtil
 import com.codesroots.core.network.DataState
 import com.codesroots.core.network.executeRemoteAPI
-import com.codesroots.data.GraphqlQueryRequest
 import com.codesroots.data.GraphqlRequest
 
-import com.codesroots.data.models.response.vitalsigns.VitalSignsData
+import com.codesroots.data.models.response.reports.VitalSignsData
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow

@@ -1,12 +1,11 @@
-package com.codesroots.doctors.ui.vitalsignfragment
+package com.codesroots.doctors.ui.reportsfragment
 
 import GetVitalRequest
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.codesroots.core.error.ErrorEntity
 
-import com.codesroots.doctors.ui.myaccount.auth.login.uistate.VitalMessageState
-import com.codesroots.doctors.ui.vitalsignfragment.uistate.VitalUiState
+import com.codesroots.doctors.ui.reportsfragment.uistate.ReportsMessageState
+import com.codesroots.doctors.ui.reportsfragment.uistate.ReportsUiState
 import com.codesroots.domain.usecase.vital.VitalUseCase
 
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -17,16 +16,16 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class VitalViewModel @Inject constructor(
+class ReportsViewModel @Inject constructor(
     val vitalUseCase: VitalUseCase,
 ) : ViewModel() {
 
     private var viewModelJob: Job? = null
 
-    val intentChannel = Channel<VitalIntent>(Channel.UNLIMITED)
+    val intentChannel = Channel<ReportsIntent>(Channel.UNLIMITED)
 
-    private val _uiState = MutableStateFlow(VitalUiState())
-    val uiState: SharedFlow<VitalUiState> = _uiState.asSharedFlow()
+    private val _uiState = MutableStateFlow(ReportsUiState())
+    val uiState: SharedFlow<ReportsUiState> = _uiState.asSharedFlow()
 
     init {
         processIntent()
@@ -36,8 +35,8 @@ class VitalViewModel @Inject constructor(
         viewModelScope.launch {
             intentChannel.consumeAsFlow().collect {
                 when (it) {
-                    is VitalIntent.UserMessageShown -> userMessageShown()
-                    is VitalIntent.Vital -> vital(it.dateFrom, it.dateTo)
+                    is ReportsIntent.UserMessageShown -> userMessageShown()
+                    is ReportsIntent.Vital -> vital(it.dateFrom, it.dateTo)
                     // is LoginIntent.ContinueWithGoogle -> continueWithGoogle(it.googleSignInAccount)
                 }
             }
@@ -56,7 +55,7 @@ class VitalViewModel @Inject constructor(
                     _uiState.update { currentUiState ->
                         currentUiState.copy(
                             isLoadingFullScreen = response.loading,
-                            userMessage = VitalMessageState(response.errorEntity),
+                            userMessage = ReportsMessageState(response.errorEntity),
                             data = response.data,
                             message = response.message
                         )

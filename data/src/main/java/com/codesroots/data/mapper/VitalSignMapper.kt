@@ -1,8 +1,7 @@
 package com.codesroots.data.mapper
 
 import com.codesroots.core.mapping.Mapper
-import com.codesroots.data.models.response.auth.login.LoginResponse
-import com.codesroots.data.models.response.vitalsigns.VitalSignsData
+import com.codesroots.data.models.response.reports.VitalSignsData
 
 
 class VitalSignMapper: Mapper<VitalSignsData, VitalSignsData> {

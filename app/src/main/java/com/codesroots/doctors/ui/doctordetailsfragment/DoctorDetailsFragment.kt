@@ -8,7 +8,6 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
 import android.widget.Toast
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
@@ -19,7 +18,6 @@ import com.codesroots.data.models.request.doctordetails.DoctorDetailsRequest
 import com.codesroots.data.models.response.doctordetails.DoctorDetailsData
 import com.codesroots.doctors.base.BaseFragment
 import com.codesroots.doctors.databinding.FragmentDoctorDetailsBinding
-import com.codesroots.doctors.ui.vitalsignfragment.VitalsSignsAdapter
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.MapView

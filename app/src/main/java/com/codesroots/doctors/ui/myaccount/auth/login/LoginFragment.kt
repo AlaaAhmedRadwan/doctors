@@ -45,9 +45,12 @@ class LoginFragment : BaseFragment(false) {
 
         binding.apply {
             loginFieldsObservable = LoginFieldsObservable()
-            activeColor = "#0132A1"
-            inactiveColor = "#0132A1"
+            activeColor = "#FFFFFF"
+            inactiveColor = "#FFFFFF"
 
+            tvForgotPW.setOnClickListener {
+                findNavController().navigate(R.id.action_LoginToOTPFragment)
+            }
         }
 
         observeUiState()
@@ -82,9 +85,9 @@ class LoginFragment : BaseFragment(false) {
     private fun observeLoginResponse(user: LoginResponse?) {
         user?.let {
             if (!it.data?.token.isNullOrEmpty()) {
-                if (binding.checkBox.isChecked){
+                if (binding.checkBox.isChecked) {
                     prefUtil.setToken(it.data?.token!!)
-                }else{
+                } else {
                     prefUtil.setToken("")
                 }
 
@@ -93,7 +96,7 @@ class LoginFragment : BaseFragment(false) {
                         Snackbar.make(it1, it.message.toString(), Snackbar.LENGTH_LONG)
                             .show()
                     }
-                    findNavController().navigate(R.id.action_Login_to_Home)
+                findNavController().navigate(R.id.action_Login_to_Home)
 
 //                setFragmentResult(
 //                    REGISTER_TOKEN_REQUEST, bundleOf(

@@ -73,12 +73,12 @@
                 android:itemBackground="@color/white"
                 android:textSize="@dimen/_24sdp"
                 app:hideLineWhenFilled="false"
-                app:itemCount="4"
+                app:itemCount="5"
                 app:lineColor="@drawable/pin_background"
                 app:cursorColor="@color/red"
-                app:itemHeight="@dimen/_55sdp"
+                app:itemHeight="@dimen/_50sdp"
                 app:itemRadius="@dimen/_14sdp"
-                app:itemWidth="@dimen/_55sdp"
+                app:itemWidth="@dimen/_50sdp"
                 app:layout_constraintLeft_toLeftOf="parent"
                 app:layout_constraintRight_toRightOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/otpImageView" />
@@ -114,6 +114,56 @@
                     app:layout_constraintTop_toTopOf="@+id/timerTextView" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/textInputLayoutEmail"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="@dimen/_24sdp"
+                android:layout_marginTop="16dp"
+                android:layout_marginRight="@dimen/_24sdp"
+                android:background="@drawable/rounded_edittext_background"
+                app:boxStrokeErrorColor="@color/coral_red"
+                app:endIconTint="@color/spanish_gray"
+                app:errorIconTint="@color/red"
+                app:errorTextColor="@color/red"
+                app:hintEnabled="false"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/timerLayout">
+
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_weight="3"
+
+                    >
+
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/editTextEmail"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/enterEmail"
+                        android:inputType="textEmailAddress"
+                        android:textSize="@dimen/_10sdp"
+                        android:layout_weight="2"
+                        android:fontFamily="@font/jakrata"
+                        />
+
+                    <TextView
+                        android:id="@+id/sendCode"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:layout_weight="0.5"
+                        android:background="@drawable/rounded_edittext_background"
+                        android:text="send"/>
+                </LinearLayout>
+
+            </com.google.android.material.textfield.TextInputLayout>
 
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/verification_btn"
@@ -123,12 +173,11 @@
                 android:layout_marginTop="16dp"
                 android:layout_marginRight="@dimen/_24sdp"
                 android:background="@drawable/login_button_background"
-                android:backgroundTint="@color/primary_color"
                 android:text="Verification"
                 android:textColor="@color/white"
                 app:layout_constraintLeft_toLeftOf="parent"
                 app:layout_constraintRight_toRightOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/timerLayout" />
+                app:layout_constraintTop_toBottomOf="@+id/textInputLayoutEmail" />
 
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/resend_otp"

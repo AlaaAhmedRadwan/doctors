@@ -9,21 +9,21 @@
                         android:width="1dp"
                         android:color="@color/white" />
                     <gradient
-                        android:startColor="#990000"
-                        android:centerColor="#990000"
-                        android:endColor="#990000"
+                        android:startColor="#001693"
+                        android:centerColor="#001693"
+                        android:endColor="#001693"
                         android:angle="270" />
                     <size
-                        android:width="@dimen/_24sdp"
-                        android:height="@dimen/_24sdp" />
+                        android:width="@dimen/_16sdp"
+                        android:height="@dimen/_16sdp" />
                 </shape>
             </item>
 
             <item
-                android:width="8dp"
+                android:width="6dp"
                 android:height="2dp"
-                android:top="20dp"
-                android:left="6dp">
+                android:top="11dp"
+                android:left="5dp">
                 <rotate
                     android:fromDegrees="45">
                     <shape android:shape="rectangle">
@@ -33,10 +33,10 @@
             </item>
 
             <item
-                android:width="19dp"
+                android:width="17dp"
                 android:height="2dp"
-                android:top="16dp"
-                android:left="9dp">
+                android:top="8dp"
+                android:left="7dp">
                 <rotate
                     android:fromDegrees="-45">
                     <shape android:shape="rectangle">

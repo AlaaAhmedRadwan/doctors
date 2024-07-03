@@ -1,16 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Deepest Shadow Layer -->
-    <item>
-        <shape>
-            <padding android:bottom="2dp" />
-            <solid android:color="#11000000" />
-            <corners
-                android:bottomLeftRadius="@dimen/_16sdp"
-                android:bottomRightRadius="@dimen/_16sdp" />
-        </shape>
-    </item>
 
     <!-- Deeper Shadow Layer -->
     <item>

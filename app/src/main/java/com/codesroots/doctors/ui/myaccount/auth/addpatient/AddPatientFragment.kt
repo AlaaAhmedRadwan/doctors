@@ -12,6 +12,7 @@ import com.codesroots.doctors.R
 import com.codesroots.doctors.databinding.AddPatientFragmentBinding
 import com.codesroots.doctors.databinding.OtpFragmentBinding
 import com.codesroots.doctors.ui.myaccount.auth.signup.SignUpFieldsObservable
+import com.codesroots.doctors.ui.myaccount.auth.signup.SignUpFragmentDirections
 
 
 /**
@@ -24,7 +25,7 @@ class AddPatientFragment : Fragment() {
     private var countDownTimer: CountDownTimer? = null
 
     private val binding get() = _binding!!
-    private lateinit var navController: NavController
+
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -35,7 +36,7 @@ class AddPatientFragment : Fragment() {
         val countdownDurationInMillis: Long = 60000 // Change this according to your requirement
 
         binding.apply {
-            //     loginFieldsObservable = LoginFieldsObservable()
+            patientFieldsObservable = AddPatientFieldsObservable()
         }
 
 
@@ -46,15 +47,18 @@ class AddPatientFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        binding.apply {
-            signupFieldsObservable = SignUpFieldsObservable()
-        }
+
 
         binding.save.setOnClickListener {
-            findNavController().navigate(R.id.action_AddPatientFragment_to_OnBoardFragment)
         }
     }
+    private fun addPatient() {
+        // Get all the required data
+        binding.patientFieldsObservable?.apply {
 
+        }
+        // Navigate to the next fragment and pass the data
+    }
 
     override fun onDestroyView() {
         super.onDestroyView()

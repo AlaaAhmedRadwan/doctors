@@ -9,17 +9,22 @@
     <string name="previous">Previous</string>
     <string name="splash_text">HEART CARE</string>
     <string name="error_field_required">Hold up, this field is required.</string>
+    <string name="error_password_mismatch">password does not match.</string>
     <string name="error_email_not_matched">Invalid email</string>
-    <string name="error_phone_invalid">Invalid phone like</string>
-
+    <string name="error_phone_invalid">Invalid phone number</string>
+    <string name="error_invalid_date_format">Invalid date format</string>
+    <string name="error_future_date">Birth date cannot be in the future</string>
+    <string name="error_invalid_age">Age must be between 0 and 120 years</string>
     <string name="error_password_length">Hold up, this field requires at least %d characters.</string>
 
     <string name="login">Login</string>
     <string name="forgot_password">Forgot password?</string>
     <string name="email">Email Address</string>
-    <string name="board_title1">Thousands of Specialists</string>
-    <string name="board_title2">Advice nearest Doctors</string>
-    <string name="board_title3">Get Your Medicine Reminder</string>
+    <string name="board_title1">Get your heart connected </string>
+    <string name="board_title2">Monitor vital signs and case progress</string>
+    <string name="board_title3">Medications reminder</string>
+    <string name="board_title4">Connect with the Experts</string>
+    <string name="board_title5">Instantadvise and help.</string>
 
 
     <string name="start">get Start</string>
@@ -54,7 +59,7 @@
     <string name="confirmPW">Confirm password</string>
     <string name="patient_info">Patient Info</string>
     <string name="birth_of_date">Birth of date</string>
-    <string name="enter_birth_date">"Add your birth date "</string>
+    <string name="enter_birth_date">Ex : 1990-05-23 </string>
     <string name="mitral_status">Mitral status</string>
     <string name="gender">Gender</string>
     <string name="address">Address</string>
@@ -65,7 +70,7 @@
     <string name="your_id">Your Id is : 105</string>
     <string name="images">Images</string>
     <string name="labs">Labs</string>
-    <string name="report">Report</string>
+    <string name="report">Reports</string>
     <string name="edit_profile">Edit Profile</string>
     <string name="history">History</string>
     <string name="about_app">About App</string>
@@ -88,4 +93,6 @@
     <string name="remember_me">Remember Me</string>
     <string name="complete">Complete</string>
     <string name="user_name">User Name</string>
+    <string name="invalid">invalid</string>
+    <string name="download_report">Download report</string>
 </resources>

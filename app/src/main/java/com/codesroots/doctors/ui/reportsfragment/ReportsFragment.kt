@@ -1,4 +1,4 @@
-package com.codesroots.doctors.ui.vitalsignsfragment
+package com.codesroots.doctors.ui.reportsfragment
 
 import android.annotation.SuppressLint
 import android.content.ContentValues
@@ -8,37 +8,29 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
-import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.codesroots.data.models.response.auth.login.LoginResponse
-import com.codesroots.data.models.response.vitalsigns.VitalSignsData
+import com.codesroots.data.models.response.reports.VitalSignsData
 import com.codesroots.doctors.base.BaseFragment
-import com.codesroots.doctors.databinding.VitalSignsFragmentBinding
-import com.codesroots.doctors.ui.myaccount.auth.login.LoginIntent
-import com.codesroots.doctors.ui.myaccount.auth.login.LoginViewModel
-import com.codesroots.doctors.ui.vitalsignfragment.VitalIntent
-import com.codesroots.doctors.ui.vitalsignfragment.VitalViewModel
-import com.codesroots.doctors.ui.vitalsignfragment.VitalsSignsAdapter
+import com.codesroots.doctors.databinding.ReportsFragmentBinding
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
 
-class VitalsSignsFragment : BaseFragment(true) {
+class ReportsFragment : BaseFragment(true) {
 
-    private lateinit var binding: VitalSignsFragmentBinding
+    private lateinit var binding: ReportsFragmentBinding
 
-    private lateinit var adapter: VitalsSignsAdapter
-    private val viewModel: VitalViewModel by viewModels()
+    private lateinit var adapter: ReportsAdapter
+    private val viewModel: ReportsViewModel by viewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        binding = VitalSignsFragmentBinding.inflate(inflater, container, false)
+        binding = ReportsFragmentBinding.inflate(inflater, container, false)
 
         setupRecyclerView()
 
@@ -56,7 +48,7 @@ class VitalsSignsFragment : BaseFragment(true) {
                         onMessageError(it.message)
                         handleError(it.userMessage?.errorEntity)?.let {
                             lifecycleScope.launch {
-                                viewModel.intentChannel.send(VitalIntent.UserMessageShown)
+                                viewModel.intentChannel.send(ReportsIntent.UserMessageShown)
                             }
                         }
                         Log.i(
@@ -71,7 +63,7 @@ class VitalsSignsFragment : BaseFragment(true) {
     @SuppressLint("HardwareIds")
     private fun getAllData() {
         lifecycleScope.launch {
-            viewModel.intentChannel.send(VitalIntent.Vital("10/01/2023","12/15/2023"))
+            viewModel.intentChannel.send(ReportsIntent.Vital("10/01/2023","12/15/2023"))
 
         }
     }
@@ -97,12 +89,12 @@ class VitalsSignsFragment : BaseFragment(true) {
         }
     }
     private fun setupRecyclerView() {
-        adapter = VitalsSignsAdapter {
+        adapter = ReportsAdapter {
             // Handle item click
         }
         binding.recyclerView.apply {
             layoutManager = LinearLayoutManager(context)
-            adapter = this@VitalsSignsFragment.adapter
+            adapter = this@ReportsFragment.adapter
         }
     }
 }

@@ -64,7 +64,7 @@
                 android:text="@string/login_your_acc"
 
                 android:textColor="@color/white"
-                android:textSize="@dimen/_21sdp"
+                android:textSize="@dimen/_20sdp"
                 android:textStyle="bold"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/tvSignIn" />
@@ -107,7 +107,7 @@
                     android:hint="@string/enterEmail"
                     android:inputType="textEmailAddress"
                     android:textSize="@dimen/_10sdp"
-                    android:fontFamily="@font/jakrata"
+
                     android:text="@={loginFieldsObservable.username}" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -118,6 +118,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
+                android:layout_marginEnd="8dp"
                 android:background="@android:color/transparent"
                 app:hintEnabled="false"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -131,9 +132,9 @@
                     android:layout_height="wrap_content"
                     android:background="@drawable/rounded_edittext_background"
                     android:hint="@string/enterPw"
-                    android:textSize="@dimen/_10sdp"
                     android:inputType="textPassword"
-                    android:text="@={loginFieldsObservable.password}" />
+                    android:text="@={loginFieldsObservable.password}"
+                    android:textSize="@dimen/_10sdp" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <TextView
@@ -155,6 +156,7 @@
                 android:layout_marginTop="16dp"
                 android:text="@string/forgot_password"
                 android:textColor="@color/red"
+                android:textStyle="bold"
                 app:layout_constraintBottom_toBottomOf="@+id/checkBox"
                 app:layout_constraintEnd_toEndOf="@+id/inputLayoutPassword"
                 app:layout_constraintTop_toBottomOf="@+id/inputLayoutPassword" />
@@ -173,14 +175,11 @@
 
             <CheckBox
                 android:id="@+id/checkBox"
-                android:layout_width="@dimen/_20sdp"
-                android:layout_height="@dimen/_20sdp"
-                android:layout_alignParentEnd="true"
-                android:layout_centerVertical="true"
+                android:layout_width="@dimen/_18sdp"
+                android:layout_height="@dimen/_18sdp"
                 android:layout_marginTop="16dp"
-                android:scaleX="1"
-                android:scaleY="1"
-                android:layout_marginRight="15dp"
+
+                android:gravity="center"
                 android:layout_marginEnd="15dp"
                 android:background="@drawable/custom_checkbox"
                 android:button="@android:color/transparent"
@@ -189,13 +188,16 @@
             <TextView
                 android:id="@+id/login_Btn"
                 android:layout_width="0dp"
-                android:layout_height="@dimen/_45sdp"
-                android:layout_marginTop="32dp"
+                android:layout_height="@dimen/_44sdp"
+                android:layout_marginTop="@dimen/_64sdp"
                 android:layout_marginEnd="8dp"
-                android:background="@drawable/login_button_background"
+                android:background="@drawable/login_corner_radius_background"
                 android:backgroundTint="#FFFFFF"
                 android:gravity="center"
                 android:text="@string/sign_in"
+                android:textSize="@dimen/_12sdp"
+                android:textStyle="bold"
+                android:textColor="#0132A1"
                 app:active_color="@{active_color}"
                 app:inactive_color="@{inactive_color}"
                 app:layout_constraintEnd_toStartOf="@+id/appCompatImageView"
@@ -303,6 +305,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
                     android:text="@string/sign_up"
+                    android:textStyle="bold"
                     android:textColor="@color/your_sign_up_text_color"
                     android:textSize="16sp" />
 
