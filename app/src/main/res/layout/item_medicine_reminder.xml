@@ -6,7 +6,7 @@
     <data>
       <variable
           name="reminder"
-          type="com.codesroots.data.models.response.medications.Medication" />
+          type="com.codesroots.data.models.ui.MedicineModel" />
     </data>
 
 
@@ -37,7 +37,7 @@
                 android:gravity="center"
                 android:text="@{reminder.name}"
                 android:textColor="@color/white"
-                android:textSize="16sp"
+                android:textSize="@dimen/_16sdp"
                 android:textStyle="bold"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -57,8 +57,8 @@
 
             <ImageView
                 android:id="@+id/medicineImage"
-                android:layout_width="@dimen/_64sdp"
-                android:layout_height="@dimen/_64sdp"
+                android:layout_width="@dimen/_80sdp"
+                android:layout_height="@dimen/_80sdp"
                 android:layout_alignParentStart="true"
                 tools:src="@tools:sample/avatars" />
 
@@ -69,41 +69,46 @@
             android:id="@+id/medicineTime"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textSize="14sp"
+            android:layout_marginTop="16dp"
             android:textColor="#279EFF"
+            android:textSize="14sp"
             android:textStyle="bold"
+            android:text="@{reminder.alarm}"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@+id/medicineCard"
-            app:layout_constraintTop_toTopOf="@+id/medicineCard"
-            tools:text="11:00 P.M"
-            />
+            app:layout_constraintTop_toBottomOf="@+id/constraintLayout6"
+            tools:text="11:00 P.M" />
 
         <TextView
             android:id="@+id/medicineDosage"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_below="@id/medicineTime"
-            android:textSize="14sp"
-            android:padding="@dimen/_8sdp"
-            android:textStyle="bold"
-            android:textColor="@color/primary_color"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="8dp"
             android:background="@drawable/corner_radius_background"
-            app:layout_constraintEnd_toEndOf="@+id/medicineTime"
-            app:layout_constraintStart_toStartOf="@+id/medicineTime"
-            app:layout_constraintTop_toBottomOf="@+id/medicineTime"
+            android:padding="@dimen/_8sdp"
             android:text="1 tablet in the morning after food"
-            />
+            android:textColor="@color/primary_color"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/medicineCard"
+            app:layout_constraintTop_toBottomOf="@+id/medicineTime" />
 
         <com.codesroots.doctors.ui.medicationfragments.seekbar.CustomSeekBar
             android:id="@+id/progressBar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
             android:layout_marginTop="24dp"
+            android:layout_marginEnd="16dp"
             android:indeterminate="false"
             android:max="100"
             android:maxHeight="@dimen/_16sdp"
             android:minHeight="@dimen/_16sdp"
-            android:progress="50"
+            android:progress="30"
             android:progressDrawable="@drawable/progress_limit"
             android:thumb="@drawable/white_circle_thumb"
             app:layout_constraintEnd_toEndOf="parent"

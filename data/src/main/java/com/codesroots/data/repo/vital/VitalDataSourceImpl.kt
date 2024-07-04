@@ -7,7 +7,7 @@ import com.codesroots.core.error.ErrorHandlerImpl
 import com.codesroots.core.network.BaseDataSource
 import com.codesroots.core.network.DataState
 import com.codesroots.data.GraphqlRequest
-import com.codesroots.data.mapper.VitalSignMapper
+import com.codesroots.data.mapper.vital.VitalSignMapper
 
 import com.codesroots.data.models.response.reports.VitalSignsData
 import com.codesroots.data.remote.ApiService

@@ -1,4 +1,4 @@
-package com.codesroots.data.mapper
+package com.codesroots.data.mapper.vital
 
 import com.codesroots.core.mapping.Mapper
 import com.codesroots.data.models.response.reports.VitalSignsData

@@ -27,6 +27,6 @@ class CustomSeekBar @JvmOverloads constructor(
 
         // Draw the progress text
         val progressText = "$progress%"
-        canvas.drawText(progressText, thumbX.toFloat(), thumbY - 20, paint)
+        canvas.drawText(progressText, thumbX.toFloat() + 100 , thumbY + 10, paint)
     }
 }
