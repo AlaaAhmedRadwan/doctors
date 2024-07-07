@@ -1,7 +1,9 @@
 package com.codesroots.data.remote
 
 
+import com.codesroots.data.models.request.images.GetImagesRequest
 import GetVitalRequest
+import com.codesroots.data.models.request.images.UploadImagesRequest
 import com.codesroots.data.GraphqlQueryRequest
 import com.codesroots.data.GraphqlRequest
 import com.codesroots.data.models.request.auth.forgotpassword.ForgotPasswordRequest
@@ -10,17 +12,22 @@ import com.codesroots.data.models.request.auth.login.LoginRequest
 import com.codesroots.data.models.request.auth.signup.SignupRequest
 import com.codesroots.data.models.request.doctordetails.DoctorDetailsRequest
 import com.codesroots.data.models.request.medicine.DeleteMedicineReminder
-import com.codesroots.data.models.request.medicine.GetMedicineRequest
 
 import com.codesroots.data.models.response.auth.signup.SignupResponse
 import com.codesroots.data.models.response.doctordetails.DoctorDetailsData
 import com.codesroots.data.models.response.forgotpassword.ForgotPasswordResponse
+import com.codesroots.data.models.response.images.ImagesModel
+import com.codesroots.data.models.response.images.upload.UploadImageResponse
 import com.codesroots.data.models.response.medications.MedicationsModel
 import com.codesroots.data.models.response.reports.VitalSignsData
 import com.codesroots.imakeapp.core.models.ResponseGraph
+import okhttp3.MultipartBody
+import okhttp3.RequestBody
 import retrofit2.Response
 import retrofit2.http.Body
+import retrofit2.http.Multipart
 import retrofit2.http.POST
+import retrofit2.http.Part
 import retrofit2.http.Url
 
 interface ApiService {
@@ -59,4 +66,19 @@ interface ApiService {
         @Body body: GraphqlRequest<DeleteMedicineReminder>
     ): Response<ResponseGraph<MedicationsModel>>
 
+
+    @POST
+    suspend fun getImages(
+        @Url url: String = "https://imake-app.com:4001/graphql",
+        @Body body: GraphqlRequest<GetImagesRequest>
+    ): Response<ImagesModel>
+
+    @Multipart
+    @POST
+    suspend fun uploadImage(
+        @Url url: String = "https://imake-app.com:4001/graphql",
+        @Part("query") query: RequestBody,
+        @Part("variables") variables: RequestBody,
+        @Part photo: MultipartBody.Part
+    ): Response<UploadImageResponse>
 }

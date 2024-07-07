@@ -1,6 +1,9 @@
 package com.codesroots.doctors.ui.medicationfragments.viewmodel
 
 import GetVitalRequest
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.codesroots.data.models.request.medicine.DeleteMedicineReminder
@@ -30,8 +33,9 @@ class MedicineViewModel @Inject constructor(
     val intentChannel = Channel<MedicineIntent>(Channel.UNLIMITED)
 
     private val _uiState = MutableStateFlow(MedicineUiState())
-    val uiState: SharedFlow<MedicineUiState> = _uiState.asSharedFlow()
-
+    val uiState: StateFlow<MedicineUiState> get() = _uiState
+    private val _deleteEvent = MutableLiveData<Event<Boolean>>()
+    val deleteEvent: LiveData<Event<Boolean>> = _deleteEvent
     init {
         processIntent()
     }
@@ -41,58 +45,52 @@ class MedicineViewModel @Inject constructor(
             intentChannel.consumeAsFlow().collect {
                 when (it) {
                     is MedicineIntent.UserMessageShown -> userMessageShown()
-                    is MedicineIntent.Medicine -> medicine()
-                    is MedicineIntent.DeleteMedicineReminder -> deleteMedicineReminder(it.id!!)
-                    // is LoginIntent.ContinueWithGoogle -> continueWithGoogle(it.googleSignInAccount)
+                    is MedicineIntent.Medicine -> loadMedicines()
+                    is MedicineIntent.DeleteMedicineReminder -> deleteMedicineReminder(it.id)
                 }
             }
         }
     }
 
-
-
-
-    private fun medicine() {
-        viewModelJob?.cancel() // Cancel any previous job before starting a new one
-        viewModelJob = viewModelScope.launch {
-            try {
-                val requestBody = GetMedicineRequest().buildRequestBody()
-                medicineUseCase(requestBody).collect { response ->
+    private fun loadMedicines() {
+        if (uiState.value.data.isNullOrEmpty()) {
+            viewModelJob?.cancel()
+            viewModelJob = viewModelScope.launch {
+                try {
+                    val requestBody = GetMedicineRequest().buildRequestBody()
+                    medicineUseCase(requestBody).collect { response ->
+                        _uiState.update { currentUiState ->
+                            currentUiState.copy(
+                                isLoadingFullScreen = response.loading,
+                                userMessage = MedicineMessageState(response.errorEntity),
+                                data = response.data,
+                                message = response.message
+                            )
+                        }
+                    }
+                } catch (e: Exception) {
                     _uiState.update { currentUiState ->
                         currentUiState.copy(
-                            isLoadingFullScreen = response.loading,
-                            userMessage = MedicineMessageState(response.errorEntity),
-                            data = response.data,
-                            message = response.message
+                            // Handle any errors or updates as needed
                         )
                     }
                 }
-            } catch (e: Exception) {
-                // Handle exceptions and update UI state accordingly
-                _uiState.update { currentUiState ->
-                    currentUiState.copy(
-
-                    )
-                }
             }
         }
     }
+
     private fun deleteMedicineReminder(id: String) {
         viewModelJob = viewModelScope.launch {
-            deleteMedicineUseCase(
-               DeleteMedicineReminder(id ?: "-1").buildRequestBody()
-            ).collect { response ->
+            deleteMedicineUseCase(DeleteMedicineReminder(id).buildRequestBody()).collect { response ->
                 _uiState.update { currentUiState ->
                     currentUiState.copy(
                         isLoadingFullScreen = response.loading,
-                        deleteReminderResponse = response.data,
-
+                        deleteReminderResponse = response.data
                     )
                 }
             }
         }
     }
-
 
     private fun userMessageShown() {
         _uiState.update { currentUiState ->

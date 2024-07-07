@@ -45,6 +45,17 @@ class MoreFragment : BaseFragment(false) {
         binding.patientInfoLayout.setOnClickListener {
             findNavController().navigate(R.id.action_more_to_patient)
         }
+
+        binding.labsLayout.setOnClickListener {
+            findNavController().navigate(R.id.action_more_to_labs)
+        }
+
+        binding.imagesLayout.setOnClickListener {
+            findNavController().navigate(R.id.action_more_to_images)
+        }
+        binding.reportsLayout.setOnClickListener {
+            findNavController().navigate(R.id.action_more_to_reports)
+        }
         binding.logOutBtn.setOnClickListener {
             prefUtil.setToken("")
             findNavController().navigate(R.id.action_more_to_login)

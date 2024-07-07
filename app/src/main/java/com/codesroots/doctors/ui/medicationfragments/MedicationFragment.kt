@@ -12,6 +12,7 @@ import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.NavController
@@ -23,6 +24,8 @@ import com.codesroots.doctors.R
 import com.codesroots.doctors.base.BaseFragment
 import com.codesroots.doctors.databinding.HomeFragmentBinding
 import com.codesroots.doctors.databinding.MedicationsFragmentBinding
+import com.codesroots.doctors.ui.medicationfragments.viewmodel.Event
+import com.codesroots.doctors.ui.medicationfragments.viewmodel.EventObserver
 import com.codesroots.doctors.ui.medicationfragments.viewmodel.MedicineIntent
 import com.codesroots.doctors.ui.medicationfragments.viewmodel.MedicineViewModel
 import com.codesroots.doctors.ui.reportsfragment.ReportsAdapter
@@ -31,114 +34,104 @@ import com.codesroots.doctors.ui.reportsfragment.ReportsViewModel
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
 
-class MedicationFragment  : BaseFragment(true) {
+class MedicationFragment : BaseFragment(true) {
 
     private var _binding: MedicationsFragmentBinding? = null
-
-    private lateinit var adapter:MedicineAdapter
-
+    private lateinit var adapter: MedicineAdapter
     private val binding get() = _binding!!
-
     private val viewModel: MedicineViewModel by viewModels()
-
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-
         _binding = MedicationsFragmentBinding.inflate(inflater, container, false)
-
-        binding.apply {
-            reminderButton.setOnClickListener {
-                openAddMedicineReminderFragment()
-            }
-        }
-
         setupRecyclerView()
+        observeDeleteEvent()
         observeUiState()
-        getAllData()
         return binding.root
+    }
 
-    }
-    private fun openAddMedicineReminderFragment() {
-        val addMedicineReminderFragment = AddMedicineReminderFragment()
-        addMedicineReminderFragment.show(childFragmentManager, "AddMedicineReminderFragment")
-    }
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        if (viewModel.uiState.value.data.isNullOrEmpty()) {
 
+            getAllData()
+        } else {
+            adapter.submitList(viewModel.uiState.value.data)
+
+
+        }
     }
-    @SuppressLint("HardwareIds")
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
+
     private fun getAllData() {
         lifecycleScope.launch {
             viewModel.intentChannel.send(MedicineIntent.Medicine)
-
         }
     }
+
     private fun observeUiState() {
         viewLifecycleOwner.lifecycleScope.launchWhenStarted {
-            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.uiState
-                    .collect {
-                        onLoading(it.isLoading)
-                        onFullScreenLoading(it.isLoadingFullScreen)
-                        onMessageError(it.message)
-                        handleError(it.userMessage?.errorEntity)?.let {
-                            lifecycleScope.launch {
-                                viewModel.intentChannel.send(MedicineIntent.UserMessageShown)
-                            }
-                        }
-                        Log.i(
-                            ContentValues.TAG,
-                            "observeUiState: ${it.message}"
-                        )
-                        observeMedicineResponse(it.data)
-                        observeDeleteResponse(it.deleteReminderResponse)
+            viewModel.uiState.collect { state ->
+                onLoading(state.isLoading)
+                onFullScreenLoading(state.isLoadingFullScreen)
+                onMessageError(state.message)
+                handleError(state.userMessage?.errorEntity)?.let {
+                    lifecycleScope.launch {
+                        viewModel.intentChannel.send(MedicineIntent.UserMessageShown)
                     }
+                }
+                observeMedicineResponse(state.data)
             }
         }
     }
+
     private fun observeMedicineResponse(data: List<MedicineModel>?) {
         data?.let {
-            if (!it.isNullOrEmpty()) {
-                adapter.submitList(data)
-
+            if (it.isNotEmpty()) {
+                adapter.submitList(it)
             } else {
-
-                Toast.makeText(requireContext(),"failed", Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), "failed", Toast.LENGTH_SHORT).show()
             }
         }
     }
+
+    private fun observeDeleteResponse(isDeleted: Boolean?) {
+        isDeleted?.let {
+            if (it) {
+                Toast.makeText(requireContext(), getString(R.string.delete), Toast.LENGTH_SHORT).show()
+                getAllData()
+            }
+        }
+    }
+    private fun observeDeleteEvent() {
+        viewModel.deleteEvent.observe(viewLifecycleOwner, EventObserver { isDeleted ->
+            if (isDeleted) {
+                Toast.makeText(requireContext(), getString(R.string.delete), Toast.LENGTH_SHORT).show()
+                getAllData()
+            }
+        })
+    }
+
     private fun setupRecyclerView() {
         adapter = MedicineAdapter(
-            onItemClick ={}
-                ,
-            onItemRemove ={
+            onItemClick = { /* handle item click */ },
+            onItemRemove = { medicine ->
                 lifecycleScope.launch {
-                    viewModel.intentChannel.send(MedicineIntent.DeleteMedicineReminder(it.id!!))
-
+                    viewModel.intentChannel.send(MedicineIntent.DeleteMedicineReminder(medicine.id!!))
                 }
             }
-
         )
         binding.recyclerView.apply {
             layoutManager = LinearLayoutManager(context)
             adapter = this@MedicationFragment.adapter
         }
     }
-    private fun observeDeleteResponse(isDeleted: Boolean?) {
-        isDeleted?.let {
-            if (isDeleted) {
-                Toast.makeText(requireContext(), getString(R.string.delete), Toast.LENGTH_SHORT)
-                    .show()
-            }
-        }
-    }
-    override fun onDestroyView() {
-        super.onDestroyView()
-
-        _binding = null
-    }
-
 }
+
+

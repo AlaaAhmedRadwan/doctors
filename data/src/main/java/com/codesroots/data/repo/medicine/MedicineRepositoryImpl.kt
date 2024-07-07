@@ -22,7 +22,6 @@ import javax.inject.Inject
 
 class MedicineRepositoryImpl @Inject constructor(
     private val remoteDataSource: MedicineDataSourceImpl,
-
 ) : MedicineRepository {
     override suspend fun getMedicine(requestBody: GraphqlQueryRequest): Flow<DataState<List<MedicineModel>>> =
         withContext(Dispatchers.IO) {
@@ -30,15 +29,10 @@ class MedicineRepositoryImpl @Inject constructor(
                 remoteDataSource.getMedicine(requestBody)
             }
         }
-
-
     override suspend fun deleteMedicineReminder(requestBody: GraphqlRequest<DeleteMedicineReminder>): Flow<DataState<Boolean?>> =
         withContext(Dispatchers.IO) {
             executeGraphQl {
                 remoteDataSource.deleteMedicineReminder(requestBody)
             }
         }
-
-
-
 }

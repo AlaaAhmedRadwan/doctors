@@ -8,18 +8,24 @@ import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.view.inputmethod.InputMethodManager
+import android.widget.ImageView
 import android.widget.Toast
+import androidx.databinding.BindingAdapter
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
 import androidx.navigation.NavController
 import androidx.navigation.NavDirections
 import androidx.navigation.NavOptions
+import com.bumptech.glide.Glide
+import com.bumptech.glide.load.engine.DiskCacheStrategy
+import com.bumptech.glide.request.RequestOptions
 import com.codesroots.core.local.SharedPrefEncryptionUtil
 import com.codesroots.core.local.SharedPrefEncryptionUtil.Companion.PREF_TRANSLATION
 import com.codesroots.data.models.get_translation.GetTranslationResponse
 import com.codesroots.doctor.util.Constants.PERMISSIONS_REQUEST_ENABLE_GPS
 
 import com.codesroots.doctors.MainActivity
+import com.codesroots.doctors.R
 import com.codesroots.doctors.util.loading.LoadingProgressBarDialog
 import com.codesroots.doctors.util.loading.LoadingProgressDialog
 import com.codesroots.doctors.util.loading.LoadingType
@@ -257,6 +263,36 @@ open class BaseFragment constructor(val showMenu: Boolean) : Fragment(), IBaseFr
         try {
             navigate(resId, args, navOptions)
         } catch (e: Exception) {
+        }
+    }
+
+
+
+
+
+}
+object BindingAdapters {
+    @JvmStatic
+    @BindingAdapter("imageUrl")
+    fun bindImage(imgView: ImageView, imgUrl: String?) {
+        imgUrl?.let {
+            if (it.isNotEmpty()) {
+                try {
+                    imgView.clipToOutline = true
+                    Glide.with(imgView.context)
+                        .load(imgUrl)
+                        .apply(
+                            RequestOptions()
+                                .placeholder(R.drawable.loading_animation)
+                                .error(R.mipmap.ic_launcher_foreground)
+                        )
+                        .into(imgView)
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                }
+            } else {
+                imgView.setImageResource(R.mipmap.ic_launcher)
+            }
         }
     }
 }

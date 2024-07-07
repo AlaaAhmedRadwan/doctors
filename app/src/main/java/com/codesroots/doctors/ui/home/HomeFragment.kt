@@ -59,6 +59,13 @@ class HomeFragment : BaseFragment(true) {
         binding.cardViewAppointments.setOnClickListener {
             findNavController().navigate(R.id.action_home_to_appointments)
         }
+
+        binding.cardViewLabs.setOnClickListener {
+            findNavController().navigate(R.id.action_home_to_labs)
+        }
+        binding.cardViewReports.setOnClickListener {
+            findNavController().navigate(R.id.action_home_to_reports)
+        }
         return binding.root
 
     }

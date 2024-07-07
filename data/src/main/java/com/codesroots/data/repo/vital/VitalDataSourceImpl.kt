@@ -19,8 +19,6 @@ class VitalDataSourceImpl @Inject constructor(
     @ApplicationContext context: Context,
     errorHandler: ErrorHandlerImpl
 ) : BaseDataSource(context, errorHandler), IVitalDataSource {
-
-
     override suspend fun getVital(requestBody: GraphqlRequest<GetVitalRequest>): DataState<VitalSignsData> =
         getResultRemote(VitalSignMapper()) { apiService.getVitals(body = requestBody) }
 

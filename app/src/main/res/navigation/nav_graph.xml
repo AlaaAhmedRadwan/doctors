@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/MedicationFragment">
+    app:startDestination="@id/splashScreenFragment">
 
     <fragment
         android:id="@+id/splashScreenFragment"
@@ -93,15 +93,15 @@
 
     </fragment>
     <fragment
-        android:id="@+id/VitalSignsFragment"
-        android:name="com.codesroots.doctors.ui.vitalsignsfragment.VitalSignsFragment"
-        tools:layout="@layout/vital_signs_fragment">
-
-    </fragment>
-    <fragment
         android:id="@+id/AddPatientFragment"
         android:name="com.codesroots.doctors.ui.myaccount.auth.addpatient.AddPatientFragment"
         tools:layout="@layout/add_patient_fragment">
+    </fragment>
+
+    <fragment
+        android:id="@+id/LabsFragment"
+        android:name="com.codesroots.doctors.ui.labsfragment.LabsFragment"
+        tools:layout="@layout/labs_fragment">
 
 
     </fragment>
@@ -125,6 +125,13 @@
           <action
             android:id="@+id/action_home_to_appointments"
             app:destination="@id/AppointmentsFragment" />
+
+          <action
+            android:id="@+id/action_home_to_labs"
+            app:destination="@id/LabsFragment" />
+   <action
+            android:id="@+id/action_home_to_reports"
+            app:destination="@id/ReportsFragment" />
 
         <action
             android:id="@+id/action_home_to_notifications"
@@ -192,9 +199,23 @@
        <action
             android:id="@+id/action_more_to_contact_us"
             app:destination="@id/ContactUsFragment" />
+            <action
+            android:id="@+id/action_more_to_reports"
+            app:destination="@id/ReportsFragment" />
+
+    <action
+            android:id="@+id/action_more_to_labs"
+            app:destination="@id/ReportsFragment" />
+
+    <action
+            android:id="@+id/action_more_to_images"
+            app:destination="@id/ImagesFragment" />
+
+
        <action
             android:id="@+id/action_more_to_patient"
             app:destination="@id/PatientInfoFragment" />
+
         <action
             android:id="@+id/action_more_to_login"
             app:destination="@id/LoginFragment" />

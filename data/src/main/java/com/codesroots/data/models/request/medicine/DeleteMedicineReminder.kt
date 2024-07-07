@@ -4,7 +4,7 @@ import com.codesroots.data.GraphqlRequest
 
 class DeleteMedicineReminder(
     val id: String
-){
+) {
     fun buildRequestBody(): GraphqlRequest<DeleteMedicineReminder> {
         val query = "{medications(Function: \"Delete\"){id}}"
 

@@ -15,5 +15,4 @@ interface MedicineDataSource {
     suspend fun getMedicine(requestBody: GraphqlQueryRequest): DataState<List<MedicineModel>>
   suspend fun deleteMedicineReminder(requestBody:  GraphqlRequest<DeleteMedicineReminder>): DataState<Boolean?>
 
-
 }

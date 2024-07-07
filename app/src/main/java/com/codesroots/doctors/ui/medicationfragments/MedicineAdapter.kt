@@ -26,36 +26,37 @@ class MedicineAdapter(
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VitalsSignsViewHolder {
         val binding =
             ItemMedicineReminderBinding.inflate(LayoutInflater.from(parent.context), parent, false)
-        return VitalsSignsViewHolder(
-            binding,
-            onItemClick = { onItemClick(currentList[it]) },
-            onItemRemove = { onItemRemove(currentList[it]) }
-        )
+        return VitalsSignsViewHolder(binding)
     }
 
     override fun onBindViewHolder(holder: VitalsSignsViewHolder, position: Int) {
         val item = currentList[position]
         item?.let {
-
             holder.bind(it)
         }
         holder.itemBinding.deleteButton.setOnClickListener {
             onItemRemove(item)
+            removeItem(holder.adapterPosition)
+        }
+    }
+
+    fun removeItem(position: Int) {
+        val currentList = currentList.toMutableList()
+        if (position != RecyclerView.NO_POSITION) {
+            currentList.removeAt(position)
+            submitList(currentList)
+            notifyItemRemoved(position)
         }
     }
 
     inner class VitalsSignsViewHolder(
-         var itemBinding: ItemMedicineReminderBinding,
-        onItemClick: (Int) -> Unit,
-        onItemRemove: (Int) -> Unit
+        var itemBinding: ItemMedicineReminderBinding
     ) : RecyclerView.ViewHolder(itemBinding.root) {
 
         init {
             itemBinding.root.setOnClickListener {
-                onItemClick(adapterPosition)
+                onItemClick(currentList[adapterPosition])
             }
-
-
         }
 
         fun bind(item: MedicineModel) {

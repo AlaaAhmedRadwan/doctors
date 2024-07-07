@@ -1,68 +1,124 @@
 package com.codesroots.doctors.ui.imagesfragment
 
 import AddMedicineReminderFragment
+import android.annotation.SuppressLint
 import android.app.Activity
+import android.content.ContentValues
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.codesroots.data.models.ui.images.FileItem
+import com.codesroots.data.models.ui.images.Xray
 import com.codesroots.doctors.R
+import com.codesroots.doctors.base.BaseFragment
 import com.codesroots.doctors.databinding.HomeFragmentBinding
 import com.codesroots.doctors.databinding.ImagesFragmentBinding
 import com.codesroots.doctors.databinding.MedicationsFragmentBinding
+import com.codesroots.doctors.ui.imagesfragment.viewmodel.ImagesIntent
+import com.codesroots.doctors.ui.imagesfragment.viewmodel.ImagesUiState
+import com.codesroots.doctors.ui.imagesfragment.viewmodel.ImagesViewModel
+import com.codesroots.doctors.ui.reportsfragment.ReportsIntent
+import com.google.android.material.snackbar.Snackbar
+import kotlinx.coroutines.launch
 
-class ImagesFragment  : Fragment() {
+class ImagesFragment : BaseFragment(true) {
 
     private var _binding: ImagesFragmentBinding? = null
-
+    private val viewModel: ImagesViewModel by viewModels()
 
     private val binding get() = _binding!!
 
-    private val fileUris = mutableListOf<Uri>()
+    private val fileItems = mutableListOf<FileItem>()
     private lateinit var adapter: FilesAdapter
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-
         _binding = ImagesFragmentBinding.inflate(inflater, container, false)
 
-        binding.apply {
-            buttonAddRays.setOnClickListener {
-                openGalleryForFiles()
-            }
+        binding.buttonAddRays.setOnClickListener {
+            openGalleryForFiles()
         }
 
-
         setupRecyclerView()
-
+        observeUiState()
+        getAllData()
         return binding.root
+    }
 
+    private fun observeUiState() {
+        viewLifecycleOwner.lifecycleScope.launchWhenStarted {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.uiState.collect {
+                    onLoading(it.isLoading)
+                    onFullScreenLoading(it.isLoadingFullScreen)
+                    onMessageError(it.message)
+                    handleError(it.userMessage?.errorEntity)?.let {
+                        lifecycleScope.launch {
+                            viewModel.intentChannel.send(ImagesIntent.UserMessageShown)
+                        }
+                    }
+                    Log.i(ContentValues.TAG, "observeUiState: ${it.message}")
+                    observeImagesResponse(it.data)
+                }
+            }
+        }
+    }
+
+    private fun observeImagesResponse(data: List<Xray>?) {
+        data?.let {
+            if (it.isNotEmpty()) {
+                val xrayItems = it.map { xray -> FileItem.XrayItem(xray) }
+                fileItems.addAll(xrayItems)
+                adapter.submitList(fileItems.toList())
+                view?.let { view ->
+                    Snackbar.make(view, "Data loaded successfully", Snackbar.LENGTH_LONG).show()
+                }
+            } else {
+                Toast.makeText(requireContext(), "No data available", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+    @SuppressLint("HardwareIds")
+    private fun getAllData() {
+        lifecycleScope.launch {
+            viewModel.intentChannel.send(ImagesIntent.Images("65327a67bdf268f7e2363be7"))
+
+        }
     }
     private val selectFilesLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         if (result.resultCode == Activity.RESULT_OK) {
             result.data?.let { intent ->
+                val newUris = mutableListOf<Uri>()
                 intent.data?.let { uri ->
-                    fileUris.add(uri)
-                    adapter.notifyItemInserted(fileUris.size - 1)
+                    newUris.add(uri)
                 }
                 intent.clipData?.let { clipData ->
                     for (i in 0 until clipData.itemCount) {
-                        fileUris.add(clipData.getItemAt(i).uri)
-                        adapter.notifyItemInserted(fileUris.size - 1)
+                        newUris.add(clipData.getItemAt(i).uri)
                     }
                 }
+                updateFileList(newUris)
             }
         }
     }
+
     private fun openGalleryForFiles() {
         val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
             type = "*/*"
@@ -72,17 +128,37 @@ class ImagesFragment  : Fragment() {
         selectFilesLauncher.launch(intent)
     }
 
+    private fun updateFileList(newUris: List<Uri>) {
+        val currentList = adapter.currentList.toMutableList()
+        val newItems = newUris.map { FileItem.UriItem(it) }
+        currentList.addAll(newItems)
+        adapter.submitList(currentList)
+    }
+
+
     private fun setupRecyclerView() {
-        adapter = FilesAdapter(requireContext() ,fileUris)
-        binding.recyclerViewFiles.layoutManager = GridLayoutManager(requireContext(),2)
+        adapter = FilesAdapter(requireContext()) { item ->
+            // Handle item click
+            when (item) {
+                is FileItem.XrayItem -> {
+                    // Handle Xray item click
+                }
+                is FileItem.UriItem -> {
+                    val uri = item.uri
+                    val intent = Intent(Intent.ACTION_VIEW).apply {
+                        setDataAndType(uri, requireContext().contentResolver.getType(uri))
+                        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                    }
+                    startActivity(intent)
+                }
+            }
+        }
+        binding.recyclerViewFiles.layoutManager = GridLayoutManager(requireContext(), 2)
         binding.recyclerViewFiles.adapter = adapter
     }
 
-
     override fun onDestroyView() {
         super.onDestroyView()
-
         _binding = null
     }
-
 }

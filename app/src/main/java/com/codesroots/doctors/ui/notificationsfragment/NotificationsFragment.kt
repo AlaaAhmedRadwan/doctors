@@ -17,7 +17,6 @@ import com.codesroots.doctors.util.autoCleared
 
 class NotificationFragment : BaseFragment(true) {
     private var binding: NotificationsFragmentBinding by autoCleared()
- //   private val viewModel: AccountViewModel by activityViewModels()
     private lateinit var notificationAdapter: NotificationAdapter
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
