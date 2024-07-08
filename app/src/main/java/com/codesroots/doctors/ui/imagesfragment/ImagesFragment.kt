@@ -33,8 +33,10 @@ import com.codesroots.doctors.ui.imagesfragment.viewmodel.ImagesIntent
 import com.codesroots.doctors.ui.imagesfragment.viewmodel.ImagesUiState
 import com.codesroots.doctors.ui.imagesfragment.viewmodel.ImagesViewModel
 import com.codesroots.doctors.ui.reportsfragment.ReportsIntent
+import com.codesroots.doctors.util.FileUtils
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
+import java.io.File
 
 class ImagesFragment : BaseFragment(true) {
 
@@ -59,6 +61,8 @@ class ImagesFragment : BaseFragment(true) {
         setupRecyclerView()
         observeUiState()
         getAllData()
+
+
         return binding.root
     }
 
@@ -76,15 +80,17 @@ class ImagesFragment : BaseFragment(true) {
                     }
                     Log.i(ContentValues.TAG, "observeUiState: ${it.message}")
                     observeImagesResponse(it.data)
+                    observeUploadImagesResponse(it.uploadData)
                 }
             }
         }
     }
-
     private fun observeImagesResponse(data: List<Xray>?) {
         data?.let {
             if (it.isNotEmpty()) {
                 val xrayItems = it.map { xray -> FileItem.XrayItem(xray) }
+                // Clear existing items to avoid duplication
+                fileItems.clear()
                 fileItems.addAll(xrayItems)
                 adapter.submitList(fileItems.toList())
                 view?.let { view ->
@@ -95,6 +101,20 @@ class ImagesFragment : BaseFragment(true) {
             }
         }
     }
+
+    private fun observeUploadImagesResponse(data: com.codesroots.data.models.response.images.upload.Xray?) {
+        data?.let {
+            if (it.id != null) {
+
+                view?.let { view ->
+                    Snackbar.make(view, "Data loaded successfully", Snackbar.LENGTH_LONG).show()
+                }
+            } else {
+                Toast.makeText(requireContext(), "No data available", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
     @SuppressLint("HardwareIds")
     private fun getAllData() {
         lifecycleScope.launch {
@@ -102,23 +122,80 @@ class ImagesFragment : BaseFragment(true) {
 
         }
     }
+
+
+    private fun uploadImage(patient: String, name: String, photoFiles: List<File>) {
+        lifecycleScope.launch {
+            viewModel.intentChannel.send(ImagesIntent.UploadImages(patient, name, photoFiles))
+        }
+    }
+
+
     private val selectFilesLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         if (result.resultCode == Activity.RESULT_OK) {
             result.data?.let { intent ->
                 val newUris = mutableListOf<Uri>()
+
+                // Handle single URI
                 intent.data?.let { uri ->
                     newUris.add(uri)
                 }
+
+                // Handle multiple URIs
                 intent.clipData?.let { clipData ->
                     for (i in 0 until clipData.itemCount) {
-                        newUris.add(clipData.getItemAt(i).uri)
+                        clipData.getItemAt(i).uri?.let { uri ->
+                            newUris.add(uri)
+                        }
                     }
                 }
+
+                // Debug logging
+                Log.d("ImagesFragment", "Selected URIs: $newUris")
+
+                // Update the file list in the RecyclerView
                 updateFileList(newUris)
+
+                // Convert URIs to files
+                val photoFiles = newUris.mapNotNull { uri ->
+                    val file = FileUtils.uriToFile(requireContext(), uri)
+                    if (file != null && file.exists()) {
+                        file
+                    } else {
+                        // Log and show invalid file path
+                        Log.e("ImagesFragment", "Invalid file path from URI: $uri")
+                        Toast.makeText(requireContext(), "Invalid file path: $uri", Toast.LENGTH_SHORT).show()
+                        null
+                    }
+                }
+
+                // Perform the upload with the list of files
+                if (photoFiles.isNotEmpty()) {
+                    viewModel.uploadImages("65327a67bdf268f7e2363be7", "hossam", photoFiles)
+                } else {
+                    Toast.makeText(requireContext(), "No valid files selected for upload", Toast.LENGTH_SHORT).show()
+                }
             }
         }
     }
 
+
+
+
+
+
+    private fun updateFileList(newUris: List<Uri>) {
+        Log.i("ImagesFragment", "Updating file list with ${newUris.size} new URIs")
+        val currentUris = adapter.currentList.map { (it as? FileItem.UriItem)?.uri }
+        Log.i("ImagesFragment", "Current URIs: $currentUris")
+        val newItems = newUris
+            .filterNot { uri -> currentUris.contains(uri) }
+            .map { FileItem.UriItem(it) }
+        val updatedList = adapter.currentList.toMutableList()
+        updatedList.addAll(newItems)
+        Log.i("ImagesFragment", "Updated list size: ${updatedList.size}")
+        adapter.submitList(updatedList)
+    }
     private fun openGalleryForFiles() {
         val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
             type = "*/*"
@@ -127,14 +204,6 @@ class ImagesFragment : BaseFragment(true) {
         }
         selectFilesLauncher.launch(intent)
     }
-
-    private fun updateFileList(newUris: List<Uri>) {
-        val currentList = adapter.currentList.toMutableList()
-        val newItems = newUris.map { FileItem.UriItem(it) }
-        currentList.addAll(newItems)
-        adapter.submitList(currentList)
-    }
-
 
     private fun setupRecyclerView() {
         adapter = FilesAdapter(requireContext()) { item ->

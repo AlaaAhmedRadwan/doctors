@@ -2,6 +2,8 @@ package com.codesroots.domain.di
 
 import com.codesroots.data.repo.auth.AuthRepositoryImpl
 import com.codesroots.data.repo.doctordetails.DoctorDetailsRepositoryImpl
+import com.codesroots.data.repo.images.ImagesDataSource
+import com.codesroots.data.repo.images.ImagesDataSourceImpl
 import com.codesroots.data.repo.images.ImagesRepositoryImpl
 import com.codesroots.data.repo.medicine.MedicineRepositoryImpl
 import com.codesroots.data.repo.vital.VitalRepositoryImpl
@@ -10,6 +12,7 @@ import com.codesroots.domain.usecase.auth.LoginUseCase
 import com.codesroots.domain.usecase.auth.SignupUseCase
 import com.codesroots.domain.usecase.doctordetails.DoctorDetailsUseCase
 import com.codesroots.domain.usecase.images.ImagesUseCase
+import com.codesroots.domain.usecase.images.UploadImagesUseCase
 import com.codesroots.domain.usecase.medicine.DeleteMedicineReminderUseCase
 import com.codesroots.domain.usecase.medicine.MedicineUseCase
 import com.codesroots.domain.usecase.vital.VitalUseCase
@@ -59,6 +62,11 @@ object UseCaseModule {
     @Provides
     fun provideImagesUseCase(repository: ImagesRepositoryImpl) =
      ImagesUseCase(repository)
+
+ @Singleton
+    @Provides
+    fun provideUploadImagesUseCase(repository: ImagesDataSourceImpl) =
+     UploadImagesUseCase(repository)
 
 
 }

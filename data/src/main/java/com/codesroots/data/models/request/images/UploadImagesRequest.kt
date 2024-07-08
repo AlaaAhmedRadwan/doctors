@@ -1,23 +1,26 @@
 package com.codesroots.data.models.request.images
 
 import com.codesroots.data.GraphqlRequest
+import com.google.gson.annotations.SerializedName
+import kotlinx.serialization.Serializable
 
+
+@Serializable
 data class UploadImagesRequest(
+    @SerializedName("patient")
     val patient: String,
+    @SerializedName("name")
     val name: String
 ) {
-    fun buildRequestBody(): GraphqlRequest<Map<String, Any>> {
-        val query = """
-        mutation UploadImage($$patient: String!, $$name: String!) {
-            xrays(patient: $$patient, name: $$name) {
-                id
-            }
-        }
-        """.trimIndent()
+    fun buildRequestBody(): GraphqlRequest<UploadImagesRequest> {
 
-        return GraphqlRequest(
-            query = query,
-            variables = mapOf("patient" to patient, "name" to name)
-        )
+        val query = """
+    query {
+        xrays(Function: "AddWithPhoto") {
+            id
+        }
+    }
+""".trimIndent()
+        return GraphqlRequest(query, this)
     }
 }

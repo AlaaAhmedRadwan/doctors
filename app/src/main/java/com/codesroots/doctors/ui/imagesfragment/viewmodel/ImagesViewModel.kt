@@ -1,21 +1,31 @@
 package com.codesroots.doctors.ui.imagesfragment.viewmodel
 
-import com.codesroots.data.models.request.images.GetImagesRequest
+import android.content.ContentValues
+import android.util.Log
+import android.widget.Toast
+import androidx.core.content.ContentProviderCompat.requireContext
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.codesroots.data.GraphqlRequest
+import com.codesroots.data.models.request.images.GetImagesRequest
+import com.codesroots.data.models.request.images.UploadImagesRequest
+import com.codesroots.doctors.base.LOG_TAG
 
 import com.codesroots.domain.usecase.images.ImagesUseCase
+import com.codesroots.domain.usecase.images.UploadImagesUseCase
 
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
+import java.io.File
 import javax.inject.Inject
 
 @HiltViewModel
 class ImagesViewModel @Inject constructor(
     val imagesUseCase: ImagesUseCase,
+    val uploadImagesUseCase: UploadImagesUseCase,
 ) : ViewModel() {
 
     private var viewModelJob: Job? = null
@@ -35,13 +45,12 @@ class ImagesViewModel @Inject constructor(
                 when (it) {
                     is ImagesIntent.UserMessageShown -> userMessageShown()
                     is ImagesIntent.Images -> images(it.id)
+                    is ImagesIntent.UploadImages -> uploadImages(it.patient, it.name,it.photoFile)
                     // is LoginIntent.ContinueWithGoogle -> continueWithGoogle(it.googleSignInAccount)
                 }
             }
         }
     }
-
-
 
 
     fun images(id: String) {
@@ -71,6 +80,24 @@ class ImagesViewModel @Inject constructor(
     }
 
 
+    fun uploadImages(patient: String, name: String, photoFiles: List<File>) {
+        viewModelScope.launch {
+            try {
+                val requestBody = UploadImagesRequest(patient, name).buildRequestBody()
+                val result = uploadImagesUseCase(requestBody, photoFiles)
+                _uiState.value = _uiState.value.copy(
+                    uploadData = result.data,
+                    message = result.message,
+                    isLoading = false
+                )
+            } catch (e: Exception) {
+                _uiState.value = _uiState.value.copy(
+
+                    isLoading = false
+                )
+            }
+        }
+    }
 
     private fun userMessageShown() {
         _uiState.update { currentUiState ->

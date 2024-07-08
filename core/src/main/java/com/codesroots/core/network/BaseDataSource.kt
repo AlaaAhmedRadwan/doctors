@@ -89,7 +89,7 @@ abstract class BaseDataSource(
         error: ErrorEntity? = null
     ): DataState<T> {
         Log.d("TAG", "getResult :  Exception2/$error")
-        return DataState.error(error)
+        return DataState.error(error!!)
     }
 
     protected suspend fun <T> getResultQuery(call: suspend () -> T): DataState<T> {

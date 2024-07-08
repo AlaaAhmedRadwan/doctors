@@ -99,9 +99,10 @@ class FilesAdapter(
             binding.fileType = fileType
             binding.executePendingBindings()
 
-            binding.imageViewFileIcon.setImageURI(null) // Reset image
             if (fileType != null && fileType.startsWith("image")) {
-                binding.imageViewFileIcon.setImageURI(uri)
+                Glide.with(context)
+                    .load(uri)
+                    .into(binding.imageViewFileIcon)
                 binding.textViewFileName.text = "Image"
             } else if (fileType != null && fileType == "application/pdf") {
                 binding.imageViewFileIcon.setImageResource(R.drawable.ic_pdf)

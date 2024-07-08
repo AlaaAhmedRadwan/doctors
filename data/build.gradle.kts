@@ -1,9 +1,12 @@
+import org.jetbrains.kotlin.gradle.plugin.KotlinPlatformType
+
 plugins {
     id("com.android.library")
     id("org.jetbrains.kotlin.android")
     id ("kotlin-android")
     id ("kotlin-kapt")
     id ("dagger.hilt.android.plugin")
+    id ("kotlinx-serialization")
 }
 
 android {
@@ -51,6 +54,7 @@ dependencies {
     androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
 
     implementation(project(mapOf("path" to ":core")))
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.5.0") // or your version
 
     // Retrofit & okhttp3
     implementation("com.squareup.retrofit2:retrofit:2.9.0")
@@ -60,6 +64,7 @@ dependencies {
 
     //ApolloGraphQL
     implementation("com.apollographql.apollo3:apollo-runtime:3.7.2")
+    implementation ("com.google.code.gson:gson:2.8.8")
 
 
     implementation ("com.google.dagger:hilt-android:2.51.1")

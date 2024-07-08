@@ -6,7 +6,7 @@ plugins {
     id ("kotlin-kapt")
     id ("dagger.hilt.android.plugin")
     id("androidx.navigation.safeargs.kotlin")
-
+    id ("kotlinx-serialization")
 }
 
 android {
@@ -68,6 +68,7 @@ dependencies {
     implementation(project(mapOf("path" to ":data")))
     implementation(project(mapOf("path" to ":core")))
     implementation("com.google.android.gms:play-services-base:18.4.0")
+    implementation("com.google.firebase:firebase-crashlytics-buildtools:3.0.2")
 
     testImplementation("junit:junit:4.13.2")
     androidTestImplementation("androidx.test.ext:junit:1.1.5")
@@ -78,6 +79,8 @@ dependencies {
     implementation ("com.squareup.retrofit2:retrofit:2.9.0")
     implementation ("com.squareup.retrofit2:converter-gson:2.9.0")
     implementation("com.jakewharton.retrofit:retrofit2-kotlinx-serialization-converter:0.8.0")
+    implementation ("org.jetbrains.kotlinx:kotlinx-serialization-json:1.2.2")
+
     implementation ("io.github.chaosleung:pinview:1.4.4")
     // Hilt
 

@@ -73,12 +73,14 @@ interface ApiService {
         @Body body: GraphqlRequest<GetImagesRequest>
     ): Response<ImagesModel>
 
+
     @Multipart
     @POST
     suspend fun uploadImage(
         @Url url: String = "https://imake-app.com:4001/graphql",
         @Part("query") query: RequestBody,
         @Part("variables") variables: RequestBody,
-        @Part photo: MultipartBody.Part
+        @Part photo: List<MultipartBody.Part>
     ): Response<UploadImageResponse>
+
 }
