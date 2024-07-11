@@ -98,4 +98,7 @@
     <string name="delete">Delete</string>
     <string name="edit">Edit</string>
     <string name="reorder">Reorder</string>
+    <string name="clicking_next_means_you_agree_to">Clicking next means you agree to</string>
+    <string name="or_continue_with">Or continue with</string>
+    <string name="server_client_id">891313721347-uamchqc9r1doesp7kjvr4ms5nekk7h7f.apps.googleusercontent.com</string>
 </resources>

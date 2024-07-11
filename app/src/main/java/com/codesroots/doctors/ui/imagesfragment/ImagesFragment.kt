@@ -124,11 +124,7 @@ class ImagesFragment : BaseFragment(true) {
     }
 
 
-    private fun uploadImage(patient: String, name: String, photoFiles: List<File>) {
-        lifecycleScope.launch {
-            viewModel.intentChannel.send(ImagesIntent.UploadImages(patient, name, photoFiles))
-        }
-    }
+
 
 
     private val selectFilesLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -178,8 +174,6 @@ class ImagesFragment : BaseFragment(true) {
             }
         }
     }
-
-
 
 
 

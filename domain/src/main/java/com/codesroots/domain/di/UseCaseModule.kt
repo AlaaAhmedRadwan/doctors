@@ -1,5 +1,6 @@
 package com.codesroots.domain.di
 
+import com.codesroots.data.repo.auth.AuthDataSourceImpl
 import com.codesroots.data.repo.auth.AuthRepositoryImpl
 import com.codesroots.data.repo.doctordetails.DoctorDetailsRepositoryImpl
 import com.codesroots.data.repo.images.ImagesDataSource
@@ -7,8 +8,10 @@ import com.codesroots.data.repo.images.ImagesDataSourceImpl
 import com.codesroots.data.repo.images.ImagesRepositoryImpl
 import com.codesroots.data.repo.medicine.MedicineRepositoryImpl
 import com.codesroots.data.repo.vital.VitalRepositoryImpl
+import com.codesroots.domain.usecase.addpatient.AddPatientUseCase
 import com.codesroots.domain.usecase.auth.ForgotPasswordUseCase
 import com.codesroots.domain.usecase.auth.LoginUseCase
+import com.codesroots.domain.usecase.auth.ResetPasswordUseCase
 import com.codesroots.domain.usecase.auth.SignupUseCase
 import com.codesroots.domain.usecase.doctordetails.DoctorDetailsUseCase
 import com.codesroots.domain.usecase.images.ImagesUseCase
@@ -47,6 +50,14 @@ object UseCaseModule {
     @Provides
     fun provideForgotPasswordUseCase(repository: AuthRepositoryImpl) =
      ForgotPasswordUseCase(repository)
+ @Singleton
+    @Provides
+    fun provideResetPasswordUseCase(repository: AuthRepositoryImpl) =
+     ResetPasswordUseCase(repository)
+ @Singleton
+    @Provides
+    fun provideAddPatientUseCase(repository: AuthRepositoryImpl) =
+     AddPatientUseCase(repository)
 
  @Singleton
     @Provides

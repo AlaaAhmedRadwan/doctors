@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "978398923168",
+    "project_id": "heart-care-f8023",
+    "storage_bucket": "heart-care-f8023.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:978398923168:android:2bbc2ec9e944ea60e9fcc5",
+        "android_client_info": {
+          "package_name": "com.codesroots.doctors"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "978398923168-dnq1q3vui6a21od1nblu0jguj7sd8n17.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCgDqTQpzpedEdnNRvD9BAcK7uMSukmprs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "978398923168-dnq1q3vui6a21od1nblu0jguj7sd8n17.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "978398923168-4daiod857cq253nahe49j71i8renhvfa.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.codesroots.medical"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

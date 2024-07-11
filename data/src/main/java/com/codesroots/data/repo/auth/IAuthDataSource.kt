@@ -1,18 +1,27 @@
 package com.codesroots.data.repo.auth
 
 import com.codesroots.core.network.DataState
+import com.codesroots.data.GraphqlRequest
+import com.codesroots.data.models.request.addpatient.AddPatientRequest
 import com.codesroots.data.models.request.auth.forgotpassword.ForgotPasswordRequest
 import com.codesroots.data.models.response.auth.login.LoginResponse
 import com.codesroots.data.models.request.auth.login.LoginRequest
+import com.codesroots.data.models.request.auth.resetpassword.ResetPasswordRequest
 import com.codesroots.data.models.request.auth.signup.SignupRequest
+import com.codesroots.data.models.response.auth.resetpassword.ResetPasswordResponse
 
 import com.codesroots.data.models.response.auth.signup.SignupResponse
 import com.codesroots.data.models.response.forgotpassword.ForgotPasswordResponse
+import com.codesroots.data.models.ui.addpatient.Diagnosis
 
 interface IAuthDataSource {
     suspend fun login(requestBody: LoginRequest): DataState<LoginResponse>
     suspend fun signup(requestBody: SignupRequest): DataState<SignupResponse>
+    suspend fun addPatient(requestBody: GraphqlRequest<AddPatientRequest>): DataState<List<Diagnosis>>
     suspend fun forgotPassword(requestBody: ForgotPasswordRequest): DataState<ForgotPasswordResponse>
+
+  suspend fun resetPassword(requestBody: ResetPasswordRequest): DataState<String>
+
 
 
 }

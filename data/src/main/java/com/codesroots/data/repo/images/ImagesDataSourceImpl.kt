@@ -35,7 +35,6 @@ class ImagesDataSourceImpl @Inject constructor(
         getResultRemote(ImagesMapper()) { apiService.getImages(body = requestBody) }
 
 
-    private val json = Json { encodeDefaults = true }
 
 
     override suspend fun uploadImage(requestBody: GraphqlRequest<UploadImagesRequest>, photoFiles: List<File>): DataState<com.codesroots.data.models.response.images.upload.Xray> {

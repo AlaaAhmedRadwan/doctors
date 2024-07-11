@@ -26,7 +26,7 @@ import kotlinx.coroutines.launch
 /**
  * A simple [Fragment] subclass as the default destination in the navigation.
  */
-class NextSignUpFragment : BaseFragment(false) {
+class NextSignUpFragment : BaseFragment(false) , PopupFragment.PopupListener{
 
     private var _binding: NextSignUpFragmentBinding? = null
     private val viewModel: SignUpViewModel by viewModels()
@@ -65,7 +65,9 @@ class NextSignUpFragment : BaseFragment(false) {
         return binding.root
 
     }
-
+    override fun onAddPatientClicked() {
+        findNavController().navigate(R.id.action_NextSignUpFragment_to_AddPatientFragment)
+    }
     private fun observeUiState() {
         viewLifecycleOwner.lifecycleScope.launchWhenStarted {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -111,7 +113,7 @@ class NextSignUpFragment : BaseFragment(false) {
             try {
             if (it.status  == 200) {
                 val popupFragment = PopupFragment()
-                popupFragment.show(requireFragmentManager(), "PopupFragment")
+                popupFragment.show(childFragmentManager, "PopupFragment")
                 Toast.makeText(
                     requireContext(),
                     it.message,

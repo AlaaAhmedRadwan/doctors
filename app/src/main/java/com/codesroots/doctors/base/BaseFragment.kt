@@ -216,17 +216,6 @@ open class BaseFragment constructor(val showMenu: Boolean) : Fragment(), IBaseFr
 //            .show()
 //    }
 //
-//    fun showSnackBarWithRetry(message: String, retryAction: () -> Unit) {
-//        snackbar.view(requireView())
-//            .message(message)
-//            .messageColor(ContextCompat.getColor(requireContext(), R.color.white))
-//            .duration(SnackbarUtils.LENGTH_INDEFINITE)
-//            .backgroundColor(ContextCompat.getColor(requireContext(), R.color.black))
-//            .action("RETRY", ContextCompat.getColor(requireContext(), R.color.purple_500)) {
-//                retryAction()
-//            }
-//            .show()
-//    }
 
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

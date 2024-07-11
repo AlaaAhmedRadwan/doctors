@@ -71,9 +71,8 @@
         android:id="@+id/NextSignUpFragment"
         android:name="com.codesroots.doctors.ui.myaccount.auth.signup.NextSignUpFragment"
         tools:layout="@layout/next_sign_up_fragment">
-
         <action
-            android:id="@+id/action_popup_to_AddPatient"
+            android:id="@+id/action_NextSignUpFragment_to_AddPatientFragment"
             app:destination="@id/AddPatientFragment" />
     </fragment>
     <fragment
@@ -82,7 +81,7 @@
         tools:layout="@layout/otp_fragment">
 
         <action
-            android:id="@+id/action_FirstFragment_to_SecondFragment"
+            android:id="@+id/action_to_login"
             app:destination="@id/LoginFragment" />
 
     </fragment>
@@ -94,7 +93,7 @@
     </fragment>
     <fragment
         android:id="@+id/AddPatientFragment"
-        android:name="com.codesroots.doctors.ui.myaccount.auth.addpatient.AddPatientFragment"
+        android:name="com.codesroots.doctors.ui.addpatient.AddPatientFragment"
         tools:layout="@layout/add_patient_fragment">
     </fragment>
 

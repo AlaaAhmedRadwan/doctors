@@ -7,6 +7,7 @@ plugins {
     id ("dagger.hilt.android.plugin")
     id("androidx.navigation.safeargs.kotlin")
     id ("kotlinx-serialization")
+    id("com.google.gms.google-services")
 }
 
 android {
@@ -69,6 +70,7 @@ dependencies {
     implementation(project(mapOf("path" to ":core")))
     implementation("com.google.android.gms:play-services-base:18.4.0")
     implementation("com.google.firebase:firebase-crashlytics-buildtools:3.0.2")
+    implementation("com.google.firebase:firebase-auth:23.0.0")
 
     testImplementation("junit:junit:4.13.2")
     androidTestImplementation("androidx.test.ext:junit:1.1.5")
@@ -98,6 +100,7 @@ dependencies {
     implementation ("android.arch.navigation:navigation-fragment-ktx:1.0.0")
     implementation ("com.google.android.gms:play-services-maps:18.0.2")
     implementation ("com.github.PhilJay:MPAndroidChart:v3.1.0")
+    implementation  ("com.google.android.gms:play-services-auth:20.4.1")
 
 }
 // Allow references to generated code

@@ -6,12 +6,16 @@ import GetVitalRequest
 import com.codesroots.data.models.request.images.UploadImagesRequest
 import com.codesroots.data.GraphqlQueryRequest
 import com.codesroots.data.GraphqlRequest
+import com.codesroots.data.models.request.addpatient.AddPatientRequest
 import com.codesroots.data.models.request.auth.forgotpassword.ForgotPasswordRequest
 import com.codesroots.data.models.response.auth.login.LoginResponse
 import com.codesroots.data.models.request.auth.login.LoginRequest
+import com.codesroots.data.models.request.auth.resetpassword.ResetPasswordRequest
 import com.codesroots.data.models.request.auth.signup.SignupRequest
 import com.codesroots.data.models.request.doctordetails.DoctorDetailsRequest
 import com.codesroots.data.models.request.medicine.DeleteMedicineReminder
+import com.codesroots.data.models.response.addpatient.AddPatientResponse
+import com.codesroots.data.models.response.auth.resetpassword.ResetPasswordResponse
 
 import com.codesroots.data.models.response.auth.signup.SignupResponse
 import com.codesroots.data.models.response.doctordetails.DoctorDetailsData
@@ -47,6 +51,15 @@ interface ApiService {
     suspend fun forgotPassword(
         @Body body: ForgotPasswordRequest
     ): Response<ForgotPasswordResponse>
+    @POST("users/resetPassword")
+    suspend fun resetPassword(
+        @Body body: ResetPasswordRequest
+    ): Response<ResetPasswordResponse>
+    @POST
+    suspend fun addPatient(
+        @Url url: String = "https://imake-app.com:4001/graphql",
+        @Body body: GraphqlRequest<AddPatientRequest>
+    ): Response<AddPatientResponse>
 
     @POST
     suspend fun getVitals(

@@ -8,7 +8,7 @@
 
         <variable
             name="patientFieldsObservable"
-            type="com.codesroots.doctors.ui.myaccount.auth.addpatient.AddPatientFieldsObservable" />
+            type="com.codesroots.doctors.ui.addpatient.AddPatientFieldsObservable" />
 
     </data>
 
@@ -231,7 +231,6 @@
                     android:layout_height="wrap_content"
                     addressValidator="@{patientFieldsObservable.address}"
                     addressValidatorError="@{patientFieldsObservable.addressError}"
-
                     android:layout_marginStart="16dp"
                     android:layout_marginTop="16dp"
                     android:layout_marginEnd="16dp"
@@ -259,7 +258,7 @@
                 </com.google.android.material.textfield.TextInputLayout>
 
 
-                <androidx.appcompat.widget.AppCompatButton
+                <TextView
                     android:id="@+id/save"
                     android:layout_width="0dp"
                     android:layout_height="@dimen/_45sdp"
@@ -267,6 +266,7 @@
                     android:layout_marginEnd="8dp"
                     android:background="@drawable/login_button_background"
                     android:text="@string/save"
+                    android:gravity="center"
                     android:textColor="@color/white"
                     app:layout_constraintEnd_toEndOf="@+id/inputLayoutAddress"
                     app:layout_constraintStart_toStartOf="@+id/inputLayoutAddress"

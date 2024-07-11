@@ -17,14 +17,15 @@ import javax.inject.Inject
 
 @HiltViewModel
 class SignUpViewModel @Inject constructor(
-    private val prefUtil: SharedPrefEncryptionUtil,
-    private val signupUseCase: SignupUseCase
+    private val signupUseCase: SignupUseCase,
+
+
 ) : ViewModel() {
 
     private var viewModelJob: Job? = null
 
     val intentChannel = Channel<SignUpIntent>(Channel.UNLIMITED)
-
+    val signUpFields = SignUpFieldsObservable()
     private val _uiState = MutableStateFlow(SignUpUiState())
     val uiState: SharedFlow<SignUpUiState> = _uiState.asSharedFlow()
 

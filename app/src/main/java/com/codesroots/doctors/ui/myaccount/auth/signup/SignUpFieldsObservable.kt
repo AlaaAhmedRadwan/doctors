@@ -18,6 +18,7 @@ class SignUpFieldsObservable : BaseObservable() {
     private var nationalID: String? = null
     private var userNameError: String? = null
     private var emailError: String? = null
+    private var mobileError: String? = null
     private var id: String? = null
 
     @Bindable
@@ -136,9 +137,15 @@ class SignUpFieldsObservable : BaseObservable() {
 
     @Bindable
     fun getEmailError(): String? = emailError
+    @Bindable
+    fun getMobileError(): String? = mobileError
 
     fun setEmailError(emailError: String?) {
         this.emailError = emailError
         notifyPropertyChanged(BR.emailError)
+    }
+    fun setMobileError(mobileError: String?) {
+        this.mobileError = mobileError
+        notifyPropertyChanged(BR.mobileError)
     }
 }

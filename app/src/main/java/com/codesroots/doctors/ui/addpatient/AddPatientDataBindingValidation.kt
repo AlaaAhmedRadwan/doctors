@@ -1,4 +1,4 @@
-package com.codesroots.doctors.ui.myaccount.auth.addpatient
+package com.codesroots.doctors.ui.addpatient
 
 import android.annotation.SuppressLint
 import android.content.res.ColorStateList

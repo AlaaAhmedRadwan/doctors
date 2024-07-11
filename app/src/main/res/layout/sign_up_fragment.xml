@@ -175,6 +175,9 @@
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/inputLayoutMobile"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+
+
+
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
@@ -192,42 +195,42 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal">
-                    <LinearLayout
-                        android:id="@+id/countryCodeDropdownLayout"
 
-                        android:layout_width="wrap_content"
-                        android:layout_height="match_parent"
-                        android:orientation="horizontal">
-
-                        <!-- Country Code Dropdown -->
-                        <AutoCompleteTextView
-                            android:id="@+id/countryCodeDropdown"
+                        <LinearLayout
+                            android:id="@+id/countryCodeDropdownLayout"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="center"
-                            android:layout_marginEnd="8dp"
-                            android:inputType="none"
-                            android:paddingStart="8dp"
-
-                            android:text="966"
-                            android:textAlignment="center"
-                            android:textColor="#6A6565"
-                            android:textSize="@dimen/_12sdp" />
-
-                        <ImageView
-                            android:layout_width="@dimen/_10sdp"
-                            android:layout_height="@dimen/_6sdp"
-                            android:layout_gravity="center"
-                            android:src="@drawable/dropdown_icon" />
-                        <!-- Divider Line -->
-                        <View
-                            android:layout_width="1dp"
                             android:layout_height="match_parent"
-                            android:layout_margin="@dimen/_6sdp"
-                            android:background="#6A6565"
-                            app:layout_constraintBottom_toBottomOf="parent"
-                            app:layout_constraintTop_toTopOf="parent" />
-                    </LinearLayout>
+                            android:orientation="horizontal">
+
+                            <!-- Country Code Dropdown -->
+                            <AutoCompleteTextView
+                                android:id="@+id/countryCodeDropdown"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:layout_margin="8dp"
+                                android:inputType="none"
+                                android:paddingHorizontal="@dimen/_8sdp"
+                                android:paddingStart="8dp"
+                                android:text="966"
+                                android:textAlignment="center"
+                                android:textColor="#6A6565"
+                                android:textSize="@dimen/_12sdp" />
+
+                            <ImageView
+                                android:layout_width="@dimen/_10sdp"
+                                android:layout_height="@dimen/_6sdp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/dropdown_icon" />
+                            <!-- Divider Line -->
+                            <View
+                                android:layout_width="1dp"
+                                android:layout_height="match_parent"
+                                android:layout_margin="@dimen/_6sdp"
+                                android:background="#6A6565"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+                        </LinearLayout>
                         <!-- Phone Number Input -->
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/enterMobile"
@@ -318,7 +321,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:background="@drawable/blue_rounded_edittext_background"
-                        android:hint="@string/enterLastName"
+                        android:hint="@string/enterEmail"
                         android:inputType="textEmailAddress"
                         android:text="@={signupFieldsObservable.email}" />
 
@@ -329,9 +332,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:buttonTint="@color/gray"
-
-                    android:text="Click next means you agree to the "
+                    android:text="@string/clicking_next_means_you_agree_to"
                     app:layout_constraintStart_toStartOf="@+id/inputLayoutEmail"
                     app:layout_constraintTop_toBottomOf="@+id/inputLayoutEmail" />
 
@@ -339,7 +340,7 @@
                     android:id="@+id/textViewTerms"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="terms of use"
+                    android:text="@string/terms"
                     android:textColor="@color/black"
                     android:textStyle="bold|italic"
                     app:layout_constraintBottom_toBottomOf="@+id/checkBoxAgree"

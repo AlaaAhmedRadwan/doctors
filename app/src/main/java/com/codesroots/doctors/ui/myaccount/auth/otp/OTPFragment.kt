@@ -8,6 +8,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
@@ -16,12 +17,14 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.fragment.findNavController
 import com.codesroots.data.models.response.auth.login.LoginResponse
+import com.codesroots.data.models.response.auth.resetpassword.ResetPasswordResponse
 import com.codesroots.data.models.response.forgotpassword.ForgotPasswordResponse
 import com.codesroots.doctors.R
 import com.codesroots.doctors.base.BaseFragment
 import com.codesroots.doctors.databinding.OtpFragmentBinding
 import com.codesroots.doctors.ui.myaccount.auth.login.LoginIntent
 import com.codesroots.doctors.ui.myaccount.auth.login.LoginViewModel
+import com.codesroots.doctors.ui.myaccount.auth.login.uistate.LoginUiState
 import com.codesroots.doctors.ui.myaccount.auth.signup.SignUpFieldsObservable
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
@@ -34,8 +37,9 @@ class OTPFragment : BaseFragment(false) {
 
     private var _binding: OtpFragmentBinding? = null
     private val viewModel: LoginViewModel by viewModels()
-    var code: String? = null
     private var countDownTimer: CountDownTimer? = null
+    private var isTimerStarted = false
+    private val countdownDurationInMillis: Long = 60000 // Change this according to your requirement
 
     private val binding get() = _binding!!
 
@@ -43,127 +47,148 @@ class OTPFragment : BaseFragment(false) {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-
         _binding = OtpFragmentBinding.inflate(inflater, container, false)
 
-        val countdownDurationInMillis: Long = 60000 // Change this according to your requirement
-
-        binding.apply {
-            //     loginFieldsObservable = LoginFieldsObservable()
-        }
-
-        // Create and start the countdown timer
-        countDownTimer = object : CountDownTimer(countdownDurationInMillis, 1000) {
-            override fun onTick(millisUntilFinished: Long) {
-                // Update the countdown textview with the remaining time
-                val secondsRemaining = (millisUntilFinished / 1000).toInt()
-                binding.timerCounter.text = secondsRemaining.toString()
-            }
-
-            override fun onFinish() {
-                // Countdown timer finished, perform any action needed
-                binding.timerCounter.text = "Countdown Finished"
-                // You can add any further action here, such as triggering an event or showing a message
-            }
-        }.start() // Start the countdown timer
-
+        setupUI()
         observeUiState()
 
-        binding.verificationBtn.setOnClickListener {
-            if (code != null) {
-                if (code == binding.pinview.text.toString()) {
+        return binding.root
+    }
 
-                    findNavController().navigate(R.id.action_FirstFragment_to_SecondFragment)
-                }else
-                {
-                    Toast.makeText(requireContext(), "otp is incorrect", Toast.LENGTH_SHORT)
+    private fun setupUI() {
+        binding.apply {
+            verificationBtn.setOnClickListener {
+                if (!password.text.isNullOrEmpty() && !editTextEmail.text.isNullOrEmpty()){
+                    resetPassword()
+                }else{
+                    Toast.makeText(requireContext(), "Please enter your email and password", Toast.LENGTH_SHORT)
+
+                }
+        }
+            sendCode.setOnClickListener {
+                if (!editTextEmail.text.isNullOrEmpty()) {
+                    forgotPassword()
+                } else {
+                    Toast.makeText(requireContext(), "Please enter your email", Toast.LENGTH_SHORT)
                         .show()
                 }
-            } else {
-                Toast.makeText(requireContext(), "please send your email", Toast.LENGTH_SHORT)
-                    .show()
-
             }
-
+            resendOtp.setOnClickListener { forgotPassword() }
         }
-        binding.sendCode.setOnClickListener {
-            if (!binding.editTextEmail.text.isNullOrEmpty()) {
-                forgotPassword()
-
-            } else {
-                Toast.makeText(requireContext(), "please send your email", Toast.LENGTH_SHORT)
-                    .show()
-
-            }
-        }
-        binding.resendOtp.setOnClickListener {
-            forgotPassword()
-        }
-        return binding.root
-
     }
 
     private fun observeUiState() {
         viewLifecycleOwner.lifecycleScope.launchWhenStarted {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.uiState
-                    .collect {
-                        onLoading(it.isLoading)
-                        onFullScreenLoading(it.isLoadingFullScreen)
-                        onMessageError(it.user?.message)
-                        handleError(it.userMessage?.errorEntity)?.let {
-                            lifecycleScope.launch {
-                                viewModel.intentChannel.send(LoginIntent.UserMessageShown)
+                viewModel.uiState.collect { uiState ->
+                    when {
+                        uiState.isLoadingFullScreen -> {
+                            // Show loading state
+                            onLoading(true)
+
+                            onFullScreenLoading(true)
+                        }
+
+                        uiState.forgotPasswordResponse != null -> {
+                            // Handle forgot password success
+                            onFullScreenLoading(false)
+                            handleForgotPasswordSuccess(uiState.forgotPasswordResponse)
+                        }
+
+                        uiState.resetPasswordResponse != null -> {
+                            // Handle reset password success
+                            onFullScreenLoading(false)
+                            handleResetPasswordSuccess(uiState.resetPasswordResponse)
+                            Log.i(
+                                ContentValues.TAG,
+                                "handleResetPasswordSuccess: ${uiState.resetPasswordResponse}"
+                            )
+                        }
+
+                        uiState.userMessage != null -> {
+                            // Handle error state
+                            onFullScreenLoading(false)
+                            if (!uiState.userMessage.errorEntity?.errorResponse?.message.isNullOrEmpty()) {
+                                Toast.makeText(
+                                    requireContext(),
+                                    uiState.userMessage.errorEntity?.errorResponse?.message,
+                                    Toast.LENGTH_SHORT
+                                ).show()
                             }
                         }
-                        Log.i(
-                            ContentValues.TAG,
-                            "observeUiState: ${it.user?.message}"
-                        )
-                        observeResponse(it.forgotPasswordResponse)
                     }
+                }
             }
         }
     }
 
-    private fun observeResponse(data: ForgotPasswordResponse?) {
-        data?.let {
-            if (it != null) {
-                Toast.makeText(requireContext(), it.message, Toast.LENGTH_SHORT).show()
-                code = it.message
-            } else {
-                if (it.message != null)
-                    Toast.makeText(requireContext(), it.message, Toast.LENGTH_SHORT).show()
+    private fun handleForgotPasswordSuccess(response: ForgotPasswordResponse) {
+        binding.timerLayout.isVisible = true
+        binding.password.isVisible = true
+        binding.verificationBtn.isEnabled = true
+        binding.resendOtp.isEnabled = false
+
+        if (!isTimerStarted) {
+            startCountdownTimer()
+            isTimerStarted = true
+        }
+
+        Toast.makeText(requireContext(), response.message, Toast.LENGTH_SHORT).show()
+    }
+
+    private fun handleResetPasswordSuccess(response: String) {
+        // Handle reset password success, navigate to next screen or show a success message
+        findNavController().navigate(R.id.action_to_login)
+        Log.i(
+            ContentValues.TAG,
+            "handleResetPasswordSuccess: ${response}"
+        )
+        Toast.makeText(requireContext(), response, Toast.LENGTH_SHORT).show()
+    }
+
+    private fun startCountdownTimer() {
+        countDownTimer = object : CountDownTimer(countdownDurationInMillis, 1000) {
+            override fun onTick(millisUntilFinished: Long) {
+                val secondsRemaining = (millisUntilFinished / 1000).toInt()
+                binding.timerCounter.text = secondsRemaining.toString()
             }
 
-        }
+            override fun onFinish() {
+                binding.timerCounter.text = "Countdown Finished"
+                binding.resendOtp.isEnabled = true
+                binding.verificationBtn.isEnabled = false
+                isTimerStarted = false
+            }
+        }.start()
     }
 
     private fun forgotPassword() {
         lifecycleScope.launch {
+            viewModel.intentChannel.send(LoginIntent.ForgotPassword(binding.editTextEmail.text.toString()))
+        }
+    }
+
+    private fun resetPassword() {
+        lifecycleScope.launch {
             viewModel.intentChannel.send(
-                LoginIntent.ForgotPassword(
+                LoginIntent.ResetPassword(
+                    binding.pinview.text.toString(),
                     binding.editTextEmail.text.toString(),
+                    binding.password.text.toString()
                 )
             )
-
         }
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        binding.apply {
-            signupFieldsObservable = SignUpFieldsObservable()
-        }
-
-
+        binding.signupFieldsObservable = SignUpFieldsObservable()
     }
-
 
     override fun onDestroyView() {
         super.onDestroyView()
         countDownTimer?.cancel()
-
         _binding = null
     }
 }
+
