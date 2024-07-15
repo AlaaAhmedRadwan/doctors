@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.text.Spannable
 import android.text.SpannableString
 import android.text.style.UnderlineSpan
+import android.util.Patterns
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -85,16 +86,10 @@ class SignUpFragment : BaseFragment(false) {
     }
 
     private fun signUp() {
-        binding.signupFieldsObservable?.apply {
-            val action = SignUpFragmentDirections.actionSignUpFragmentToNextFragment(
-                firstName = getFirstName()?.trim() ?: "",
-                lastName = getLastName()?.trim() ?: "",
-                username = getUserName()?.trim() ?: "",
-                mobile = getMobileNumber()?.trim() ?: "",
-                userGroup = "653279ad4d239a1c71f88baf",
-                email = getEmail()?.trim() ?: ""
-            )
-            findNavController().navigate(action)
+        if (SignUpValidator.validateAndNavigate(binding, { findNavController() })) {
+            // Navigation handled within the validator if validation passes
+        } else {
+            // Handle validation failure if needed
         }
     }
 

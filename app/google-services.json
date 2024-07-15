@@ -22,6 +22,14 @@
           }
         },
         {
+          "client_id": "978398923168-v4p4ld1rnfpscv2ujq1sgm6gvf00fobh.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.codesroots.doctors",
+            "certificate_hash": "33999f3934506e38e51769e82051121d334167ed"
+          }
+        },
+        {
           "client_id": "978398923168-dnq1q3vui6a21od1nblu0jguj7sd8n17.apps.googleusercontent.com",
           "client_type": 3
         }

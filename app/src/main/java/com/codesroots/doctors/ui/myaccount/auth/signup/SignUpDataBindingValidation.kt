@@ -8,8 +8,10 @@ import android.util.Patterns
 import android.view.View
 import android.widget.TextView
 import androidx.databinding.BindingAdapter
+import androidx.navigation.NavController
 import com.codesroots.doctor.util.Constants.MIN_PASSWORD_LENGTH
 import com.codesroots.doctors.R
+import com.codesroots.doctors.databinding.SignUpFragmentBinding
 import com.codesroots.doctors.ui.myaccount.auth.login.LoginDataBindingValidation
 
 
@@ -34,8 +36,7 @@ object SignUpDataBindingValidation {
             }
         } else {
             inputLayout.isErrorEnabled = true
-            inputLayout.error =
-                userNameError
+            inputLayout.error = userNameError
         }
     }
 
@@ -52,6 +53,7 @@ object SignUpDataBindingValidation {
             }
         }
     }
+
     @JvmStatic
     @BindingAdapter("nationalIDValidator")
     fun nationalIDValidator(inputLayout: TextInputLayout, nationalID: String?) {
@@ -76,8 +78,7 @@ object SignUpDataBindingValidation {
             } else if (password.length < MIN_PASSWORD_LENGTH) {
                 inputLayout.isErrorEnabled = true
                 inputLayout.error = inputLayout.context.getString(
-                    R.string.error_password_length,
-                    MIN_PASSWORD_LENGTH
+                    R.string.error_password_length, MIN_PASSWORD_LENGTH
                 )
             } else {
                 inputLayout.isErrorEnabled = false
@@ -85,6 +86,7 @@ object SignUpDataBindingValidation {
             }
         }
     }
+
     @JvmStatic
     @BindingAdapter("password", "rePassword")
     fun rePasswordValidator(inputLayout: TextInputLayout, password: String?, rePassword: String?) {
@@ -101,7 +103,8 @@ object SignUpDataBindingValidation {
             }
         }
     }
-   @JvmStatic
+
+    @JvmStatic
     @BindingAdapter("lastNameValidator")
     fun lastNameValidator(inputLayout: TextInputLayout, lastName: String?) {
         lastName?.let {
@@ -122,12 +125,10 @@ object SignUpDataBindingValidation {
             if (TextUtils.isEmpty(mobileNumber)) {
                 inputLayout.isErrorEnabled = true
                 inputLayout.error = inputLayout.context.getString(R.string.error_field_required)
-            }
-            else if (!Pattern.matches("^1[0125][0-9]{8}\$", mobileNumber)) {
+            } else if (!Pattern.matches("^1[0125][0-9]{8}\$", mobileNumber)) {
                 inputLayout.isErrorEnabled = true
                 inputLayout.error = inputLayout.context.getString(R.string.error_phone_invalid)
-            }
-            else {
+            } else {
                 inputLayout.isErrorEnabled = false
                 inputLayout.error = null
             }
@@ -153,22 +154,15 @@ object SignUpDataBindingValidation {
             }
         } else {
             inputLayout.isErrorEnabled = true
-            inputLayout.error =
-                emailError
+            inputLayout.error = emailError
         }
     }
-
 
 
     @SuppressLint("UseCompatLoadingForDrawables")
     @JvmStatic
     @BindingAdapter(
-        "firstName",
-        "lastName",
-        "mobileNumber",
-        "email",
-        "active_color",
-        "inactive_color"
+        "firstName", "lastName", "mobileNumber", "email","userName", "active_color", "inactive_color"
     )
     fun signupEnabled(
         view: TextView,
@@ -176,35 +170,27 @@ object SignUpDataBindingValidation {
         lastName: String?,
         mobileNumber: String?,
         email: String?,
-        activeColor: String,
-        inActiveColor: String
+        userName: String?,
+        activeColor: String?,
+        inactiveColor: String?
     ) {
-        if (firstName == null || lastName == null || mobileNumber == null || email == null) {
-            view.isEnabled = false
-            return
-        }
-        val context = view.context
-
-        if (
-            TextUtils.isEmpty(firstName)
+        if (TextUtils.isEmpty(firstName)
             || TextUtils.isEmpty(lastName)
             || TextUtils.isEmpty(mobileNumber)
             || TextUtils.isEmpty(email)
+            || TextUtils.isEmpty(userName)
+            || !Patterns.EMAIL_ADDRESS.matcher(email).matches()
         ) {
-            view.disable()
-        } else if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-            view.disable()
+            view.isEnabled = false
+            view.background = view.context.getDrawable(R.drawable.login_button_background)
+            view.setTextColor(Color.parseColor(inactiveColor))
         } else {
-
             view.isEnabled = true
-            try {
-                view.background = context.getDrawable(R.drawable.login_button_background)
-
-            } catch (e: Exception) {
-                view.background = context.getDrawable(R.drawable.login_button_background)
-            }
+            view.background = view.context.getDrawable(R.drawable.login_button_background)
+            view.setTextColor(Color.parseColor(activeColor))
         }
     }
+
 
 
     @SuppressLint("UseCompatLoadingForDrawables")
@@ -216,13 +202,13 @@ object SignUpDataBindingValidation {
         password: String?,
         rePassword: String?,
     ) {
-        if (nationalID == null || password == null ||rePassword == null ) {
+        if (nationalID == null || password == null || rePassword == null) {
             view.isEnabled = false
             return
         }
         val context = view.context
 
-        if (TextUtils.isEmpty(nationalID) || TextUtils.isEmpty(password) || password!=rePassword) {
+        if (TextUtils.isEmpty(nationalID) || TextUtils.isEmpty(password) || password != rePassword) {
             view.isEnabled = false
 
         } else if (password.length < MIN_PASSWORD_LENGTH) {
@@ -232,8 +218,83 @@ object SignUpDataBindingValidation {
             view.background = context.getDrawable(R.drawable.login_button_background)
         }
     }
+
     @SuppressLint("UseCompatLoadingForDrawables")
     private fun View.disable() {
         isEnabled = false
+    }
+}
+// SignUpValidator.kt
+
+object SignUpValidator {
+    fun validateAndNavigate(
+        binding: SignUpFragmentBinding?,
+        findNavController: () -> NavController
+    ): Boolean {
+        binding?.signupFieldsObservable?.apply {
+            val firstName = getFirstName()?.trim()
+            val lastName = getLastName()?.trim()
+            val username = getUserName()?.trim()
+            val mobile = getMobileNumber()?.trim()
+            val email = getEmail()?.trim()
+
+            if (firstName.isNullOrBlank()) {
+                binding.textInputLayoutFirstName.error = "First Name is required"
+                binding.textInputLayoutFirstName.requestFocus()
+                return false
+            } else {
+                binding.textInputLayoutFirstName.error = null
+            }
+
+            if (lastName.isNullOrBlank()) {
+                binding.inputLayoutLastName.error = "Last Name is required"
+                binding.inputLayoutLastName.requestFocus()
+                return false
+            } else {
+                binding.inputLayoutLastName.error = null
+            }
+
+            if (username.isNullOrBlank()) {
+                binding.inputUserName.error = "Username is required"
+                binding.inputUserName.requestFocus()
+                return false
+            } else {
+                binding.inputUserName.error = null
+            }
+
+            if (mobile.isNullOrBlank()) {
+                binding.inputLayoutMobile.error = "Mobile Number is required"
+                binding.inputLayoutMobile.requestFocus()
+                return false
+            } else {
+                binding.inputLayoutMobile.error = null
+            }
+
+            if (email.isNullOrBlank()) {
+                binding.inputLayoutEmail.error = "Email is required"
+                binding.inputLayoutEmail.requestFocus()
+                return false
+            } else if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+                binding.inputLayoutEmail.error = "Invalid email format"
+                binding.inputLayoutEmail.requestFocus()
+                return false
+            } else {
+                binding.inputLayoutEmail.error = null
+            }
+
+            // If all fields are valid, proceed with navigation
+            val action = SignUpFragmentDirections.actionSignUpFragmentToNextFragment(
+                firstName = firstName,
+                lastName = lastName,
+                username = username,
+                mobile = mobile,
+                userGroup = "653279ad4d239a1c71f88baf",
+                email = email
+            )
+            findNavController().navigate(action)
+            return true
+        }
+
+        return false
     }
 }

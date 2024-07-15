@@ -115,36 +115,56 @@
                     app:layout_constraintTop_toBottomOf="@+id/textInputLayoutBirthDate" />
 
                 <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/inputLayoutMitralStatus"
+                    android:id="@+id/inputLayoutWeight"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     mitralStatusValidator="@{patientFieldsObservable.mitralStatus}"
                     mitralStatusValidatorError="@{patientFieldsObservable.mitralStatusError}"
-                    android:layout_width="match_parent"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
                     android:layout_marginTop="16dp"
-                    android:layout_marginEnd="16dp"
                     android:background="@android:color/transparent"
                     app:boxStrokeErrorColor="@color/coral_red"
                     app:endIconMode="clear_text"
                     app:endIconTint="@color/spanish_gray"
                     app:errorIconTint="@color/red"
                     app:errorTextColor="@color/red"
-
                     app:hintEnabled="false"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintStart_toStartOf="@+id/tvWeight"
                     app:layout_constraintTop_toBottomOf="@+id/tvMitralStatus">
 
                     <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/editTextPassword"
+                        android:id="@+id/editTextWeight"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:background="@drawable/blue_rounded_edittext_background"
-                        android:hint="@string/mitral_status"
-                        android:text="@={patientFieldsObservable.mitralStatus}"
-                        android:inputType="text" />
+                        android:hint="@string/weight"
+                        android:inputType="text"
+                        android:text="@={patientFieldsObservable.mitralStatus}" />
                 </com.google.android.material.textfield.TextInputLayout>
+
+                <TextView
+                    android:id="@+id/tvWeight"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="@string/weight"
+                    android:textColor="@color/black"
+                    app:layout_constraintStart_toStartOf="@+id/tvHeight"
+                    app:layout_constraintTop_toBottomOf="@+id/textInputLayoutBirthDate" />
+                <Spinner              
+                    android:id="@+id/inputLayoutMitralStatus"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/_40sdp"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="16dp"
+                    android:entries="@array/mitral_status"
+
+                    android:prompt="@string/mitral_status"
+                    app:layout_constraintWidth_percent="0.57"
+                    android:background="@drawable/blue_rounded_edittext_background"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvMitralStatus"/>
+
 
                 <TextView
                     android:id="@+id/tvMobile"

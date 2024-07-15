@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import android.widget.TextView
 import androidx.fragment.app.DialogFragment
 import androidx.navigation.fragment.findNavController
 import com.codesroots.doctors.R
@@ -14,6 +15,7 @@ class PopupFragment : DialogFragment() {
 
     interface PopupListener {
         fun onAddPatientClicked()
+        fun onUserIdReceived(userId: String) // Updated interface method
     }
 
     private var listener: PopupListener? = null
@@ -40,6 +42,8 @@ class PopupFragment : DialogFragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        // You can find views and set text here if needed
+
         val addPatientButton: Button = view.findViewById(R.id.add_patient)
         addPatientButton.setOnClickListener {
             listener?.onAddPatientClicked()
@@ -51,5 +55,10 @@ class PopupFragment : DialogFragment() {
         super.onDetach()
         listener = null
     }
-}
 
+    // Method to receive and display user ID
+    fun showUserId(userId: String) {
+        // Example of setting a TextView with the user ID
+        view?.findViewById<TextView>(R.id.user_id)?.text = userId
+    }
+}

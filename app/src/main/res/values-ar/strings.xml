@@ -9,8 +9,9 @@
     <string name="man">رجل</string>
     <string name="woman">امرأة</string>
     <string name="choose_gender">جنسك</string>
-
-    <string name="previous">Previous</string>
+    <string name="normal">طبيعي</string>
+    <string name="upnormal">غير طبيعي</string>
+    <string name="previous">السابق</string>
     <string name="error_field_required">مطلوب</string>
     <string name="error_password_mismatch">password does not match.</string>
     <string name="error_email_not_matched">ايميل غير صحيح</string>
@@ -60,14 +61,16 @@
     <string name="patient_info">معلومات المريض</string>
     <string name="birth_of_date">تاريخ ميلاد</string>
     <string name="enter_birth_date">مثال : 1990-05-23 </string>
-    <string name="mitral_status">Mitral status</string>
+    <string name="mitral_status">الحالة التاجية</string>
     <string name="gender">الجنس</string>
     <string name="address">العنوان</string>
     <string name="enter_address">ادخل عنوانك</string>
     <string name="save">حفظ</string>
     <string name="height">الطول</string>
     <string name="add_patient_info">اضافة مريض</string>
-    <string name="your_id">رقم التعريف الخاص بك هو: 105</string>
+    <string name="your_id">رقم التعريف الخاص بك هو: </string>
+    <string name="successTv">تم إنشاء حسابك بنجاح </string>
+
     <string name="images">صور</string>
     <string name="labs">معامل</string>
     <string name="report">تقارير</string>
@@ -101,4 +104,5 @@
     <string name="clicking_next_means_you_agree_to">الضغط فوق التالي يعني موافقتك على</string>
     <string name="or_continue_with">او التسجيل بواسطة</string>
     <string name="we_have_sent_a_verification_code">لقد أرسلنا رمز التحقق</string>
+    <string name="weight">الوزن</string>
 </resources>

@@ -40,6 +40,8 @@
 
     <string name="password">Password</string>
     <string name="man">Man</string>
+    <string name="normal">Normal</string>
+    <string name="upnormal">UpNormal</string>
     <string name="woman">Woman</string>
     <string name="choose_gender">your gender</string>
 
@@ -67,7 +69,8 @@
     <string name="save">Save</string>
     <string name="height">Height</string>
     <string name="add_patient_info">Add Patient info</string>
-    <string name="your_id">Your Id is : 105</string>
+    <string name="your_id">Your Id is : </string>
+    <string name="successTv"> Your account successfully generated </string>
     <string name="images">Images</string>
     <string name="labs">Labs</string>
     <string name="report">Reports</string>
@@ -101,4 +104,5 @@
     <string name="clicking_next_means_you_agree_to">Clicking next means you agree to</string>
     <string name="or_continue_with">Or continue with</string>
     <string name="we_have_sent_a_verification_code">We , have sent a verification code</string>
+    <string name="weight">Weight</string>
 </resources>

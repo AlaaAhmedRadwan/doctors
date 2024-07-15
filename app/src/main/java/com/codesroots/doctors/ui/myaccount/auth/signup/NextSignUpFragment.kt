@@ -27,7 +27,6 @@ import kotlinx.coroutines.launch
  * A simple [Fragment] subclass as the default destination in the navigation.
  */
 class NextSignUpFragment : BaseFragment(false) , PopupFragment.PopupListener{
-
     private var _binding: NextSignUpFragmentBinding? = null
     private val viewModel: SignUpViewModel by viewModels()
     private lateinit var signupFieldsObservable: SignUpFieldsObservable
@@ -68,6 +67,11 @@ class NextSignUpFragment : BaseFragment(false) , PopupFragment.PopupListener{
     override fun onAddPatientClicked() {
         findNavController().navigate(R.id.action_NextSignUpFragment_to_AddPatientFragment)
     }
+
+    override fun onUserIdReceived(userId: String) {
+        TODO("Not yet implemented")
+    }
+
     private fun observeUiState() {
         viewLifecycleOwner.lifecycleScope.launchWhenStarted {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -111,22 +115,27 @@ class NextSignUpFragment : BaseFragment(false) , PopupFragment.PopupListener{
     private fun observeSignUpResult(signupResult: SignupResponse?) {
         signupResult?.let {
             try {
-            if (it.status  == 200) {
-                val popupFragment = PopupFragment()
-                popupFragment.show(childFragmentManager, "PopupFragment")
-                Toast.makeText(
-                    requireContext(),
-                    it.message,
-                    Toast.LENGTH_SHORT
-                ).show()
-            } else
-                onMessageError(it.message)
+                if (it.status == 200) {
+                    val popupFragment = PopupFragment()
+                    popupFragment.show(childFragmentManager, "PopupFragment")
 
-        }catch (e:Exception){
+                    // Pass the user ID to the PopupFragment
+                    popupFragment.showUserId(it.data.user.id)
 
-        }
+                    Toast.makeText(
+                        requireContext(),
+                        it.message,
+                        Toast.LENGTH_SHORT
+                    ).show()
+                } else {
+                    onMessageError(it.message)
+                }
+            } catch (e: Exception) {
+                // Handle exceptions if necessary
+            }
         }
     }
+
 
     private fun completeSignUp() {
         binding.signupFieldsObservable?.apply {
