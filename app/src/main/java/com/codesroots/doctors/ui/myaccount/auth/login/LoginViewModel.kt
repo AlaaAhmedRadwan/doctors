@@ -3,12 +3,14 @@ package com.codesroots.doctors.ui.myaccount.auth.login
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.codesroots.data.models.request.auth.forgotpassword.ForgotPasswordRequest
+import com.codesroots.data.models.request.auth.google.GoogleLoginRequest
 
 import com.codesroots.data.models.request.auth.login.LoginRequest
 import com.codesroots.data.models.request.auth.resetpassword.ResetPasswordRequest
 import com.codesroots.doctors.ui.myaccount.auth.login.uistate.LoginMessageState
 import com.codesroots.doctors.ui.myaccount.auth.login.uistate.LoginUiState
 import com.codesroots.domain.usecase.auth.ForgotPasswordUseCase
+import com.codesroots.domain.usecase.auth.GoogleLoginUseCase
 
 import com.codesroots.domain.usecase.auth.LoginUseCase
 import com.codesroots.domain.usecase.auth.ResetPasswordUseCase
@@ -18,10 +20,13 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
-import javax.inject.Inject@HiltViewModel
+import javax.inject.Inject
+
+@HiltViewModel
 class LoginViewModel @Inject constructor(
     val loginUseCase: LoginUseCase,
     val forgotPasswordUseCase: ForgotPasswordUseCase,
+    val googleLoginUseCase: GoogleLoginUseCase,
     val resetPasswordUseCase: ResetPasswordUseCase
 ) : ViewModel() {
 
@@ -44,7 +49,23 @@ class LoginViewModel @Inject constructor(
 
                     is LoginIntent.Login -> login(intent.username, intent.password)
                     is LoginIntent.ForgotPassword -> forgotPassword(intent.email)
-                    is LoginIntent.ResetPassword -> resetPassword(intent.otp, intent.email, intent.password)
+                    is LoginIntent.GoogleLogin -> googleLogin(
+                        intent.email,
+                        intent.first_name,
+                        intent.google_id,
+                        intent.last_name,
+                        intent.mobile,
+                        intent.nationalId,
+                        intent.password,
+                        intent.userGroup,
+                        intent.username,
+                    )
+
+                    is LoginIntent.ResetPassword -> resetPassword(
+                        intent.otp,
+                        intent.email,
+                        intent.password
+                    )
                 }
             }
         }
@@ -58,7 +79,44 @@ class LoginViewModel @Inject constructor(
                         isLoadingFullScreen = response.loading,
                         userMessage = LoginMessageState(response.errorEntity),
                         user = response.data,
-                        message = response.data?.message
+                        message = LoginMessageState(response.errorEntity).message
+                    )
+                }
+            }
+        }
+    }
+
+    private fun googleLogin(
+        email: String?,
+        first_name: String?,
+        google_id: String?,
+        last_name: String?,
+        mobile: String?,
+        nationalId: String?,
+        password: String?,
+        userGroup: String?,
+        username: String?
+    ) {
+        viewModelJob = viewModelScope.launch {
+            googleLoginUseCase(
+                GoogleLoginRequest(
+                    email = email,
+                    first_name = first_name,
+                    google_id = google_id,
+                    last_name = last_name,
+                    mobile = mobile,
+                    nationalId = nationalId,
+                    password = password,
+                    userGroup = userGroup,
+                    username = username
+                )
+            ).collect { response ->
+                _uiState.update { currentUiState ->
+                    currentUiState.copy(
+                        isLoadingFullScreen = response.loading,
+                        userMessage = LoginMessageState(response.errorEntity),
+                        googleLoginData = response.data,
+                        message = LoginMessageState(response.errorEntity).message
                     )
                 }
             }

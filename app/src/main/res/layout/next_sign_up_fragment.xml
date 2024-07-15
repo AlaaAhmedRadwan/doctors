@@ -12,6 +12,8 @@
         <variable
             name="passwordValidation"
             type="com.codesroots.doctors.ui.myaccount.auth.signup.PasswordValidation" />
+
+
     </data>
 
     <androidx.core.widget.NestedScrollView
@@ -154,9 +156,10 @@
                         android:id="@+id/enterMobile"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+
                         android:background="@drawable/blue_rounded_edittext_background"
                         android:hint="@string/password"
-                        android:inputType="phone"
+
                         android:text="@={signupFieldsObservable.password}" />
 
                 </com.google.android.material.textfield.TextInputLayout>
@@ -175,8 +178,8 @@
                     android:id="@+id/inputLayoutConfirmPassword"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     android:layout_width="match_parent"
-                    rePasswordValidator="@{signupFieldsObservable.rePassword}"
-                    android:layout_height="wrap_content"
+                    app:rePassword="@{signupFieldsObservable.rePassword}"
+                    app:password="@{signupFieldsObservable.password}"                    android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
                     android:layout_marginTop="16dp"
                     android:layout_marginEnd="16dp"
@@ -197,7 +200,7 @@
                         android:layout_height="wrap_content"
                         android:background="@drawable/blue_rounded_edittext_background"
                         android:hint="@string/confirmPW"
-                        android:inputType="textEmailAddress"
+
                         android:text="@={signupFieldsObservable.rePassword}" />
 
                 </com.google.android.material.textfield.TextInputLayout>

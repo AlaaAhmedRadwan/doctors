@@ -8,10 +8,12 @@ import com.codesroots.core.network.executeRemoteAPI
 import com.codesroots.data.GraphqlRequest
 import com.codesroots.data.models.request.addpatient.AddPatientRequest
 import com.codesroots.data.models.request.auth.forgotpassword.ForgotPasswordRequest
+import com.codesroots.data.models.request.auth.google.GoogleLoginRequest
 import com.codesroots.data.models.response.auth.login.LoginResponse
 import com.codesroots.data.models.request.auth.login.LoginRequest
 import com.codesroots.data.models.request.auth.resetpassword.ResetPasswordRequest
 import com.codesroots.data.models.request.auth.signup.SignupRequest
+import com.codesroots.data.models.response.auth.google_login.GoogleLoginResponse
 import com.codesroots.data.models.response.auth.resetpassword.ResetPasswordResponse
 import com.codesroots.data.models.response.auth.signup.SignupResponse
 import com.codesroots.data.models.response.forgotpassword.ForgotPasswordResponse
@@ -31,6 +33,18 @@ class AuthRepositoryImpl @Inject constructor(
         withContext(Dispatchers.IO) {
             executeRemoteAPI {
                 val dataStateLogin = remoteDataSource.login(requestBody)
+                // Save user data in shared pref
+                dataStateLogin.data?.let {
+                    prefUtil.isLogged(true)
+                }
+                Log.d("TAG", "logindataStateLogin: $dataStateLogin")
+                dataStateLogin
+            }
+        }
+    override suspend fun googleLogin(requestBody: GoogleLoginRequest): Flow<DataState<GoogleLoginResponse>> =
+        withContext(Dispatchers.IO) {
+            executeRemoteAPI {
+                val dataStateLogin = remoteDataSource.googleLogin(requestBody)
                 // Save user data in shared pref
                 dataStateLogin.data?.let {
                     prefUtil.isLogged(true)

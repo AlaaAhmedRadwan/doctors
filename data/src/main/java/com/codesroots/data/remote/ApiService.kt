@@ -8,6 +8,7 @@ import com.codesroots.data.GraphqlQueryRequest
 import com.codesroots.data.GraphqlRequest
 import com.codesroots.data.models.request.addpatient.AddPatientRequest
 import com.codesroots.data.models.request.auth.forgotpassword.ForgotPasswordRequest
+import com.codesroots.data.models.request.auth.google.GoogleLoginRequest
 import com.codesroots.data.models.response.auth.login.LoginResponse
 import com.codesroots.data.models.request.auth.login.LoginRequest
 import com.codesroots.data.models.request.auth.resetpassword.ResetPasswordRequest
@@ -15,6 +16,7 @@ import com.codesroots.data.models.request.auth.signup.SignupRequest
 import com.codesroots.data.models.request.doctordetails.DoctorDetailsRequest
 import com.codesroots.data.models.request.medicine.DeleteMedicineReminder
 import com.codesroots.data.models.response.addpatient.AddPatientResponse
+import com.codesroots.data.models.response.auth.google_login.GoogleLoginResponse
 import com.codesroots.data.models.response.auth.resetpassword.ResetPasswordResponse
 
 import com.codesroots.data.models.response.auth.signup.SignupResponse
@@ -39,6 +41,11 @@ interface ApiService {
     suspend fun login(
         @Body body: LoginRequest
     ): Response<LoginResponse>
+
+    @POST("users/googlelogin")
+    suspend fun googleLogin(
+        @Body body: GoogleLoginRequest
+    ): Response<GoogleLoginResponse>
     @POST("doctors/doctorDetails")
     suspend fun getDoctorDetails(@Body body:DoctorDetailsRequest
     ): Response<DoctorDetailsData>

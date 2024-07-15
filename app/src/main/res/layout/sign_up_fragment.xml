@@ -175,13 +175,10 @@
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/inputLayoutMobile"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-
-
-
+                    mobileNumberValidator="@{signupFieldsObservable.mobileNumber}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:background="@drawable/blue_rounded_edittext_background"
                     app:boxStrokeErrorColor="@color/coral_red"
                     app:endIconTint="@color/spanish_gray"
                     app:errorIconTint="@color/red"
@@ -194,6 +191,8 @@
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:background="@drawable/blue_rounded_edittext_background"
+
                         android:orientation="horizontal">
 
                         <LinearLayout

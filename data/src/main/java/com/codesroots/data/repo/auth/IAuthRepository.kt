@@ -4,10 +4,12 @@ import com.codesroots.core.network.DataState
 import com.codesroots.data.GraphqlRequest
 import com.codesroots.data.models.request.addpatient.AddPatientRequest
 import com.codesroots.data.models.request.auth.forgotpassword.ForgotPasswordRequest
+import com.codesroots.data.models.request.auth.google.GoogleLoginRequest
 import com.codesroots.data.models.response.auth.login.LoginResponse
 import com.codesroots.data.models.request.auth.login.LoginRequest
 import com.codesroots.data.models.request.auth.resetpassword.ResetPasswordRequest
 import com.codesroots.data.models.request.auth.signup.SignupRequest
+import com.codesroots.data.models.response.auth.google_login.GoogleLoginResponse
 import com.codesroots.data.models.response.auth.resetpassword.ResetPasswordResponse
 
 import com.codesroots.data.models.response.auth.signup.SignupResponse
@@ -19,6 +21,7 @@ import kotlinx.coroutines.flow.Flow
 
 interface IAuthRepository {
     suspend fun login(requestBody: LoginRequest): Flow<DataState<LoginResponse>>
+    suspend fun googleLogin(requestBody: GoogleLoginRequest): Flow<DataState<GoogleLoginResponse>>
     suspend fun signup(requestBody: SignupRequest): Flow<DataState<SignupResponse>>
     suspend fun forgotPassword(requestBody: ForgotPasswordRequest): Flow<DataState<ForgotPasswordResponse>>
     suspend fun resetPassword(requestBody: ResetPasswordRequest): Flow<DataState<String>>

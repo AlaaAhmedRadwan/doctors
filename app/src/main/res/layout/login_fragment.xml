@@ -132,7 +132,6 @@
                     android:layout_height="wrap_content"
                     android:background="@drawable/rounded_edittext_background"
                     android:hint="@string/enterPw"
-                    android:inputType="numberPassword"
                     android:text="@={loginFieldsObservable.password}"
                     android:textSize="@dimen/_10sdp" />
             </com.google.android.material.textfield.TextInputLayout>
@@ -200,16 +199,16 @@
                 android:textColor="#0132A1"
                 app:active_color="@{active_color}"
                 app:inactive_color="@{inactive_color}"
-                app:layout_constraintEnd_toStartOf="@+id/appCompatImageView"
+                app:layout_constraintEnd_toStartOf="@+id/faceIdBtn"
                 app:layout_constraintStart_toStartOf="@+id/inputLayoutPassword"
                 app:layout_constraintTop_toBottomOf="@+id/tvForgotPW"
                 app:password="@{loginFieldsObservable.password}"
                 app:username="@{loginFieldsObservable.username}" />
 
             <androidx.appcompat.widget.AppCompatImageView
-                android:id="@+id/appCompatImageView"
+                android:id="@+id/faceIdBtn"
                 android:layout_width="@dimen/_52sdp"
-                android:layout_height="0dp"
+                android:layout_height="@dimen/_48sdp"
                 android:src="@drawable/face"
                 app:layout_constraintBottom_toBottomOf="@+id/login_Btn"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -229,6 +228,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
+
                     android:orientation="horizontal">
 
                     <!-- First line -->
@@ -265,6 +265,7 @@
 
                     <!-- Google icon -->
                     <ImageView
+                        android:id="@+id/googleBtn"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="16dp"
@@ -272,6 +273,7 @@
 
                     <!-- Facebook icon -->
                     <ImageView
+                        android:id="@+id/fbBtn"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="16dp"

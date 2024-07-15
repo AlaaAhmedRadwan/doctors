@@ -19,7 +19,6 @@ import java.util.regex.Pattern
 data class PasswordValidation(var password: String?, var rePassword: String?)
 
 object SignUpDataBindingValidation {
-
     @JvmStatic
     @BindingAdapter("userNameValidator", "usernameValidatorError")
     fun userNameValidator(inputLayout: TextInputLayout, userName: String?, userNameError: String?) {
@@ -68,6 +67,41 @@ object SignUpDataBindingValidation {
     }
 
     @JvmStatic
+    @BindingAdapter("passwordValidator")
+    fun passwordValidator(inputLayout: TextInputLayout, password: String?) {
+        password?.let {
+            if (TextUtils.isEmpty(password)) {
+                inputLayout.isErrorEnabled = true
+                inputLayout.error = inputLayout.context.getString(R.string.error_field_required)
+            } else if (password.length < MIN_PASSWORD_LENGTH) {
+                inputLayout.isErrorEnabled = true
+                inputLayout.error = inputLayout.context.getString(
+                    R.string.error_password_length,
+                    MIN_PASSWORD_LENGTH
+                )
+            } else {
+                inputLayout.isErrorEnabled = false
+                inputLayout.error = null
+            }
+        }
+    }
+    @JvmStatic
+    @BindingAdapter("password", "rePassword")
+    fun rePasswordValidator(inputLayout: TextInputLayout, password: String?, rePassword: String?) {
+        rePassword?.let {
+            if (TextUtils.isEmpty(rePassword)) {
+                inputLayout.isErrorEnabled = true
+                inputLayout.error = inputLayout.context.getString(R.string.error_field_required)
+            } else if (rePassword != password) {
+                inputLayout.isErrorEnabled = true
+                inputLayout.error = inputLayout.context.getString(R.string.error_password_mismatch)
+            } else {
+                inputLayout.isErrorEnabled = false
+                inputLayout.error = null
+            }
+        }
+    }
+   @JvmStatic
     @BindingAdapter("lastNameValidator")
     fun lastNameValidator(inputLayout: TextInputLayout, lastName: String?) {
         lastName?.let {
@@ -125,45 +159,7 @@ object SignUpDataBindingValidation {
     }
 
 
-    @JvmStatic
-    @BindingAdapter("passwordValidator")
-    fun passwordValidator(inputLayout: TextInputLayout, password: String?) {
-        password?.let {
-            if (TextUtils.isEmpty(password)) {
-                inputLayout.isErrorEnabled = true
-                inputLayout.error = inputLayout.context.getString(R.string.error_field_required)
-            } else if (password.length < MIN_PASSWORD_LENGTH) {
-                inputLayout.isErrorEnabled = true
-                inputLayout.error = inputLayout.context.getString(
-                    R.string.error_password_length,
-                    MIN_PASSWORD_LENGTH
-                )
-            } else {
-                inputLayout.isErrorEnabled = false
-                inputLayout.error = null
-            }
-        }
-    }
 
-    @JvmStatic
-    @BindingAdapter("rePasswordValidator")
-    fun rePasswordValidator(inputLayout: TextInputLayout, rePassword: String?) {
-        rePassword?.let {
-            if (TextUtils.isEmpty(rePassword)) {
-                inputLayout.isErrorEnabled = true
-                inputLayout.error = inputLayout.context.getString(R.string.error_field_required)
-            } else if (rePassword!!.length < MIN_PASSWORD_LENGTH) {
-                inputLayout.isErrorEnabled = true
-                inputLayout.error = inputLayout.context.getString(
-                    R.string.error_password_length,
-                    MIN_PASSWORD_LENGTH
-                )
-            }else {
-                inputLayout.isErrorEnabled = false
-                inputLayout.error = null
-            }
-        }
-    }
     @SuppressLint("UseCompatLoadingForDrawables")
     @JvmStatic
     @BindingAdapter(

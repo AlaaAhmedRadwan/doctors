@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "978398923168-86etcjkovl3ccklfqbpqh5gl1hcme1v0.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.codesroots.doctors",
+            "certificate_hash": "d2aae3dbb2ec8bac7c0401f973bc3a96a202edbc"
+          }
+        },
+        {
           "client_id": "978398923168-dnq1q3vui6a21od1nblu0jguj7sd8n17.apps.googleusercontent.com",
           "client_type": 3
         }

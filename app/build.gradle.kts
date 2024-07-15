@@ -71,6 +71,7 @@ dependencies {
     implementation("com.google.android.gms:play-services-base:18.4.0")
     implementation("com.google.firebase:firebase-crashlytics-buildtools:3.0.2")
     implementation("com.google.firebase:firebase-auth:23.0.0")
+    implementation ("com.google.android.gms:play-services-auth:21.2.0")
 
     testImplementation("junit:junit:4.13.2")
     androidTestImplementation("androidx.test.ext:junit:1.1.5")
@@ -101,6 +102,8 @@ dependencies {
     implementation ("com.google.android.gms:play-services-maps:18.0.2")
     implementation ("com.github.PhilJay:MPAndroidChart:v3.1.0")
     implementation  ("com.google.android.gms:play-services-auth:20.4.1")
+    implementation ("androidx.biometric:biometric:1.1.0")
+    implementation ("androidx.biometric:biometric:1.2.0-alpha05")
 
 }
 // Allow references to generated code

@@ -2,6 +2,8 @@ package com.codesroots.doctors.util.loading
 
 import android.app.Dialog
 import android.content.Context
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.view.Gravity
 import android.view.View
@@ -10,6 +12,7 @@ import android.view.WindowManager
 import android.widget.LinearLayout
 import com.codesroots.doctors.R
 import com.codesroots.doctors.databinding.ProgressBarBinding
+import com.github.ybq.android.spinkit.SpinKitView
 
 
 class LoadingProgressBarDialog private constructor(context: Context, themeResId: Int) :
@@ -18,13 +21,15 @@ class LoadingProgressBarDialog private constructor(context: Context, themeResId:
     private var _binding: ProgressBarBinding? = null
     val binding get() = _binding!!
 
+    init {
+
+        window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+    }
     companion object {
         private lateinit var loadingProgressBarDialog: LoadingProgressBarDialog
 
-        //        @SuppressLint("ResourceAsColor")
         fun getInstance(context: Context): LoadingProgressBarDialog {
-            loadingProgressBarDialog =
-                LoadingProgressBarDialog(context, R.style.Base_Theme_Doctor)
+            loadingProgressBarDialog = LoadingProgressBarDialog(context, R.style.TransparentDialog)
             loadingProgressBarDialog.setCancelable(false)
             loadingProgressBarDialog.window?.setLayout(
                 LinearLayout.LayoutParams.WRAP_CONTENT,
@@ -33,15 +38,14 @@ class LoadingProgressBarDialog private constructor(context: Context, themeResId:
             loadingProgressBarDialog.window?.setGravity(Gravity.CENTER)
             loadingProgressBarDialog.window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN)
             loadingProgressBarDialog.setCanceledOnTouchOutside(false)
-            loadingProgressBarDialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
             return loadingProgressBarDialog
         }
     }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val view = layoutInflater.inflate(R.layout.progress_bar, null)
         _binding = ProgressBarBinding.bind(view)
+        _binding?.frame?.setBackgroundColor(Color.TRANSPARENT)
         setContentView(view)
     }
 

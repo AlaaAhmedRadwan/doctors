@@ -10,6 +10,7 @@ import com.codesroots.data.repo.medicine.MedicineRepositoryImpl
 import com.codesroots.data.repo.vital.VitalRepositoryImpl
 import com.codesroots.domain.usecase.addpatient.AddPatientUseCase
 import com.codesroots.domain.usecase.auth.ForgotPasswordUseCase
+import com.codesroots.domain.usecase.auth.GoogleLoginUseCase
 import com.codesroots.domain.usecase.auth.LoginUseCase
 import com.codesroots.domain.usecase.auth.ResetPasswordUseCase
 import com.codesroots.domain.usecase.auth.SignupUseCase
@@ -33,6 +34,10 @@ object UseCaseModule {
     @Provides
     fun provideLoginUseCase(repository: AuthRepositoryImpl) =
         LoginUseCase(repository)
+    @Singleton
+    @Provides
+    fun provideGoogleLoginUseCase(repository: AuthRepositoryImpl) =
+        GoogleLoginUseCase(repository)
 
     @Singleton
     @Provides

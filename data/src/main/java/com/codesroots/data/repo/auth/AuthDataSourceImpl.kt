@@ -11,13 +11,16 @@ import com.codesroots.data.mapper.auth.ForgotPasswordMapper
 import com.codesroots.data.mapper.auth.ResetPasswordMapper
 import com.codesroots.data.mapper.auth.LoginMapper
 import com.codesroots.data.mapper.auth.SignupMapper
+import com.codesroots.data.mapper.auth.google.GoogleLoginMapper
 import com.codesroots.data.models.request.addpatient.AddPatientRequest
 import com.codesroots.data.models.request.auth.forgotpassword.ForgotPasswordRequest
+import com.codesroots.data.models.request.auth.google.GoogleLoginRequest
 import com.codesroots.data.models.response.auth.login.LoginResponse
 import com.codesroots.data.models.request.auth.login.LoginRequest
 import com.codesroots.data.models.request.auth.resetpassword.ResetPasswordRequest
 import com.codesroots.data.models.request.auth.signup.SignupRequest
 import com.codesroots.data.models.response.addpatient.AddPatientResponse
+import com.codesroots.data.models.response.auth.google_login.GoogleLoginResponse
 import com.codesroots.data.models.response.auth.resetpassword.ResetPasswordResponse
 import com.codesroots.data.models.response.auth.signup.SignupResponse
 import com.codesroots.data.models.response.forgotpassword.ForgotPasswordResponse
@@ -33,6 +36,8 @@ class AuthDataSourceImpl @Inject constructor(
 ) : BaseDataSource(context, errorHandler), IAuthDataSource {
     override suspend fun login(requestBody: LoginRequest): DataState<LoginResponse> =
         getResultRemote(LoginMapper()) { apiService.login(body = requestBody) }
+    override suspend fun googleLogin(requestBody: GoogleLoginRequest): DataState<GoogleLoginResponse> =
+        getResultRemote(GoogleLoginMapper()) { apiService.googleLogin(body = requestBody) }
 
     override suspend fun signup(requestBody: SignupRequest): DataState<SignupResponse> =
         getResultRemote(SignupMapper()) { apiService.signUp(body = requestBody) }
