@@ -100,4 +100,5 @@
     <string name="reorder">اعادة</string>
     <string name="clicking_next_means_you_agree_to">الضغط فوق التالي يعني موافقتك على</string>
     <string name="or_continue_with">او التسجيل بواسطة</string>
+    <string name="we_have_sent_a_verification_code">لقد أرسلنا رمز التحقق</string>
 </resources>

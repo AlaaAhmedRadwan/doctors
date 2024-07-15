@@ -100,4 +100,5 @@
     <string name="reorder">Reorder</string>
     <string name="clicking_next_means_you_agree_to">Clicking next means you agree to</string>
     <string name="or_continue_with">Or continue with</string>
+    <string name="we_have_sent_a_verification_code">We , have sent a verification code</string>
 </resources>

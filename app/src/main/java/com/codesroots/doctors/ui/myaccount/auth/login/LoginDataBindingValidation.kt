@@ -6,6 +6,7 @@ import android.graphics.Color
 import android.text.TextUtils
 import android.view.View
 import android.widget.TextView
+import android.widget.Toast
 import androidx.databinding.BindingAdapter
 import com.codesroots.doctor.util.Constants.MIN_PASSWORD_LENGTH
 import com.codesroots.doctors.R
@@ -66,6 +67,7 @@ object LoginDataBindingValidation {
 
         if (TextUtils.isEmpty(username) || TextUtils.isEmpty(password)) {
             view.disable(inActiveColor)
+
         } else if (password.length < MIN_PASSWORD_LENGTH) {
             view.disable(inActiveColor)
         } else {
@@ -81,7 +83,32 @@ object LoginDataBindingValidation {
 
         }
     }
+    @JvmStatic
+    fun loginClicked(loginFieldsObservable: LoginFieldsObservable, view: View) {
+        val username = loginFieldsObservable.getUsername()
+        val password = loginFieldsObservable.getPassword()
 
+        if (username.isNullOrBlank()) {
+            // Show error for username
+            Toast.makeText(view.context, "Username is required", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        if (password.isNullOrBlank()) {
+            // Show error for password
+            Toast.makeText(view.context, "Password is required", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        if (password.length < MIN_PASSWORD_LENGTH) {
+            // Show error for password length
+            Toast.makeText(view.context, "Password must be at least $MIN_PASSWORD_LENGTH characters", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        // Proceed with login logic
+        // Example: viewModel.login(username, password)
+    }
     @SuppressLint("UseCompatLoadingForDrawables")
     private fun View.disable(inActiveColor: String?) {
         isEnabled = false

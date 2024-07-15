@@ -9,8 +9,9 @@ import com.codesroots.data.models.response.forgotpassword.ForgotPasswordResponse
 data class LoginUiState(
     val isLoading: Boolean = false,
     val status: Int = 0,
-    val message: String ?=null,
-    val resetPasswordMessage: String ?=null,
+    val message: String? = null,
+    val resetPasswordMessage: String? = null,
+    val loginMessage: String? = null,
     val isLoadingFullScreen: Boolean = false,
     val userMessage: LoginMessageState? = null,
     val user: LoginResponse? = null,

@@ -9,6 +9,7 @@
         <variable
             name="signupFieldsObservable"
             type="com.codesroots.doctors.ui.myaccount.auth.signup.SignUpFieldsObservable" />
+
         <variable
             name="passwordValidation"
             type="com.codesroots.doctors.ui.myaccount.auth.signup.PasswordValidation" />
@@ -27,6 +28,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:background="@color/white"
+
             android:orientation="vertical">
             <!-- Image positioned halfway inside and halfway outside -->
             <ImageView
@@ -36,8 +38,8 @@
                 android:layout_marginTop="@dimen/_48sdp"
                 android:adjustViewBounds="true"
                 android:background="@drawable/logo_bg"
-                android:src="@drawable/logo"
                 android:scaleType="centerCrop"
+                android:src="@drawable/logo"
                 android:translationZ="3dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -96,7 +98,7 @@
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     nationalIDValidator="@{signupFieldsObservable.nationalID}"
                     android:layout_width="match_parent"
-                     android:layout_height="wrap_content"
+                    android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
                     android:layout_marginTop="16dp"
                     android:layout_marginEnd="16dp"
@@ -137,28 +139,29 @@
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     passwordValidator="@{signupFieldsObservable.password}"
                     android:layout_width="match_parent"
-                     android:layout_height="wrap_content"
+                    android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
                     android:layout_marginTop="16dp"
                     android:layout_marginEnd="16dp"
                     android:background="@android:color/transparent"
                     app:boxStrokeErrorColor="@color/coral_red"
-                    app:endIconMode="clear_text"
+
                     app:endIconTint="@color/spanish_gray"
                     app:errorIconTint="@color/red"
                     app:errorTextColor="@color/red"
                     app:hintEnabled="false"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/tvPassword">
+                    app:layout_constraintTop_toBottomOf="@+id/tvPassword"
+                    app:passwordToggleEnabled="true">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/enterMobile"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-
                         android:background="@drawable/blue_rounded_edittext_background"
                         android:hint="@string/password"
+                        android:inputType="textVisiblePassword"
 
                         android:text="@={signupFieldsObservable.password}" />
 
@@ -178,21 +181,22 @@
                     android:id="@+id/inputLayoutConfirmPassword"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     android:layout_width="match_parent"
-                    app:rePassword="@{signupFieldsObservable.rePassword}"
-                    app:password="@{signupFieldsObservable.password}"                    android:layout_height="wrap_content"
+                    android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
                     android:layout_marginTop="16dp"
                     android:layout_marginEnd="16dp"
                     android:background="@android:color/transparent"
                     app:boxStrokeErrorColor="@color/coral_red"
-                    app:endIconMode="clear_text"
                     app:endIconTint="@color/spanish_gray"
                     app:errorIconTint="@color/red"
                     app:errorTextColor="@color/red"
                     app:hintEnabled="false"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/tvConfirmPassword">
+                    app:layout_constraintTop_toBottomOf="@+id/tvConfirmPassword"
+                    app:password="@{signupFieldsObservable.password}"
+                    app:passwordToggleEnabled="true"
+                    app:rePassword="@{signupFieldsObservable.rePassword}">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/enterEmail"
@@ -200,7 +204,7 @@
                         android:layout_height="wrap_content"
                         android:background="@drawable/blue_rounded_edittext_background"
                         android:hint="@string/confirmPW"
-
+                        android:inputType="textVisiblePassword"
                         android:text="@={signupFieldsObservable.rePassword}" />
 
                 </com.google.android.material.textfield.TextInputLayout>
@@ -212,15 +216,17 @@
                     android:layout_height="@dimen/_45sdp"
                     android:layout_marginTop="32dp"
                     android:background="@drawable/login_button_background"
-                    android:text="@string/complete"
                     android:gravity="center"
+                    android:text="@string/complete"
                     android:textColor="@color/white"
-                    app:password="@{signupFieldsObservable.password}"
-                    app:rePassword="@{signupFieldsObservable.rePassword}"
-                    app:nationalID="@{signupFieldsObservable.nationalID}"
+                    android:textSize="@dimen/_14sdp"
+                    android:textStyle="bold"
                     app:layout_constraintEnd_toEndOf="@+id/inputLayoutConfirmPassword"
                     app:layout_constraintStart_toStartOf="@+id/inputLayoutConfirmPassword"
-                    app:layout_constraintTop_toBottomOf="@+id/inputLayoutConfirmPassword" />
+                    app:layout_constraintTop_toBottomOf="@+id/inputLayoutConfirmPassword"
+                    app:nationalID="@{signupFieldsObservable.nationalID}"
+                    app:password="@{signupFieldsObservable.password}"
+                    app:rePassword="@{signupFieldsObservable.rePassword}" />
 
 
             </androidx.constraintlayout.widget.ConstraintLayout>

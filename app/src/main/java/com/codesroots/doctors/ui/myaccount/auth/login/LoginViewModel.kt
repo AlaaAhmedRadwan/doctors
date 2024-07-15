@@ -79,12 +79,13 @@ class LoginViewModel @Inject constructor(
                         isLoadingFullScreen = response.loading,
                         userMessage = LoginMessageState(response.errorEntity),
                         user = response.data,
-                        message = LoginMessageState(response.errorEntity).message
+                        message = response.data?.message ?: response.errorEntity?.errorResponse?.message
                     )
                 }
             }
         }
     }
+
 
     private fun googleLogin(
         email: String?,

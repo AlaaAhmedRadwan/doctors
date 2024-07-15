@@ -39,34 +39,24 @@ class ErrorHandlerImpl @Inject constructor(private val context: Context) : Error
             is IOException -> ErrorEntity.ApiError.Network(context.getString(R.string.errorOccurred))
             is HttpException -> {
                 when (throwable.code()) {
-                    // no cache found in case of no network, thrown by retrofit -> treated as network error
-//                    DataConstants.Network.HttpStatusCode.UNSATISFIABLE_REQUEST -> ErrorEntity.Network
-
-                    // not found
                     HttpURLConnection.HTTP_NOT_FOUND -> ErrorEntity.ApiError.NotFound(
-                        context.getString(
-                            R.string.errorOccurred
-                        )
+                        context.getString(R.string.errorOccurred)
                     )
-
-                    // access denied
                     HttpURLConnection.HTTP_FORBIDDEN -> ErrorEntity.ApiError.AccessDenied(
-                        context.getString(
-                            R.string.errorOccurred
-                        )
+                        context.getString(R.string.errorOccurred)
                     )
-
-                    // unavailable service
                     HttpURLConnection.HTTP_UNAVAILABLE -> ErrorEntity.ApiError.ServiceUnavailable(
                         context.getString(R.string.errorOccurred)
                     )
-
-                    // unavailable service
-                    HttpURLConnection.HTTP_UNAUTHORIZED -> ErrorEntity.ApiError.AccessDenied(
-                        context.getString(R.string.un_authorized)
-                    )
-
-                    // all the others will be treated as unknown error
+                    HttpURLConnection.HTTP_UNAUTHORIZED -> {
+                        val errorBody = throwable.response()?.errorBody()
+                        val errorEntity = getErrorResponseServer(errorBody, HttpURLConnection.HTTP_UNAUTHORIZED)
+                        if (errorEntity is ErrorEntity.ApiError.ServerErrorResponse) {
+                            errorEntity
+                        } else {
+                            ErrorEntity.ApiError.AccessDenied(context.getString(R.string.un_authorized))
+                        }
+                    }
                     else -> ErrorEntity.ApiError.Unknown(context.getString(R.string.errorOccurred))
                 }
             }
@@ -75,42 +65,38 @@ class ErrorHandlerImpl @Inject constructor(private val context: Context) : Error
         }
     }
 
-
     override fun getErrorGraphQl(error: com.apollographql.apollo3.api.Error?): ErrorEntity {
-        return ErrorEntity.ApiError.Network(
-            context.getString(R.string.errorOccurred)
-        )
+        return ErrorEntity.ApiError.Network(context.getString(R.string.errorOccurred))
     }
 
     override fun getErrorResponseServer(errorBody: ResponseBody?, errorCode: Int): ErrorEntity {
-        return when(errorCode){
-            HttpURLConnection.HTTP_UNAUTHORIZED ->
-                ErrorEntity.ApiError.AccessDenied(context.getString(R.string.un_authorized))
+        return when (errorCode) {
+            HttpURLConnection.HTTP_UNAUTHORIZED -> {
+                val gson = Gson()
+                val type = object : TypeToken<ErrorResponse?>() {}.type
+                val errorResponse: ErrorResponse? = gson.fromJson(errorBody?.charStream(), type)
+                if (errorResponse != null) {
+                    ErrorEntity.ApiError.ServerErrorResponse(errorResponse)
+                } else {
+                    ErrorEntity.ApiError.AccessDenied(context.getString(R.string.un_authorized))
+                }
+            }
             else -> {
                 val gson = Gson()
-
                 val type = object : TypeToken<ErrorResponse?>() {}.type
-                val errorResponse: ErrorResponse? =
-                    gson.fromJson(errorBody?.charStream(), type)
-
-                if (errorResponse != null)
+                val errorResponse: ErrorResponse? = gson.fromJson(errorBody?.charStream(), type)
+                if (errorResponse != null) {
                     ErrorEntity.ApiError.ServerErrorResponse(errorResponse)
-                else
+                } else {
                     ErrorEntity.ApiError.ServerErrorResponse(getErrorResponseServer(errorBody?.charStream()))
+                }
             }
         }
     }
 
     override fun getErrorResponseServer(charStream: Reader?): ErrorResponse {
         val gson = Gson()
-
-        val errorMessage = gson.fromJson(charStream, String::class.java)
-
-        return ErrorResponse(
-            error = errorMessage,
-            message = errorMessage,
-            statusCode = 0
-        )
+        val errorResponse = gson.fromJson(charStream, ErrorResponse::class.java)
+        return errorResponse
     }
-
 }

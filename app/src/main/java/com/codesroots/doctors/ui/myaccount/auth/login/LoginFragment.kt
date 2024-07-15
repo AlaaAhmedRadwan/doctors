@@ -24,9 +24,11 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.codesroots.data.models.response.auth.google_login.GoogleLoginResponse
 import com.codesroots.data.models.response.auth.login.LoginResponse
+import com.codesroots.doctor.util.Constants.MIN_PASSWORD_LENGTH
 import com.codesroots.doctors.R
 import com.codesroots.doctors.base.BaseFragment
 import com.codesroots.doctors.databinding.LoginFragmentBinding
+import com.codesroots.doctors.ui.myaccount.auth.login.uistate.LoginUiState
 import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount
 import com.google.android.gms.auth.api.signin.GoogleSignInClient
@@ -60,6 +62,14 @@ class LoginFragment : BaseFragment(false) {
         _binding = LoginFragmentBinding.inflate(inflater, container, false)
         executor = ContextCompat.getMainExecutor(requireContext())
 
+        setupViews()
+        configureGoogleSignIn()
+        observeUiState()
+
+        return binding.root
+    }
+
+    private fun setupViews() {
         binding.apply {
             loginFieldsObservable = LoginFieldsObservable()
             activeColor = "#FFFFFF"
@@ -74,14 +84,17 @@ class LoginFragment : BaseFragment(false) {
             }
 
             faceIdBtn.setOnClickListener {
-                setupBiometricPrompt()
+            //    setupBiometricPrompt()
+            }
+
+            loginBtn.setOnClickListener {
+                login()
+            }
+
+            signUp.setOnClickListener {
+                findNavController().navigate(R.id.action_Login_to_SignUp)
             }
         }
-
-        configureGoogleSignIn()
-        observeUiState()
-
-        return binding.root
     }
 
     private fun configureGoogleSignIn() {
@@ -102,32 +115,31 @@ class LoginFragment : BaseFragment(false) {
         viewLifecycleOwner.lifecycleScope.launchWhenStarted {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.uiState.collect { uiState ->
-                    when {
-                        uiState.isLoadingFullScreen -> {
-                            onLoading(true)
-                            onFullScreenLoading(true)
-                        }
-                        uiState.userMessage != null -> {
-                            onFullScreenLoading(false)
-                            handleError(uiState.userMessage?.errorEntity)?.let {
-                                lifecycleScope.launch {
-                                    viewModel.intentChannel.send(LoginIntent.UserMessageShown)
-                                }
-                            }
-                            uiState.userMessage?.errorEntity?.errorResponse?.error?.let { error ->
-                                Toast.makeText(requireContext(), error, Toast.LENGTH_SHORT).show()
-                            }
-                        }
-                        uiState.user != null -> {
-                            onFullScreenLoading(false)
-                            observeLoginResponse(uiState.user)
-                        }
-                        uiState.googleLoginData != null -> {
-                            onFullScreenLoading(false)
-                            observeGoogleLoginResponse(uiState.googleLoginData)
-                        }
-                    }
+                    handleUiState(uiState)
                 }
+            }
+        }
+    }
+
+    private fun handleUiState(uiState: LoginUiState) {
+        when {
+            uiState.isLoadingFullScreen -> {
+                onLoading(true)
+                onFullScreenLoading(true)
+            }
+            uiState.user != null -> {
+                onFullScreenLoading(false)
+                observeLoginResponse(uiState.user)
+            }
+            uiState.userMessage?.errorEntity != null -> {
+                onFullScreenLoading(false)
+                uiState.userMessage.errorEntity.errorResponse?.message?.let { error ->
+                    showErrorToast(error)
+                }
+            }
+            uiState.googleLoginData != null -> {
+                onFullScreenLoading(false)
+                observeGoogleLoginResponse(uiState.googleLoginData)
             }
         }
     }
@@ -135,23 +147,11 @@ class LoginFragment : BaseFragment(false) {
     private fun observeLoginResponse(user: LoginResponse?) {
         user?.let {
             if (!it.data?.token.isNullOrEmpty()) {
-                if (binding.checkBox.isChecked) {
-                    prefUtil.setToken(it.data?.token!!)
-                } else {
-                    prefUtil.setToken("")
-                }
-
-                it.message?.let { message ->
-                    view?.let { view ->
-                        Snackbar.make(view, message.toString(), Snackbar.LENGTH_LONG).show()
-                    }
-                }
-
-                findNavController().navigate(R.id.action_Login_to_Home)
+                saveToken(it.data?.token!!)
+                navigateToHome()
+                showSnackbar(it.message.toString())
             } else {
-                it.message?.let { message ->
-                    Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
-                }
+                showErrorToast(it.message)
             }
         }
     }
@@ -159,39 +159,60 @@ class LoginFragment : BaseFragment(false) {
     private fun observeGoogleLoginResponse(user: GoogleLoginResponse?) {
         user?.let {
             if (!it.data?.token.isNullOrEmpty()) {
-                if (binding.checkBox.isChecked) {
-                    prefUtil.setToken(it.data?.token!!)
-                } else {
-                    prefUtil.setToken("")
-                }
-
-                findNavController().navigate(R.id.action_Login_to_Home)
+                saveToken(it.data?.token!!)
+                navigateToHome()
             } else {
-                Toast.makeText(requireContext(), "Error", Toast.LENGTH_SHORT).show()
+                showErrorToast("Error")
             }
         }
     }
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-
-        binding.loginBtn.setOnClickListener {
-            login()
+    private fun saveToken(token: String) {
+        if (binding.checkBox.isChecked) {
+            prefUtil.setToken(token)
+        } else {
+            prefUtil.setToken("")
         }
+    }
 
-        binding.signUp.setOnClickListener {
-            findNavController().navigate(R.id.action_Login_to_SignUp)
+    private fun navigateToHome() {
+        findNavController().navigate(R.id.action_Login_to_Home)
+    }
+
+    private fun showErrorToast(message: String?) {
+        message?.let {
+            Toast.makeText(requireContext(), it, Toast.LENGTH_SHORT).show()
         }
     }
 
     private fun login() {
         binding.loginFieldsObservable?.apply {
+            val username = getUsername()?.trim()
+            val password = getPassword()?.trim()
+
+            if (username.isNullOrBlank()) {
+                binding.textInputLayoutEmail.error = "Username is required"
+                binding.textInputLayoutEmail.requestFocus()
+                return
+            } else {
+                binding.textInputLayoutEmail.error = null
+            }
+
+            if (password.isNullOrBlank()) {
+                binding.inputLayoutPassword.error = "Password is required"
+                binding.inputLayoutPassword.requestFocus()
+                return
+            } else if (password.length < MIN_PASSWORD_LENGTH) {
+                binding.inputLayoutPassword.error = "Password must be at least $MIN_PASSWORD_LENGTH characters"
+                binding.inputLayoutPassword.requestFocus()
+                return
+            } else {
+                binding.inputLayoutPassword.error = null
+            }
+
             lifecycleScope.launch {
                 viewModel.intentChannel.send(
-                    LoginIntent.Login(
-                        getUsername()?.trim() ?: "",
-                        getPassword()?.trim() ?: ""
-                    )
+                    LoginIntent.Login(username, password)
                 )
             }
         }
@@ -203,7 +224,7 @@ class LoginFragment : BaseFragment(false) {
             if (checkBiometricSupport()) {
                 biometricPrompt.authenticate(promptInfo)
             } else {
-                Toast.makeText(requireContext(), "Face enrollment failed or was not completed.", Toast.LENGTH_SHORT).show()
+                showErrorToast("Face enrollment failed or was not completed.")
             }
         }
         if (requestCode == RC_SIGN_IN) {
@@ -233,14 +254,18 @@ class LoginFragment : BaseFragment(false) {
                 }
             }
         } catch (e: ApiException) {
-            val errorMessage = when (e.statusCode) {
-                GoogleSignInStatusCodes.SIGN_IN_CANCELLED -> "Sign-in was cancelled."
-                GoogleSignInStatusCodes.SIGN_IN_FAILED -> "Sign-in failed. Try again."
-                GoogleSignInStatusCodes.NETWORK_ERROR -> "Network error. Check your connection."
-                else -> "An error occurred: ${e.statusCode}"
-            }
-            Toast.makeText(requireContext(), errorMessage, Toast.LENGTH_SHORT).show()
+            handleGoogleSignInError(e)
         }
+    }
+
+    private fun handleGoogleSignInError(e: ApiException) {
+        val errorMessage = when (e.statusCode) {
+            GoogleSignInStatusCodes.SIGN_IN_CANCELLED -> "Sign-in was cancelled."
+            GoogleSignInStatusCodes.SIGN_IN_FAILED -> "Sign-in failed. Try again."
+            GoogleSignInStatusCodes.NETWORK_ERROR -> "Network error. Check your connection."
+            else -> "An error occurred: ${e.statusCode}"
+        }
+        showErrorToast(errorMessage)
     }
 
     private suspend fun signUpWithGoogle(
@@ -280,19 +305,18 @@ class LoginFragment : BaseFragment(false) {
         biometricPrompt = BiometricPrompt(requireActivity(), executor, object : BiometricPrompt.AuthenticationCallback() {
             override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
                 super.onAuthenticationError(errorCode, errString)
-                Toast.makeText(requireContext(), "Authentication error: $errString", Toast.LENGTH_SHORT).show()
+                showErrorToast("Authentication error: $errString")
             }
 
             override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
                 super.onAuthenticationSucceeded(result)
                 Toast.makeText(requireContext(), "Authentication succeeded!", Toast.LENGTH_SHORT).show()
-                // Proceed with sign-up or other actions upon successful authentication
                 retrieveUserInfo()
             }
 
             override fun onAuthenticationFailed() {
                 super.onAuthenticationFailed()
-                Toast.makeText(requireContext(), "Authentication failed", Toast.LENGTH_SHORT).show()
+                showErrorToast("Authentication failed")
             }
         })
 
@@ -302,7 +326,6 @@ class LoginFragment : BaseFragment(false) {
             .setNegativeButtonText("Cancel")
             .build()
 
-        // Show biometric prompt when activity is created or as needed
         biometricPrompt.authenticate(promptInfo)
     }
 
@@ -311,11 +334,11 @@ class LoginFragment : BaseFragment(false) {
         return when (biometricManager.canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_STRONG or BiometricManager.Authenticators.BIOMETRIC_WEAK)) {
             BiometricManager.BIOMETRIC_SUCCESS -> true
             BiometricManager.BIOMETRIC_ERROR_NO_HARDWARE -> {
-                Toast.makeText(requireContext(), "No biometric features available on this device.", Toast.LENGTH_SHORT).show()
+                showErrorToast("No biometric features available on this device.")
                 false
             }
             BiometricManager.BIOMETRIC_ERROR_HW_UNAVAILABLE -> {
-                Toast.makeText(requireContext(), "Biometric features are currently unavailable.", Toast.LENGTH_SHORT).show()
+                showErrorToast("Biometric features are currently unavailable.")
                 false
             }
             BiometricManager.BIOMETRIC_ERROR_NONE_ENROLLED -> {
@@ -325,6 +348,7 @@ class LoginFragment : BaseFragment(false) {
             else -> false
         }
     }
+
     private fun promptUserToEnrollFace() {
         val enrollIntent = Intent(Settings.ACTION_BIOMETRIC_ENROLL).apply {
             putExtra(Settings.EXTRA_BIOMETRIC_AUTHENTICATORS_ALLOWED,
@@ -332,33 +356,31 @@ class LoginFragment : BaseFragment(false) {
         }
         startActivityForResult(enrollIntent, ENROLL_FACE_REQUEST_CODE)
     }
+
     private fun retrieveUserInfo() {
-        val email = "user@example.com" // Example email, replace with actual retrieval logic
-        val username = "Username" // Example username, replace with actual retrieval logic
+        // Example method stub, replace with actual implementation
+        val email = "user@example.com"
+        val username = "Username"
 
         Toast.makeText(requireContext(), "Email: $email, Username: $username", Toast.LENGTH_SHORT).show()
     }
 
     private val PERMISSIONS_REQUEST_CODE = 1001
     private fun retrieveEmailFromDevice() {
-        val accountManager = AccountManager.get(requireContext())
-        val accounts: Array<Account> = accountManager.getAccountsByType("com.google")
-        if (accounts.isNotEmpty()) {
-            val email = accounts[0].name
-            Log.i("LoginFragment", "Email: $email")
-            // Use this email to send in the request
-
-        } else {
-            Toast.makeText(requireContext(), "No Google account found", Toast.LENGTH_SHORT).show()
-        }
-    }
-
-    private fun checkPermissions() {
         if (ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.GET_ACCOUNTS) != PackageManager.PERMISSION_GRANTED ||
             ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.READ_CONTACTS) != PackageManager.PERMISSION_GRANTED) {
             ActivityCompat.requestPermissions(requireActivity(), arrayOf(Manifest.permission.GET_ACCOUNTS, Manifest.permission.READ_CONTACTS), PERMISSIONS_REQUEST_CODE)
         } else {
-            retrieveEmailFromDevice()
+            val accountManager = AccountManager.get(requireContext())
+            val accounts: Array<Account> = accountManager.getAccountsByType("com.google")
+            if (accounts.isNotEmpty()) {
+                val email = accounts[0].name
+                Log.i("LoginFragment", "Email: $email")
+                // Use this email to send in the request
+
+            } else {
+                showErrorToast("No Google account found")
+            }
         }
     }
 
@@ -368,7 +390,7 @@ class LoginFragment : BaseFragment(false) {
             if ((grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) && (grantResults[1] == PackageManager.PERMISSION_GRANTED)) {
                 retrieveEmailFromDevice()
             } else {
-                Toast.makeText(requireContext(), "Permissions not granted", Toast.LENGTH_SHORT).show()
+                showErrorToast("Permissions not granted")
             }
         }
     }

@@ -29,6 +29,7 @@ import com.codesroots.doctors.R
 import com.codesroots.doctors.util.loading.LoadingProgressBarDialog
 import com.codesroots.doctors.util.loading.LoadingProgressDialog
 import com.codesroots.doctors.util.loading.LoadingType
+import com.google.android.material.snackbar.Snackbar
 
 import dagger.hilt.android.AndroidEntryPoint
 import pub.devrel.easypermissions.EasyPermissions
@@ -71,6 +72,9 @@ open class BaseFragment constructor(val showMenu: Boolean) : Fragment(), IBaseFr
         super.onPause()
         onLoading(false)
         onFullScreenLoading(false)
+    }
+    protected fun showSnackbar(message: String) {
+        view?.let { Snackbar.make(it, message, Snackbar.LENGTH_SHORT).show() }
     }
 
     override fun verifyUserRegistration(

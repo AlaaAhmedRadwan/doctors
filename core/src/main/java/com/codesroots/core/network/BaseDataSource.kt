@@ -55,18 +55,18 @@ abstract class BaseDataSource(
             if (response.isSuccessful) {
                 val body = response.body()
                 if (body != null) {
-                    Log.d("TAG", "getCategoriesWithProducts: $body")
                     return DataState.success(mapper.map(body))
                 }
+            } else {
+                val errorResponse = errorHandler.getErrorResponseServer(response.errorBody(), response.code())
+                return DataState.error(errorResponse)
             }
-
-            Log.d("TAG", "getResultRemotegetResultRemote: " + response.code())
-            return error(errorHandler.getErrorResponseServer(response.errorBody(), response.code()))
-
+            return DataState.error(errorHandler.getErrorResponseServer(response.errorBody(), response.code()))
         } catch (e: Exception) {
-            return error(errorHandler.getError(e))
+            return DataState.error(errorHandler.getError(e))
         }
     }
+
 
     protected suspend fun <T> getResultRemote(call: suspend () -> Response<T>): DataState<T> {
         try {
