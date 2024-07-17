@@ -46,8 +46,20 @@ class SignUpFragment : BaseFragment(false) {
         )
         textViewTerms.text = spannableString
 
-        binding.countryCodeDropdownLayout.setOnClickListener {
-            setupCountryCodeDropdown()
+        // Initialize CountryCodePicker
+        val ccp = binding.countryCodePicker
+        ccp.setOnCountryChangeListener {
+            val countryCode = ccp.selectedCountryCodeWithPlus
+            // You can update your observable or handle the selected country code here
+            binding.signupFieldsObservable?.countryCode = countryCode
+        }
+
+        binding.textViewTerms.setOnClickListener {
+
+            val action = SignUpFragmentDirections.actionLoginToWebViewFragment(
+                url = ""
+            )
+            findNavController().navigate(action)
         }
         return binding.root
     }
@@ -74,16 +86,7 @@ class SignUpFragment : BaseFragment(false) {
         }
     }
 
-    private fun setupCountryCodeDropdown() {
-        val countryCodes = listOf("966", "02", "49") // Example country codes
-        val adapter = ArrayAdapter(
-            requireContext(),
-            android.R.layout.simple_dropdown_item_1line,
-            countryCodes
-        )
-        binding.countryCodeDropdown.setAdapter(adapter)
-        binding.countryCodeDropdown.showDropDown()
-    }
+
 
     private fun signUp() {
         if (SignUpValidator.validateAndNavigate(binding, { findNavController() })) {

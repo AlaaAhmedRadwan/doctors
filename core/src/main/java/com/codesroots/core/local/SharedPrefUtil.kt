@@ -16,7 +16,7 @@ public class SharedPrefEncryptionUtil @Inject constructor(
         const val PREF_TOKEN = "mall-prefs-token"
         const val PREF_FIRST_VISIT =  ""
         const val PREF_USER = "mall-prefs-user"
-        const val PREF_USER_ID = "mall-prefs-user-id"
+        const val PREF_USER_ID = "prefs-user-id"
         const val PREF_CART_CODE = "mall-prefs-cart_code"
         const val PREF_LOGGED = "mall-prefs-logged"
         const val PREF_LANGUAGE = "mall-prefs-language"
@@ -124,6 +124,17 @@ public class SharedPrefEncryptionUtil @Inject constructor(
         sharedPreferences.getString(
             PREF_PRIMARY_COLOR,
             context.getString(R.string.vendor_primary_color)
+        )
+    fun setUserID(userId: String?) {
+        sharedPreferences
+            .edit()
+            .putString(PREF_USER_ID, userId)
+            .apply()
+    }
+
+    fun getUserID() =
+        sharedPreferences.getString(
+            PREF_USER_ID, ""
         )
 
     fun setSecondaryColor(secondaryColor: String?) {

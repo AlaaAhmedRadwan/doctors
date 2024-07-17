@@ -24,6 +24,7 @@ class AddPatientFieldsObservable : BaseObservable() {
     private var mitralStatusError: String? = null
     private var genderError: String? = null
     private var heightError: String? = null
+    private var weightError: String? = null
     private var addressError: String? = null
 
     @Bindable
@@ -118,7 +119,13 @@ class AddPatientFieldsObservable : BaseObservable() {
         weight = value
         notifyPropertyChanged(BR.weight)
     }
+    @Bindable
+    fun getWeightError(): String? = weightError
 
+    fun setWeightError(weightError: String?) {
+        this.weightError = weightError
+        notifyPropertyChanged(BR.weightError)
+    }
     @Bindable
     fun getPmi(): String? = pmi
     fun setPmi(value: String?) {

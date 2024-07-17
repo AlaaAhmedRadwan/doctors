@@ -100,7 +100,7 @@
                         android:layout_height="wrap_content"
                         android:background="@drawable/blue_rounded_edittext_background"
                         android:hint="@string/enter_birth_date"
-                        android:inputType="textEmailAddress"
+                        android:inputType="date"
                         android:text="@={patientFieldsObservable.birthDay}" />
                 </com.google.android.material.textfield.TextInputLayout>
 
@@ -117,11 +117,12 @@
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/inputLayoutWeight"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                    mitralStatusValidator="@{patientFieldsObservable.mitralStatus}"
-                    mitralStatusValidatorError="@{patientFieldsObservable.mitralStatusError}"
+                    weightValidator="@{patientFieldsObservable.weight}"
+                    weightValidatorError="@{patientFieldsObservable.weightError}"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
+                    android:layout_marginEnd="16dp"
                     android:background="@android:color/transparent"
                     app:boxStrokeErrorColor="@color/coral_red"
                     app:endIconMode="clear_text"
@@ -129,6 +130,7 @@
                     app:errorIconTint="@color/red"
                     app:errorTextColor="@color/red"
                     app:hintEnabled="false"
+                    app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="@+id/tvWeight"
                     app:layout_constraintTop_toBottomOf="@+id/tvMitralStatus">
 
@@ -138,8 +140,8 @@
                         android:layout_height="wrap_content"
                         android:background="@drawable/blue_rounded_edittext_background"
                         android:hint="@string/weight"
-                        android:inputType="text"
-                        android:text="@={patientFieldsObservable.mitralStatus}" />
+                        android:inputType="number"
+                        android:text="@={patientFieldsObservable.weight}" />
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <TextView
@@ -151,7 +153,7 @@
                     android:textColor="@color/black"
                     app:layout_constraintStart_toStartOf="@+id/tvHeight"
                     app:layout_constraintTop_toBottomOf="@+id/textInputLayoutBirthDate" />
-                <Spinner              
+                <Spinner
                     android:id="@+id/inputLayoutMitralStatus"
                     android:layout_width="0dp"
                     android:layout_height="@dimen/_40sdp"
@@ -170,11 +172,10 @@
                     android:id="@+id/tvMobile"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
                     android:text="@string/gender"
                     android:textColor="@color/black"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/inputLayoutMitralStatus" />
+                    app:layout_constraintTop_toTopOf="@+id/tvHeight" />
 
                 <Spinner
                     android:id="@+id/inputLayoutMobile"
@@ -199,7 +200,7 @@
                     android:text="@string/height"
                     android:textColor="@color/black"
                     app:layout_constraintStart_toStartOf="@+id/inputLayoutHeight"
-                    app:layout_constraintTop_toBottomOf="@+id/inputLayoutMitralStatus" />
+                    app:layout_constraintTop_toBottomOf="@+id/inputLayoutWeight" />
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/inputLayoutHeight"
@@ -229,7 +230,7 @@
                         android:layout_height="wrap_content"
                         android:background="@drawable/blue_rounded_edittext_background"
                         android:hint="@string/height"
-                        android:inputType="textEmailAddress"
+                        android:inputType="number"
                         android:text="@={patientFieldsObservable.height}" />
                 </com.google.android.material.textfield.TextInputLayout>
 
@@ -266,7 +267,7 @@
                     app:layout_constraintTop_toBottomOf="@+id/tvEmail">
 
                     <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/enterEmail"
+                        android:id="@+id/enterAddress"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:background="@drawable/blue_rounded_edittext_background"

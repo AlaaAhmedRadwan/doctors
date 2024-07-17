@@ -116,12 +116,10 @@ class NextSignUpFragment : BaseFragment(false) , PopupFragment.PopupListener{
         signupResult?.let {
             try {
                 if (it.status == 200) {
-                    val popupFragment = PopupFragment()
+                    val popupFragment = PopupFragment.newInstance(it.data.user.id)
                     popupFragment.show(childFragmentManager, "PopupFragment")
-
-                    // Pass the user ID to the PopupFragment
-                    popupFragment.showUserId(it.data.user.id)
-
+                    Log.i(Constants.TAG, "observeUiStateId: ${it.data.user.id}")
+                   prefUtil.setUserID(it.data.user.id)
                     Toast.makeText(
                         requireContext(),
                         it.message,

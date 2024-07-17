@@ -21,14 +21,23 @@ class SignUpFieldsObservable : BaseObservable() {
     private var mobileError: String? = null
     private var id: String? = null
 
+    @get:Bindable
+    var countryCode: String? = null
+        set(value) {
+            field = value
+            notifyPropertyChanged(BR.countryCode)
+        }
+
     @Bindable
     fun getUserName(): String? {
         return username
     }
+
     @Bindable
     fun getID(): String? {
         return id
     }
+
     @Bindable
     fun getFirstName(): String? {
         return firstName
@@ -39,6 +48,7 @@ class SignUpFieldsObservable : BaseObservable() {
     fun getLastName(): String? {
         return lastName
     }
+
     @Bindable
     fun getMitralStatus(): String? {
         return mitralStatus
@@ -48,6 +58,7 @@ class SignUpFieldsObservable : BaseObservable() {
     fun getEmail(): String? {
         return email
     }
+
     @Bindable
     fun getAddress(): String? {
         return address
@@ -62,6 +73,7 @@ class SignUpFieldsObservable : BaseObservable() {
     fun getRePassword(): String? {
         return rePassword
     }
+
     @Bindable
     fun getNationalID(): String? {
         return nationalID
@@ -86,6 +98,7 @@ class SignUpFieldsObservable : BaseObservable() {
         this.email = email
         notifyPropertyChanged(BR.email)
     }
+
     fun setAddress(address: String?) {
         this.address = address
         notifyPropertyChanged(BR.email)
@@ -137,6 +150,7 @@ class SignUpFieldsObservable : BaseObservable() {
 
     @Bindable
     fun getEmailError(): String? = emailError
+
     @Bindable
     fun getMobileError(): String? = mobileError
 
@@ -144,6 +158,7 @@ class SignUpFieldsObservable : BaseObservable() {
         this.emailError = emailError
         notifyPropertyChanged(BR.emailError)
     }
+
     fun setMobileError(mobileError: String?) {
         this.mobileError = mobileError
         notifyPropertyChanged(BR.mobileError)

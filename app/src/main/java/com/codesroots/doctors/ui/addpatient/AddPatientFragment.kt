@@ -60,6 +60,10 @@ class AddPatientFragment : BaseFragment(false) {
             save.setOnClickListener {
                 addPatient()
             }
+            ivBack.setOnClickListener {
+                findNavController().navigate(R.id.action_to_Home)
+
+            }
         }
 
         observeUiState()
@@ -97,7 +101,7 @@ class AddPatientFragment : BaseFragment(false) {
     private fun observeResponse(data: List<Diagnosis>?) {
         data?.let {
             if (it.isNotEmpty()) {
-
+                findNavController().navigate(R.id.action_to_Home)
                 view?.let { view ->
                     Snackbar.make(view, "Data loaded successfully", Snackbar.LENGTH_LONG).show()
                 }
@@ -107,32 +111,68 @@ class AddPatientFragment : BaseFragment(false) {
         }
     }
 
-    @SuppressLint("HardwareIds")
-    private fun getAllData() {
-        lifecycleScope.launch {
-            viewModel.intentChannel.send(addPatientIntent.AddPatient("65327a67bdf268f7e2363be7",50,50,"asd",50,"65327a67bdf268f7e2363be7","basic_diagnosis","secondary_diagnosis"))
-
-        }
-    }
 
     private fun addPatient() {
         binding.patientFieldsObservable?.apply {
+            val birthDay = getBirthDay()?.trim()
+            val mitralStatus = getMitralStatus()?.trim()
+            val height = getHeight()?.trim()
+            val weight = getWeight()?.trim()
+            val pmi = getPmi()?.trim()
+            val basicDiagnosis = getBasicDiagnosis()?.trim()
+            val secondaryDiagnosis = getSecondaryDiagnosis()?.trim()
+
+            if (birthDay.isNullOrBlank()) {
+                binding.textInputLayoutBirthDate.error = "Birth date is required"
+                binding.textInputLayoutBirthDate.requestFocus()
+                return
+            } else {
+                binding.textInputLayoutBirthDate.error = null
+            }
+
+
+            if (height.isNullOrBlank()) {
+                binding.inputLayoutHeight.error = "Height is required"
+                binding.inputLayoutHeight.requestFocus()
+                return
+            } else {
+                binding.inputLayoutHeight.error = null
+            }
+
+            if (weight.isNullOrBlank()) {
+                binding.inputLayoutWeight.error = "Weight is required"
+                binding.inputLayoutWeight.requestFocus()
+                return
+            } else {
+                binding.inputLayoutWeight.error = null
+            }
+
+//            if (pmi.isNullOrBlank()) {
+//                // Assuming PMI is optional or has a default value
+//                binding.inputLayoutPmi.error = "PMI is required"
+//                binding.inputLayoutPmi.requestFocus()
+//                return
+//            } else {
+//                binding.inputLayoutPmi.error = null
+//            }
+
             lifecycleScope.launch {
                 viewModel.intentChannel.send(
                     addPatientIntent.AddPatient(
-                        id = "65327a67bdf268f7e2363be7", // You can change this to the actual value
-                        tall = getHeight()?.trim()?.toIntOrNull() ?: 50,
-                        weight = getWeight()?.trim()?.toIntOrNull() ?: 50,
-                        pmi = getPmi()?.trim() ?: "50",
-                        age = getBirthDay()?.trim()?.toIntOrNull() ?: 50,
-                        patient = getPatient()?.trim() ?: "65327a67bdf268f7e2363be7",
-                        basic_diagnosis = getBasicDiagnosis()?.trim() ?: "",
-                        secondary_diagnosis = getSecondaryDiagnosis()?.trim() ?: ""
+                        id = prefUtil.getUserID() ?: "",
+                        tall = height.toIntOrNull() ?: 0,
+                        weight = weight.toIntOrNull() ?: 0,
+                        pmi = pmi ?: "50",
+                        age = birthDay.toIntOrNull() ?: 0,
+                        patient = prefUtil.getUserID() ?: "",
+                        basic_diagnosis = basicDiagnosis ?: "",
+                        secondary_diagnosis = secondaryDiagnosis ?: ""
                     )
                 )
             }
         }
-    }
+
+}
 
 
 

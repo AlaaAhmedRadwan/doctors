@@ -35,7 +35,7 @@ object AddPatientDataBindingValidation {
                     inputLayout.error = inputLayout.context.getString(R.string.error_field_required)
                 } else {
                     try {
-                        val formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd")
+                        val formatter = DateTimeFormatter.ofPattern("yyyy/MM/dd")
                         val parsedDate = LocalDate.parse(birthDate, formatter)
                         val currentDate = LocalDate.now()
 
@@ -94,48 +94,35 @@ object AddPatientDataBindingValidation {
         }
     }
     @JvmStatic
-    @BindingAdapter("mitralStatusValidator", "mitralStatusValidatorError")
-    fun mitralStatusValidator(inputLayout: TextInputLayout, mitralStatus: String?, mitralStatusError: String?) {
-        if (mitralStatusError == null) {
-            mitralStatus?.let {
-                if (TextUtils.isEmpty(mitralStatus)) {
+    @BindingAdapter("weightValidator", "weightValidatorError", requireAll = false)
+    fun weightValidator(inputLayout: TextInputLayout, weight: String?, weightError: String?) {
+        if (weightError == null) {
+            weight?.let {
+                if (TextUtils.isEmpty(weight)) {
                     inputLayout.isErrorEnabled = true
-                    inputLayout.error = inputLayout.context.getString(R.string.error_field_required)
-                } else if (mitralStatus != "Normal" && mitralStatus != "Abnormal") {
-                    inputLayout.isErrorEnabled = true
-                    inputLayout.error = inputLayout.context.getString(R.string.error_field_required)
+                    inputLayout.error = inputLayout.context.getString(R.string.invalid)
                 } else {
-                    inputLayout.isErrorEnabled = false
-                    inputLayout.error = null
+                    try {
+                        val heightValue = weight.toFloat()
+                        if (heightValue <= 0 || heightValue > 200) {
+                            inputLayout.isErrorEnabled = true
+                            inputLayout.error = inputLayout.context.getString(R.string.invalid)
+                        } else {
+                            inputLayout.isErrorEnabled = false
+                            inputLayout.error = null
+                        }
+                    } catch (e: NumberFormatException) {
+                        inputLayout.isErrorEnabled = true
+                        inputLayout.error = inputLayout.context.getString(R.string.invalid)
+                    }
                 }
             }
         } else {
             inputLayout.isErrorEnabled = true
-            inputLayout.error = mitralStatusError
+            inputLayout.error = weightError
         }
     }
-    @JvmStatic
-    @BindingAdapter("genderValidator", "genderValidatorError")
-    fun genderValidator(inputLayout: TextInputLayout, gender: String?, genderError: String?) {
-        if (genderError == null) {
-            gender?.let {
-                if (TextUtils.isEmpty(gender)) {
-                    inputLayout.isErrorEnabled = true
-                    inputLayout.error = inputLayout.context.getString(R.string.error_field_required)
-                } else if (gender != "Male" && gender != "Female" && gender != "Other") {
-                    inputLayout.isErrorEnabled = true
-                    inputLayout.error = inputLayout.context.getString(R.string.error_field_required)
-                } else {
-                    inputLayout.isErrorEnabled = false
-                    inputLayout.error = null
-                }
-            }
-        } else {
-            inputLayout.isErrorEnabled = true
-            inputLayout.error = genderError
-        }
-    }
-    @JvmStatic
+   @JvmStatic
     @BindingAdapter("addressValidator", "addressValidatorError")
     fun addressValidator(inputLayout: TextInputLayout, address: String?, addressError: String?) {
         if (addressError == null) {

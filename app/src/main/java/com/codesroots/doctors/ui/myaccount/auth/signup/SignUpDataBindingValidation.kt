@@ -242,7 +242,10 @@ object SignUpValidator {
                 binding.textInputLayoutFirstName.error = "First Name is required"
                 binding.textInputLayoutFirstName.requestFocus()
                 return false
-            } else {
+            } else if (firstName.length < 2) {
+                binding.textInputLayoutFirstName.error = "The first name cannot be less than two letters"
+                binding.textInputLayoutFirstName.requestFocus()
+            } else  {
                 binding.textInputLayoutFirstName.error = null
             }
 
@@ -250,7 +253,10 @@ object SignUpValidator {
                 binding.inputLayoutLastName.error = "Last Name is required"
                 binding.inputLayoutLastName.requestFocus()
                 return false
-            } else {
+            }    else if (lastName.length < 2) {
+            binding.inputLayoutLastName.error = "The lastName name cannot be less than two letters"
+            binding.inputLayoutLastName.requestFocus()}
+            else {
                 binding.inputLayoutLastName.error = null
             }
 
@@ -258,7 +264,12 @@ object SignUpValidator {
                 binding.inputUserName.error = "Username is required"
                 binding.inputUserName.requestFocus()
                 return false
-            } else {
+            }
+           else if (username.length < 5) {
+            binding.inputUserName.error = "The username name cannot be less than five letters"
+            binding.inputUserName.requestFocus()
+        }
+            else {
                 binding.inputUserName.error = null
             }
 

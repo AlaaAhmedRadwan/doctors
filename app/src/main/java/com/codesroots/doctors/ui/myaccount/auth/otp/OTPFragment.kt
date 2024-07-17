@@ -44,8 +44,7 @@ class OTPFragment : BaseFragment(false) {
     private val binding get() = _binding!!
 
     override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
+        inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): View? {
         _binding = OtpFragmentBinding.inflate(inflater, container, false)
 
@@ -58,13 +57,15 @@ class OTPFragment : BaseFragment(false) {
     private fun setupUI() {
         binding.apply {
             verificationBtn.setOnClickListener {
-                if (!password.text.isNullOrEmpty() && !editTextEmail.text.isNullOrEmpty()){
+                if (!password.text.isNullOrEmpty() && !editTextEmail.text.isNullOrEmpty()) {
                     resetPassword()
-                }else{
-                    Toast.makeText(requireContext(), "Please enter your email and password", Toast.LENGTH_SHORT)
+                } else {
+                    Toast.makeText(
+                        requireContext(), "Please enter your email and password", Toast.LENGTH_SHORT
+                    )
 
                 }
-        }
+            }
             sendCode.setOnClickListener {
                 if (!editTextEmail.text.isNullOrEmpty()) {
                     forgotPassword()
@@ -73,7 +74,10 @@ class OTPFragment : BaseFragment(false) {
                         .show()
                 }
             }
-            resendOtp.setOnClickListener { forgotPassword() }
+            resendOtp.setOnClickListener {
+                forgotPassword()
+                pinview.text?.clear()
+            }
         }
     }
 
@@ -93,6 +97,7 @@ class OTPFragment : BaseFragment(false) {
                             // Handle forgot password success
                             onFullScreenLoading(false)
                             handleForgotPasswordSuccess(uiState.forgotPasswordResponse)
+                            binding.sendCode.isEnabled = false
                         }
 
                         uiState.resetPasswordResponse != null -> {
@@ -140,8 +145,7 @@ class OTPFragment : BaseFragment(false) {
         // Handle reset password success, navigate to next screen or show a success message
         findNavController().navigate(R.id.action_to_login)
         Log.i(
-            ContentValues.TAG,
-            "handleResetPasswordSuccess: ${response}"
+            ContentValues.TAG, "handleResetPasswordSuccess: ${response}"
         )
         Toast.makeText(requireContext(), response, Toast.LENGTH_SHORT).show()
     }
@@ -157,6 +161,7 @@ class OTPFragment : BaseFragment(false) {
                 binding.timerCounter.text = "Countdown Finished"
                 binding.resendOtp.isEnabled = true
                 binding.verificationBtn.isEnabled = false
+                binding.sendCode.isEnabled = true
                 isTimerStarted = false
             }
         }.start()

@@ -55,7 +55,7 @@
     <string name="enterFirstName">أدخل اسمك الأول</string>
     <string name="have_an_account">هل لديك حساب ؟</string>
 
-    <string name="enterMobileNum">الرجاء إدخال رقم هاتفك المحمول</string>
+    <string name="enterMobileNum">الرجاء إدخال رقم هاتفك </string>
     <string name="hospital_id">الرجاء إضافة معرف </string>
     <string name="confirmPW">تأكيد كلمة المرور</string>
     <string name="patient_info">معلومات المريض</string>
@@ -105,4 +105,6 @@
     <string name="or_continue_with">او التسجيل بواسطة</string>
     <string name="we_have_sent_a_verification_code">لقد أرسلنا رمز التحقق</string>
     <string name="weight">الوزن</string>
+    <string name="send">ارسال</string>
+    <string name="enterNewPw"> كلمة المرور الجديدة</string>
 </resources>

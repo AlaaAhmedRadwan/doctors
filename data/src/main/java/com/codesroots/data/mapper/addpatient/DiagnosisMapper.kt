@@ -1,20 +1,20 @@
 package com.codesroots.data.mapper.addpatient
 
 import com.codesroots.core.mapping.Mapper
+import com.codesroots.data.models.response.addpatient.DiagnosisResponse
 import com.codesroots.data.models.ui.addpatient.Diagnosis
 
 
-class DiagnosisMapper : Mapper<com.codesroots.data.models.response.addpatient.Diagnosis?, Diagnosis?> {
-
-
-    override fun map(input: com.codesroots.data.models.response.addpatient.Diagnosis?): Diagnosis? = input?.run {
+class DiagnosisMapper : Mapper<DiagnosisResponse?, Diagnosis?> {
+    override fun map(input: DiagnosisResponse?): Diagnosis? = input?.run {
         Diagnosis(
-            age,
-            basic_diagnosis,
-            id,
-            pmi,
-            secondary_diagnosis,
-            tall,
-            weight)
+            id = id!!,
+            age = age,
+            basic_diagnosis = basic_diagnosis,
+            pmi = pmi,
+            secondary_diagnosis = secondary_diagnosis,
+            tall = tall,
+            weight = weight
+        )
     }
 }

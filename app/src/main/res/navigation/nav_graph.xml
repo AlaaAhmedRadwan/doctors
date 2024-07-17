@@ -9,7 +9,7 @@
         android:id="@+id/splashScreenFragment"
         android:name="com.codesroots.doctors.ui.splashscreen.SplashScreenFragment"
         android:label="Splash Screen"
-        tools:layout="@layout/splash_fragment" >
+        tools:layout="@layout/splash_fragment">
         <action
             android:id="@+id/action_splashScreenFragment_to_nextFragment"
             app:destination="@id/LoginFragment" />
@@ -65,7 +65,18 @@
                 app:argType="string" />
             <!-- Add more arguments as needed -->
         </action>
+        <action
+            android:id="@+id/action_LoginToWebViewFragment"
+            app:destination="@id/webViewFragment" />
+    </fragment>
 
+    <fragment
+        android:id="@+id/webViewFragment"
+        android:name="com.codesroots.doctors.ui.myaccount.auth.signup.termsfragment.WebViewFragment"
+        tools:layout="@layout/fragment_webview">
+        <argument
+            android:name="url"
+            app:argType="string" />
     </fragment>
     <fragment
         android:id="@+id/NextSignUpFragment"
@@ -95,6 +106,11 @@
         android:id="@+id/AddPatientFragment"
         android:name="com.codesroots.doctors.ui.addpatient.AddPatientFragment"
         tools:layout="@layout/add_patient_fragment">
+        <action
+            android:id="@+id/action_to_Home"
+            app:destination="@id/HomeFragment" />
+
+
     </fragment>
 
     <fragment
@@ -121,21 +137,21 @@
             android:id="@+id/action_home_to_images"
             app:destination="@id/ImagesFragment" />
 
-          <action
+        <action
             android:id="@+id/action_home_to_appointments"
             app:destination="@id/AppointmentsFragment" />
 
-          <action
+        <action
             android:id="@+id/action_home_to_labs"
             app:destination="@id/LabsFragment" />
-   <action
+        <action
             android:id="@+id/action_home_to_reports"
             app:destination="@id/ReportsFragment" />
 
         <action
             android:id="@+id/action_home_to_notifications"
             app:destination="@id/NotificationFragment" />
-   <action
+        <action
             android:id="@+id/action_home_to_vitals"
             app:destination="@id/VitalFragment" />
         <action
@@ -153,8 +169,7 @@
     <fragment
         android:id="@+id/MedicationFragment"
         android:name="com.codesroots.doctors.ui.medicationfragments.MedicationFragment"
-        tools:layout="@layout/medications_fragment">
- </fragment>
+        tools:layout="@layout/medications_fragment"></fragment>
     <fragment
         android:id="@+id/AppointmentsFragment"
         android:name="com.codesroots.doctors.ui.appointmentsfragment.AppointmentsFragment"
@@ -166,27 +181,25 @@
 
     </fragment>
 
-       <fragment
+    <fragment
         android:id="@+id/DoctorDetailsFragment"
         android:name="com.codesroots.doctors.ui.doctordetailsfragment.DoctorDetailsFragment"
         tools:layout="@layout/fragment_doctor_details">
 
-           <argument
-               android:name="doctorDetailsRequestJson"
-               app:argType="string" />
- </fragment>
+        <argument
+            android:name="doctorDetailsRequestJson"
+            app:argType="string" />
+    </fragment>
 
 
     <fragment
         android:id="@+id/VitalFragment"
         android:name="com.codesroots.doctors.ui.vitalsignsfragment.VitalSignsFragment"
-        tools:layout="@layout/vital_signs_fragment">
-    </fragment>
+        tools:layout="@layout/vital_signs_fragment"></fragment>
     <fragment
         android:id="@+id/ReportsFragment"
         android:name="com.codesroots.doctors.ui.reportsfragment.ReportsFragment"
-        tools:layout="@layout/reports_fragment">
-    </fragment>
+        tools:layout="@layout/reports_fragment"></fragment>
     <fragment
         android:id="@+id/ProfileFragment"
         android:name="com.codesroots.doctors.ui.myaccount.morefragment.MoreFragment"
@@ -195,23 +208,23 @@
             android:id="@+id/action_more_to_about_app"
             app:destination="@id/AboutAppFragment" />
 
-       <action
+        <action
             android:id="@+id/action_more_to_contact_us"
             app:destination="@id/ContactUsFragment" />
-            <action
+        <action
             android:id="@+id/action_more_to_reports"
             app:destination="@id/ReportsFragment" />
 
-    <action
+        <action
             android:id="@+id/action_more_to_labs"
             app:destination="@id/ReportsFragment" />
 
-    <action
+        <action
             android:id="@+id/action_more_to_images"
             app:destination="@id/ImagesFragment" />
 
 
-       <action
+        <action
             android:id="@+id/action_more_to_patient"
             app:destination="@id/PatientInfoFragment" />
 
@@ -225,27 +238,23 @@
         android:id="@+id/NotificationFragment"
         android:name="com.codesroots.doctors.ui.notificationsfragment.NotificationFragment"
 
-        tools:layout="@layout/notifications_fragment">
- </fragment>
+        tools:layout="@layout/notifications_fragment"></fragment>
 
     <fragment
         android:id="@+id/PatientInfoFragment"
         android:name="com.codesroots.doctors.ui.myaccount.patientinfofragment.PatientInfoFragment"
 
-        tools:layout="@layout/patient_info_fragment">
- </fragment>
+        tools:layout="@layout/patient_info_fragment"></fragment>
 
     <fragment
         android:id="@+id/AboutAppFragment"
         android:name="com.codesroots.doctors.ui.myaccount.aboutappfragment.AboutAppFragment"
-        tools:layout="@layout/fragment_about_app">
- </fragment>
+        tools:layout="@layout/fragment_about_app"></fragment>
 
-       <fragment
+    <fragment
         android:id="@+id/ContactUsFragment"
         android:name="com.codesroots.doctors.ui.myaccount.contactusfragment.ContactUsFragment"
-        tools:layout="@layout/contact_us_fragment">
- </fragment>
+        tools:layout="@layout/contact_us_fragment"></fragment>
 
 
 </navigation>

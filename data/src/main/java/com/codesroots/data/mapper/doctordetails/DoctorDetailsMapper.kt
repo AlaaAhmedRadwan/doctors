@@ -1,7 +1,6 @@
 package com.codesroots.data.mapper.doctordetails
 
 import com.codesroots.core.mapping.Mapper
-import com.codesroots.data.models.response.addpatient.Diagnosis
 import com.codesroots.data.models.response.doctordetails.DoctorDetailsData
 
 

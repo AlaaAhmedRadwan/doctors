@@ -15,10 +15,22 @@ class PopupFragment : DialogFragment() {
 
     interface PopupListener {
         fun onAddPatientClicked()
-        fun onUserIdReceived(userId: String) // Updated interface method
+        fun onUserIdReceived(userId: String)
     }
 
     private var listener: PopupListener? = null
+
+    companion object {
+        private const val ARG_USER_ID = "user_id"
+
+        fun newInstance(userId: String): PopupFragment {
+            val fragment = PopupFragment()
+            val args = Bundle()
+            args.putString(ARG_USER_ID, userId)
+            fragment.arguments = args
+            return fragment
+        }
+    }
 
     override fun onAttach(context: Context) {
         super.onAttach(context)
@@ -42,7 +54,8 @@ class PopupFragment : DialogFragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // You can find views and set text here if needed
+        val userId = arguments?.getString(ARG_USER_ID)
+        view.findViewById<TextView>(R.id.user_id)?.text = userId
 
         val addPatientButton: Button = view.findViewById(R.id.add_patient)
         addPatientButton.setOnClickListener {
@@ -54,11 +67,5 @@ class PopupFragment : DialogFragment() {
     override fun onDetach() {
         super.onDetach()
         listener = null
-    }
-
-    // Method to receive and display user ID
-    fun showUserId(userId: String) {
-        // Example of setting a TextView with the user ID
-        view?.findViewById<TextView>(R.id.user_id)?.text = userId
     }
 }

@@ -1,7 +1,6 @@
 package com.codesroots.data.mapper.images
 
 import com.codesroots.core.mapping.Mapper
-import com.codesroots.data.models.response.addpatient.Diagnosis
 import com.codesroots.data.models.response.images.Xray
 import com.codesroots.data.models.response.medications.Medication
 import com.codesroots.data.models.ui.MedicineModel

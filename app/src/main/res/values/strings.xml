@@ -56,12 +56,12 @@
     <string name="enterLastName">Enter your last name</string>
     <string name="enterFirstName">Enter your first name</string>
     <string name="have_an_account">Already have an account ?</string>
-    <string name="enterMobileNum">Please enter your mobile number</string>
+    <string name="enterMobileNum">Please enter your number</string>
     <string name="hospital_id">Please Add ID</string>
     <string name="confirmPW">Confirm password</string>
     <string name="patient_info">Patient Info</string>
     <string name="birth_of_date">Birth of date</string>
-    <string name="enter_birth_date">Ex : 1990-05-23 </string>
+    <string name="enter_birth_date">Ex : 1990/05/23 </string>
     <string name="mitral_status">Mitral status</string>
     <string name="gender">Gender</string>
     <string name="address">Address</string>
@@ -105,4 +105,6 @@
     <string name="or_continue_with">Or continue with</string>
     <string name="we_have_sent_a_verification_code">We , have sent a verification code</string>
     <string name="weight">Weight</string>
+    <string name="send">send</string>
+    <string name="enterNewPw">Enter new password</string>
 </resources>

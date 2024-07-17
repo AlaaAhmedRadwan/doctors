@@ -104,7 +104,7 @@ dependencies {
     implementation  ("com.google.android.gms:play-services-auth:20.4.1")
     implementation ("androidx.biometric:biometric:1.1.0")
     implementation ("androidx.biometric:biometric:1.2.0-alpha05")
-
+    implementation ("com.hbb20:ccp:2.5.0")
 }
 // Allow references to generated code
 kapt {

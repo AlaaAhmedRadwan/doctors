@@ -1,11 +1,11 @@
 package com.codesroots.data.models.ui.addpatient
 
 data class Diagnosis(
-    val age: Int,
-    val basic_diagnosis: String,
     val id: String,
-    val pmi: String,
-    val secondary_diagnosis: String,
-    val tall: Int,
-    val weight: Int
+    val age: Int?,  // Nullable type
+    val basic_diagnosis: String?,  // Nullable type
+    val pmi: String?,  // Nullable type
+    val secondary_diagnosis: String?,  // Nullable type
+    val tall: Int?,  // Nullable type
+    val weight: Int?  // Nullable type
 )
