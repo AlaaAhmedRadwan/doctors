@@ -15,8 +15,8 @@
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/white"
         android:animateLayoutChanges="true"
+        android:background="@color/white"
 
         >
 
@@ -73,16 +73,16 @@
                 android:inputType="number"
                 android:itemBackground="@color/white"
                 android:textSize="@dimen/_24sdp"
+                app:cursorColor="@color/red"
                 app:hideLineWhenFilled="false"
                 app:itemCount="5"
-                app:lineColor="@drawable/pin_background"
-                app:cursorColor="@color/red"
                 app:itemHeight="@dimen/_50sdp"
                 app:itemRadius="@dimen/_14sdp"
                 app:itemWidth="@dimen/_50sdp"
                 app:layout_constraintLeft_toLeftOf="parent"
                 app:layout_constraintRight_toRightOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/otpImageView" />
+                app:layout_constraintTop_toBottomOf="@+id/otpImageView"
+                app:lineColor="@drawable/pin_background" />
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/timerLayout"
@@ -117,6 +117,7 @@
                     app:layout_constraintTop_toTopOf="@+id/timerTextView" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
+
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/textInputLayoutEmail"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
@@ -139,8 +140,8 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
                     android:layout_weight="3"
+                    android:orientation="horizontal"
 
                     >
 
@@ -149,43 +150,62 @@
                         android:id="@+id/editTextEmail"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:hint="@string/enterEmail"
-                        android:inputType="textEmailAddress"
-                        android:textSize="@dimen/_10sdp"
                         android:layout_weight="2"
                         android:fontFamily="@font/jakrata"
-                        />
+                        android:hint="@string/enterEmail"
+                        android:inputType="textEmailAddress"
+                        android:textSize="@dimen/_10sdp" />
 
                     <TextView
                         android:id="@+id/sendCode"
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
-                        android:gravity="center"
                         android:layout_weight="0.5"
                         android:background="@drawable/rounded_edittext_background"
-                        android:text="@string/send"/>
+                        android:gravity="center"
+                        android:text="@string/send" />
                 </LinearLayout>
-      <LinearLayout
+
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
                     android:layout_weight="3"
+                    android:orientation="horizontal"
 
                     >
 
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/inputLayoutPassword"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        passwordValidator="@{signupFieldsObservable.password}"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginTop="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:background="@android:color/transparent"
+                        app:boxStrokeErrorColor="@color/coral_red"
+                        android:visibility="gone"
+                        app:endIconTint="@color/spanish_gray"
+                        app:errorIconTint="@color/red"
+                        app:errorTextColor="@color/red"
+                        app:hintEnabled="false"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/tvPassword"
+                        app:passwordToggleEnabled="true">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/password"
-                        android:layout_width="0dp"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:layout_weight="2"
+                        android:fontFamily="@font/jakrata"
                         android:hint="@string/enterNewPw"
                         android:inputType="textEmailAddress"
                         android:textSize="@dimen/_10sdp"
-                        android:layout_weight="2"
-                        android:visibility="gone"
-                        android:fontFamily="@font/jakrata"
                         />
-
+                    </com.google.android.material.textfield.TextInputLayout>
 
                 </LinearLayout>
 
@@ -199,8 +219,8 @@
                 android:layout_marginTop="16dp"
                 android:layout_marginRight="@dimen/_24sdp"
                 android:background="@drawable/login_button_background"
-                android:text="Verification"
                 android:enabled="false"
+                android:text="Verification"
                 android:textColor="@color/white"
                 app:layout_constraintLeft_toLeftOf="parent"
                 app:layout_constraintRight_toRightOf="parent"
@@ -214,8 +234,8 @@
                 android:layout_marginTop="16dp"
                 android:layout_marginRight="@dimen/_24sdp"
                 android:background="@drawable/otp_button_background"
-                android:text="Resend Code"
                 android:enabled="false"
+                android:text="Resend Code"
                 android:textColor="@color/primary_color"
                 app:layout_constraintLeft_toLeftOf="parent"
                 app:layout_constraintRight_toRightOf="parent"

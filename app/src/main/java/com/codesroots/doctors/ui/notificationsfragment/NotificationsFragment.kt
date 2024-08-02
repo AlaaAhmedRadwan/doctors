@@ -30,7 +30,7 @@ class NotificationFragment : BaseFragment(true) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         setupAdapter()
-       // observeUiState()
+        // observeUiState()
 
         binding.backButton.setOnClickListener { findNavController().popBackStack() }
     }

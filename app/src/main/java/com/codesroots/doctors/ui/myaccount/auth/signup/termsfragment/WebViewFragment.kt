@@ -24,7 +24,7 @@ class WebViewFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         val webView = view.findViewById<WebView>(R.id.webView)
         webView.webViewClient = WebViewClient()
-        webView.loadUrl("https://example.com/terms-and-conditions") // replace with your URL
+        webView.loadUrl("https://hadriq.com/bebuilder-514-514/") // replace with your URL
 
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {

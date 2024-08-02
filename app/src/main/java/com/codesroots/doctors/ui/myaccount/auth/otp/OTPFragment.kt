@@ -19,6 +19,7 @@ import androidx.navigation.fragment.findNavController
 import com.codesroots.data.models.response.auth.login.LoginResponse
 import com.codesroots.data.models.response.auth.resetpassword.ResetPasswordResponse
 import com.codesroots.data.models.response.forgotpassword.ForgotPasswordResponse
+import com.codesroots.doctor.util.Constants
 import com.codesroots.doctors.R
 import com.codesroots.doctors.base.BaseFragment
 import com.codesroots.doctors.databinding.OtpFragmentBinding
@@ -57,8 +58,20 @@ class OTPFragment : BaseFragment(false) {
     private fun setupUI() {
         binding.apply {
             verificationBtn.setOnClickListener {
-                if (!password.text.isNullOrEmpty() && !editTextEmail.text.isNullOrEmpty()) {
-                    resetPassword()
+                if (!editTextEmail.text.isNullOrEmpty()) {
+                    if (password.text.isNullOrBlank()) {
+                        binding.inputLayoutPassword.error = "Password is required"
+                        binding.inputLayoutPassword.requestFocus()
+
+                    } else if (password.text!!.length < Constants.MIN_PASSWORD_LENGTH) {
+                        binding.inputLayoutPassword.error = "Password must be at least ${Constants.MIN_PASSWORD_LENGTH} characters"
+                        binding.inputLayoutPassword.requestFocus()
+
+                    } else {
+                        binding.inputLayoutPassword.error = null
+                        resetPassword()
+                    }
+
                 } else {
                     Toast.makeText(
                         requireContext(), "Please enter your email and password", Toast.LENGTH_SHORT
@@ -89,7 +102,6 @@ class OTPFragment : BaseFragment(false) {
                         uiState.isLoadingFullScreen -> {
                             // Show loading state
                             onLoading(true)
-
                             onFullScreenLoading(true)
                         }
 
@@ -129,7 +141,7 @@ class OTPFragment : BaseFragment(false) {
 
     private fun handleForgotPasswordSuccess(response: ForgotPasswordResponse) {
         binding.timerLayout.isVisible = true
-        binding.password.isVisible = true
+        binding.inputLayoutPassword.isVisible = true
         binding.verificationBtn.isEnabled = true
         binding.resendOtp.isEnabled = false
 
@@ -174,6 +186,13 @@ class OTPFragment : BaseFragment(false) {
     }
 
     private fun resetPassword() {
+        if (binding.editTextEmail.text.isNullOrBlank()) {
+            binding.textInputLayoutEmail.error = "Username is required"
+            binding.textInputLayoutEmail.requestFocus()
+            return
+        } else {
+            binding.textInputLayoutEmail.error = null
+        }
         lifecycleScope.launch {
             viewModel.intentChannel.send(
                 LoginIntent.ResetPassword(

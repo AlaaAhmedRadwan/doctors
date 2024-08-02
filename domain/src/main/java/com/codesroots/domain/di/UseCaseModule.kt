@@ -3,6 +3,8 @@ package com.codesroots.domain.di
 import com.codesroots.data.repo.auth.AuthDataSourceImpl
 import com.codesroots.data.repo.auth.AuthRepositoryImpl
 import com.codesroots.data.repo.doctordetails.DoctorDetailsRepositoryImpl
+import com.codesroots.data.repo.doctors.DoctorsRepositoryImpl
+import com.codesroots.data.repo.home.HomeRepositoryImpl
 import com.codesroots.data.repo.images.ImagesDataSource
 import com.codesroots.data.repo.images.ImagesDataSourceImpl
 import com.codesroots.data.repo.images.ImagesRepositoryImpl
@@ -14,12 +16,24 @@ import com.codesroots.domain.usecase.auth.GoogleLoginUseCase
 import com.codesroots.domain.usecase.auth.LoginUseCase
 import com.codesroots.domain.usecase.auth.ResetPasswordUseCase
 import com.codesroots.domain.usecase.auth.SignupUseCase
+import com.codesroots.domain.usecase.category.DoctorCategoriesUseCase
 import com.codesroots.domain.usecase.doctordetails.DoctorDetailsUseCase
+import com.codesroots.domain.usecase.doctors.DoctorsUseCase
+import com.codesroots.domain.usecase.doctors.FilterDoctorsUseCase
+import com.codesroots.domain.usecase.home.HomeUseCase
+import com.codesroots.domain.usecase.home.UserInfoUseCase
 import com.codesroots.domain.usecase.images.ImagesUseCase
 import com.codesroots.domain.usecase.images.UploadImagesUseCase
 import com.codesroots.domain.usecase.medicine.DeleteMedicineReminderUseCase
 import com.codesroots.domain.usecase.medicine.MedicineUseCase
 import com.codesroots.domain.usecase.vital.VitalUseCase
+import com.codesroots.domain.usecase.vital.VitalsTablesUseCase
+import com.codesroots.domain.usecase.vital.beats.AddBeatsUseCase
+import com.codesroots.domain.usecase.vital.fluid.AddFluidsRecordUseCase
+import com.codesroots.domain.usecase.vital.oxyen.AddOxygenUseCase
+import com.codesroots.domain.usecase.vital.pressures.AddPressureUseCase
+import com.codesroots.domain.usecase.vital.rbs.AddRandomBloodSugarUseCase
+import com.codesroots.domain.usecase.vital.weight.AddWeightUseCase
 
 import dagger.Module
 import dagger.Provides
@@ -47,10 +61,52 @@ object UseCaseModule {
     @Provides
     fun provideVitalUseCase(repository: VitalRepositoryImpl) =
         VitalUseCase(repository)
+    @Singleton
+    @Provides
+    fun provideVitalsTablesUseCase(repository: VitalRepositoryImpl) =
+        VitalsTablesUseCase(repository)
+    @Singleton
+    @Provides
+    fun provideAddPressureUseCase(repository: VitalRepositoryImpl) =
+        AddPressureUseCase(repository)
+    @Singleton
+    @Provides
+    fun provideAddOxygenUseCase(repository: VitalRepositoryImpl) =
+        AddOxygenUseCase(repository)
+
+    @Singleton
+    @Provides
+    fun provideAddWeightUseCase(repository: VitalRepositoryImpl) =
+        AddWeightUseCase(repository)
+    @Singleton
+    @Provides
+    fun provideAddRandomBloodSugarUseCase(repository: VitalRepositoryImpl) =
+        AddRandomBloodSugarUseCase(repository)
+    @Singleton
+    @Provides
+    fun provideAddFluidsRecordUseCase(repository: VitalRepositoryImpl) =
+        AddFluidsRecordUseCase(repository)
+    @Singleton
+    @Provides
+    fun provideAddBeatsUseCase(repository: VitalRepositoryImpl) =
+        AddBeatsUseCase(repository)
  @Singleton
     @Provides
     fun provideDoctorDetailsUseCase(repository: DoctorDetailsRepositoryImpl) =
      DoctorDetailsUseCase(repository)
+    @Singleton
+    @Provides
+    fun provideDoctorsUseCase(repository: DoctorsRepositoryImpl) =
+     DoctorsUseCase(repository)
+   @Singleton
+    @Provides
+    fun provideFilterDoctorsUseCase(repository: DoctorsRepositoryImpl) =
+       FilterDoctorsUseCase(repository)
+
+    @Singleton
+    @Provides
+    fun provideDoctorCategoriesUseCase(repository: DoctorsRepositoryImpl) =
+        DoctorCategoriesUseCase(repository)
  @Singleton
     @Provides
     fun provideForgotPasswordUseCase(repository: AuthRepositoryImpl) =
@@ -73,6 +129,14 @@ object UseCaseModule {
     @Provides
     fun provideDeleteMedicineUseCase(repository: MedicineRepositoryImpl) =
      DeleteMedicineReminderUseCase(repository)
+ @Singleton
+    @Provides
+    fun provideHomeUseCase(repository: HomeRepositoryImpl) =
+     HomeUseCase(repository)
+ @Singleton
+    @Provides
+    fun provideUserInfoUseCase(repository: HomeRepositoryImpl) =
+     UserInfoUseCase(repository)
 
  @Singleton
     @Provides

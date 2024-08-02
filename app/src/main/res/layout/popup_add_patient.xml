@@ -53,6 +53,7 @@
             android:gravity="center"
             android:text="@string/your_id"
             android:textSize="18sp"
+            android:visibility="gone"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="@+id/successTv"
             app:layout_constraintTop_toBottomOf="@+id/successTv" />
@@ -65,6 +66,7 @@
             android:layout_below="@+id/successTv"
             android:layout_alignEnd="@+id/successTv"
             android:gravity="center"
+            android:visibility="gone"
 
             android:textSize="18sp"
             app:layout_constraintEnd_toEndOf="@+id/text_view"

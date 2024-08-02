@@ -13,24 +13,49 @@ import com.codesroots.data.models.response.auth.login.LoginResponse
 import com.codesroots.data.models.request.auth.login.LoginRequest
 import com.codesroots.data.models.request.auth.resetpassword.ResetPasswordRequest
 import com.codesroots.data.models.request.auth.signup.SignupRequest
+import com.codesroots.data.models.request.categories.GetCategoriesRequest
+import com.codesroots.data.models.request.categories.filter.FilterRequestData
 import com.codesroots.data.models.request.doctordetails.DoctorDetailsRequest
+import com.codesroots.data.models.request.doctordetails.GetDoctorsRequest
+import com.codesroots.data.models.request.home.userinfo.GetUserInfoRequest
 import com.codesroots.data.models.request.medicine.DeleteMedicineReminder
+import com.codesroots.data.models.request.vital.addbeats.AddBeatsRecordRequest
+import com.codesroots.data.models.request.vital.addbloodsugar.AddRBSRecordRequest
+import com.codesroots.data.models.request.vital.addfluids.AddFluidsRecordRequest
+import com.codesroots.data.models.request.vital.addoxygen.AddOxygenRecordRequest
+import com.codesroots.data.models.request.vital.addpressurerecord.AddPressureRecordRequest
+import com.codesroots.data.models.request.vital.weight.AddWeightRecordRequest
 import com.codesroots.data.models.response.addpatient.AddPatientResponse
+import com.codesroots.data.models.response.appointments.DoctorsData
+import com.codesroots.data.models.response.appointments.filter.FilterResponse
 import com.codesroots.data.models.response.auth.google_login.GoogleLoginResponse
 import com.codesroots.data.models.response.auth.resetpassword.ResetPasswordResponse
 
 import com.codesroots.data.models.response.auth.signup.SignupResponse
+import com.codesroots.data.models.response.categories.DoctorsCategoriesResponse
 import com.codesroots.data.models.response.doctordetails.DoctorDetailsData
 import com.codesroots.data.models.response.forgotpassword.ForgotPasswordResponse
+import com.codesroots.data.models.response.homereport.HomeReportResponse
+import com.codesroots.data.models.response.homereport.UserInfoResponse
 import com.codesroots.data.models.response.images.ImagesModel
 import com.codesroots.data.models.response.images.upload.UploadImageResponse
 import com.codesroots.data.models.response.medications.MedicationsModel
 import com.codesroots.data.models.response.reports.VitalSignsData
+import com.codesroots.data.models.response.vitalsign.VitalSignResponse
+import com.codesroots.data.models.response.vitalsign.addbeats.AddBeatsResponse
+import com.codesroots.data.models.response.vitalsign.addpressure.AddPressureResponse
+import com.codesroots.data.models.response.vitalsign.addweight.AddWeightResponse
+import com.codesroots.data.models.response.vitalsign.alltabels.VitalTabelsResponse
+import com.codesroots.data.models.response.vitalsign.fluids.FluidsResponse
+import com.codesroots.data.models.response.vitalsign.rbs.BloodSugarResponse
+import com.codesroots.data.models.ui.vitalsigns.addoxygen.AddOxygenUi
 import com.codesroots.imakeapp.core.models.ResponseGraph
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
 import retrofit2.Response
 import retrofit2.http.Body
+import retrofit2.http.GET
+import retrofit2.http.Header
 import retrofit2.http.Multipart
 import retrofit2.http.POST
 import retrofit2.http.Part
@@ -46,33 +71,92 @@ interface ApiService {
     suspend fun googleLogin(
         @Body body: GoogleLoginRequest
     ): Response<GoogleLoginResponse>
-    @POST("doctors/doctorDetails")
-    suspend fun getDoctorDetails(@Body body:DoctorDetailsRequest
-    ): Response<DoctorDetailsData>
+
 
     @POST("users/createUser")
     suspend fun signUp(
         @Body body: SignupRequest
     ): Response<SignupResponse>
+
     @POST("users/forgotPassword")
     suspend fun forgotPassword(
         @Body body: ForgotPasswordRequest
     ): Response<ForgotPasswordResponse>
+
     @POST("users/resetPassword")
     suspend fun resetPassword(
         @Body body: ResetPasswordRequest
     ): Response<ResetPasswordResponse>
+
+    @GET("vitals/getvitalsLastRecodrs")
+    suspend fun homeReports(
+        @Header("PatientId") patientId: String
+    ): Response<HomeReportResponse>
+
+
+    @POST
+    suspend fun getHomeUserInfo(
+        @Url url: String = "https://imake-app.com:4001/graphql",
+        @Body body: GraphqlRequest<GetUserInfoRequest>
+    ): Response<UserInfoResponse>
+
     @POST
     suspend fun addPatient(
         @Url url: String = "https://imake-app.com:4001/graphql",
         @Body body: GraphqlRequest<AddPatientRequest>
     ): Response<AddPatientResponse>
+    @GET("vitals/getvitalstables")
+    suspend fun getVitalTables(
+        @Header("PatientId") patientId: String
+    ): Response<VitalTabelsResponse>
 
     @POST
     suspend fun getVitals(
         @Url url: String = "https://imake-app.com:4001/graphql",
         @Body body: GraphqlRequest<GetVitalRequest>
     ): Response<VitalSignsData>
+    @GET
+    suspend fun getReports(
+        @Url url: String = "https://imake-app.com:4001/graphql",
+        @Body body: GraphqlRequest<GetVitalRequest>
+    ): Response<VitalSignsData>
+
+    @POST
+    suspend fun addPressureRecord(
+        @Url url: String = "https://imake-app.com:4001/graphql",
+        @Body body: GraphqlRequest<AddPressureRecordRequest>
+    ): Response<AddPressureResponse>
+
+    @POST
+    suspend fun addBeatsRecord(
+        @Url url: String = "https://imake-app.com:4001/graphql",
+        @Body body: GraphqlRequest<AddBeatsRecordRequest>
+    ): Response<AddBeatsResponse>
+
+    @POST
+    suspend fun addWeightRecord(
+        @Url url: String = "https://imake-app.com:4001/graphql",
+        @Body body: GraphqlRequest<AddWeightRecordRequest>
+    ): Response<AddWeightResponse>
+
+    @POST
+    suspend fun addFluidsRecord(
+        @Url url: String = "https://imake-app.com:4001/graphql",
+        @Body body: GraphqlRequest<AddFluidsRecordRequest>
+    ): Response<FluidsResponse>
+
+    @POST
+    suspend fun addRBSRecord(
+        @Url url: String = "https://imake-app.com:4001/graphql",
+        @Body body: GraphqlRequest<AddRBSRecordRequest>
+    ): Response<BloodSugarResponse>
+
+    @POST
+    suspend fun addOxygenRecord(
+        @Url url: String = "https://imake-app.com:4001/graphql",
+        @Body body: GraphqlRequest<AddOxygenRecordRequest>
+    ): Response<AddOxygenUi>
+
 
     @POST
     suspend fun getMedicine(
@@ -92,6 +176,28 @@ interface ApiService {
         @Url url: String = "https://imake-app.com:4001/graphql",
         @Body body: GraphqlRequest<GetImagesRequest>
     ): Response<ImagesModel>
+
+    @POST("doctors/doctorDetails")
+    suspend fun getDoctorDetails(
+        @Body body: DoctorDetailsRequest
+    ): Response<DoctorDetailsData>
+
+    @POST
+    suspend fun getDoctors(
+        @Url url: String = "https://imake-app.com:4001/graphql",
+        @Body body: GraphqlRequest<GetDoctorsRequest>
+    ): Response<DoctorsData>
+
+    @POST("doctors/doctorFilter")
+    suspend fun doctorFilter(
+        @Body body: FilterRequestData
+    ): Response<FilterResponse>
+
+    @POST
+    suspend fun getDoctorsCategories(
+        @Url url: String = "https://imake-app.com:4001/graphql",
+        @Body body: GraphqlQueryRequest
+    ): Response<DoctorsCategoriesResponse>
 
 
     @Multipart

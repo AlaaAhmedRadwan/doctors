@@ -6,7 +6,8 @@ data class Doctorz(
     val createdAt: String?=null,
     val id: String?=null,
     val image: String?=null,
-
     val last_name: String?=null,
+    val first_name: String?=null,
     val price: Int?=null,
+
 )

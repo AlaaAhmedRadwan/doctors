@@ -23,7 +23,7 @@
 
             android:visibility="invisible"
             android:background="@android:color/transparent"
-            app:SpinKit_Color="@color/white" />
+            app:SpinKit_Color="@color/red" />
 
     </FrameLayout>
 

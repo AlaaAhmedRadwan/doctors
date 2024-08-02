@@ -55,12 +55,9 @@ class MedicationFragment : BaseFragment(true) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         if (viewModel.uiState.value.data.isNullOrEmpty()) {
-
             getAllData()
         } else {
             adapter.submitList(viewModel.uiState.value.data)
-
-
         }
     }
 

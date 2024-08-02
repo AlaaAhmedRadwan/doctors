@@ -5,7 +5,7 @@
     <data>
         <variable
             name="category"
-            type="com.codesroots.data.models.response.appointments.CategoryItem" />
+            type="com.codesroots.data.models.ui.categories.CategoryItemUI" />
     </data>
 
     <LinearLayout
@@ -15,7 +15,7 @@
         android:padding="8dp"
         android:layout_margin="@dimen/_8sdp"
         android:gravity="center"
-        android:background="@drawable/blue_rounded_edittext_background">
+        android:background="@drawable/category_background">
 
         <TextView
             android:id="@+id/categoryTextView"

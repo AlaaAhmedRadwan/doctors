@@ -149,6 +149,7 @@ class LoginFragment : BaseFragment(false) {
             if (!it.data?.token.isNullOrEmpty()) {
                 saveToken(it.data?.token!!)
                 navigateToHome()
+
                 showSnackbar(it.message.toString())
             } else {
                 showErrorToast(it.message)
@@ -158,8 +159,8 @@ class LoginFragment : BaseFragment(false) {
 
     private fun observeGoogleLoginResponse(user: GoogleLoginResponse?) {
         user?.let {
-            if (!it.data?.token.isNullOrEmpty()) {
-                saveToken(it.data?.token!!)
+            if (!it.data.token.isNullOrEmpty()) {
+                saveToken(it.data.token)
                 navigateToHome()
             } else {
                 showErrorToast("Error")

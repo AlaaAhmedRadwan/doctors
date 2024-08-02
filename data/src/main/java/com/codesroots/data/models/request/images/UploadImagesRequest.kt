@@ -24,3 +24,4 @@ data class UploadImagesRequest(
         return GraphqlRequest(query, this)
     }
 }
+

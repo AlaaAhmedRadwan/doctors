@@ -26,10 +26,10 @@
             <!-- Notification Icon at the Start -->
             <ImageView
                 android:id="@+id/notificationIcon"
-                android:layout_width="@dimen/_32sdp"
-                android:layout_height="@dimen/_32sdp"
+                android:layout_width="@dimen/_40sdp"
+                android:layout_height="@dimen/_40sdp"
                 android:layout_marginEnd="16dp"
-                android:src="@drawable/notification_ic2"
+                android:src="@drawable/xray_ic"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />

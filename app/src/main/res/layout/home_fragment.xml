@@ -4,7 +4,14 @@
     tools:context=".ui.myaccount.auth.login.LoginFragment">
 
     <data>
-        <!-- Data binding variables -->
+       <variable
+           name="homeReportsData"
+           type="com.codesroots.data.models.response.homereport.HomeReportResponse" />
+      <variable
+           name="userInfoData"
+           type="com.codesroots.data.models.response.homereport.UserInfoModel" />
+
+
     </data>
 
     <androidx.core.widget.NestedScrollView
@@ -21,7 +28,7 @@
                 android:id="@+id/constraintLayout1"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_170sdp"
-                android:background="@drawable/white_background_with_shadow"
+                android:background="@drawable/white_with_shadow"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent">
@@ -46,32 +53,18 @@
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent">
 
-                        <!-- Welcome Message -->
-                        <TextView
-                            android:id="@+id/welcome"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="24dp"
-                            android:layout_marginTop="8dp"
-                            android:text="@string/welcome_user"
-                            android:textAlignment="viewStart"
-                            android:textColor="@android:color/white"
-                            android:textSize="18sp"
-                            android:textStyle="bold"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toTopOf="parent" />
-                        <!-- Welcome Message -->
+                       <!-- Welcome Message -->
                         <TextView
                             android:id="@+id/username"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="8dp"
-                            android:text="  ALAA RADWAN"
-                            android:textAlignment="viewStart"
-                            android:textColor="@android:color/white"
+                            android:text='@{String.format("%s %s %s", @string/welcome_user, userInfoData.first_name, userInfoData.last_name)}'                            android:textColor="@android:color/white"
                             android:textSize="18sp"
                             android:textStyle="bold"
-                            app:layout_constraintStart_toEndOf="@+id/welcome"
+                            android:maxLength="30"
+                            android:layout_marginStart="24dp"
+                            android:layout_marginTop="8dp"
+                            app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent" />
                         <!-- ImageView for Logo or Illustration -->
                         <ImageView
@@ -94,14 +87,14 @@
                             android:layout_marginTop="16dp"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toBottomOf="@+id/welcome">
+                            app:layout_constraintTop_toBottomOf="@+id/username">
 
                             <TextView
                                 android:id="@+id/gender"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="14dp"
-                                android:text="Male , "
+                                android:text="@{userInfoData.gender}"
                                 android:textColor="@android:color/white"
                                 android:textSize="16sp" />
                             <!-- Gender and Age -->
@@ -109,7 +102,6 @@
                                 android:id="@+id/age"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text=" Age: 30"
                                 android:textColor="@android:color/white"
                                 android:textSize="14sp"
                                 app:layout_constraintStart_toEndOf="@+id/gender"
@@ -157,9 +149,10 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
+                    android:layout_marginBottom="8dp"
                     android:text="DX: Heart Attack"
                     android:textColor="@android:color/black"
-                    android:textSize="16sp"
+                    android:textSize="@dimen/_12sdp"
                     android:textStyle="bold"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -232,7 +225,7 @@
                     android:layout_height="wrap_content"
                     android:background="@drawable/colored_bg"
                     android:padding="8dp"
-                    android:text="120/40"
+                    android:text="@{homeReportsData.latestBeats.toString()}"
 
                     android:textAlignment="center"
                     android:textColor="@android:color/black"
@@ -272,7 +265,7 @@
                     android:background="@drawable/colored_bg"
                     android:backgroundTint="#05E39C"
                     android:padding="8dp"
-                    android:text="40"
+                    android:text="@{homeReportsData.latestBeats.toString()}"
 
                     android:textAlignment="center"
                     android:textColor="@android:color/black"
@@ -311,7 +304,7 @@
                     android:background="@drawable/colored_bg"
                     android:backgroundTint="#FF1F00"
                     android:padding="8dp"
-                    android:text="40"
+                    android:text="@{homeReportsData.latestBeats.toString()}"
                     android:textAlignment="center"
                     android:textColor="@android:color/black"
                     app:layout_constraintEnd_toEndOf="@id/textView3"
@@ -352,7 +345,7 @@
                     android:background="@drawable/colored_bg"
                     android:backgroundTint="#05E39C"
                     android:padding="8dp"
-                    android:text="21"
+                    android:text="@{homeReportsData.latestBeats.toString()}"
 
                     android:textAlignment="center"
                     android:textColor="@android:color/black"
@@ -393,7 +386,7 @@
                     android:background="@drawable/colored_bg"
                     android:backgroundTint="#05E39C"
                     android:padding="8dp"
-                    android:text="40"
+                    android:text="@{homeReportsData.latestBeats.toString()}"
 
                     android:textAlignment="center"
                     android:textColor="@android:color/black"
@@ -433,7 +426,7 @@
                     android:background="@drawable/colored_bg"
                     android:backgroundTint="#FFEC8A"
                     android:padding="8dp"
-                    android:text="40"
+                    android:text="@{homeReportsData.latestBeats.toString()}"
                     android:textAlignment="center"
                     android:textColor="@android:color/black"
                     app:layout_constraintEnd_toEndOf="@id/textView6"
@@ -478,12 +471,13 @@
 
                         <TextView
                             android:id="@+id/textViewVitals"
-                            android:layout_width="0dp"
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="16dp"
                             android:text="Vitals"
                             android:textAlignment="center"
                             android:textSize="16sp"
+                            app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="@+id/imageViewVitals"
                             app:layout_constraintStart_toStartOf="@+id/imageViewVitals"
                             app:layout_constraintTop_toBottomOf="@+id/imageViewVitals" />
@@ -526,6 +520,7 @@
                             android:text="Medications"
                             android:textAlignment="center"
                             android:textSize="16sp"
+                            app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="@+id/imageViewMedications"
                             app:layout_constraintStart_toStartOf="@+id/imageViewMedications"
                             app:layout_constraintTop_toBottomOf="@+id/imageViewMedications" />
@@ -563,12 +558,13 @@
 
                         <TextView
                             android:id="@+id/textViewImages"
-                            android:layout_width="0dp"
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="16dp"
                             android:text="Images"
                             android:textAlignment="center"
                             android:textSize="16sp"
+                            app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="@+id/imageViewImages"
                             app:layout_constraintStart_toStartOf="@+id/imageViewImages"
                             app:layout_constraintTop_toBottomOf="@+id/imageViewImages" />
@@ -606,11 +602,12 @@
 
                         <TextView
                             android:id="@+id/textViewLabs"
-                            android:layout_width="0dp"
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Labs"
                             android:textAlignment="center"
                             android:textSize="16sp"
+                            app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="@+id/imageViewLabs"
                             app:layout_constraintStart_toStartOf="@+id/imageViewLabs"
                             app:layout_constraintTop_toBottomOf="@+id/imageViewLabs" />
@@ -656,6 +653,7 @@
                             android:text="Appointments"
                             android:textAlignment="center"
                             android:textSize="16sp"
+                            app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="@+id/imageViewAppointments"
                             app:layout_constraintStart_toStartOf="@+id/imageViewAppointments"
                             app:layout_constraintTop_toBottomOf="@+id/imageViewAppointments" />
@@ -699,6 +697,7 @@
                             android:text="Reports"
                             android:textAlignment="center"
                             android:textSize="16sp"
+                            app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="@+id/imageViewReports"
                             app:layout_constraintStart_toStartOf="@+id/imageViewReports"
                             app:layout_constraintTop_toBottomOf="@+id/imageViewReports" />
@@ -721,7 +720,6 @@
                 app:layout_constraintRight_toRightOf="parent" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
-
 
     </androidx.core.widget.NestedScrollView>
 </layout>

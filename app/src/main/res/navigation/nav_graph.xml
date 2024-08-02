@@ -169,7 +169,9 @@
     <fragment
         android:id="@+id/MedicationFragment"
         android:name="com.codesroots.doctors.ui.medicationfragments.MedicationFragment"
-        tools:layout="@layout/medications_fragment"></fragment>
+        tools:layout="@layout/medications_fragment">
+
+    </fragment>
     <fragment
         android:id="@+id/AppointmentsFragment"
         android:name="com.codesroots.doctors.ui.appointmentsfragment.AppointmentsFragment"

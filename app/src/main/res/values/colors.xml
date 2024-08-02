@@ -26,6 +26,10 @@
         <color name="red">#E53935</color>
         <color name="selected_background">#E5F2FF</color>
         <color name="unselected_background">#F7F7F7</color>
+        <color name="selected_category_background_color">#E5F2FF</color>
+        <color name="unselected_category_background_color">#F7F7F7</color>
+        <color name="selected_category_text_color">#0280FE</color>
+        <color name="unselected_category_text_color">#979797</color>
         <color name="button_pressed_color">#E53935</color>
         <color name="button_normal_color">#F6F8FE</color>
         <color name="rusty_red">#de313d</color>

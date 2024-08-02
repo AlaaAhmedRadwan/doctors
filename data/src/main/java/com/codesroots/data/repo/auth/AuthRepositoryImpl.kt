@@ -1,7 +1,7 @@
 package com.codesroots.data.repo.auth
 
-
 import android.util.Log
+import com.codesroots.core.error.ErrorEntity
 import com.codesroots.core.local.SharedPrefEncryptionUtil
 import com.codesroots.core.network.DataState
 import com.codesroots.core.network.executeRemoteAPI
@@ -18,7 +18,6 @@ import com.codesroots.data.models.response.auth.resetpassword.ResetPasswordRespo
 import com.codesroots.data.models.response.auth.signup.SignupResponse
 import com.codesroots.data.models.response.forgotpassword.ForgotPasswordResponse
 import com.codesroots.data.models.ui.addpatient.Diagnosis
-
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
@@ -32,55 +31,84 @@ class AuthRepositoryImpl @Inject constructor(
     override suspend fun login(requestBody: LoginRequest): Flow<DataState<LoginResponse>> =
         withContext(Dispatchers.IO) {
             executeRemoteAPI {
-                val dataStateLogin = remoteDataSource.login(requestBody)
-                // Save user data in shared pref
-                dataStateLogin.data?.let {
-                    prefUtil.isLogged(true)
+                try {
+                    val dataStateLogin = remoteDataSource.login(requestBody)
+                    // Save user data in shared pref
+                    dataStateLogin.data?.let {
+                        prefUtil.isLogged(true)
+                    }
+                    Log.d("TAG", "logindataStateLogin: $dataStateLogin")
+                    dataStateLogin
+                } catch (e: Exception) {
+                    Log.e("AuthRepositoryImpl", "Error during login", e)
+                    DataState.error(ErrorEntity.ApiError.Network(e.toString())) // Adjust the ErrorEntity type as needed
                 }
-                Log.d("TAG", "logindataStateLogin: $dataStateLogin")
-                dataStateLogin
             }
         }
+
     override suspend fun googleLogin(requestBody: GoogleLoginRequest): Flow<DataState<GoogleLoginResponse>> =
         withContext(Dispatchers.IO) {
             executeRemoteAPI {
-                val dataStateLogin = remoteDataSource.googleLogin(requestBody)
-                // Save user data in shared pref
-                dataStateLogin.data?.let {
-                    prefUtil.isLogged(true)
+                try {
+                    val dataStateLogin = remoteDataSource.googleLogin(requestBody)
+                    // Save user data in shared pref
+                    dataStateLogin.data?.let {
+                        prefUtil.isLogged(true)
+                    }
+                    Log.d("TAG", "logindataStateLogin: $dataStateLogin")
+                    dataStateLogin
+                } catch (e: Exception) {
+                    Log.e("AuthRepositoryImpl", "Error during googleLogin", e)
+                    DataState.error(ErrorEntity.ApiError.Network(e.toString())) // Adjust the ErrorEntity type as needed
                 }
-                Log.d("TAG", "logindataStateLogin: $dataStateLogin")
-                dataStateLogin
             }
         }
 
     override suspend fun signup(requestBody: SignupRequest): Flow<DataState<SignupResponse>> =
         withContext(Dispatchers.IO) {
             executeRemoteAPI {
-                remoteDataSource.signup(requestBody)
+                try {
+                    remoteDataSource.signup(requestBody)
+                } catch (e: Exception) {
+                    Log.e("AuthRepositoryImpl", "Error during signup", e)
+                    DataState.error(ErrorEntity.ApiError.Network(e.toString())) // Adjust the ErrorEntity type as needed
+                }
             }
         }
 
     override suspend fun forgotPassword(requestBody: ForgotPasswordRequest): Flow<DataState<ForgotPasswordResponse>> =
         withContext(Dispatchers.IO) {
             executeRemoteAPI {
-                remoteDataSource.forgotPassword(requestBody)
+                try {
+                    remoteDataSource.forgotPassword(requestBody)
+                } catch (e: Exception) {
+                    Log.e("AuthRepositoryImpl", "Error during forgotPassword", e)
+                    DataState.error(ErrorEntity.ApiError.Network(e.toString())) // Adjust the ErrorEntity type as needed
+                }
             }
         }
-
 
     override suspend fun resetPassword(requestBody: ResetPasswordRequest): Flow<DataState<String>> =
         withContext(Dispatchers.IO) {
             executeRemoteAPI {
-                remoteDataSource.resetPassword(requestBody)
+                try {
+                    remoteDataSource.resetPassword(requestBody)
+                } catch (e: Exception) {
+                    Log.e("AuthRepositoryImpl", "Error during resetPassword", e)
+                    DataState.error(ErrorEntity.ApiError.Network(e.toString())) // Adjust the ErrorEntity type as needed
+                }
             }
         }
 
     override suspend fun addPatient(requestBody: GraphqlRequest<AddPatientRequest>): Flow<DataState<List<Diagnosis>>> =
         withContext(Dispatchers.IO) {
             executeRemoteAPI {
-                remoteDataSource.addPatient(requestBody)
+                try {
+                    remoteDataSource.addPatient(requestBody)
+                } catch (e: Exception) {
+                    Log.e("AuthRepositoryImpl", "Error during addPatient", e)
+                    DataState.error(ErrorEntity.ApiError.Network(e.toString())) // Adjust the ErrorEntity type as needed
+                }
             }
         }
-
-        }
+}

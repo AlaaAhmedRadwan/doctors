@@ -19,7 +19,6 @@ class LoadingProgressDialog private constructor(
     Dialog(context, themeResId) {
 
     private var _binding: LayoutLoadingBinding? = null
-    private val binding get() = _binding!!
 
     companion object {
         private lateinit var loadingProgressBarDialog: LoadingProgressDialog

@@ -2,7 +2,6 @@ package com.codesroots.core.network
 
 import com.codesroots.core.error.ErrorEntity
 
-
 data class DataState<out T>(
     val status: Status = Status.INACTIVE,
     val loading: Boolean = false,
@@ -23,8 +22,8 @@ data class DataState<out T>(
             return DataState(Status.SUCCESS, false, data, null)
         }
 
-        fun <T> error(error: ErrorEntity?,data: T? = null): DataState<T> {
-            return DataState(Status.ERROR, false, errorEntity = error , data = data)
+        fun <T> error(error: ErrorEntity?, data: T? = null): DataState<T> {
+            return DataState(Status.ERROR, false, errorEntity = error, data = data)
         }
 
         fun <T> loading(data: T? = null): DataState<T> {

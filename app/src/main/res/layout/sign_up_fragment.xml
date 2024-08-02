@@ -118,7 +118,7 @@
                         android:id="@+id/editTextFirstName"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="@drawable/blue_rounded_edittext_background"
+                        android:background="@drawable/selected_category_background"
                         android:hint="@string/enterFirstName"
                         android:inputType="text"
                         android:text="@={signupFieldsObservable.firstName}" />
@@ -156,7 +156,7 @@
                         android:id="@+id/editTextPassword"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="@drawable/blue_rounded_edittext_background"
+                        android:background="@drawable/selected_category_background"
                         android:hint="@string/enterLastName"
                         android:inputType="textEmailAddress"
                         android:text="@={signupFieldsObservable.lastName}" />
@@ -190,7 +190,7 @@
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="@drawable/blue_rounded_edittext_background"
+                        android:background="@drawable/selected_category_background"
                         android:orientation="horizontal">
 
                         <com.hbb20.CountryCodePicker
@@ -267,7 +267,7 @@
                         android:id="@+id/enterUserName"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="@drawable/blue_rounded_edittext_background"
+                        android:background="@drawable/selected_category_background"
                         android:hint="@string/user_name"
                         android:inputType="textPersonName"
                         android:text="@={signupFieldsObservable.userName}" />
@@ -307,7 +307,7 @@
                         android:id="@+id/enterEmail"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="@drawable/blue_rounded_edittext_background"
+                        android:background="@drawable/selected_category_background"
                         android:hint="@string/enterEmail"
                         android:inputType="textEmailAddress"
                         android:text="@={signupFieldsObservable.email}" />

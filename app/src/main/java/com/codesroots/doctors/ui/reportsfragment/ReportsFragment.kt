@@ -7,15 +7,29 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.Toast
+import androidx.fragment.app.setFragmentResultListener
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.codesroots.data.models.response.reports.VitalSignsData
+import com.codesroots.doctors.R
 import com.codesroots.doctors.base.BaseFragment
 import com.codesroots.doctors.databinding.ReportsFragmentBinding
+import com.codesroots.doctors.ui.addvitalsignsfragment.AddVitalSignsFragment
+import com.codesroots.doctors.ui.reportsfragment.adapters.BeatsAdapter
+import com.codesroots.doctors.ui.reportsfragment.adapters.FluidsAdapter
+import com.codesroots.doctors.ui.reportsfragment.adapters.OxygenAdapter
+import com.codesroots.doctors.ui.reportsfragment.adapters.PressuresAdapter
+import com.codesroots.doctors.ui.reportsfragment.adapters.RBSAdapter
+import com.codesroots.doctors.ui.reportsfragment.adapters.WeightAdapter
+import com.codesroots.doctors.ui.reportsfragment.uistate.ReportsUiState
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
 
@@ -23,8 +37,14 @@ class ReportsFragment : BaseFragment(true) {
 
     private lateinit var binding: ReportsFragmentBinding
 
-    private lateinit var adapter: ReportsAdapter
     private val viewModel: ReportsViewModel by viewModels()
+
+    private lateinit var pressuresAdapter: PressuresAdapter
+    private lateinit var beatsAdapter: BeatsAdapter
+    private lateinit var oxygenAdapter: OxygenAdapter
+    private lateinit var fluidsAdapter: FluidsAdapter
+    private lateinit var rbsAdapter: RBSAdapter
+    private lateinit var weightAdapter: WeightAdapter
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -32,69 +52,165 @@ class ReportsFragment : BaseFragment(true) {
     ): View? {
         binding = ReportsFragmentBinding.inflate(inflater, container, false)
 
-        setupRecyclerView()
+        setupRecyclerViews()
 
         observeUiState()
         getAllData()
+        binding.addButton.setOnClickListener {
+            showUpAddVitalSignsFragment()
+        }
+
+        // Set up the result listener
+
+        binding.backIcon.setOnClickListener {
+            findNavController().navigateUp()
+
+        }
         return binding.root
+    }
+    private fun setupExpandableSection(
+        expandIcon: ImageView,
+        linearLayout: LinearLayout,
+        expandIconResId: Int,
+        collapseIconResId: Int
+    ) {
+        expandIcon.setOnClickListener {
+            if (linearLayout.visibility == View.VISIBLE) {
+                linearLayout.visibility = View.GONE
+                expandIcon.setImageResource(expandIconResId)
+            } else {
+                linearLayout.visibility = View.VISIBLE
+                expandIcon.setImageResource(collapseIconResId)
+            }
+        }
+    }
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        Log.d("ReportsFragment", "Setting fragment result listener")
+        setFragmentResultListener("request_key") { requestKey, bundle ->
+            val result = bundle.getString("key_result")
+            getAllData()
+            Toast.makeText(context, "Result received: $result", Toast.LENGTH_SHORT).show()
+        }
+        setupExpandableSection(
+            view.findViewById(R.id.expandPressureIcon),
+            view.findViewById(R.id.pressureLayout),
+            R.drawable.expand_ic, // Expand icon
+            R.drawable.expand_ic // Collapse icon
+        )
+
+        setupExpandableSection(
+            view.findViewById(R.id.expandBeatsIcon),
+            view.findViewById(R.id.beatsLayout),
+            R.drawable.expand_ic, // Expand icon
+            R.drawable.expand_ic // Collapse icon
+        )
+        setupExpandableSection(
+            view.findViewById(R.id.expandOxygenIcon),
+            view.findViewById(R.id.oxygenLayout),
+            R.drawable.expand_ic, // Expand icon
+            R.drawable.expand_ic // Collapse icon
+        )
+
+              setupExpandableSection(
+            view.findViewById(R.id.expandFluidIcon),
+            view.findViewById(R.id.fluidsLayout),
+            R.drawable.expand_ic, // Expand icon
+            R.drawable.expand_ic // Collapse icon
+        )
+
+              setupExpandableSection(
+            view.findViewById(R.id.expandWeightIcon),
+            view.findViewById(R.id.weightLayout),
+            R.drawable.expand_ic, // Expand icon
+            R.drawable.expand_ic // Collapse icon
+        )
+
+                    setupExpandableSection(
+            view.findViewById(R.id.expandRbsIcon),
+            view.findViewById(R.id.rbsLayout),
+            R.drawable.expand_ic, // Expand icon
+            R.drawable.expand_ic // Collapse icon
+        )
+
+
+    }
+    private fun showUpAddVitalSignsFragment() {
+        val addVitalSignsFragment = AddVitalSignsFragment()
+        addVitalSignsFragment.show(childFragmentManager, "AddVitalSignsFragment")
     }
     private fun observeUiState() {
         viewLifecycleOwner.lifecycleScope.launchWhenStarted {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.uiState
-                    .collect {
-                        onLoading(it.isLoading)
-                        onFullScreenLoading(it.isLoadingFullScreen)
-                        onMessageError(it.message)
-                        handleError(it.userMessage?.errorEntity)?.let {
-                            lifecycleScope.launch {
-                                viewModel.intentChannel.send(ReportsIntent.UserMessageShown)
-                            }
+                viewModel.uiState.collect {
+                    onLoading(it.isLoading)
+                    onFullScreenLoading(it.isLoadingFullScreen)
+                    onMessageError(it.message)
+                    handleError(it.userMessage?.errorEntity)?.let {
+                        lifecycleScope.launch {
+                            viewModel.intentChannel.send(ReportsIntent.UserMessageShown)
                         }
-                        Log.i(
-                            ContentValues.TAG,
-                            "observeUiState: ${it.message}"
-                        )
-                        observeVitalResponse(it.data)
                     }
+                    Log.i(ContentValues.TAG, "observeUiState: ${it.message}")
+                    observeVitalResponse(it)
+                }
             }
         }
     }
+
     @SuppressLint("HardwareIds")
     private fun getAllData() {
         lifecycleScope.launch {
-            viewModel.intentChannel.send(ReportsIntent.Vital("10/01/2023","12/15/2023"))
-
+            viewModel.intentChannel.send(ReportsIntent.VitalTables(prefUtil.getUserID()!!))
         }
     }
-    private fun observeVitalResponse(data: VitalSignsData?) {
-        data?.let {
-            if (!it.data?.Vitals.isNullOrEmpty()) {
-                adapter.submitList(data.data?.Vitals)
 
-                    view?.let { it1 ->
-                        Snackbar.make(it1, "data success", Snackbar.LENGTH_LONG)
-                            .show()
-                    }
-//                setFragmentResult(
-//                    REGISTER_TOKEN_REQUEST, bundleOf(
-//                        REGISTER_TOKEN_SELECTED to 0
-//                    )
-//                )
-//                navController.popBackStack()
-            } else {
+    private fun observeVitalResponse(uiState: ReportsUiState) {
+        uiState.vitalTablesData?.let { vitalTablesData ->
+            pressuresAdapter.submitList(vitalTablesData.pressures)
+            beatsAdapter.submitList(vitalTablesData.beats)
+            oxygenAdapter.submitList(vitalTablesData.oxygen)
+            weightAdapter.submitList(vitalTablesData.weight)
+            fluidsAdapter.submitList(vitalTablesData.fluids)
+            rbsAdapter.submitList(vitalTablesData.rbs)
 
-                    Toast.makeText(requireContext(),"failed", Toast.LENGTH_SHORT).show()
-            }
+            Snackbar.make(binding.root, "Data loaded successfully", Snackbar.LENGTH_LONG).show()
+        } ?: run {
         }
     }
-    private fun setupRecyclerView() {
-        adapter = ReportsAdapter {
-            // Handle item click
-        }
-        binding.recyclerView.apply {
+
+    private fun setupRecyclerViews() {
+        pressuresAdapter = PressuresAdapter { /* Handle item click */ }
+        beatsAdapter = BeatsAdapter { /* Handle item click */ }
+        oxygenAdapter = OxygenAdapter { /* Handle item click */ }
+        weightAdapter = WeightAdapter { /* Handle item click */ }
+        fluidsAdapter = FluidsAdapter { /* Handle item click */ }
+        rbsAdapter = RBSAdapter { /* Handle item click */ }
+
+        binding.pressureRecyclerView.apply {
             layoutManager = LinearLayoutManager(context)
-            adapter = this@ReportsFragment.adapter
+            adapter = pressuresAdapter
+        }
+        binding.beatsRecyclerView.apply {
+            layoutManager = LinearLayoutManager(context)
+            adapter = beatsAdapter
+        }
+        binding.oxygenRecyclerView.apply {
+            layoutManager = LinearLayoutManager(context)
+            adapter = oxygenAdapter
+        }
+        binding.weightRecyclerView.apply {
+            layoutManager = LinearLayoutManager(context)
+            adapter = weightAdapter
+        }
+        binding.fluidsRecyclerView.apply {
+            layoutManager = LinearLayoutManager(context)
+            adapter = fluidsAdapter
+        }
+        binding.rbsRecyclerView.apply {
+            layoutManager = LinearLayoutManager(context)
+            adapter = rbsAdapter
         }
     }
 }

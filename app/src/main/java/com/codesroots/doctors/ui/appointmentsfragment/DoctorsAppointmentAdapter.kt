@@ -5,19 +5,19 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.codesroots.data.models.response.appointments.Doctorz
+import com.codesroots.data.models.ui.doctors.filter.FilterDataUI
 import com.codesroots.doctors.databinding.ItemAppointmentDoctorBinding
 
 class DoctorsAppointmentAdapter(
-    private val onItemClick: (Doctorz) -> Unit
-) : ListAdapter<Doctorz, DoctorsAppointmentAdapter.DoctorViewHolder>(Companion) {
+    private val onItemClick: (FilterDataUI) -> Unit
+) : ListAdapter<FilterDataUI, DoctorsAppointmentAdapter.DoctorViewHolder>(Companion) {
 
-    companion object : DiffUtil.ItemCallback<Doctorz>() {
-        override fun areItemsTheSame(oldItem: Doctorz, newItem: Doctorz): Boolean {
-            return oldItem.id == newItem.id
+    companion object : DiffUtil.ItemCallback<FilterDataUI>() {
+        override fun areItemsTheSame(oldItem: FilterDataUI, newItem: FilterDataUI): Boolean {
+            return oldItem._id == newItem._id
         }
 
-        override fun areContentsTheSame(oldItem: Doctorz, newItem: Doctorz): Boolean {
+        override fun areContentsTheSame(oldItem: FilterDataUI, newItem: FilterDataUI): Boolean {
             return oldItem == newItem
         }
     }
@@ -50,8 +50,11 @@ class DoctorsAppointmentAdapter(
             }
         }
 
-        fun bind(item: Doctorz) {
-            itemBinding.doctorNameTextView.text = item.last_name
+        fun bind(item: FilterDataUI) {
+            itemBinding.doctorNameTextView.text = item.first_name.plus(" ").plus(item.last_name)
+            itemBinding.doctorSpecializationTextView.text = item.biography
+            itemBinding.doctorPriceTextView.text = item.price.toString()
+
             // Bind other views as necessary, such as specialization, time, price, etc.
         }
     }

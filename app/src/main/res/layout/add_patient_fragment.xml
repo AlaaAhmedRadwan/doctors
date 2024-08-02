@@ -98,9 +98,9 @@
                         android:id="@+id/editTextEmailBirthDate"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="@drawable/blue_rounded_edittext_background"
+                        android:background="@drawable/selected_category_background"
                         android:hint="@string/enter_birth_date"
-                        android:inputType="date"
+                        android:inputType="text|datetime"
                         android:text="@={patientFieldsObservable.birthDay}" />
                 </com.google.android.material.textfield.TextInputLayout>
 
@@ -138,7 +138,7 @@
                         android:id="@+id/editTextWeight"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="@drawable/blue_rounded_edittext_background"
+                        android:background="@drawable/selected_category_background"
                         android:hint="@string/weight"
                         android:inputType="number"
                         android:text="@={patientFieldsObservable.weight}" />
@@ -163,7 +163,7 @@
 
                     android:prompt="@string/mitral_status"
                     app:layout_constraintWidth_percent="0.57"
-                    android:background="@drawable/blue_rounded_edittext_background"
+                    android:background="@drawable/selected_category_background"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/tvMitralStatus"/>
 
@@ -183,7 +183,7 @@
                     android:layout_height="@dimen/_40sdp"
                     android:layout_marginStart="16dp"
                     android:layout_marginTop="16dp"
-                    android:background="@drawable/blue_rounded_edittext_background"
+                    android:background="@drawable/selected_category_background"
                     android:entries="@array/your_array_name"
                     android:prompt="@string/choose_gender"
                     app:layout_constraintStart_toStartOf="parent"
@@ -228,7 +228,7 @@
                         android:id="@+id/editTextHeight"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="@drawable/blue_rounded_edittext_background"
+                        android:background="@drawable/selected_category_background"
                         android:hint="@string/height"
                         android:inputType="number"
                         android:text="@={patientFieldsObservable.height}" />
@@ -270,7 +270,7 @@
                         android:id="@+id/enterAddress"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="@drawable/blue_rounded_edittext_background"
+                        android:background="@drawable/selected_category_background"
                         android:hint="@string/enter_address"
                         android:text="@{patientFieldsObservable.address}"
                         android:inputType="text"

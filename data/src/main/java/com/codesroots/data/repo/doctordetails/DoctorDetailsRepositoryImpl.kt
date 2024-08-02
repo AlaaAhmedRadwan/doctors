@@ -2,6 +2,7 @@ package com.codesroots.data.repo.doctordetails
 
 
 import android.util.Log
+import com.codesroots.core.error.ErrorEntity
 import com.codesroots.core.local.SharedPrefEncryptionUtil
 import com.codesroots.core.network.DataState
 import com.codesroots.core.network.executeRemoteAPI
@@ -18,15 +19,19 @@ import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 class DoctorDetailsRepositoryImpl @Inject constructor(
-    private val remoteDataSource: DoctorDetailsDataSourceImpl,
-
+    private val remoteDataSource: DoctorDetailsDataSourceImpl
 ) : IDoctorDetailsRepository {
-    override suspend fun doctorDetails(id: DoctorDetailsRequest): Flow<DataState<DoctorDetailsData>>  =
+
+    override suspend fun doctorDetails(id: DoctorDetailsRequest): Flow<DataState<DoctorDetailsData>> =
         withContext(Dispatchers.IO) {
             executeRemoteAPI {
-                remoteDataSource.doctorDetails(id)
+                try {
+                    remoteDataSource.doctorDetails(id)
+                } catch (e: Exception) {
+                    Log.e("DoctorDetailsRepositoryImpl", "Error during doctorDetails", e)
+                    DataState.error(ErrorEntity.ApiError.Network(e.toString())) // Adjust the ErrorEntity type as needed
+                }
             }
         }
-    }
-
+}
 

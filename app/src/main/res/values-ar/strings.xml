@@ -70,6 +70,7 @@
     <string name="add_patient_info">اضافة مريض</string>
     <string name="your_id">رقم التعريف الخاص بك هو: </string>
     <string name="successTv">تم إنشاء حسابك بنجاح </string>
+    <string name="successAdded">تم الاضافة بنجاح </string>
 
     <string name="images">صور</string>
     <string name="labs">معامل</string>
@@ -107,4 +108,19 @@
     <string name="weight">الوزن</string>
     <string name="send">ارسال</string>
     <string name="enterNewPw"> كلمة المرور الجديدة</string>
+    <string name="upload_image">تحميل الصور</string>
+    <string name="choose_from_your_file">اختر الملف</string>
+    <string name="take_a_photo">التقاط صوره</string>
+    <string name="image_name">اسم الصوره</string>
+    <string name="add_vital_signs_record">Add Vital Signs Record</string>
+    <string name="add_record">Add Record</string>
+    <string name="add">اضافة</string>
+    <string-array name="vital_categories">
+        <item>pressures</item>
+        <item>beats</item>
+        <item>oxygen</item>
+        <item>weight</item>
+        <item>fluids</item>
+        <item>rbs</item>
+    </string-array>
 </resources>

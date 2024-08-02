@@ -117,7 +117,7 @@
                         android:id="@+id/editTextEmail"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="@drawable/blue_rounded_edittext_background"
+                        android:background="@drawable/selected_category_background"
                         android:hint="@string/hospital_id"
                         android:inputType="textEmailAddress"
                         android:text="@={signupFieldsObservable.nationalID}" />
@@ -159,7 +159,7 @@
                         android:id="@+id/enterMobile"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="@drawable/blue_rounded_edittext_background"
+                        android:background="@drawable/selected_category_background"
                         android:hint="@string/password"
                         android:inputType="textVisiblePassword"
 
@@ -202,7 +202,7 @@
                         android:id="@+id/enterEmail"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="@drawable/blue_rounded_edittext_background"
+                        android:background="@drawable/selected_category_background"
                         android:hint="@string/confirmPW"
                         android:inputType="textVisiblePassword"
                         android:text="@={signupFieldsObservable.rePassword}" />

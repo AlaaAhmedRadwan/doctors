@@ -55,15 +55,20 @@ class ImagesFragment : BaseFragment(true) {
         _binding = ImagesFragmentBinding.inflate(inflater, container, false)
 
         binding.buttonAddRays.setOnClickListener {
-            openGalleryForFiles()
+            showUploadBottomSheet()
         }
-
+       binding.backIcon.setOnClickListener {  }
         setupRecyclerView()
         observeUiState()
         getAllData()
 
-
         return binding.root
+    }
+
+
+    private fun showUploadBottomSheet() {
+//        val uploadBottomSheet = UploadBottomSheetFragment()
+//        uploadBottomSheet.show(childFragmentManager, "UploadBottomSheetFragment")
     }
 
     private fun observeUiState() {
@@ -80,16 +85,16 @@ class ImagesFragment : BaseFragment(true) {
                     }
                     Log.i(ContentValues.TAG, "observeUiState: ${it.message}")
                     observeImagesResponse(it.data)
-                    observeUploadImagesResponse(it.uploadData)
+                 //   observeUploadImagesResponse(it.uploadData)
                 }
             }
         }
     }
+
     private fun observeImagesResponse(data: List<Xray>?) {
         data?.let {
             if (it.isNotEmpty()) {
                 val xrayItems = it.map { xray -> FileItem.XrayItem(xray) }
-                // Clear existing items to avoid duplication
                 fileItems.clear()
                 fileItems.addAll(xrayItems)
                 adapter.submitList(fileItems.toList())
@@ -105,7 +110,8 @@ class ImagesFragment : BaseFragment(true) {
     private fun observeUploadImagesResponse(data: com.codesroots.data.models.response.images.upload.Xray?) {
         data?.let {
             if (it.id != null) {
-
+                val uploadBottomSheet = UploadBottomSheetFragment()
+                uploadBottomSheet.dismiss()
                 view?.let { view ->
                     Snackbar.make(view, "Data loaded successfully", Snackbar.LENGTH_LONG).show()
                 }
@@ -123,62 +129,7 @@ class ImagesFragment : BaseFragment(true) {
         }
     }
 
-
-
-
-
-    private val selectFilesLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-        if (result.resultCode == Activity.RESULT_OK) {
-            result.data?.let { intent ->
-                val newUris = mutableListOf<Uri>()
-
-                // Handle single URI
-                intent.data?.let { uri ->
-                    newUris.add(uri)
-                }
-
-                // Handle multiple URIs
-                intent.clipData?.let { clipData ->
-                    for (i in 0 until clipData.itemCount) {
-                        clipData.getItemAt(i).uri?.let { uri ->
-                            newUris.add(uri)
-                        }
-                    }
-                }
-
-                // Debug logging
-                Log.d("ImagesFragment", "Selected URIs: $newUris")
-
-                // Update the file list in the RecyclerView
-                updateFileList(newUris)
-
-                // Convert URIs to files
-                val photoFiles = newUris.mapNotNull { uri ->
-                    val file = FileUtils.uriToFile(requireContext(), uri)
-                    if (file != null && file.exists()) {
-                        file
-                    } else {
-                        // Log and show invalid file path
-                        Log.e("ImagesFragment", "Invalid file path from URI: $uri")
-                        Toast.makeText(requireContext(), "Invalid file path: $uri", Toast.LENGTH_SHORT).show()
-                        null
-                    }
-                }
-
-                // Perform the upload with the list of files
-                if (photoFiles.isNotEmpty()) {
-                    viewModel.uploadImages("65327a67bdf268f7e2363be7", "hossam", photoFiles)
-                } else {
-                    Toast.makeText(requireContext(), "No valid files selected for upload", Toast.LENGTH_SHORT).show()
-                }
-            }
-        }
-    }
-
-
-
-
-    private fun updateFileList(newUris: List<Uri>) {
+    fun updateFileList(newUris: List<Uri>) {
         Log.i("ImagesFragment", "Updating file list with ${newUris.size} new URIs")
         val currentUris = adapter.currentList.map { (it as? FileItem.UriItem)?.uri }
         Log.i("ImagesFragment", "Current URIs: $currentUris")
@@ -190,18 +141,13 @@ class ImagesFragment : BaseFragment(true) {
         Log.i("ImagesFragment", "Updated list size: ${updatedList.size}")
         adapter.submitList(updatedList)
     }
-    private fun openGalleryForFiles() {
-        val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
-            type = "*/*"
-            putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("image/*", "application/pdf"))
-            putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
-        }
-        selectFilesLauncher.launch(intent)
+
+    fun uploadImages(photoFiles: List<File>,imageName:String) {
+        viewModel.uploadImages("65327a67bdf268f7e2363be7", imageName, photoFiles)
     }
 
     private fun setupRecyclerView() {
         adapter = FilesAdapter(requireContext()) { item ->
-            // Handle item click
             when (item) {
                 is FileItem.XrayItem -> {
                     // Handle Xray item click
@@ -225,3 +171,4 @@ class ImagesFragment : BaseFragment(true) {
         _binding = null
     }
 }
+

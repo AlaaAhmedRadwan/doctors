@@ -71,6 +71,8 @@
     <string name="add_patient_info">Add Patient info</string>
     <string name="your_id">Your Id is : </string>
     <string name="successTv"> Your account successfully generated </string>
+    <string name="successAdded">Added successfully </string>
+
     <string name="images">Images</string>
     <string name="labs">Labs</string>
     <string name="report">Reports</string>
@@ -82,11 +84,11 @@
     <string name="log_out">Logout</string>
     <string name="terms">terms of use</string>
     <string name="home">home</string>
-    <string name="appointment">Appointment</string>
+    <string name="appointment">Appointments</string>
     <string name="more">More</string>
     <string name="medication">medication</string>
     <string name="vital">Vital</string>
-    <string name="welcome_user">Welcome </string>
+    <string name="welcome_user">Welcome  </string>
     <string name="add_reminder">Add Reminder</string>
     <string name="message">message</string>
     <string name="vital_signs">Vital signs</string>
@@ -107,4 +109,19 @@
     <string name="weight">Weight</string>
     <string name="send">send</string>
     <string name="enterNewPw">Enter new password</string>
+    <string name="upload_image">Upload Images</string>
+    <string name="choose_from_your_file">Choose from your file</string>
+    <string name="take_a_photo">Take a photo</string>
+    <string name="image_name">IMAGE NAME</string>
+    <string name="add_vital_signs_record">Add Vital Signs Record</string>
+    <string name="add_record">Add Record</string>
+    <string name="add">Add</string>
+    <string-array name="vital_categories">
+        <item>pressures</item>
+        <item>beats</item>
+        <item>oxygen</item>
+        <item>weight</item>
+        <item>fluids</item>
+        <item>rbs</item>
+    </string-array>
 </resources>

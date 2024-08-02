@@ -14,7 +14,6 @@ class MedicineMethodMapper : Mapper<Medication?, MedicineModel?> {
             id = id,
             lastalarmdate = lastalarmdate,
             took = took,
-
         )
     }
 }

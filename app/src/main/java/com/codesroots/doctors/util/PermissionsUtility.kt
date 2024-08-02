@@ -13,6 +13,7 @@ import com.codesroots.doctor.util.Constants
 import com.codesroots.doctors.R
 import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.GoogleApiAvailability
+import dagger.hilt.android.AndroidEntryPoint
 import pub.devrel.easypermissions.EasyPermissions
 import javax.inject.Inject
 
@@ -49,20 +50,7 @@ class PermissionsUtility @Inject constructor (val context: Context) {
         return false to available
     }
 
-    @SuppressLint("BatteryLife")
-    fun requestBatteryPermission(){
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M){
-            val intent = Intent()
-            val packageName: String = context.packageName
-            val pm: PowerManager? = context.getSystemService(android.content.Context.POWER_SERVICE) as PowerManager?
-            if (pm != null && !pm.isIgnoringBatteryOptimizations(packageName)){
-                intent.action = Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS
-                intent.data = Uri.parse("package:$packageName")
-                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                context.startActivity(intent)
-            }
-        }
-    }
+
 
     private fun hasStoragePermissions() =
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {

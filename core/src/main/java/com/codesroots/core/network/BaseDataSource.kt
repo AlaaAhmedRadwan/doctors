@@ -56,6 +56,9 @@ abstract class BaseDataSource(
                 val body = response.body()
                 if (body != null) {
                     return DataState.success(mapper.map(body))
+                } else {
+                    Log.e("TAG", "Response body is null, code: ${response.code()}")
+                    return DataState.error(ErrorEntity.ApiError.Unknown("Response body is null"))
                 }
             } else {
                 val errorResponse = errorHandler.getErrorResponseServer(response.errorBody(), response.code())
@@ -63,6 +66,8 @@ abstract class BaseDataSource(
             }
             return DataState.error(errorHandler.getErrorResponseServer(response.errorBody(), response.code()))
         } catch (e: Exception) {
+            Log.d("TAG", "getResult Rest exc: Exception$e")
+
             return DataState.error(errorHandler.getError(e))
         }
     }

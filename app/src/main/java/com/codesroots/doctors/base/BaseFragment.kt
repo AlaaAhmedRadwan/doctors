@@ -273,7 +273,7 @@ object BindingAdapters {
                 try {
                     imgView.clipToOutline = true
                     Glide.with(imgView.context)
-                        .load(imgUrl)
+                        .load("https://imake-app.com:4001/".plus(imgUrl))
                         .apply(
                             RequestOptions()
                                 .placeholder(R.drawable.loading_animation)
