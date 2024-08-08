@@ -13,8 +13,7 @@
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:animateLayoutChanges="true"
-        >
+        android:animateLayoutChanges="true">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -235,90 +234,76 @@
                         app:layout_constraintTop_toBottomOf="@+id/pressureTextView" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
-<LinearLayout
-    android:id="@+id/pressureLayout"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:orientation="vertical"
-    app:layout_constraintEnd_toEndOf="parent"
-    app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintTop_toBottomOf="@+id/pressureTitle"
-    >
 
                 <LinearLayout
+                    android:id="@+id/pressureLayout"
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/_42sdp"
-                    android:layout_margin="16dp"
-                    android:background="@drawable/vtial_top_bg"
-                    android:padding="@dimen/_12sdp"
-                >
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/pressureTitle">
 
-                    <!-- Date TextView -->
-                    <TextView
-                        android:id="@+id/pressureDateTextView"
-                        android:layout_width="wrap_content"
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/_42sdp"
+                        android:layout_margin="16dp"
+                        android:background="@drawable/vtial_top_bg"
+                        android:orientation="horizontal"
+                        android:padding="@dimen/_12sdp">
+
+                        <TextView
+                            android:id="@+id/pressureDateTextViewHeader"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Date"
+                            android:textAlignment="center"
+                            android:textColor="@android:color/white"
+                            android:textSize="16sp" />
+
+                        <TextView
+                            android:id="@+id/meanTextViewHeader"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Mean"
+                            android:textAlignment="center"
+                            android:textColor="@android:color/white"
+                            android:textSize="16sp" />
+
+                        <TextView
+                            android:id="@+id/dysTextViewHeader"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Dys"
+                            android:textAlignment="center"
+                            android:textColor="@android:color/white"
+                            android:textSize="16sp" />
+
+                        <TextView
+                            android:id="@+id/sysTextViewHeader"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Sys"
+                            android:textAlignment="center"
+                            android:textColor="@android:color/white"
+                            android:textSize="16sp" />
+
+                    </LinearLayout>
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/pressureRecyclerView"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Date"
-                        android:textColor="@android:color/white"
-                        android:textSize="16sp"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
-
-
-                    <!-- Outs TextView -->
-                    <TextView
-                        android:id="@+id/meanTextView"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:layout_weight="1"
-                        android:text="mean"
-
-                        android:textColor="@android:color/white"
-                        android:textSize="16sp"
-                        app:layout_constraintStart_toEndOf="@+id/insTextView"
-                        app:layout_constraintTop_toTopOf="parent" />
-
-                    <!-- FBalance TextView -->
-                    <TextView
-                        android:id="@+id/dysTextView"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:layout_weight="1"
-                        android:text="dys"
-
-                        android:textColor="@android:color/white"
-                        android:textSize="16sp"
-                        app:layout_constraintStart_toEndOf="@+id/outsTextView"
-                        app:layout_constraintTop_toTopOf="parent" />
-                    <!-- FBalance TextView -->
-                    <TextView
-                        android:id="@+id/sysTextView"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:layout_weight="1"
-                        android:text="sys"
-                        android:textColor="@android:color/white"
-                        android:textSize="16sp"
-                        app:layout_constraintStart_toEndOf="@+id/fBalanceTextView"
-                        app:layout_constraintTop_toTopOf="parent" />
+                        android:layout_margin="16dp"
+                        tools:itemCount="2"
+                        tools:listitem="@layout/item_vital_signs_pressure" />
 
                 </LinearLayout>
 
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/pressureRecyclerView"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    app:layout_constraintEnd_toEndOf="@+id/pressureLayout"
-                    app:layout_constraintStart_toStartOf="@+id/pressureLayout"
-                    app:layout_constraintTop_toBottomOf="@+id/pressureLayout"
-                    tools:itemCount="2"
-                    tools:listitem="@layout/item_vital_signs_pressure" />
-
-</LinearLayout>
             </androidx.constraintlayout.widget.ConstraintLayout>
 
             <androidx.constraintlayout.widget.ConstraintLayout
@@ -334,7 +319,7 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent">
 
-                <View
+                    <View
                         android:id="@+id/view5"
                         android:layout_width="match_parent"
                         android:layout_height="@dimen/_2sdp"
@@ -380,6 +365,7 @@
 
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
+
                 <LinearLayout
                     android:id="@+id/beatsLayout"
                     android:layout_width="match_parent"
@@ -387,66 +373,55 @@
                     android:orientation="vertical"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/beatsTitle"
-                    >
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/_42sdp"
-                    android:layout_margin="16dp"
-                    android:background="@drawable/vtial_top_bg"
-                    android:padding="@dimen/_12sdp"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/beatsTitle">
 
-                    <!-- Date TextView -->
-                    <TextView
-                        android:id="@+id/beatsDateTextView"
-                        android:layout_width="wrap_content"
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/_42sdp"
+                        android:layout_margin="16dp"
+                        android:background="@drawable/vtial_top_bg"
+                        android:padding="@dimen/_12sdp"
+                        android:orientation="horizontal">
+
+                        <!-- Date TextView -->
+                        <TextView
+                            android:id="@+id/beatsDateTextViewHeader"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Date"
+                            android:textAlignment="center"
+                            android:textColor="@android:color/white"
+                            android:textSize="16sp" />
+
+                        <TextView
+                            android:id="@+id/beatsValueTextViewHeader"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Value"
+                            android:textAlignment="center"
+                            android:textColor="@android:color/white"
+                            android:textSize="16sp" />
+
+                        <TextView
+                            android:id="@+id/beatsAvgTextViewHeader"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Avg"
+                            android:textAlignment="center"
+                            android:textColor="@android:color/white"
+                            android:textSize="16sp" />
+                    </LinearLayout>
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/beatsRecyclerView"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Date"
-                        android:textColor="@android:color/white"
-                        android:textSize="16sp"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
-
-                    <TextView
-                        android:id="@+id/beatsValueTextView"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:layout_weight="1"
-                        android:text="value"
-                        android:textColor="@android:color/white"
-                        android:textSize="16sp"
-                        app:layout_constraintStart_toEndOf="@+id/dateTextView"
-                        app:layout_constraintTop_toTopOf="parent" />
-
-                    <TextView
-                        android:id="@+id/beatsAvgTextView"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:layout_weight="1"
-                        android:text="avg"
-                        android:textColor="@android:color/white"
-                        android:textSize="16sp"
-                        app:layout_constraintStart_toEndOf="@+id/dateTextView"
-                        app:layout_constraintTop_toTopOf="parent" />
-
-                </LinearLayout>
-
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/beatsRecyclerView"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    app:layout_constraintEnd_toEndOf="@+id/beatsLayout"
-                    app:layout_constraintStart_toStartOf="@+id/beatsLayout"
-                    app:layout_constraintTop_toBottomOf="@+id/beatsLayout"
-                    tools:itemCount="3"
-                    tools:listitem="@layout/item_vital_signs_beats" />
+                        android:layout_margin="16dp"
+                        tools:itemCount="3"
+                        tools:listitem="@layout/item_vital_signs_beats" />
                 </LinearLayout>
 
             </androidx.constraintlayout.widget.ConstraintLayout>
@@ -484,6 +459,7 @@
                         android:layout_marginStart="16dp"
                         android:layout_marginTop="16dp"
                         android:text="oxygen"
+
                         android:textColor="@android:color/black"
                         android:textSize="@dimen/_16sdp"
                         app:layout_constraintBottom_toBottomOf="parent"
@@ -513,6 +489,7 @@
 
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
+
                 <LinearLayout
                     android:id="@+id/oxygenLayout"
                     android:layout_width="match_parent"
@@ -520,54 +497,45 @@
                     android:orientation="vertical"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/titleAddVital"
-                    >
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/_42sdp"
-                    android:layout_margin="16dp"
-                    android:background="@drawable/vtial_top_bg"
-                    android:padding="@dimen/_12sdp"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/titleAddVital">
 
-                    <!-- Date TextView -->
-                    <TextView
-                        android:id="@+id/oxygenDateTextView"
-                        android:layout_width="wrap_content"
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/_42sdp"
+                        android:layout_margin="16dp"
+                        android:background="@drawable/vtial_top_bg"
+                        android:padding="@dimen/_12sdp"
+                        android:orientation="horizontal">
+
+                        <!-- Date TextView -->
+                        <TextView
+                            android:id="@+id/oxygenDateTextViewHeader"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Date"
+                            android:textAlignment="center"
+                            android:textColor="@android:color/white"
+                            android:textSize="16sp" />
+
+                        <TextView
+                            android:id="@+id/oxygenValueTextViewHeader"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Value"
+                            android:textAlignment="center"
+                            android:textColor="@android:color/white"
+                            android:textSize="16sp" />
+                    </LinearLayout>
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/oxygenRecyclerView"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Date"
-                        android:textColor="@android:color/white"
-                        android:textSize="16sp"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
-
-                    <TextView
-                        android:id="@+id/oxygenValueTextView"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:layout_weight="1"
-                        android:text="value"
-                        android:textColor="@android:color/white"
-                        android:textSize="16sp"
-                        app:layout_constraintStart_toEndOf="@+id/dateTextView"
-                        app:layout_constraintTop_toTopOf="parent" />
-
-                </LinearLayout>
-
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/oxygenRecyclerView"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    app:layout_constraintEnd_toEndOf="@+id/oxygenLayout"
-                    app:layout_constraintStart_toStartOf="@+id/oxygenLayout"
-                    app:layout_constraintTop_toBottomOf="@+id/oxygenLayout"
-                    tools:itemCount="3"
-                    tools:listitem="@layout/item_vital_signs_oxygen" />
+                        android:layout_margin="16dp"
+                        tools:itemCount="3"
+                        tools:listitem="@layout/item_vital_signs_oxygen" />
                 </LinearLayout>
 
             </androidx.constraintlayout.widget.ConstraintLayout>
@@ -584,7 +552,8 @@
                     android:layout_height="wrap_content"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent">
-              <View
+
+                    <View
                         android:id="@+id/view10"
                         android:layout_width="match_parent"
                         android:layout_height="@dimen/_2sdp"
@@ -600,14 +569,15 @@
                         android:id="@+id/weightTextView"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Weight"
                         android:layout_marginStart="16dp"
+                        android:text="Weight"
 
                         android:textColor="@android:color/black"
                         android:textSize="@dimen/_16sdp"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
+
                     <ImageView
                         android:id="@+id/expandWeightIcon"
 
@@ -630,8 +600,8 @@
                         app:layout_constraintTop_toBottomOf="@+id/weightTextView" />
 
 
-
                 </androidx.constraintlayout.widget.ConstraintLayout>
+
                 <LinearLayout
                     android:id="@+id/weightLayout"
                     android:layout_width="match_parent"
@@ -641,51 +611,53 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/weightTitle">
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/_42sdp"
-                    android:layout_margin="16dp"
-                    android:background="@drawable/vtial_top_bg"
-                    android:padding="@dimen/_12sdp"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/weightTitle">
-
-                    <!-- Date TextView -->
-                    <TextView
-                        android:id="@+id/weightDateTextView"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Date"
-                        android:textColor="@android:color/white"
-                        android:textSize="16sp"
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/_42sdp"
+                        android:layout_margin="16dp"
+                        android:background="@drawable/vtial_top_bg"
+                        android:padding="@dimen/_12sdp"
+                        app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
+                        app:layout_constraintTop_toBottomOf="@+id/weightTitle">
 
-                    <TextView
-                        android:id="@+id/weightValueTextView"
-                        android:layout_width="wrap_content"
+                        <!-- Date TextView -->
+                        <TextView
+                            android:id="@+id/weightDateTextView"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Date"
+                            android:textAlignment="center"
+                            android:textColor="@android:color/white"
+                            android:textSize="16sp"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <TextView
+                            android:id="@+id/weightValueTextView"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:layout_weight="1"
+                            android:text="value"
+                            android:textAlignment="center"
+                            android:textColor="@android:color/white"
+                            android:textSize="16sp"
+                            app:layout_constraintStart_toEndOf="@+id/dateTextView"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                    </LinearLayout>
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/weightRecyclerView"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:layout_weight="1"
-                        android:text="value"
-                        android:textColor="@android:color/white"
-                        android:textSize="16sp"
-                        app:layout_constraintStart_toEndOf="@+id/dateTextView"
-                        app:layout_constraintTop_toTopOf="parent" />
-
-                </LinearLayout>
-
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/weightRecyclerView"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    app:layout_constraintEnd_toEndOf="@+id/weightLayout"
-                    app:layout_constraintStart_toStartOf="@+id/weightLayout"
-                    app:layout_constraintTop_toBottomOf="@+id/weightLayout"
-                    tools:itemCount="3"
-                    tools:listitem="@layout/item_vital_signs_weight" />
+                        app:layout_constraintEnd_toEndOf="@+id/weightLayout"
+                        app:layout_constraintStart_toStartOf="@+id/weightLayout"
+                        app:layout_constraintTop_toBottomOf="@+id/weightLayout"
+                        tools:itemCount="3"
+                        tools:listitem="@layout/item_vital_signs_weight" />
                 </LinearLayout>
 
             </androidx.constraintlayout.widget.ConstraintLayout>
@@ -702,7 +674,8 @@
                     android:layout_height="wrap_content"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent">
-          <View
+
+                    <View
                         android:id="@+id/view11"
                         android:layout_width="match_parent"
                         android:layout_height="@dimen/_2sdp"
@@ -719,8 +692,8 @@
                         android:id="@+id/fluidsTextView"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
                         android:layout_marginStart="16dp"
+                        android:layout_marginTop="16dp"
                         android:layout_marginEnd="16dp"
                         android:text="Fluids"
                         android:textColor="@android:color/black"
@@ -752,6 +725,7 @@
                         app:layout_constraintTop_toBottomOf="@+id/fluidsTextView" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
+
                 <LinearLayout
                     android:id="@+id/fluidsLayout"
                     android:layout_width="match_parent"
@@ -760,75 +734,64 @@
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/fluidsTitle">
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/_42sdp"
-                    android:layout_margin="16dp"
-                    android:background="@drawable/vtial_top_bg"
-                    android:padding="@dimen/_12sdp"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/fluidsTitle">
 
-                    <!-- Date TextView -->
-                    <TextView
-                        android:id="@+id/fluidsDateTextView"
-                        android:layout_width="wrap_content"
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/_42sdp"
+                        android:layout_margin="16dp"
+                        android:background="@drawable/vtial_top_bg"
+                        android:padding="@dimen/_12sdp"
+                        android:orientation="horizontal">
+
+                        <!-- Date TextView -->
+                        <TextView
+                            android:id="@+id/fluidsDateTextViewHeader"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Date"
+                            android:textAlignment="center"
+                            android:textColor="@android:color/white"
+                            android:textSize="16sp" />
+
+                        <TextView
+                            android:id="@+id/inTextViewHeader"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="In"
+                            android:textAlignment="center"
+                            android:textColor="@android:color/white"
+                            android:textSize="16sp" />
+
+                        <TextView
+                            android:id="@+id/outTextViewHeader"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Out"
+                            android:textAlignment="center"
+                            android:textColor="@android:color/white"
+                            android:textSize="16sp" />
+
+                        <TextView
+                            android:id="@+id/balanceTextViewHeader"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Balance"
+                            android:textAlignment="center"
+                            android:textColor="@android:color/white"
+                            android:textSize="16sp" />
+                    </LinearLayout>
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/fluidsRecyclerView"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Date"
-                        android:textColor="@android:color/white"
-                        android:textSize="16sp"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
-
-                    <TextView
-                        android:id="@+id/inTextView"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:layout_weight="1"
-                        android:text="in"
-                        android:textColor="@android:color/white"
-                        android:textSize="16sp"
-                        app:layout_constraintStart_toEndOf="@+id/dateTextView"
-                        app:layout_constraintTop_toTopOf="parent" />
-
-                    <TextView
-                        android:id="@+id/outTextView"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:layout_weight="1"
-                        android:text="out"
-                        android:textColor="@android:color/white"
-                        android:textSize="16sp"
-                        app:layout_constraintStart_toEndOf="@+id/dateTextView"
-                        app:layout_constraintTop_toTopOf="parent" />
-
-                    <TextView
-                        android:id="@+id/balanceTextView"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:layout_weight="1"
-                        android:text="balance"
-                        android:textColor="@android:color/white"
-                        android:textSize="16sp"
-                        app:layout_constraintStart_toEndOf="@+id/dateTextView"
-                        app:layout_constraintTop_toTopOf="parent" />
-
-                </LinearLayout>
-
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/fluidsRecyclerView"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    app:layout_constraintEnd_toEndOf="@+id/fluidsLayout"
-                    app:layout_constraintStart_toStartOf="@+id/fluidsLayout"
-                    app:layout_constraintTop_toBottomOf="@+id/fluidsLayout"
-                    tools:itemCount="3"
-                    tools:listitem="@layout/item_vital_signs_fluid" />
+                        android:layout_margin="16dp"
+                        tools:itemCount="3"
+                        tools:listitem="@layout/item_vital_signs_fluid" />
                 </LinearLayout>
 
             </androidx.constraintlayout.widget.ConstraintLayout>
@@ -863,8 +826,8 @@
                         android:id="@+id/rbsTextView"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
                         android:layout_marginStart="16dp"
+                        android:layout_marginTop="16dp"
 
                         android:text="RBS"
                         android:textColor="@android:color/black"
@@ -897,6 +860,7 @@
 
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
+
                 <LinearLayout
                     android:id="@+id/rbsLayout"
                     android:layout_width="match_parent"
@@ -905,76 +869,81 @@
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/rbsTitle">
-                <LinearLayout
 
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/_42sdp"
-                    android:layout_margin="16dp"
-                    android:background="@drawable/vtial_top_bg"
-                    android:padding="@dimen/_12sdp"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/rbsTitle">
+                    <LinearLayout
 
-                    <!-- Date TextView -->
-                    <TextView
-                        android:id="@+id/rbsDateTextView"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Date"
-                        android:textColor="@android:color/white"
-                        android:textSize="16sp"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/_42sdp"
+                        android:layout_margin="16dp"
+                        android:background="@drawable/vtial_top_bg"
+                        android:padding="@dimen/_12sdp"
+                        app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
+                        app:layout_constraintTop_toBottomOf="@+id/rbsTitle">
 
-                    <TextView
-                        android:id="@+id/avgTextView"
-                        android:layout_width="wrap_content"
+                        <!-- Date TextView -->
+                        <TextView
+                            android:id="@+id/rbsDateTextView"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Date"
+                            android:textAlignment="center"
+                            android:textColor="@android:color/white"
+                            android:textSize="16sp"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <TextView
+                            android:id="@+id/avgTextView"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:layout_weight="1"
+                            android:text="avg"
+                            android:textAlignment="center"
+                            android:textColor="@android:color/white"
+                            android:textSize="16sp"
+                            app:layout_constraintStart_toEndOf="@+id/dateTextView"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <TextView
+                            android:id="@+id/valueTextView"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:layout_weight="1"
+                            android:text="value"
+                            android:textAlignment="center"
+                            android:textColor="@android:color/white"
+                            android:textSize="16sp"
+                            app:layout_constraintStart_toEndOf="@+id/dateTextView"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <TextView
+                            android:id="@+id/dateTextView"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:layout_weight="1"
+                            android:text="date"
+                            android:textAlignment="center"
+                            android:textColor="@android:color/white"
+                            android:textSize="16sp"
+                            app:layout_constraintStart_toEndOf="@+id/dateTextView"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                    </LinearLayout>
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rbsRecyclerView"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:layout_weight="1"
-                        android:text="avg"
-                        android:textColor="@android:color/white"
-                        android:textSize="16sp"
-                        app:layout_constraintStart_toEndOf="@+id/dateTextView"
-                        app:layout_constraintTop_toTopOf="parent" />
-
-                    <TextView
-                        android:id="@+id/valueTextView"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:layout_weight="1"
-                        android:text="value"
-                        android:textColor="@android:color/white"
-                        android:textSize="16sp"
-                        app:layout_constraintStart_toEndOf="@+id/dateTextView"
-                        app:layout_constraintTop_toTopOf="parent" />
-
-                    <TextView
-                        android:id="@+id/dateTextView"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:layout_weight="1"
-                        android:text="date"
-                        android:textColor="@android:color/white"
-                        android:textSize="16sp"
-                        app:layout_constraintStart_toEndOf="@+id/dateTextView"
-                        app:layout_constraintTop_toTopOf="parent" />
-
-                </LinearLayout>
-
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/rbsRecyclerView"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    app:layout_constraintEnd_toEndOf="@+id/rbsLayout"
-                    app:layout_constraintStart_toStartOf="@+id/rbsLayout"
-                    app:layout_constraintTop_toBottomOf="@+id/rbsLayout"
-                    tools:itemCount="3"
-                    tools:listitem="@layout/item_vital_signs_rbs" />
+                        app:layout_constraintEnd_toEndOf="@+id/rbsLayout"
+                        app:layout_constraintStart_toStartOf="@+id/rbsLayout"
+                        app:layout_constraintTop_toBottomOf="@+id/rbsLayout"
+                        tools:itemCount="3"
+                        tools:listitem="@layout/item_vital_signs_rbs" />
                 </LinearLayout>
 
             </androidx.constraintlayout.widget.ConstraintLayout>

@@ -6,6 +6,6 @@ data class VitalSign(
     val id: Int,
     val unit: String,
     val days: List<String>,
-    val readings: List<Int>,
+    val readings: List<Double>,
     val backgroundColor: Int
 )

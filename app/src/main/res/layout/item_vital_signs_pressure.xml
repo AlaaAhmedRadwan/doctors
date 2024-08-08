@@ -11,72 +11,61 @@
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        >
-
+        android:layout_height="wrap_content">
 
         <LinearLayout
-            android:id="@+id/pressureLayout"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/_42sdp"
+            android:layout_height="wrap_content"
             android:padding="@dimen/_12sdp"
+            android:orientation="horizontal"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 
-            <!-- Date TextView -->
             <TextView
                 android:id="@+id/pressureDateTextView"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                app:formattedDate="@{data.createdAt}"
-
+                android:textAlignment="center"
                 android:textColor="@android:color/black"
                 android:textSize="@dimen/_8sdp"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
+                app:formattedDate="@{data.createdAt}"
+                tools:text="08/03/2024" />
 
-
-            <!-- Outs TextView -->
             <TextView
                 android:id="@+id/meanTextView"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
                 android:layout_weight="1"
-                app:formattedDouble="@{data.mean}"
+                android:textAlignment="center"
                 android:textColor="@android:color/black"
                 android:textSize="16sp"
-                app:layout_constraintStart_toEndOf="@+id/insTextView"
-                app:layout_constraintTop_toTopOf="parent" />
+                app:formattedDouble="@{data.mean}"
+                tools:text="1.67" />
 
-            <!-- FBalance TextView -->
             <TextView
                 android:id="@+id/dysTextView"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
                 android:layout_weight="1"
-                app:formattedDouble="@{data.dys}"
+                android:textAlignment="center"
                 android:textColor="@android:color/black"
                 android:textSize="16sp"
-                app:layout_constraintStart_toEndOf="@+id/outsTextView"
-                app:layout_constraintTop_toTopOf="parent" />
-            <!-- FBalance TextView -->
+                app:formattedDouble="@{data.dys}"
+                tools:text="1.67" />
+
             <TextView
                 android:id="@+id/sysTextView"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
                 android:layout_weight="1"
-                app:formattedDouble="@{data.sys}"
-
+                android:textAlignment="center"
                 android:textColor="@android:color/black"
                 android:textSize="16sp"
-                app:layout_constraintStart_toEndOf="@+id/fBalanceTextView"
-                app:layout_constraintTop_toTopOf="parent" />
+                app:formattedDouble="@{data.sys}"
+                tools:text="1.67" />
 
         </LinearLayout>
 

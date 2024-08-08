@@ -1,106 +1,208 @@
 package com.codesroots.doctors.ui.vitalsignsfragment
 
-import android.app.DatePickerDialog
-import android.app.DatePickerDialog.OnDateSetListener
+import android.annotation.SuppressLint
+import android.content.ContentValues
 import android.graphics.Color
+import android.os.Build
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.DatePicker
-import android.widget.Toast
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
+import androidx.annotation.RequiresApi
 import androidx.core.view.isVisible
 import androidx.fragment.app.viewModels
-import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.codesroots.data.models.response.vitalsign.VitalSign
+import com.codesroots.data.models.response.vitalsign.alltabels.Beat
+import com.codesroots.data.models.response.vitalsign.alltabels.Fluid
+import com.codesroots.data.models.response.vitalsign.alltabels.Oxygen
+import com.codesroots.data.models.response.vitalsign.alltabels.Pressure
+import com.codesroots.data.models.response.vitalsign.alltabels.Rb
+import com.codesroots.data.models.response.vitalsign.alltabels.VitalTabelsResponse
+import com.codesroots.data.models.response.vitalsign.alltabels.Weight
 import com.codesroots.doctors.base.BaseFragment
 import com.codesroots.doctors.databinding.VitalSignsFragmentBinding
+import com.codesroots.doctors.ui.reportsfragment.ReportsIntent
 import com.codesroots.doctors.ui.reportsfragment.ReportsViewModel
-import java.util.Calendar
+import com.github.mikephil.charting.charts.LineChart
+import com.github.mikephil.charting.components.XAxis
+import com.github.mikephil.charting.data.Entry
+import com.github.mikephil.charting.data.LineData
+import com.github.mikephil.charting.data.LineDataSet
+import com.github.mikephil.charting.formatter.IndexAxisValueFormatter
+import kotlinx.coroutines.launch
+import java.time.ZonedDateTime
+import java.time.format.DateTimeFormatter
 
 
 class VitalSignsFragment : BaseFragment(true) {
 
     private lateinit var binding: VitalSignsFragmentBinding
-    private val startDate = Calendar.getInstance()
-    private val endDate = Calendar.getInstance()
-    private lateinit var adapter: VitalSignsAdapter
+
     private val viewModel: ReportsViewModel by viewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
+    ): View {
         binding = VitalSignsFragmentBinding.inflate(inflater, container, false)
 
-        setupRecyclerView()
-
- binding.textSelectDate.setOnClickListener {
-     showStartDatePickerDialog()
- }
+        setupInitialChart()
+        observeUiState()
+        getAllData()
         return binding.root
     }
 
+    private fun observeUiState() {
+        viewLifecycleOwner.lifecycleScope.launchWhenStarted {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.uiState.collect {
+                    onLoading(it.isLoading)
+                    onFullScreenLoading(it.isLoadingFullScreen)
+                    onMessageError(it.message)
+                    handleError(it.userMessage?.errorEntity)?.let {
+                        lifecycleScope.launch {
+                            viewModel.intentChannel.send(ReportsIntent.UserMessageShown)
+                        }
+                    }
+                    Log.i(ContentValues.TAG, "observeUiState: ${it.message}")
 
-    private fun setupRecyclerView() {
-        adapter = VitalSignsAdapter { vitalSign ->
-            // Handle item click
-            Toast.makeText(context, "Clicked on ${vitalSign.name}", Toast.LENGTH_SHORT).show()
+                    it.vitalTablesData?.let { it1 -> setupSpinner(it1) }
+                }
+            }
         }
-        val vitalSigns = listOf(
-            VitalSign("HR", 100, 1, "Mg/hg", listOf("SAT", "SUN", "MON", "TUS", "WED", "THU", "FRI"), listOf(300, 200, 100, 400, 200, 300, 400), Color.parseColor("#EFEFEF")),
-            VitalSign("BP", 150, 2, "Mg/hg", listOf("SAT", "SUN", "MON", "TUS", "WED", "THU", "FRI"), listOf(100, 200, 300, 400, 200, 300, 400), Color.parseColor("#FFF0F0")),
-            // Add more items
-        )
+    }
 
-        adapter.submitList(vitalSigns)
+    private fun setupInitialChart() {
+        // Setup initial chart if needed
+    }
 
-        binding.recyclerView.apply {
-            layoutManager = LinearLayoutManager(context)
-            adapter = this@VitalSignsFragment.adapter
+    @SuppressLint("HardwareIds")
+    private fun getAllData() {
+        lifecycleScope.launch {
+            viewModel.intentChannel.send(ReportsIntent.VitalTables(prefUtil.getUserID()!!))
         }
     }
 
-    private fun showStartDatePickerDialog() {
-        val calendar = Calendar.getInstance()
-        val year = calendar.get(Calendar.YEAR)
-        val month = calendar.get(Calendar.MONTH)
-        val day = calendar.get(Calendar.DAY_OF_MONTH)
+    private fun setupSpinner(data: VitalTabelsResponse) {
+        binding.dropdownMenu.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            @RequiresApi(Build.VERSION_CODES.O)
+            override fun onItemSelected(
+                parent: AdapterView<*>,
+                view: View?,
+                position: Int,
+                id: Long
+            ) {
+                val selectedCategory = parent.getItemAtPosition(position).toString()
+                updateChartData(data, selectedCategory)
+            }
 
-        DatePickerDialog(
-            requireContext(),
-            { _, year, month, dayOfMonth ->
-                startDate.set(year, month, dayOfMonth)
-                showEndDatePickerDialog()
-            },
-            startDate.get(Calendar.YEAR),
-            startDate.get(Calendar.MONTH),
-            startDate.get(Calendar.DAY_OF_MONTH)
-        ).show()
+            override fun onNothingSelected(parent: AdapterView<*>) {
+                // Do nothing
+            }
+        }
     }
 
-    private fun showEndDatePickerDialog() {
-        val calendar = Calendar.getInstance()
-        val year = calendar.get(Calendar.YEAR)
-        val month = calendar.get(Calendar.MONTH)
-        val day = calendar.get(Calendar.DAY_OF_MONTH)
+    @RequiresApi(Build.VERSION_CODES.O)
+    private fun updateChartData(vitalData: VitalTabelsResponse, category: String) {
+        val (readings, dates) = when (category) {
+            "pressures" -> {
+                val values = vitalData.pressures?.mapNotNull { it.sys } ?: emptyList()
+                val createdAtDates = vitalData.pressures?.mapNotNull { it.createdAt?.let { formatDate(it) } } ?: emptyList()
+                values to createdAtDates
+            }
 
-        DatePickerDialog(
-            requireContext(),
-            { _, year, month, dayOfMonth ->
-                endDate.set(year, month, dayOfMonth)
-                updateDateRangeText()
-            },
-            endDate.get(Calendar.YEAR),
-            endDate.get(Calendar.MONTH),
-            endDate.get(Calendar.DAY_OF_MONTH)
-        ).show()
+            "beats" -> {
+                val values = vitalData.beats?.mapNotNull { it.value } ?: emptyList()
+                val createdAtDates = vitalData.beats?.mapNotNull { it.createdAt?.let { formatDate(it) } } ?: emptyList()
+                values to createdAtDates
+            }
+
+            "fluids" -> {
+                val values = vitalData.fluids?.mapNotNull { it.balance } ?: emptyList()
+                val createdAtDates = vitalData.fluids?.mapNotNull { it.createdAt?.let { formatDate(it) } } ?: emptyList()
+                values to createdAtDates
+            }
+
+            "oxygen" -> {
+                val values = vitalData.oxygen?.mapNotNull { it.value } ?: emptyList()
+                val createdAtDates = vitalData.oxygen?.mapNotNull { it.createdAt?.let { formatDate(it) } } ?: emptyList()
+                values to createdAtDates
+            }
+
+
+            "rbs" -> {
+                val values = vitalData.rbs?.mapNotNull { it.value } ?: emptyList()
+                val createdAtDates = vitalData.rbs?.mapNotNull { it.createdAt?.let { formatDate(it) } } ?: emptyList()
+                values to createdAtDates
+            }
+
+            "weight" -> {
+                val values = vitalData.weight?.mapNotNull { it.value } ?: emptyList()
+                val createdAtDates = vitalData.weight?.mapNotNull { it.createdAt?.let { formatDate(it) } } ?: emptyList()
+                values to createdAtDates
+            }
+
+            else -> emptyList<Double>() to emptyList()
+        }
+
+        setupChart(binding.lineChart, readings, dates)
     }
 
-    private fun updateDateRangeText() {
-        val startDateString = "${startDate.get(Calendar.DAY_OF_MONTH)}/${startDate.get(Calendar.MONTH) + 1}/${startDate.get(Calendar.YEAR)}"
-        val endDateString = "${endDate.get(Calendar.DAY_OF_MONTH)}/${endDate.get(Calendar.MONTH) + 1}/${endDate.get(Calendar.YEAR)}"
-        binding.textSelectedDate.isVisible = true
-        binding.textSelectedDate.text = "From ${" " + startDateString} to ${" " + endDateString}"
+    @RequiresApi(Build.VERSION_CODES.O)
+    private fun formatDate(dateStr: String): String {
+        val zonedDateTime = ZonedDateTime.parse(dateStr)
+        val formatter = DateTimeFormatter.ofPattern("MMM dd, yyyy")
+        return zonedDateTime.format(formatter)
+    }
+
+    private fun setupChart(chart: LineChart, readings: List<Double>, dates: List<String>) {
+        val entries = readings.mapIndexed { index, value ->
+            Entry(index.toFloat(), value.toFloat())
+        }
+
+        val dataSet = LineDataSet(entries, "Vital Data").apply {
+            color = Color.parseColor("#ab9afe")
+            valueTextColor = Color.TRANSPARENT
+            lineWidth = 4f
+            setDrawCircles(false)
+            setDrawValues(false)
+            mode = LineDataSet.Mode.CUBIC_BEZIER
+        }
+
+        chart.apply {
+            data = LineData(dataSet)
+            description.isEnabled = false
+            legend.isEnabled = false
+
+            axisLeft.apply {
+                setDrawLabels(true)
+                setDrawGridLines(false)
+                setDrawAxisLine(false)
+                axisMinimum = 0f
+                axisMaximum = readings.maxOrNull()?.toFloat() ?: 100f
+                granularity = 10f
+            }
+
+            axisRight.isEnabled = false
+
+            xAxis.apply {
+                position = XAxis.XAxisPosition.BOTTOM
+                setDrawGridLines(false)
+                granularity = 1f
+                valueFormatter = IndexAxisValueFormatter(dates)
+            }
+
+            setTouchEnabled(false)
+            setPinchZoom(false)
+            setScaleEnabled(false)
+            invalidate()
+        }
     }
 }
+

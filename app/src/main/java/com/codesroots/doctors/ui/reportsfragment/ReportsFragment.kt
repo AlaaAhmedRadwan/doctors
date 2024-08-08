@@ -49,7 +49,7 @@ class ReportsFragment : BaseFragment(true) {
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
+    ): View {
         binding = ReportsFragmentBinding.inflate(inflater, container, false)
 
         setupRecyclerViews()

@@ -3,7 +3,11 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
 
+
     <data>
+        <variable
+            name="vitalSign"
+            type="com.codesroots.data.models.response.vitalsign.VitalSign" />
     </data>
 
     <androidx.core.widget.NestedScrollView
@@ -46,8 +50,8 @@
                     android:textColor="@android:color/white"
                     android:textSize="18sp"
                     app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toStartOf="@+id/notificationIcon"
-                    app:layout_constraintStart_toEndOf="@+id/notificationIcon"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <!-- Back Icon at the End -->
@@ -70,37 +74,23 @@
                 android:layout_margin="@dimen/_16sdp"
                 android:layout_marginTop="20dp"
                 android:background="@drawable/calendar_background"
-
                 android:padding="16dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintHorizontal_bias="0.619"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/constraintLayout3">
 
-                <!-- Heart Rate TextView -->
-                <TextView
-                    android:id="@+id/text_heart_rate"
-                    android:layout_width="wrap_content"
+
+                <Spinner
+                    android:id="@+id/dropdown_menu"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:text="Heart Rate"
+                    android:entries="@array/vital_categories"
+                    android:padding="8dp"
                     android:textColor="#2c93e7"
-
                     android:textSize="@dimen/_12sdp"
-                    android:textStyle="bold"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <!-- Heart Rate Dropdown Icon -->
-                <ImageView
-                    android:id="@+id/icon_heart_rate_dropdown"
-                    android:layout_width="@dimen/_10sdp"
-                    android:layout_height="@dimen/_10sdp"
-                    android:layout_marginEnd="24dp"
-                    android:src="@drawable/ic_dropdown"
-                    app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toStartOf="@+id/vertical_separator"
+                    app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <!-- Vertical Separator -->
@@ -163,16 +153,50 @@
                 app:layout_constraintStart_toStartOf="@+id/calendarLayout"
                 app:layout_constraintTop_toBottomOf="@+id/calendarLayout" />
 
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/recyclerView"
-                android:layout_width="0dp"
+            <LinearLayout
+                android:id="@+id/chart"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="32dp"
+                android:background="@{vitalSign.backgroundColor}"
+                android:orientation="vertical"
+                android:padding="16dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/calendarLayout"
-                tools:itemCount="1"
-                tools:listitem="@layout/item_vital_sign" />
+                app:layout_constraintTop_toBottomOf="@+id/text_selected_date">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="@{vitalSign.value + ` ` + vitalSign.unit}"
+                    android:textColor="@android:color/black"
+                    android:textSize="24sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="@{vitalSign.name}"
+                    android:textColor="@android:color/black"
+                    android:textSize="18sp" />
+
+                <!-- Add your chart view here -->
+                <com.github.mikephil.charting.charts.LineChart
+                    android:id="@+id/lineChart"
+
+                    android:layout_width="match_parent"
+                    android:layout_height="200dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginTop="@dimen/_16sdp"
+                    android:layout_marginBottom="@dimen/_8sdp"
+                    android:text="@{vitalSign.name}"
+                    android:textColor="@android:color/black"
+                    android:textSize="18sp" />
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/download_btn"
@@ -187,7 +211,7 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/recyclerView" />
+                app:layout_constraintTop_toBottomOf="@id/chart" />
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.core.widget.NestedScrollView>
 </layout>
