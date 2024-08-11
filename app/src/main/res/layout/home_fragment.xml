@@ -72,7 +72,7 @@
                             android:layout_width="@dimen/_16sdp"
                             android:layout_height="@dimen/_16sdp"
                             android:layout_marginTop="8dp"
-                            android:layout_marginEnd="16dp"
+                            android:layout_marginEnd="@dimen/_12sdp"
                             android:scaleType="fitXY"
                             android:src="@drawable/notification"
                             app:layout_constraintEnd_toEndOf="parent"
@@ -84,7 +84,7 @@
                             android:layout_height="wrap_content"
 
                             android:layout_marginStart="@dimen/_32sdp"
-                            android:layout_marginTop="16dp"
+                            android:layout_marginTop="@dimen/_12sdp"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toBottomOf="@+id/username">
@@ -96,7 +96,7 @@
                                 android:layout_marginTop="14dp"
                                 android:text="@{userInfoData.gender}"
                                 android:textColor="@android:color/white"
-                                android:textSize="16sp" />
+                                android:textSize="@dimen/_12sdp" />
                             <!-- Gender and Age -->
                             <TextView
                                 android:id="@+id/age"
@@ -128,10 +128,10 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
-                            android:layout_marginBottom="16dp"
+                            android:layout_marginBottom="@dimen/_12sdp"
                             android:text="1234567890"
                             android:textColor="@android:color/white"
-                            android:textSize="16sp"
+                            android:textSize="@dimen/_12sdp"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="@+id/agelayout"
                             app:layout_constraintStart_toStartOf="@+id/agelayout"
@@ -174,7 +174,7 @@
                 android:id="@+id/cardView"
                 android:layout_width="@dimen/_85sdp"
                 android:layout_height="@dimen/_115sdp"
-                android:layout_marginStart="16dp"
+                android:layout_marginStart="@dimen/_12sdp"
                 android:layout_marginTop="@dimen/_70sdp"
                 app:cardCornerRadius="@dimen/_8sdp"
                 app:cardElevation="24dp"
@@ -315,9 +315,9 @@
                     android:layout_width="0dp"
                     android:layout_height="1dp"
                     android:layout_marginVertical="@dimen/_8sdp"
-                    android:layout_marginStart="16dp"
+                    android:layout_marginStart="@dimen/_12sdp"
                     android:layout_marginTop="8dp"
-                    android:layout_marginEnd="16dp"
+                    android:layout_marginEnd="@dimen/_12sdp"
                     android:background="@android:color/black"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
@@ -437,7 +437,7 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:padding="16dp"
+                android:padding="@dimen/_12sdp"
                 app:layout_constraintBottom_toTopOf="@+id/fab"
                 app:layout_constraintTop_toBottomOf="@+id/constraintLayout">
 
@@ -457,12 +457,12 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:background="@drawable/vital_bg"
-                        android:padding="16dp">
+                        android:padding="@dimen/_12sdp">
 
                         <ImageView
                             android:id="@+id/imageViewVitals"
-                            android:layout_width="64dp"
-                            android:layout_height="64dp"
+                            android:layout_width="@dimen/_50sdp"
+                            android:layout_height="@dimen/_50sdp"
                             android:layout_marginTop="8dp"
                             android:src="@drawable/vitals_ic"
                             app:layout_constraintEnd_toEndOf="parent"
@@ -473,10 +473,10 @@
                             android:id="@+id/textViewVitals"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="16dp"
+                            android:layout_marginTop="@dimen/_12sdp"
                             android:text="Vitals"
                             android:textAlignment="center"
-                            android:textSize="16sp"
+                            android:textSize="@dimen/_12sdp"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="@+id/imageViewVitals"
                             app:layout_constraintStart_toStartOf="@+id/imageViewVitals"
@@ -500,12 +500,12 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:background="@drawable/medication_bg"
-                        android:padding="16dp">
+                        android:padding="@dimen/_12sdp">
 
                         <ImageView
                             android:id="@+id/imageViewMedications"
-                            android:layout_width="64dp"
-                            android:layout_height="64dp"
+                            android:layout_width="@dimen/_50sdp"
+                            android:layout_height="@dimen/_50sdp"
                             android:layout_marginTop="8dp"
                             android:src="@drawable/medication_ic"
                             app:layout_constraintEnd_toEndOf="parent"
@@ -516,10 +516,10 @@
                             android:id="@+id/textViewMedications"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="16dp"
+                            android:layout_marginTop="@dimen/_12sdp"
                             android:text="Medications"
                             android:textAlignment="center"
-                            android:textSize="16sp"
+                            android:textSize="@dimen/_12sdp"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="@+id/imageViewMedications"
                             app:layout_constraintStart_toStartOf="@+id/imageViewMedications"
@@ -545,12 +545,12 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:background="@drawable/images_bg"
-                        android:padding="16dp">
+                        android:padding="@dimen/_12sdp">
 
                         <ImageView
                             android:id="@+id/imageViewImages"
-                            android:layout_width="64dp"
-                            android:layout_height="64dp"
+                            android:layout_width="@dimen/_50sdp"
+                            android:layout_height="@dimen/_50sdp"
                             android:src="@drawable/images_ic"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
@@ -560,10 +560,10 @@
                             android:id="@+id/textViewImages"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="16dp"
+                            android:layout_marginTop="@dimen/_12sdp"
                             android:text="Images"
                             android:textAlignment="center"
-                            android:textSize="16sp"
+                            android:textSize="@dimen/_12sdp"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="@+id/imageViewImages"
                             app:layout_constraintStart_toStartOf="@+id/imageViewImages"
@@ -588,12 +588,12 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:background="@drawable/labs_bg"
-                        android:padding="16dp">
+                        android:padding="@dimen/_12sdp">
 
                         <ImageView
                             android:id="@+id/imageViewLabs"
-                            android:layout_width="64dp"
-                            android:layout_height="64dp"
+                            android:layout_width="@dimen/_50sdp"
+                            android:layout_height="@dimen/_50sdp"
                             android:layout_marginTop="8dp"
                             android:src="@drawable/labs_ic"
                             app:layout_constraintEnd_toEndOf="parent"
@@ -606,7 +606,7 @@
                             android:layout_height="wrap_content"
                             android:text="Labs"
                             android:textAlignment="center"
-                            android:textSize="16sp"
+                            android:textSize="@dimen/_12sdp"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="@+id/imageViewLabs"
                             app:layout_constraintStart_toStartOf="@+id/imageViewLabs"
@@ -633,12 +633,12 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:background="@drawable/appointment_bg"
-                        android:padding="16dp">
+                        android:padding="@dimen/_12sdp">
 
                         <ImageView
                             android:id="@+id/imageViewAppointments"
-                            android:layout_width="64dp"
-                            android:layout_height="64dp"
+                            android:layout_width="@dimen/_50sdp"
+                            android:layout_height="@dimen/_50sdp"
                             android:layout_marginTop="8dp"
                             android:src="@drawable/appointment_ic"
                             app:layout_constraintEnd_toEndOf="parent"
@@ -649,10 +649,10 @@
                             android:id="@+id/textViewAppointments"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="16dp"
+                            android:layout_marginTop="@dimen/_12sdp"
                             android:text="Appointments"
                             android:textAlignment="center"
-                            android:textSize="16sp"
+                            android:textSize="@dimen/_12sdp"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="@+id/imageViewAppointments"
                             app:layout_constraintStart_toStartOf="@+id/imageViewAppointments"
@@ -677,12 +677,12 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:background="@drawable/report_bg"
-                        android:padding="16dp">
+                        android:padding="@dimen/_12sdp">
 
                         <ImageView
                             android:id="@+id/imageViewReports"
-                            android:layout_width="64dp"
-                            android:layout_height="64dp"
+                            android:layout_width="@dimen/_50sdp"
+                            android:layout_height="@dimen/_50sdp"
                             android:layout_marginTop="8dp"
                             android:src="@drawable/report_ic"
                             app:layout_constraintEnd_toEndOf="parent"
@@ -693,10 +693,10 @@
                             android:id="@+id/textViewReports"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="16dp"
+                            android:layout_marginTop="@dimen/_12sdp"
                             android:text="Reports"
                             android:textAlignment="center"
-                            android:textSize="16sp"
+                            android:textSize="@dimen/_12sdp"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="@+id/imageViewReports"
                             app:layout_constraintStart_toStartOf="@+id/imageViewReports"
@@ -711,7 +711,7 @@
                 android:id="@+id/fab"
                 android:layout_width="@dimen/_50sdp"
                 android:layout_height="@dimen/_50sdp"
-                android:layout_margin="16dp"
+                android:layout_margin="@dimen/_12sdp"
                 android:src="@drawable/chat_ic"
                 android:translationZ="3dp"
 

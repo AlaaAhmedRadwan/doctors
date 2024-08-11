@@ -148,6 +148,7 @@ class NextSignUpFragment : BaseFragment(false) , PopupFragment.PopupListener{
                         userGroup = "653279ad4d239a1c71f88baf",
                         nationalId = getNationalID()?.trim() ?: "",
                         password = getPassword()?.trim() ?: "",
+
                     )
                 )
             }

@@ -5,11 +5,9 @@
     tools:context=".ui.myaccount.auth.login.LoginFragment">
 
     <data>
-
         <variable
             name="patientFieldsObservable"
             type="com.codesroots.doctors.ui.addpatient.AddPatientFieldsObservable" />
-
     </data>
 
     <androidx.core.widget.NestedScrollView
@@ -17,13 +15,11 @@
         android:layout_height="match_parent"
         android:background="@color/white">
 
-
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:background="@color/white"
             android:orientation="vertical">
-            <!-- Image positioned halfway inside and halfway outside -->
 
             <!-- Top ConstraintLayout with background and shadow -->
             <androidx.constraintlayout.widget.ConstraintLayout
@@ -42,7 +38,7 @@
                     app:layout_constraintBottom_toBottomOf="@+id/tvSignIn"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="@+id/tvSignIn" />
-                <!-- TextView at the top of the ConstraintLayout -->
+
                 <TextView
                     android:id="@+id/tvSignIn"
                     android:layout_width="wrap_content"
@@ -114,6 +110,29 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/textInputLayoutBirthDate" />
 
+                <Spinner
+                    android:id="@+id/inputLayoutMitralStatus"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/_40sdp"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/selected_category_background"
+                    android:entries="@array/mitral_status"
+                    android:prompt="@string/mitral_status"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvMitralStatus"
+                    app:layout_constraintWidth_percent="0.57" />
+
+                <TextView
+                    android:id="@+id/tvWeight"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="@string/weight"
+                    android:textColor="@color/black"
+                    app:layout_constraintStart_toStartOf="@+id/tvHeight"
+                    app:layout_constraintTop_toBottomOf="@+id/textInputLayoutBirthDate" />
+
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/inputLayoutWeight"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
@@ -145,30 +164,6 @@
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <TextView
-                    android:id="@+id/tvWeight"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:text="@string/weight"
-                    android:textColor="@color/black"
-                    app:layout_constraintStart_toStartOf="@+id/tvHeight"
-                    app:layout_constraintTop_toBottomOf="@+id/textInputLayoutBirthDate" />
-                <Spinner
-                    android:id="@+id/inputLayoutMitralStatus"
-                    android:layout_width="0dp"
-                    android:layout_height="@dimen/_40sdp"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginTop="16dp"
-                    android:entries="@array/mitral_status"
-
-                    android:prompt="@string/mitral_status"
-                    app:layout_constraintWidth_percent="0.57"
-                    android:background="@drawable/selected_category_background"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/tvMitralStatus"/>
-
-
-                <TextView
                     android:id="@+id/tvMobile"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -188,9 +183,7 @@
                     android:prompt="@string/choose_gender"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/tvMobile"
-                    app:layout_constraintWidth_percent="0.57">
-
-                </Spinner>
+                    app:layout_constraintWidth_percent="0.57" />
 
                 <TextView
                     android:id="@+id/tvHeight"
@@ -212,13 +205,6 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
                     android:layout_marginEnd="16dp"
-                    android:background="@android:color/transparent"
-                    app:boxStrokeErrorColor="@color/coral_red"
-                    app:endIconMode="clear_text"
-                    app:endIconTint="@color/spanish_gray"
-                    app:errorIconTint="@color/red"
-                    app:errorTextColor="@color/red"
-                    app:hintEnabled="false"
                     app:layout_constraintBottom_toBottomOf="@+id/inputLayoutMobile"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@+id/inputLayoutMobile"
