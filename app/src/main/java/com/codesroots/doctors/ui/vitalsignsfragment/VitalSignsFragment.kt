@@ -46,6 +46,7 @@ class VitalSignsFragment : BaseFragment(true) {
 
     private val viewModel: ReportsViewModel by viewModels()
 
+    @RequiresApi(Build.VERSION_CODES.O)
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -58,6 +59,7 @@ class VitalSignsFragment : BaseFragment(true) {
         return binding.root
     }
 
+    @RequiresApi(Build.VERSION_CODES.O)
     private fun observeUiState() {
         viewLifecycleOwner.lifecycleScope.launchWhenStarted {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -73,14 +75,14 @@ class VitalSignsFragment : BaseFragment(true) {
                     Log.i(ContentValues.TAG, "observeUiState: ${it.message}")
 
                     it.vitalTablesData?.let { it1 -> setupSpinner(it1) }
+                    it.vitalTablesData?.let { it1 -> updateChartData(it1, "pressures") }
                 }
             }
         }
     }
 
-    private fun setupInitialChart() {
-        // Setup initial chart if needed
-    }
+
+
 
     @SuppressLint("HardwareIds")
     private fun getAllData() {
@@ -113,38 +115,50 @@ class VitalSignsFragment : BaseFragment(true) {
         val (readings, dates) = when (category) {
             "pressures" -> {
                 val values = vitalData.pressures?.mapNotNull { it.sys } ?: emptyList()
-                val createdAtDates = vitalData.pressures?.mapNotNull { it.createdAt?.let { formatDate(it) } } ?: emptyList()
+                val createdAtDates =
+                    vitalData.pressures?.mapNotNull { it.createdAt?.let { formatDate(it) } }
+                        ?: emptyList()
                 values to createdAtDates
             }
 
             "beats" -> {
                 val values = vitalData.beats?.mapNotNull { it.value } ?: emptyList()
-                val createdAtDates = vitalData.beats?.mapNotNull { it.createdAt?.let { formatDate(it) } } ?: emptyList()
+                val createdAtDates =
+                    vitalData.beats?.mapNotNull { it.createdAt?.let { formatDate(it) } }
+                        ?: emptyList()
                 values to createdAtDates
             }
 
             "fluids" -> {
                 val values = vitalData.fluids?.mapNotNull { it.balance } ?: emptyList()
-                val createdAtDates = vitalData.fluids?.mapNotNull { it.createdAt?.let { formatDate(it) } } ?: emptyList()
+                val createdAtDates =
+                    vitalData.fluids?.mapNotNull { it.createdAt?.let { formatDate(it) } }
+                        ?: emptyList()
                 values to createdAtDates
             }
 
             "oxygen" -> {
                 val values = vitalData.oxygen?.mapNotNull { it.value } ?: emptyList()
-                val createdAtDates = vitalData.oxygen?.mapNotNull { it.createdAt?.let { formatDate(it) } } ?: emptyList()
+                val createdAtDates =
+                    vitalData.oxygen?.mapNotNull { it.createdAt?.let { formatDate(it) } }
+                        ?: emptyList()
                 values to createdAtDates
             }
 
 
             "rbs" -> {
                 val values = vitalData.rbs?.mapNotNull { it.value } ?: emptyList()
-                val createdAtDates = vitalData.rbs?.mapNotNull { it.createdAt?.let { formatDate(it) } } ?: emptyList()
+                val createdAtDates =
+                    vitalData.rbs?.mapNotNull { it.createdAt?.let { formatDate(it) } }
+                        ?: emptyList()
                 values to createdAtDates
             }
 
             "weight" -> {
                 val values = vitalData.weight?.mapNotNull { it.value } ?: emptyList()
-                val createdAtDates = vitalData.weight?.mapNotNull { it.createdAt?.let { formatDate(it) } } ?: emptyList()
+                val createdAtDates =
+                    vitalData.weight?.mapNotNull { it.createdAt?.let { formatDate(it) } }
+                        ?: emptyList()
                 values to createdAtDates
             }
 
@@ -153,6 +167,17 @@ class VitalSignsFragment : BaseFragment(true) {
 
         setupChart(binding.lineChart, readings, dates)
     }
+    @RequiresApi(Build.VERSION_CODES.O)
+    private fun setupInitialChart() {
+        // Load pressures data initially when the fragment is opened
+        lifecycleScope.launch {
+            viewModel.uiState.collect { uiState ->
+                uiState.vitalTablesData?.let {
+                    updateChartData(it, "pressures")
+                }
+            }
+        }
+    }
 
     @RequiresApi(Build.VERSION_CODES.O)
     private fun formatDate(dateStr: String): String {
@@ -160,6 +185,7 @@ class VitalSignsFragment : BaseFragment(true) {
         val formatter = DateTimeFormatter.ofPattern("MMM dd, yyyy")
         return zonedDateTime.format(formatter)
     }
+
 
     private fun setupChart(chart: LineChart, readings: List<Double>, dates: List<String>) {
         val entries = readings.mapIndexed { index, value ->
@@ -195,13 +221,23 @@ class VitalSignsFragment : BaseFragment(true) {
                 position = XAxis.XAxisPosition.BOTTOM
                 setDrawGridLines(false)
                 granularity = 1f
-                valueFormatter = IndexAxisValueFormatter(dates)
+                valueFormatter = object : IndexAxisValueFormatter(dates) {
+                    override fun getFormattedValue(value: Float): String {
+                        return dates.getOrNull(value.toInt())?.let { it.substring(0, 6) } ?: ""
+                    }
+                }
+
+                // Rotate the labels to prevent overlap
+                labelRotationAngle = -45f
+
+                // Adjust the number of labels shown to prevent crowding
+                setLabelCount(dates.size.coerceAtMost(6), true) // Adjust based on your needs
             }
 
             setTouchEnabled(false)
             setPinchZoom(false)
             setScaleEnabled(false)
-            invalidate()
+            invalidate()  // Force a redraw of the chart
         }
     }
 }
