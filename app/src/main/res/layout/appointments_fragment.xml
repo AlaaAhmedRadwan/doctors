@@ -64,7 +64,7 @@
 
         <androidx.viewpager2.widget.ViewPager2
             android:id="@+id/imageViewPager"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="@dimen/_120sdp"
             android:background="@color/queen_blue"
             app:layout_constraintEnd_toEndOf="parent"

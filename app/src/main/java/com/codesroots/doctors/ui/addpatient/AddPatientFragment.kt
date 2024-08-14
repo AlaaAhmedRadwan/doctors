@@ -35,9 +35,6 @@ import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
 
 
-/**
- * A simple [Fragment] subclass as the default destination in the navigation.
- */
 class AddPatientFragment : BaseFragment(false) {
 
     private var _binding: AddPatientFragmentBinding? = null
@@ -51,7 +48,7 @@ class AddPatientFragment : BaseFragment(false) {
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
+    ): View {
 
         _binding = AddPatientFragmentBinding.inflate(inflater, container, false)
 

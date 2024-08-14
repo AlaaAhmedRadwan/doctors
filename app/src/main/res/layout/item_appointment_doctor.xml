@@ -11,12 +11,12 @@
     android:layout_height="wrap_content"
     android:layout_margin="8dp"
     app:cardCornerRadius="8dp"
-    app:cardElevation="4dp">
+    app:cardElevation="0dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="8dp">
+        >
 
         <!-- ImageView with rounded corners -->
         <androidx.cardview.widget.CardView
@@ -78,6 +78,7 @@
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8sdp"
                 android:orientation="vertical">
 
                 <!-- Time -->
@@ -102,7 +103,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="@dimen/_8sdp"
                         android:text="09:00 AM - 11:45 AM"
-                        android:textColor="@android:color/darker_gray"
+                        android:textColor="#818488"
                         android:textSize="14sp"/>
                 </LinearLayout>
 
