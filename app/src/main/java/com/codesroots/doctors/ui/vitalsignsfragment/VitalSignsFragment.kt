@@ -17,6 +17,7 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.navigation.fragment.findNavController
 import com.codesroots.data.models.response.vitalsign.VitalSign
 import com.codesroots.data.models.response.vitalsign.alltabels.Beat
 import com.codesroots.data.models.response.vitalsign.alltabels.Fluid
@@ -52,7 +53,10 @@ class VitalSignsFragment : BaseFragment(true) {
         savedInstanceState: Bundle?
     ): View {
         binding = VitalSignsFragmentBinding.inflate(inflater, container, false)
+        binding.backIcon.setOnClickListener {
+            findNavController().navigateUp()
 
+        }
         setupInitialChart()
         observeUiState()
         getAllData()

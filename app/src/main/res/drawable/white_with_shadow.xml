@@ -6,7 +6,7 @@
     <item>
         <shape>
             <padding android:bottom="2dp" />
-            <solid android:color="#1A000000" />
+            <solid android:color="#1A5C5C5C" />
             <corners
                 android:bottomLeftRadius="@dimen/_16sdp"
                 android:bottomRightRadius="@dimen/_16sdp" />
