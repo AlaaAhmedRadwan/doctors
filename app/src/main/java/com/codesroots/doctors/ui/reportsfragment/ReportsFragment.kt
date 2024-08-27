@@ -53,7 +53,6 @@ class ReportsFragment : BaseFragment(true) {
         binding = ReportsFragmentBinding.inflate(inflater, container, false)
 
         setupRecyclerViews()
-
         observeUiState()
         getAllData()
         binding.addButton.setOnClickListener {

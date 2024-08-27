@@ -150,7 +150,6 @@ class LoginFragment : BaseFragment(false) {
                 saveToken(it.data?.token!!)
                 prefUtil.setUserID(it.data!!.user!!.id!!)
                 navigateToHome()
-
                 showSnackbar(it.message.toString())
             } else {
                 showErrorToast(it.message)
@@ -162,9 +161,9 @@ class LoginFragment : BaseFragment(false) {
         user?.let {
             if (!it.data.token.isNullOrEmpty()) {
                 saveToken(it.data.token)
-
                 navigateToHome()
             } else {
+
                 showErrorToast("Error")
             }
         }

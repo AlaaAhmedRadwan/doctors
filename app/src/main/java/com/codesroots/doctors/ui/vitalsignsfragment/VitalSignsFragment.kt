@@ -17,6 +17,7 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.navigation.fragment.findNavController
 import com.codesroots.data.models.response.vitalsign.VitalSign
 import com.codesroots.data.models.response.vitalsign.alltabels.Beat
 import com.codesroots.data.models.response.vitalsign.alltabels.Fluid
@@ -52,7 +53,10 @@ class VitalSignsFragment : BaseFragment(true) {
         savedInstanceState: Bundle?
     ): View {
         binding = VitalSignsFragmentBinding.inflate(inflater, container, false)
+        binding.backIcon.setOnClickListener {
+            findNavController().navigateUp()
 
+        }
         setupInitialChart()
         observeUiState()
         getAllData()
@@ -192,6 +196,11 @@ class VitalSignsFragment : BaseFragment(true) {
             Entry(index.toFloat(), value.toFloat())
         }
 
+        if (entries.isEmpty()) {
+            chart.clear()
+            return
+        }
+
         val dataSet = LineDataSet(entries, "Vital Data").apply {
             color = Color.parseColor("#ab9afe")
             valueTextColor = Color.TRANSPARENT
@@ -227,16 +236,16 @@ class VitalSignsFragment : BaseFragment(true) {
                     }
                 }
 
-                // Rotate the labels to prevent overlap
-                labelRotationAngle = -45f
-
-                // Adjust the number of labels shown to prevent crowding
-                setLabelCount(dates.size.coerceAtMost(6), true) // Adjust based on your needs
+                // Adjust the number of labels based on the number of dates
+                setLabelCount(dates.size.coerceAtMost(6), true)
+                labelRotationAngle = -45f // Keep this to avoid overlap
             }
+
 
             setTouchEnabled(false)
             setPinchZoom(false)
             setScaleEnabled(false)
+            notifyDataSetChanged() // Notify chart of data changes
             invalidate()  // Force a redraw of the chart
         }
     }

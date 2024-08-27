@@ -78,7 +78,6 @@ class DoctorDetailsFragment : BaseFragment(true), OnMapReadyCallback {
         getAllData()
         setupRecyclerView()
 
-
         // Set up other UI elements, data binding, etc.
     }
 

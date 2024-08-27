@@ -343,6 +343,8 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 app:layout_constraintTop_toBottomOf="@+id/descriptionLayout"
+                android:layout_margin="@dimen/_8sdp"
+
                 >
 
                 <!-- MapView for Doctor's Location -->
@@ -360,6 +362,8 @@
                     android:layout_marginTop="16dp"
                     android:text="Select Visit Time"
                     android:textSize="18sp"
+
+
                     android:textStyle="bold" />
 
                 <!-- RecyclerView for Visit Times -->
@@ -368,8 +372,28 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
+                    android:orientation="horizontal"
+                    app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
                     tools:listitem="@layout/item_visit_time" />
+
+                <TextView
+                    android:id="@+id/buttonMakeAppointment"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/_16sdp"
+
+                    android:background="@drawable/login_button_background"
+                    android:padding="@dimen/_12sdp"
+                    android:text="Make Appointment"
+                    android:textAlignment="center"
+                    android:textColor="@android:color/white"
+                    android:textSize="16sp"
+                   />
+
+
             </LinearLayout>
+
+
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
