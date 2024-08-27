@@ -48,6 +48,25 @@ object LoginDataBindingValidation {
             }
         }
     }
+    @JvmStatic
+    @BindingAdapter("rePasswordValidator")
+    fun rePasswordValidator(inputLayout: TextInputLayout, password: String?) {
+        password?.let {
+            if (TextUtils.isEmpty(password)) {
+                inputLayout.isErrorEnabled = true
+                inputLayout.error = inputLayout.context.getString(R.string.error_field_required)
+            } else if (password.length < MIN_PASSWORD_LENGTH) {
+                inputLayout.isErrorEnabled = true
+                inputLayout.error = inputLayout.context.getString(
+                    R.string.error_password_length,
+                    MIN_PASSWORD_LENGTH
+                )
+            } else {
+                inputLayout.isErrorEnabled = false
+                inputLayout.error = null
+            }
+        }
+    }
 
     @SuppressLint("UseCompatLoadingForDrawables")
     @JvmStatic

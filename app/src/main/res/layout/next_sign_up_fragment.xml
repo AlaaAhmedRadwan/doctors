@@ -145,7 +145,6 @@
                     android:layout_marginEnd="16dp"
                     android:background="@android:color/transparent"
                     app:boxStrokeErrorColor="@color/coral_red"
-
                     app:endIconTint="@color/spanish_gray"
                     app:errorIconTint="@color/red"
                     app:errorTextColor="@color/red"
@@ -180,11 +179,13 @@
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/inputLayoutConfirmPassword"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    rePasswordValidator="@{signupFieldsObservable.rePassword}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
                     android:layout_marginTop="16dp"
                     android:layout_marginEnd="16dp"
+
                     android:background="@android:color/transparent"
                     app:boxStrokeErrorColor="@color/coral_red"
                     app:endIconTint="@color/spanish_gray"
@@ -194,7 +195,7 @@
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/tvConfirmPassword"
-                    app:password="@{signupFieldsObservable.password}"
+                    app:password="@{signupFieldsObservable.rePassword}"
                     app:passwordToggleEnabled="true"
                     app:rePassword="@{signupFieldsObservable.rePassword}">
 

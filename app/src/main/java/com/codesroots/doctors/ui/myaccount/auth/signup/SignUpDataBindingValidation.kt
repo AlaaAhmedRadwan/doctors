@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.content.res.ColorStateList
 import android.graphics.Color
 import android.text.TextUtils
+import android.util.Log
 import android.util.Patterns
 import android.view.View
 import android.widget.TextView
@@ -90,6 +91,8 @@ object SignUpDataBindingValidation {
     @JvmStatic
     @BindingAdapter("password", "rePassword")
     fun rePasswordValidator(inputLayout: TextInputLayout, password: String?, rePassword: String?) {
+        Log.d("Validator", "Password: $password, RePassword: $rePassword")
+
         rePassword?.let {
             if (TextUtils.isEmpty(rePassword)) {
                 inputLayout.isErrorEnabled = true
