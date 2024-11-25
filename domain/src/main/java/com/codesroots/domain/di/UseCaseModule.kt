@@ -26,6 +26,7 @@ import com.codesroots.domain.usecase.images.ImagesUseCase
 import com.codesroots.domain.usecase.images.UploadImagesUseCase
 import com.codesroots.domain.usecase.medicine.DeleteMedicineReminderUseCase
 import com.codesroots.domain.usecase.medicine.MedicineUseCase
+import com.codesroots.domain.usecase.medicine.add.AddMedicineUseCase
 import com.codesroots.domain.usecase.vital.VitalUseCase
 import com.codesroots.domain.usecase.vital.VitalsTablesUseCase
 import com.codesroots.domain.usecase.vital.beats.AddBeatsUseCase
@@ -124,6 +125,10 @@ object UseCaseModule {
     @Provides
     fun provideMedicineUseCase(repository: MedicineRepositoryImpl) =
      MedicineUseCase(repository)
+ @Singleton
+    @Provides
+    fun provideAddMedicineUseCase(repository: MedicineRepositoryImpl) =
+     AddMedicineUseCase(repository)
 
  @Singleton
     @Provides

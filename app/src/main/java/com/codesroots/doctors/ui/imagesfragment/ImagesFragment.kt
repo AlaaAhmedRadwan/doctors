@@ -1,6 +1,6 @@
 package com.codesroots.doctors.ui.imagesfragment
 
-import AddMedicineReminderFragment
+
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.ContentValues
@@ -67,8 +67,8 @@ class ImagesFragment : BaseFragment(true) {
 
 
     private fun showUploadBottomSheet() {
-//        val uploadBottomSheet = UploadBottomSheetFragment()
-//        uploadBottomSheet.show(childFragmentManager, "UploadBottomSheetFragment")
+        val uploadBottomSheet = UploadBottomSheetFragment()
+        uploadBottomSheet.show(childFragmentManager, "UploadBottomSheetFragment")
     }
 
     private fun observeUiState() {

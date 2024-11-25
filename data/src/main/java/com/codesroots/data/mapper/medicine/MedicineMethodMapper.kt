@@ -10,10 +10,12 @@ class MedicineMethodMapper : Mapper<Medication?, MedicineModel?> {
         MedicineModel(
             alarm = alarm,
             name = name,
+            notes = notes,
             duration = duration,
             id = id,
             lastalarmdate = lastalarmdate,
             took = took,
+            photo = photo,
         )
     }
 }

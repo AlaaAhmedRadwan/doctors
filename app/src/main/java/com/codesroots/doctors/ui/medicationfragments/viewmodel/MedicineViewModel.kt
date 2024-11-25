@@ -6,13 +6,17 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.codesroots.data.models.request.auth.signup.SignupRequest
+import com.codesroots.data.models.request.medicine.AddMedicineRequest
 import com.codesroots.data.models.request.medicine.DeleteMedicineReminder
 import com.codesroots.data.models.request.medicine.GetMedicineRequest
+import com.codesroots.doctors.ui.myaccount.auth.signup.uistate.SignUpMessageState
 
 import com.codesroots.doctors.ui.reportsfragment.uistate.ReportsMessageState
 import com.codesroots.doctors.ui.reportsfragment.uistate.ReportsUiState
 import com.codesroots.domain.usecase.medicine.DeleteMedicineReminderUseCase
 import com.codesroots.domain.usecase.medicine.MedicineUseCase
+import com.codesroots.domain.usecase.medicine.add.AddMedicineUseCase
 import com.codesroots.domain.usecase.vital.VitalUseCase
 
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -20,11 +24,13 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
+import java.io.File
 import javax.inject.Inject
 
 @HiltViewModel
 class MedicineViewModel @Inject constructor(
     val medicineUseCase: MedicineUseCase,
+    val addMedicineUseCase: AddMedicineUseCase,
     val deleteMedicineUseCase: DeleteMedicineReminderUseCase,
 ) : ViewModel() {
 
@@ -47,9 +53,11 @@ class MedicineViewModel @Inject constructor(
                     is MedicineIntent.UserMessageShown -> userMessageShown()
                     is MedicineIntent.Medicine -> loadMedicines()
                     is MedicineIntent.DeleteMedicineReminder -> deleteMedicineReminder(it.id)
+                    is MedicineIntent.AddMedicine -> addMedicines(it.name!!,it.amount!!,it.duration!!,it.alarm,it.repeat,it.weeklyrepeat,it.dailyrepeat,it.notes,it.photo!!)
                 }
             }
         }
+
     }
 
     private fun loadMedicines() {
@@ -72,6 +80,48 @@ class MedicineViewModel @Inject constructor(
                     _uiState.update { currentUiState ->
                         currentUiState.copy(
                             // Handle any errors or updates as needed
+                        )
+                    }
+                }
+            }
+        }
+    }
+    private fun addMedicines(
+
+        name:String,
+        amount:Int,
+        duration:Int,
+        alarm:Int,
+        repeat:Int,
+        weeklyrepeat:Int,
+        dailyrepeat:Int,
+        notes:String,
+        photo: File,
+
+
+        ) {
+        if (uiState.value.data.isNullOrEmpty()) {
+            viewModelJob?.cancel()
+            viewModelJob = viewModelScope.launch {
+                addMedicineUseCase(
+                    AddMedicineRequest(
+                        name = name,
+                        amount = amount,
+                        alarm =alarm,
+                        duration =duration,
+                        repeat =repeat,
+                        weeklyrepeat =weeklyrepeat,
+                        dailyrepeat =dailyrepeat,
+                        notes =notes,
+                        photo =photo,
+
+                    )
+                ).collect { response ->
+                    _uiState.update { currentUiState ->
+                        currentUiState.copy(
+                            isLoadingFullScreen = response.loading,
+                            addMedicineData = response.data,
+                            userMessage = MedicineMessageState(response.errorEntity)
                         )
                     }
                 }

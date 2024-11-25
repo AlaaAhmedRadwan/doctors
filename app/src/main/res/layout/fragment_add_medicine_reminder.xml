@@ -6,6 +6,9 @@
     <data>
         <!-- Data binding variables -->
     </data>
+<androidx.core.widget.NestedScrollView
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -42,7 +45,7 @@
             android:layout_marginTop="8dp"
             android:orientation="horizontal"
             android:background="@drawable/spinner_background"
-
+            android:padding="@dimen/_4sdp"
             android:gravity="center_vertical">
 
             <ImageView
@@ -58,6 +61,24 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:padding="12dp" />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@drawable/spinner_background"
+            android:padding="@dimen/_6sdp">
+
+            <EditText
+                android:id="@+id/medicineName"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="Add Medicine Name"
+                android:background="@android:color/transparent"
+                android:padding="@dimen/_8sdp" />
         </LinearLayout>
 
         <!-- Horizontal Layout for Label 1 and Label 2 -->
@@ -102,7 +123,7 @@
                 android:orientation="horizontal"
                 android:layout_marginEnd="@dimen/_8sdp"
                 android:background="@drawable/spinner_background"
-
+                android:padding="@dimen/_4sdp"
                 android:gravity="center_vertical">
 
                 <ImageView
@@ -125,6 +146,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:orientation="horizontal"
+                android:padding="@dimen/_4sdp"
                 android:background="@drawable/spinner_background"
                 android:gravity="center_vertical">
 
@@ -180,7 +202,7 @@
             <!-- Additional EditText with Image -->
             <LinearLayout
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
@@ -208,7 +230,7 @@
                 android:layout_weight="1"
                 android:orientation="horizontal"
                 android:background="@drawable/spinner_background"
-
+                android:padding="@dimen/_4sdp"
                 android:gravity="center_vertical">
 
                 <ImageView
@@ -257,7 +279,7 @@
                 android:layout_weight="1"
                 android:hint="Enter notes"
                 android:background="@android:color/transparent"
-                android:padding="12dp" />
+                android:padding="@dimen/_4sdp" />
         </LinearLayout>
         <!-- Medicine Image TextView -->
         <TextView
@@ -303,4 +325,6 @@
             android:textColor="@android:color/white"
             android:textSize="16sp" />
     </LinearLayout>
+</androidx.core.widget.NestedScrollView>
+
 </layout>

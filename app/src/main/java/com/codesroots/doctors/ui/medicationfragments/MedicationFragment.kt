@@ -1,37 +1,22 @@
 package com.codesroots.doctors.ui.medicationfragments
 
 import AddMedicineReminderFragment
-import android.annotation.SuppressLint
-import android.content.ContentValues
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
-import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.repeatOnLifecycle
-import androidx.navigation.NavController
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.codesroots.data.models.response.reports.VitalSignsData
 import com.codesroots.data.models.ui.MedicineModel
 import com.codesroots.doctors.R
 import com.codesroots.doctors.base.BaseFragment
-import com.codesroots.doctors.databinding.HomeFragmentBinding
 import com.codesroots.doctors.databinding.MedicationsFragmentBinding
-import com.codesroots.doctors.ui.medicationfragments.viewmodel.Event
 import com.codesroots.doctors.ui.medicationfragments.viewmodel.EventObserver
 import com.codesroots.doctors.ui.medicationfragments.viewmodel.MedicineIntent
 import com.codesroots.doctors.ui.medicationfragments.viewmodel.MedicineViewModel
-import com.codesroots.doctors.ui.reportsfragment.ReportsAdapter
-import com.codesroots.doctors.ui.reportsfragment.ReportsIntent
-import com.codesroots.doctors.ui.reportsfragment.ReportsViewModel
-import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
 
 class MedicationFragment : BaseFragment(true) {
@@ -49,8 +34,35 @@ class MedicationFragment : BaseFragment(true) {
         setupRecyclerView()
         observeDeleteEvent()
         observeUiState()
+
+        binding.reminderButton.setOnClickListener {
+            showAddMedicineFragment()
+        }
+
+
         return binding.root
     }
+    private fun showAddMedicineFragment() {
+        val addMedicineFragment = AddMedicineReminderFragment()
+        addMedicineFragment.show(childFragmentManager, "AddVitalSignsFragment")
+    }
+
+
+        private fun showEditMedicineFragment(medicine: MedicineModel) {
+            val medicineModel = MedicineModel(
+                alarm = medicine.alarm,
+                notes = medicine.notes,
+                name = medicine.name,
+                duration =medicine.duration,
+                id = medicine.id,
+                photo = medicine.photo,
+                lastalarmdate = medicine.lastalarmdate,
+                took = medicine.took
+            )
+
+            val action = MedicationFragmentDirections.actionMedicationFragmentToEditMedicineReminderFragment(medicineModel)
+            findNavController().navigate(action)
+        }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -72,6 +84,7 @@ class MedicationFragment : BaseFragment(true) {
         }
     }
 
+
     private fun observeUiState() {
         viewLifecycleOwner.lifecycleScope.launchWhenStarted {
             viewModel.uiState.collect { state ->
@@ -84,6 +97,7 @@ class MedicationFragment : BaseFragment(true) {
                     }
                 }
                 observeMedicineResponse(state.data)
+                observeDeleteResponse(state.deleteReminderResponse)
             }
         }
     }
@@ -92,6 +106,8 @@ class MedicationFragment : BaseFragment(true) {
         data?.let {
             if (it.isNotEmpty()) {
                 adapter.submitList(it)
+                binding.recyclerView.smoothScrollToPosition(0)  // Optionally scroll to the top
+
             } else {
                 Toast.makeText(requireContext(), "failed", Toast.LENGTH_SHORT).show()
             }
@@ -106,6 +122,7 @@ class MedicationFragment : BaseFragment(true) {
             }
         }
     }
+
     private fun observeDeleteEvent() {
         viewModel.deleteEvent.observe(viewLifecycleOwner, EventObserver { isDeleted ->
             if (isDeleted) {
@@ -121,8 +138,13 @@ class MedicationFragment : BaseFragment(true) {
             onItemRemove = { medicine ->
                 lifecycleScope.launch {
                     viewModel.intentChannel.send(MedicineIntent.DeleteMedicineReminder(medicine.id!!))
+
                 }
+            },
+            onItemEdit = {
+                showEditMedicineFragment(medicine = it )
             }
+
         )
         binding.recyclerView.apply {
             layoutManager = LinearLayoutManager(context)

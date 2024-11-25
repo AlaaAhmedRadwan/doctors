@@ -5,6 +5,8 @@ plugins {
     id("org.jetbrains.kotlin.android")
     id ("kotlin-android")
     id ("kotlin-kapt")
+    id ("kotlin-parcelize")
+
     id ("dagger.hilt.android.plugin")
     id ("kotlinx-serialization")
 }

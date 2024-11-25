@@ -18,6 +18,7 @@ import com.codesroots.data.models.request.categories.filter.FilterRequestData
 import com.codesroots.data.models.request.doctordetails.DoctorDetailsRequest
 import com.codesroots.data.models.request.doctordetails.GetDoctorsRequest
 import com.codesroots.data.models.request.home.userinfo.GetUserInfoRequest
+import com.codesroots.data.models.request.medicine.AddMedicineRequest
 import com.codesroots.data.models.request.medicine.DeleteMedicineReminder
 import com.codesroots.data.models.request.vital.addbeats.AddBeatsRecordRequest
 import com.codesroots.data.models.request.vital.addbloodsugar.AddRBSRecordRequest
@@ -40,6 +41,7 @@ import com.codesroots.data.models.response.homereport.UserInfoResponse
 import com.codesroots.data.models.response.images.ImagesModel
 import com.codesroots.data.models.response.images.upload.UploadImageResponse
 import com.codesroots.data.models.response.medications.MedicationsModel
+import com.codesroots.data.models.response.medications.addmedicine.AddMedicineResponse
 import com.codesroots.data.models.response.reports.VitalSignsData
 import com.codesroots.data.models.response.vitalsign.VitalSignResponse
 import com.codesroots.data.models.response.vitalsign.addbeats.AddBeatsResponse
@@ -171,6 +173,19 @@ interface ApiService {
     ): Response<ResponseGraph<MedicationsModel>>
 
 
+    @Multipart
+    @POST("medicine/addMedicine")
+    suspend fun addMedicine(
+        @Part("name") name: RequestBody?,
+        @Part("amount") amount: RequestBody?,
+        @Part("duration") duration: RequestBody?,
+        @Part("alarm") alarm: RequestBody?,
+        @Part("repeat") repeat: RequestBody?,
+        @Part("weeklyrepeat") weeklyrepeat: RequestBody?,
+        @Part("dailyrepeat") dailyrepeat: RequestBody?,
+        @Part("notes") notes: RequestBody?,
+        @Part photo: MultipartBody.Part?
+    ): Response<AddMedicineResponse>
     @POST
     suspend fun getImages(
         @Url url: String = "https://imake-app.com:4001/graphql",

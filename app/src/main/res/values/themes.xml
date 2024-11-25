@@ -16,7 +16,9 @@
     <style name="BottomNavigationView" parent="@style/TextAppearance.AppCompat.Caption">
         <item name="android:textSize">10sp</item>
     </style>
-
+    <style name="CustomBottomNavigationViewItem" parent="TextAppearance.AppCompat.Caption">
+        <item name="android:drawablePadding">8dp</item> <!-- Adjust this value -->
+    </style>
     <style name="Theme.Doctors" parent="Base.Theme.Doctors" />
 
     <style name="Filters.Style.Criteria.SliderSectionItem.SliderLabel" parent="Widget.MaterialComponents.Tooltip">
@@ -25,7 +27,10 @@
             @style/Filters.TextAppearance.Criteria.SliderSectionItem.SliderLabel
         </item>
     </style>
-
+    <style name="CircleImage" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
     <style name="Filters.TextAppearance.Criteria.SliderSectionItem.SliderLabel" parent="TextAppearance.MaterialComponents.Tooltip">
         <item name="android:textColor">?colorSurface</item>
         <!--        <item name="fontFamily">@font/cosma_make_it_sans</item>-->

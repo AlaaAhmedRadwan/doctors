@@ -56,7 +56,7 @@
     <string name="enterLastName">Enter your last name</string>
     <string name="enterFirstName">Enter your first name</string>
     <string name="have_an_account">Already have an account ?</string>
-    <string name="enterMobileNum">Please enter your number</string>
+    <string name="enterMobileNum">Please add your mobile number</string>
     <string name="hospital_id">Please Add ID</string>
     <string name="confirmPW">Confirm password</string>
     <string name="patient_info">Patient Info</string>

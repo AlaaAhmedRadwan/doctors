@@ -28,6 +28,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.NavDirections
 import com.codesroots.doctors.R
+import com.codesroots.doctors.base.BaseBottomSheetFragment
 import com.codesroots.doctors.base.BaseFragment
 import com.codesroots.doctors.base.IBaseFragment
 import com.codesroots.doctors.databinding.FragmentUploadImageBinding
@@ -51,7 +52,7 @@ import javax.inject.Inject
 
 
 @AndroidEntryPoint
-class UploadBottomSheetFragment constructor() : BottomSheetDialogFragment() {
+class UploadBottomSheetFragment constructor() : BaseBottomSheetFragment(true) {
     private var _binding: FragmentUploadImageBinding? = null
     private val binding get() = _binding!!
     private val viewModel: ImagesViewModel by viewModels()

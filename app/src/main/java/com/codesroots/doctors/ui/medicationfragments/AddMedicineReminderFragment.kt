@@ -1,4 +1,6 @@
 // AddMedicineReminderFragment.kt
+
+import android.R
 import android.app.Activity
 import android.content.Intent
 import android.graphics.Bitmap
@@ -10,17 +12,21 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Spinner
 import android.widget.Toast
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.lifecycleScope
 import com.codesroots.data.models.response.medications.Medicine
-import com.codesroots.doctors.R
-import com.codesroots.doctors.databinding.AddPatientFragmentBinding
+import com.codesroots.data.models.response.medications.addmedicine.AddMedicineResponse
+import com.codesroots.doctors.base.BaseBottomSheetFragment
 import com.codesroots.doctors.databinding.FragmentAddMedicineReminderBinding
-import com.codesroots.doctors.databinding.LoginFragmentBinding
-import com.codesroots.doctors.databinding.MedicationsFragmentBinding
+import com.codesroots.doctors.ui.medicationfragments.IntegerSpinnerAdapter
 import com.codesroots.doctors.ui.medicationfragments.MedicineSpinnerAdapter
-import com.google.android.material.bottomsheet.BottomSheetDialogFragment
+import com.codesroots.doctors.ui.medicationfragments.viewmodel.MedicineIntent
+import com.codesroots.doctors.ui.medicationfragments.viewmodel.MedicineViewModel
+import com.codesroots.doctors.util.FileUtils
+import kotlinx.coroutines.launch
 
-class AddMedicineReminderFragment : BottomSheetDialogFragment() {
 
+class AddMedicineReminderFragment constructor() : BaseBottomSheetFragment(true) {
     private lateinit var spinnerMedicine: Spinner
     private lateinit var spinnerAmount: Spinner
     private lateinit var spinnerTime: Spinner
@@ -29,6 +35,8 @@ class AddMedicineReminderFragment : BottomSheetDialogFragment() {
     private val binding get() = _binding!!
     private val PICK_IMAGE_REQUEST = 1
 
+    private var photoUri: Uri? = null
+    private val viewModel: MedicineViewModel by viewModels()
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -36,21 +44,30 @@ class AddMedicineReminderFragment : BottomSheetDialogFragment() {
         _binding = FragmentAddMedicineReminderBinding.inflate(inflater, container, false)
 
         spinnerMedicine = binding.spinnerMedicine
-        spinnerAmount =  binding.spinnerAmount
+        spinnerAmount = binding.spinnerAmount
         spinnerTime = binding.spinnerDays
         spinnerRepeats = binding.spinnerRepeats
-
+        observeUiState()
         setupSpinners()
         binding.textViewImageUpload.setOnClickListener {
             openImagePicker()
         }
 
         binding.buttonAddRecord.setOnClickListener {
-            Toast.makeText(requireContext(), "Record added successfully", Toast.LENGTH_SHORT).show()
+            if (photoUri != null) {
+                addMedicine()
+            } else {
+                Toast.makeText(
+                    requireContext(),
+                    "No valid files selected for upload",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
         }
 
         return binding.root
     }
+
     private fun openImagePicker() {
         val intent = Intent()
         intent.type = "image/*"
@@ -58,6 +75,61 @@ class AddMedicineReminderFragment : BottomSheetDialogFragment() {
         startActivityForResult(Intent.createChooser(intent, "Select Picture"), PICK_IMAGE_REQUEST)
     }
 
+    private fun observeUiState() {
+        viewLifecycleOwner.lifecycleScope.launchWhenStarted {
+            viewModel.uiState.collect { state ->
+                onLoading(state.isLoading)
+                onFullScreenLoading(state.isLoadingFullScreen)
+                onMessageError(state.message)
+                handleError(state.userMessage?.errorEntity)?.let {
+                    lifecycleScope.launch {
+                        viewModel.intentChannel.send(MedicineIntent.UserMessageShown)
+                    }
+                }
+                observeResponse(state.addMedicineData)
+            }
+        }
+    }
+
+    private fun observeResponse(data: AddMedicineResponse?) {
+        data?.let {
+            if (it.data != null) {
+                lifecycleScope.launch {
+                    viewModel.intentChannel.send(MedicineIntent.Medicine)
+                }
+                this.dismiss()
+            } else {
+                Toast.makeText(requireContext(), it.message, Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    private fun addMedicine() {
+        lifecycleScope.launch {
+            viewModel.intentChannel.send(
+                MedicineIntent.AddMedicine(
+                    name = binding.medicineName.text.toString(),
+                    amount = 1,
+                    duration = 1,
+                    alarm = 1,
+                    repeat = 3,
+                    weeklyrepeat = 1,
+                    dailyrepeat = 1,
+                    notes = binding.editTextNotes.text.toString(),
+                    photo = FileUtils.uriToFile(requireContext() , photoUri!!)
+
+                )
+            )
+        }
+    }
+
+    // val name: String, val amount: Int, val duration: Int,
+//        val alarm: String,
+//        val repeat: String,
+//        val weeklyrepeat: String,
+//        val dailyrepeat: String,
+//        val notes: String,
+//        val photo: File,
     private fun setupSpinners() {
         val medicines = listOf(
             Medicine("Medicine A"),
@@ -65,16 +137,22 @@ class AddMedicineReminderFragment : BottomSheetDialogFragment() {
         )
 
         val repeats = listOf(
-            Medicine("Medicine A"),
-            Medicine("Medicine B")
+            1, 2, 3,4, 5, 6, 7
+
+        )
+
+        val weeklyRepeats = listOf(
+            1, 2, 3,4, 5, 6, 7
         )
 
         val adapter = MedicineSpinnerAdapter(requireContext(), medicines)
-        val adapterAmount = MedicineSpinnerAdapter(requireContext(), repeats)
+        val adapterAmount = IntegerSpinnerAdapter(requireContext(), repeats)
+        val  adapterWeeklyRepeats = IntegerSpinnerAdapter(requireContext(), weeklyRepeats)
         spinnerMedicine.adapter = adapter
         spinnerAmount.adapter = adapterAmount
         spinnerTime.adapter = adapter
-        spinnerRepeats.adapter = adapter
+        spinnerTime.adapter = adapter
+        spinnerRepeats.adapter = adapterWeeklyRepeats
     }
 
 
@@ -82,13 +160,15 @@ class AddMedicineReminderFragment : BottomSheetDialogFragment() {
         super.onActivityResult(requestCode, resultCode, data)
 
         if (requestCode == PICK_IMAGE_REQUEST && resultCode == Activity.RESULT_OK && data != null && data.data != null) {
-            val uri: Uri? = data.data
+            val uri: Uri = data.data!!
+            photoUri = data.data!!
             try {
-                val bitmap: Bitmap = MediaStore.Images.Media.getBitmap(requireActivity().contentResolver, uri)
+                val bitmap: Bitmap =
+                    MediaStore.Images.Media.getBitmap(requireActivity().contentResolver, uri)
                 // Display the selected image in the ImageView
-               binding. imageViewUploaded.setImageBitmap(bitmap)
+                binding.imageViewUploaded.setImageBitmap(bitmap)
                 binding.imageViewUploaded.visibility = View.VISIBLE
-                binding. textViewImageUpload.visibility = View.GONE
+                binding.textViewImageUpload.visibility = View.GONE
             } catch (e: Exception) {
                 e.printStackTrace()
             }

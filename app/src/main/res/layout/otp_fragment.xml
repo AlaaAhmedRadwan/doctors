@@ -16,7 +16,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:animateLayoutChanges="true"
-        android:background="@color/white"
+        android:background="#F2F2F2"
 
         >
 
@@ -24,7 +24,7 @@
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@color/white"
+            android:background="#F2F2F2"
             android:orientation="vertical">
             <!-- Image positioned halfway inside and halfway outside -->
 
@@ -220,6 +220,7 @@
                 android:layout_marginRight="@dimen/_24sdp"
                 android:background="@drawable/login_button_background"
                 android:enabled="false"
+                android:textStyle="bold"
                 android:text="Verification"
                 android:textColor="@color/white"
                 app:layout_constraintLeft_toLeftOf="parent"

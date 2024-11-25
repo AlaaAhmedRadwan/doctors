@@ -2,6 +2,6 @@
 <!-- rounded_edittext_background.xml -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
-    <solid android:color="@color/selected_category_background_color" /> <!-- Set the background color -->
+    <solid android:color="@color/white" /> <!-- Set the background color -->
     <corners android:radius="@dimen/_16sdp" /> <!-- Set the corner radius -->
 </shape>

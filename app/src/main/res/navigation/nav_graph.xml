@@ -171,11 +171,30 @@
         android:name="com.codesroots.doctors.ui.medicationfragments.MedicationFragment"
         tools:layout="@layout/medications_fragment">
 
+        <action
+            android:id="@+id/action_MedicationFragment_to_EditMedicineReminderFragment"
+            app:destination="@id/EditMedicineReminderFragment">
+            <argument
+                android:name="medicineModel"
+                app:argType="com.codesroots.data.models.ui.MedicineModel" />
+        </action>
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/EditMedicineReminderFragment"
+        android:name="com.codesroots.doctors.ui.medicationfragments.EditMedicineReminderFragment"
+
+        tools:layout="@layout/fragment_add_medicine_reminder">
+        <argument
+            android:name="medicineModel"
+            app:argType="com.codesroots.data.models.ui.MedicineModel" />
     </fragment>
     <fragment
         android:id="@+id/AppointmentsFragment"
         android:name="com.codesroots.doctors.ui.appointmentsfragment.AppointmentsFragment"
         tools:layout="@layout/appointments_fragment">
+
         <action
             android:id="@+id/action_doctorListFragment_to_doctorDetailsFragment"
             app:destination="@id/DoctorDetailsFragment" />
@@ -191,17 +210,22 @@
         <argument
             android:name="doctorDetailsRequestJson"
             app:argType="string" />
+
     </fragment>
 
 
     <fragment
         android:id="@+id/VitalFragment"
         android:name="com.codesroots.doctors.ui.vitalsignsfragment.VitalSignsFragment"
-        tools:layout="@layout/vital_signs_fragment"></fragment>
+        tools:layout="@layout/vital_signs_fragment">
+
+    </fragment>
     <fragment
         android:id="@+id/ReportsFragment"
         android:name="com.codesroots.doctors.ui.reportsfragment.ReportsFragment"
-        tools:layout="@layout/reports_fragment"></fragment>
+        tools:layout="@layout/reports_fragment">
+
+    </fragment>
     <fragment
         android:id="@+id/ProfileFragment"
         android:name="com.codesroots.doctors.ui.myaccount.morefragment.MoreFragment"
@@ -240,23 +264,31 @@
         android:id="@+id/NotificationFragment"
         android:name="com.codesroots.doctors.ui.notificationsfragment.NotificationFragment"
 
-        tools:layout="@layout/notifications_fragment"></fragment>
+        tools:layout="@layout/notifications_fragment">
+
+    </fragment>
 
     <fragment
         android:id="@+id/PatientInfoFragment"
         android:name="com.codesroots.doctors.ui.myaccount.patientinfofragment.PatientInfoFragment"
 
-        tools:layout="@layout/patient_info_fragment"></fragment>
+        tools:layout="@layout/patient_info_fragment">
+
+    </fragment>
 
     <fragment
         android:id="@+id/AboutAppFragment"
         android:name="com.codesroots.doctors.ui.myaccount.aboutappfragment.AboutAppFragment"
-        tools:layout="@layout/fragment_about_app"></fragment>
+        tools:layout="@layout/fragment_about_app">
+
+    </fragment>
 
     <fragment
         android:id="@+id/ContactUsFragment"
         android:name="com.codesroots.doctors.ui.myaccount.contactusfragment.ContactUsFragment"
-        tools:layout="@layout/contact_us_fragment"></fragment>
+        tools:layout="@layout/contact_us_fragment">
+
+    </fragment>
 
 
 </navigation>
