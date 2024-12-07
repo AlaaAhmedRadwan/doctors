@@ -42,11 +42,10 @@ class HomeFragment : BaseFragment(true) {
         return binding.root
     }
     private fun activateStep(step: LinearLayout) {
-        val circle = step.findViewById<TextView>(R.id.step1_circle)
-        val label = step.findViewById<TextView>(R.id.step1_label)
 
-        circle.setBackgroundResource(R.drawable.step_active)
-        label.setTextColor(ContextCompat.getColor(requireContext(), R.color.primary_color))
+
+        binding.step1Circle.setBackgroundResource(R.drawable.step_active)
+        binding.step1Label.setTextColor(ContextCompat.getColor(requireContext(), R.color.primary_color))
     }
     private fun resetSteps() {
         listOf(R.id.step1, R.id.step2, R.id.step3).forEach { id ->

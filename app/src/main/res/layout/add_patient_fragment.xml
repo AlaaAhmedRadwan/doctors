@@ -8,17 +8,22 @@
         <variable
             name="patientFieldsObservable"
             type="com.codesroots.doctors.ui.addpatient.AddPatientFieldsObservable" />
+        <variable
+            name="signupFieldsObservable"
+            type="com.codesroots.doctors.ui.myaccount.auth.signup.SignUpFieldsObservable" />
+
+
     </data>
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/white">
+        android:background="#F2F2F2">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@color/white"
+            android:background="#F2F2F2"
             android:orientation="vertical">
 
             <!-- Top ConstraintLayout with background and shadow -->
@@ -26,7 +31,7 @@
                 android:id="@+id/constraintLayoutTop"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_100sdp"
-                android:background="@drawable/signup_bg"
+
                 app:layout_constraintTop_toTopOf="parent">
 
                 <ImageView
@@ -41,44 +46,193 @@
 
                 <TextView
                     android:id="@+id/tvSignIn"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
                     android:text="@string/patient_info"
-                    android:textColor="@color/white"
+                    android:textColor="#001077"
                     android:textSize="@dimen/_16sdp"
+                    android:textStyle="bold"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/ivBack"
                     app:layout_constraintTop_toTopOf="parent" />
             </androidx.constraintlayout.widget.ConstraintLayout>
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/white"
+                android:background="#F2F2F2"
                 android:orientation="vertical"
                 android:padding="@dimen/_12sdp"
                 app:layout_constraintTop_toBottomOf="@+id/constraintLayoutTop">
-
-                <TextView
-                    android:id="@+id/tvBirthDate"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/birth_of_date"
-                    android:textColor="@color/black"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/textInputLayoutBirthDate"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                    birthDateValidator="@{patientFieldsObservable.birthDay}"
-                    birthDateValidatorError="@{patientFieldsObservable.birthDayError}"
+                <LinearLayout
+                    android:id="@+id/stepsView"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <!-- Steps Row -->
+                    <LinearLayout
+                        android:id="@+id/stepsRow"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="@dimen/_16sdp"
+                        android:gravity="center"
+                        android:orientation="horizontal">
+
+                        <!-- Step 1 -->
+                        <LinearLayout
+                            android:id="@+id/step1"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:layout_weight="1"
+
+                            android:orientation="vertical">
+
+                            <!-- Circle -->
+                            <TextView
+                                android:id="@+id/step1_circle"
+                                android:layout_width="@dimen/_30sdp"
+                                android:layout_height="@dimen/_30sdp"
+                                android:background="@drawable/circle_frame"
+                                android:gravity="center"
+                                android:text="1"
+                                android:textColor="@android:color/white"
+                                android:textSize="@dimen/_14sdp" />
+                        </LinearLayout>
+
+                        <!-- Orange Section -->
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="4dp"
+                            android:layout_weight="1"
+                            android:background="@android:color/holo_orange_dark" />
+
+                        <!-- Gray Section -->
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="4dp"
+                            android:layout_weight="2"
+                            android:background="@android:color/darker_gray" />
+
+                        <!-- Step 2 -->
+                        <LinearLayout
+                            android:id="@+id/step2"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <!-- Circle -->
+                            <TextView
+                                android:id="@+id/step2_circle"
+                                android:layout_width="@dimen/_30sdp"
+                                android:layout_height="@dimen/_30sdp"
+                                android:background="@drawable/circle_frame_inactive"
+                                android:gravity="center"
+                                android:text="2"
+                                android:textColor="@android:color/white"
+                                android:textSize="@dimen/_14sdp" />
+                        </LinearLayout>
+
+                        <!-- Line -->
+                        <View
+                            android:id="@+id/step2_line"
+                            android:layout_width="@dimen/_80sdp"
+                            android:layout_height="4dp"
+                            android:layout_gravity="center_vertical"
+                            android:background="@android:color/darker_gray" />
+
+                        <!-- Step 3 -->
+                        <LinearLayout
+                            android:id="@+id/step3"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <!-- Circle -->
+                            <TextView
+                                android:id="@+id/step3_circle"
+                                android:layout_width="@dimen/_30sdp"
+                                android:layout_height="@dimen/_30sdp"
+                                android:background="@drawable/circle_frame_inactive"
+                                android:gravity="center"
+                                android:text="3"
+                                android:textColor="@android:color/white"
+                                android:textSize="@dimen/_14sdp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Labels Row -->
+                    <LinearLayout
+                        android:id="@+id/labelsRow"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="8dp">
+
+                        <!-- Label 1 -->
+                        <TextView
+                            android:id="@+id/step1_label"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:text="Personal Data"
+                            android:textColor="#386DD8"
+                            android:textStyle="bold"
+                            android:textSize="14sp" />
+
+                        <!-- Label 2 -->
+                        <TextView
+                            android:id="@+id/step2_label"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:text="Diagnosis"
+                            android:textColor="#BCC3CF"
+                            android:textSize="14sp" />
+
+                        <!-- Label 3 -->
+                        <TextView
+                            android:id="@+id/step3_label"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0.4"
+                            android:gravity="start"
+                            android:text="Finish"
+                            android:textColor="#BCC3CF"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+
+                <TextView
+                    android:id="@+id/tvFirstName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_16sdp"
+                    android:text="@string/frist_name"
+                    android:textStyle="bold"
+                    android:textColor="@color/text_gray"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/stepsView"/>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/textInputLayoutFirstName"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    firstNameValidator="@{signupFieldsObservable.firstName}"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:layout_marginEnd="16dp"
                     android:background="@android:color/transparent"
                     app:boxStrokeErrorColor="@color/coral_red"
                     app:endIconMode="clear_text"
@@ -88,60 +242,35 @@
                     app:hintEnabled="false"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/tvBirthDate">
+                    app:layout_constraintTop_toBottomOf="@+id/tvFirstName">
 
                     <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/editTextEmailBirthDate"
+                        android:id="@+id/editTextFirstName"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:background="@drawable/selected_category_background"
-                        android:hint="@string/enter_birth_date"
-                        android:inputType="text|datetime"
-                        android:text="@={patientFieldsObservable.birthDay}" />
+                        android:hint="@string/enterFirstName"
+                        android:inputType="text"
+                        android:text="@={signupFieldsObservable.firstName}" />
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <TextView
-                    android:id="@+id/tvMitralStatus"
+                    android:id="@+id/tvLastName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:text="@string/mitral_status"
-                    android:textColor="@color/black"
+                    android:text="@string/lastName"
+                    android:textColor="@color/text_gray"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/textInputLayoutBirthDate" />
-
-                <Spinner
-                    android:id="@+id/inputLayoutMitralStatus"
-                    android:layout_width="0dp"
-                    android:layout_height="@dimen/_40sdp"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginTop="16dp"
-                    android:background="@drawable/selected_category_background"
-                    android:entries="@array/mitral_status"
-                    android:prompt="@string/mitral_status"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/tvMitralStatus"
-                    app:layout_constraintWidth_percent="0.57" />
-
-                <TextView
-                    android:id="@+id/tvWeight"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:text="@string/weight"
-                    android:textColor="@color/black"
-                    app:layout_constraintStart_toStartOf="@+id/tvHeight"
-                    app:layout_constraintTop_toBottomOf="@+id/textInputLayoutBirthDate" />
+                    app:layout_constraintTop_toBottomOf="@+id/textInputLayoutFirstName" />
 
                 <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/inputLayoutWeight"
+                    android:id="@+id/inputLayoutLastName"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                    weightValidator="@{patientFieldsObservable.weight}"
-                    weightValidatorError="@{patientFieldsObservable.weightError}"
-                    android:layout_width="0dp"
+                    lastNameValidator="@{signupFieldsObservable.lastName}"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:layout_marginEnd="16dp"
                     android:background="@android:color/transparent"
                     app:boxStrokeErrorColor="@color/coral_red"
                     app:endIconMode="clear_text"
@@ -150,75 +279,92 @@
                     app:errorTextColor="@color/red"
                     app:hintEnabled="false"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="@+id/tvWeight"
-                    app:layout_constraintTop_toBottomOf="@+id/tvMitralStatus">
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvLastName">
 
                     <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/editTextWeight"
+                        android:id="@+id/editTextPassword"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:background="@drawable/selected_category_background"
-                        android:hint="@string/weight"
-                        android:inputType="number"
-                        android:text="@={patientFieldsObservable.weight}" />
+                        android:hint="@string/enterLastName"
+                        android:inputType="textEmailAddress"
+                        android:text="@={signupFieldsObservable.lastName}" />
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <TextView
                     android:id="@+id/tvMobile"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/gender"
-                    android:textColor="@color/black"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="@+id/tvHeight" />
-
-                <Spinner
-                    android:id="@+id/inputLayoutMobile"
-                    android:layout_width="0dp"
-                    android:layout_height="@dimen/_40sdp"
-                    android:layout_marginStart="16dp"
                     android:layout_marginTop="16dp"
-                    android:background="@drawable/selected_category_background"
-                    android:entries="@array/your_array_name"
-                    android:prompt="@string/choose_gender"
+                    android:text="@string/mobile"
+                    android:textColor="@color/text_gray"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/tvMobile"
-                    app:layout_constraintWidth_percent="0.57" />
-
-                <TextView
-                    android:id="@+id/tvHeight"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:text="@string/height"
-                    android:textColor="@color/black"
-                    app:layout_constraintStart_toStartOf="@+id/inputLayoutHeight"
-                    app:layout_constraintTop_toBottomOf="@+id/inputLayoutWeight" />
-
+                    app:layout_constraintTop_toBottomOf="@+id/inputLayoutLastName" />
                 <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/inputLayoutHeight"
+                    android:id="@+id/inputLayoutMobile"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                    heightValidator="@{patientFieldsObservable.height}"
-                    heightValidatorError="@{patientFieldsObservable.heightError}"
-
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginEnd="16dp"
-                    app:layout_constraintBottom_toBottomOf="@+id/inputLayoutMobile"
+                    android:layout_marginTop="16dp"
+                    app:boxStrokeErrorColor="@color/coral_red"
+                    app:endIconTint="@color/spanish_gray"
+                    app:errorIconTint="@color/red"
+                    android:maxLength="13"
+                    app:errorTextColor="@color/red"
+                    app:hintEnabled="false"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toEndOf="@+id/inputLayoutMobile"
-                    app:layout_constraintTop_toTopOf="@+id/inputLayoutMobile">
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvMobile">
 
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/editTextHeight"
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:background="@drawable/selected_category_background"
-                        android:hint="@string/height"
-                        android:inputType="number"
-                        android:text="@={patientFieldsObservable.height}" />
+                        android:orientation="horizontal">
+
+                        <com.hbb20.CountryCodePicker
+                            android:id="@+id/countryCodePicker"
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            app:ccp_defaultNameCode="EG"
+                            app:ccpDialog_textColor="@color/spanish_gray"
+                            app:ccp_textSize="@dimen/_12sdp"
+                            android:layout_gravity="center_vertical"
+                            android:visibility="gone"
+                            android:layout_margin="8dp"
+                            app:ccp_showFullName="false"
+                            app:ccp_showNameCode="false"
+                            app:ccp_showPhoneCode="true"
+                            app:ccp_hintExampleNumber="true"/>
+
+                        <!-- Divider Line -->
+                        <View
+                            android:layout_width="1dp"
+                            android:layout_height="match_parent"
+                            android:layout_margin="@dimen/_6sdp"
+                            android:background="#6A6565"
+                            android:visibility="gone"
+
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <!-- Phone Number Input -->
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/enterMobile"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:maxLength="15"
+                            android:textSize="@dimen/_9sdp"
+                            android:hint="@string/mobile"
+                            android:inputType="phone"
+                            android:text="@={signupFieldsObservable.mobileNumber}" />
+                    </LinearLayout>
+
                 </com.google.android.material.textfield.TextInputLayout>
+
+
 
 
                 <TextView
@@ -226,21 +372,19 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:text="@string/address"
-                    android:textColor="@color/black"
+                    android:text="@string/email"
+                    android:textColor="#78828A"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/inputLayoutMobile" />
 
                 <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/inputLayoutAddress"
+                    android:id="@+id/inputLayoutEmail"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    emailValidator="@{signupFieldsObservable.email}"
+                    emailValidatorError="@{signupFieldsObservable.emailError}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    addressValidator="@{patientFieldsObservable.address}"
-                    addressValidatorError="@{patientFieldsObservable.addressError}"
-                    android:layout_marginStart="16dp"
                     android:layout_marginTop="16dp"
-                    android:layout_marginEnd="16dp"
                     android:background="@android:color/transparent"
                     app:boxStrokeErrorColor="@color/coral_red"
                     app:endIconMode="clear_text"
@@ -253,31 +397,559 @@
                     app:layout_constraintTop_toBottomOf="@+id/tvEmail">
 
                     <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/enterAddress"
+                        android:id="@+id/enterEmail"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:background="@drawable/selected_category_background"
-                        android:hint="@string/enter_address"
-                        android:text="@{patientFieldsObservable.address}"
-                        android:inputType="text"
-                         />
+                        android:hint="@string/enterEmail"
+                        android:inputType="textEmailAddress"
+                        android:text="@={signupFieldsObservable.email}" />
 
                 </com.google.android.material.textfield.TextInputLayout>
 
+                <TextView
+                    android:id="@+id/tvHospitalID"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="@string/hospital_id"
+                    android:textColor="#78828A"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/inputLayoutEmail" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/textInputLayoutHospitalID"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    nationalIDValidator="@{signupFieldsObservable.nationalID}"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:background="@android:color/transparent"
+                    app:boxStrokeErrorColor="@color/coral_red"
+                    app:endIconMode="clear_text"
+                    app:endIconTint="@color/spanish_gray"
+                    app:errorIconTint="@color/red"
+                    app:errorTextColor="@color/red"
+                    app:hintEnabled="false"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvHospitalID">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/editTextEmail"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/selected_category_background"
+                        android:hint="@string/hospital_id"
+                        android:inputType="textEmailAddress"
+                        android:text="@={signupFieldsObservable.nationalID}" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <TextView
+                    android:id="@+id/addressTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="@string/address"
+                    android:textColor="#78828A"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/textInputLayoutHospitalID" />
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/textInputLayoutAddress"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    nationalIDValidator="@{signupFieldsObservable.nationalID}"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+
+                    android:background="@android:color/transparent"
+                    app:boxStrokeErrorColor="@color/coral_red"
+                    app:endIconMode="clear_text"
+                    app:endIconTint="@color/spanish_gray"
+                    app:errorIconTint="@color/red"
+                    app:errorTextColor="@color/red"
+                    app:hintEnabled="false"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/addressTitle">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/editTextAddress"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/selected_category_background"
+                        android:hint="@string/address"
+                        android:inputType="textEmailAddress"
+                        android:text="@={signupFieldsObservable.nationalID}" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <LinearLayout
+                    android:id="@+id/linearLayout3"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    app:layout_constraintTop_toBottomOf="@+id/textInputLayoutAddress"
+                    tools:layout_editor_absoluteX="16dp">
+
+                    <!-- Age Title and Input -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <!-- Age Title -->
+                        <TextView
+                            android:id="@+id/ageTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="start"
+                            android:text="@string/age"
+                            android:textColor="#78828A"
+                            android:textSize="16sp" />
+
+                        <!-- Age Input -->
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/textInputLayoutAge"
+                            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+
+                            android:background="@android:color/transparent"
+                            app:hintEnabled="false">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/editTextAge"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:hint="@string/age"
+                                android:inputType="number"
+                                android:background="@drawable/selected_category_background"
+
+                                android:textColor="#78828A" />
+                        </com.google.android.material.textfield.TextInputLayout>
+                    </LinearLayout>
+
+                    <!-- Gender Title and Input -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <!-- Gender Title -->
+                        <TextView
+                            android:id="@+id/genderTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="start"
+                            android:text="@string/gender"
+                            android:textColor="#78828A"
+                            android:textSize="16sp" />
+
+                        <!-- Gender Input -->
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/textInputLayoutGender"
+                            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@android:color/transparent"
+                            android:layout_marginTop="16dp"
+
+                            app:hintEnabled="false">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/editTextGender"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:hint="@string/gender"
+                                android:background="@drawable/selected_category_background"
+
+                                android:inputType="text"
+                                android:textColor="#78828A" />
+                        </com.google.android.material.textfield.TextInputLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/linearLayout4"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    app:layout_constraintTop_toBottomOf="@+id/linearLayout3"
+                    tools:layout_editor_absoluteX="16dp">
+
+                    <!-- Race Title and Input -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <!-- Race Title -->
+                        <TextView
+                            android:id="@+id/raceTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="start"
+                            android:text="@string/race"
+                            android:textColor="#78828A"
+                            android:textSize="16sp" />
+
+                        <!-- Race Input -->
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/textInputLayoutRace"
+                            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+
+                            android:background="@drawable/selected_category_background"
+                            app:hintEnabled="false">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/editTextRace"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/selected_category_background"
+                                android:hint="@string/race"
+                                android:inputType="text"
+
+                                android:textColor="#78828A" />
+                        </com.google.android.material.textfield.TextInputLayout>
+                    </LinearLayout>
+
+                    <!-- DOB Title and Input -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <!-- DOB Title -->
+                        <TextView
+                            android:id="@+id/dobTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="start"
+                            android:text="@string/dob"
+                            android:textColor="#78828A"
+                            android:textSize="16sp" />
+
+                        <!-- DOB Input -->
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/textInputLayoutDOB"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+
+                            android:background="@android:color/transparent"
+                            app:hintEnabled="false">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/editTextDOB"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/selected_category_background"
+                                android:hint="@string/dob"
+                                android:inputType="date"
+
+                                android:textColor="#78828A" />
+                        </com.google.android.material.textfield.TextInputLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/linearLayout5"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:gravity="center_vertical"
+
+                    android:orientation="horizontal"
+                    app:layout_constraintTop_toBottomOf="@+id/linearLayout4"
+                    tools:layout_editor_absoluteX="32dp">
+
+                    <!-- Weight Title and Input -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <!-- Weight Title -->
+                        <TextView
+                            android:id="@+id/weightTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="start"
+                            android:text="@string/weight"
+                            android:textColor="#78828A"
+                            android:textSize="16sp" />
+
+                        <!-- Weight Input -->
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/textInputLayoutWeight"
+                            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                            android:layout_width="match_parent"
+                            android:layout_marginTop="16dp"
+
+                            android:layout_height="wrap_content"
+                            android:background="@android:color/transparent"
+                            app:hintEnabled="false">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/editTextWeight"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:hint="@string/weight"
+                                android:background="@drawable/selected_category_background"
+
+                                android:inputType="numberDecimal"
+                                android:textColor="#78828A" />
+                        </com.google.android.material.textfield.TextInputLayout>
+                    </LinearLayout>
+
+                    <!-- Height Title and Input -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <!-- Height Title -->
+                        <TextView
+                            android:id="@+id/heightTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="start"
+                            android:text="@string/height"
+                            android:textColor="#78828A"
+                            android:textSize="16sp" />
+
+                        <!-- Height Input -->
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/textInputLayoutHeight"
+                            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                            android:layout_marginTop="16dp"
+
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@android:color/transparent"
+                            app:hintEnabled="false">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/editTextHeight"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:hint="@string/height"
+                                android:background="@drawable/selected_category_background"
+
+                                android:inputType="numberDecimal"
+                                android:textColor="#78828A" />
+                        </com.google.android.material.textfield.TextInputLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/bsaLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    app:layout_constraintTop_toBottomOf="@+id/linearLayout5"
+                    tools:layout_editor_absoluteX="16dp">
+
+                    <!-- BSA Title and Input -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <!-- BSA Title -->
+                        <TextView
+                            android:id="@+id/bsaTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="start"
+                            android:text="@string/bsa"
+                            android:textColor="#78828A"
+                            android:textSize="16sp" />
+
+                        <!-- BSA Input -->
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/textInputLayoutBSA"
+                            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                            android:layout_width="match_parent"
+                            android:layout_marginTop="16dp"
+
+                            android:layout_height="wrap_content"
+                            android:background="@android:color/transparent"
+                            app:hintEnabled="false">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/editTextBSA"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:hint="@string/bsa"
+                                android:background="@drawable/selected_category_background"
+
+                                android:inputType="numberDecimal"
+                                android:textColor="#78828A" />
+                        </com.google.android.material.textfield.TextInputLayout>
+                    </LinearLayout>
+
+                    <!-- BMI Title and Input -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:background="@drawable/selected_category_background"
+
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <!-- BMI Title -->
+                        <TextView
+                            android:id="@+id/bmiTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="start"
+                            android:text="@string/bmi"
+                            android:textColor="#78828A"
+                            android:textSize="16sp" />
+
+                        <!-- BMI Input -->
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/textInputLayoutBMI"
+                            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@android:color/transparent"
+                            app:hintEnabled="false">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/editTextBMI"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/selected_category_background"
+
+                                android:hint="@string/bmi"
+                                android:inputType="numberDecimal"
+                                android:textColor="#78828A" />
+                        </com.google.android.material.textfield.TextInputLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/maritalStatusLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/bsaLayout">
+
+                    <!-- Marital State -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <!-- Marital State Title -->
+                        <TextView
+                            android:id="@+id/maritalStateTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="start"
+                            android:text="@string/marital_state"
+                            android:textColor="#78828A"
+                            android:textSize="16sp" />
+
+                        <!-- Marital State Spinner -->
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/textInputLayoutMaritalState"
+                            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                            android:layout_width="match_parent"
+                            android:layout_marginTop="@dimen/_8sdp"
+
+                            android:layout_height="wrap_content"
+                            android:background="@android:color/transparent"
+                            app:hintEnabled="false">
+
+                            <Spinner
+                                android:id="@+id/spinnerMaritalState"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/selected_category_background"
+                                android:padding="@dimen/_16sdp"
+                                android:spinnerMode="dropdown" />
+                        </com.google.android.material.textfield.TextInputLayout>
+                    </LinearLayout>
+
+                    <!-- Language -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <!-- Language Title -->
+                        <TextView
+                            android:id="@+id/languageTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="start"
+                            android:text="@string/language"
+                            android:textColor="#78828A"
+                            android:textSize="16sp" />
+
+                        <!-- Language Spinner -->
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/textInputLayoutLanguage"
+                            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_8sdp"
+
+                            android:background="@android:color/transparent"
+                            app:hintEnabled="false">
+
+                            <Spinner
+                                android:id="@+id/spinnerLanguage"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/selected_category_background"
+                                android:padding="@dimen/_16sdp"
+
+                                android:spinnerMode="dropdown" />
+                        </com.google.android.material.textfield.TextInputLayout>
+                    </LinearLayout>
+                </LinearLayout>
 
                 <TextView
                     android:id="@+id/save"
                     android:layout_width="0dp"
                     android:layout_height="@dimen/_45sdp"
-                    android:layout_marginTop="32dp"
-                    android:layout_marginEnd="8dp"
+                    android:layout_marginTop="16dp"
                     android:background="@drawable/login_button_background"
-                    android:text="@string/save"
                     android:gravity="center"
+                    android:text="@string/next"
                     android:textColor="@color/white"
-                    app:layout_constraintEnd_toEndOf="@+id/inputLayoutAddress"
-                    app:layout_constraintStart_toStartOf="@+id/inputLayoutAddress"
-                    app:layout_constraintTop_toBottomOf="@+id/inputLayoutAddress" />
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/maritalStatusLayout" />
 
 
             </androidx.constraintlayout.widget.ConstraintLayout>

@@ -9,12 +9,14 @@
         <color name="black">#FF000000</color>
         <color name="white">#FFFFFFFF</color>
         <color name="primary_color">#06283D</color>
+        <color name="primary_color1">#386DD8</color>
 
         <color name="dark_gray">#3f4554</color>
 
         <color name="chinese_white">#dff1db</color>
         <color name="anti_flash_white">#f2f2f2</color>
         <color name="gray">#a9a9a9</color>
+        <color name="text_gray">#78828A</color>
         <color name="black_2">#000001</color>
         <color name="light_gray">#f1f4fd</color>
         <color name="light_gray2">#d2d1d6</color>

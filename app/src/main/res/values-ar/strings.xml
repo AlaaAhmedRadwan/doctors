@@ -115,6 +115,13 @@
     <string name="add_vital_signs_record">Add Vital Signs Record</string>
     <string name="add_record">Add Record</string>
     <string name="add">اضافة</string>
+    <string name="age">Age</string>
+    <string name="race">Race</string>
+    <string name="dob">DOB</string>
+    <string name="bsa">BSA</string>
+    <string name="bmi">BMI</string>
+    <string name="marital_state">Marital State</string>
+    <string name="language">language</string>
     <string-array name="vital_categories">
         <item>pressures</item>
         <item>beats</item>
