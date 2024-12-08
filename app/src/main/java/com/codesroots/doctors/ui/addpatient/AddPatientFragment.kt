@@ -120,28 +120,28 @@ class AddPatientFragment : BaseFragment(false) {
             val secondaryDiagnosis = getSecondaryDiagnosis()?.trim()
 
             if (birthDay.isNullOrBlank()) {
-                binding.textInputLayoutBirthDate.error = "Birth date is required"
-                binding.textInputLayoutBirthDate.requestFocus()
+          //      binding.textInputLayoutBirthDate.error = "Birth date is required"
+           //     binding.textInputLayoutBirthDate.requestFocus()
                 return
             } else {
-                binding.textInputLayoutBirthDate.error = null
+             //   binding.textInputLayoutBirthDate.error = null
             }
 
 
             if (height.isNullOrBlank()) {
-                binding.inputLayoutHeight.error = "Height is required"
-                binding.inputLayoutHeight.requestFocus()
+                binding.textInputLayoutHeight.error = "Height is required"
+                binding.textInputLayoutHeight.requestFocus()
                 return
             } else {
-                binding.inputLayoutHeight.error = null
+                binding.textInputLayoutHeight.error = null
             }
 
             if (weight.isNullOrBlank()) {
-                binding.inputLayoutWeight.error = "Weight is required"
-                binding.inputLayoutWeight.requestFocus()
+                binding.textInputLayoutWeight.error = "Weight is required"
+                binding.textInputLayoutWeight.requestFocus()
                 return
             } else {
-                binding.inputLayoutWeight.error = null
+                binding.textInputLayoutWeight.error = null
             }
 
 //            if (pmi.isNullOrBlank()) {

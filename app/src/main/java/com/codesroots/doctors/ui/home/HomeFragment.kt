@@ -33,20 +33,14 @@ class HomeFragment : BaseFragment(true) {
     ): View {
         _binding = HomeFragmentBinding.inflate(inflater, container, false)
         setupUI()
-        // Example to activate Step 2
-        activateStep(binding.step1)
+
 
         // Example to reset to Step 1
         resetSteps()
-        activateStep(binding.step2)
+
         return binding.root
     }
-    private fun activateStep(step: LinearLayout) {
 
-
-        binding.step1Circle.setBackgroundResource(R.drawable.step_active)
-        binding.step1Label.setTextColor(ContextCompat.getColor(requireContext(), R.color.primary_color))
-    }
     private fun resetSteps() {
         listOf(R.id.step1, R.id.step2, R.id.step3).forEach { id ->
             val step = requireActivity().findViewById<LinearLayout>(id)

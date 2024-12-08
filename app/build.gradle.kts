@@ -96,7 +96,6 @@ dependencies {
     implementation ("com.airbnb.android:lottie:3.4.0")
     implementation ("de.hdodenhof:circleimageview:3.1.0")
     implementation ("com.anton46:stepsview:0.0.2")
-    implementation ("com.kofigyan.stateprogressbar:stateprogressbar:1.0.0")
 
 
     implementation ("com.github.zhpanvip:viewpagerindicator:1.2.3")

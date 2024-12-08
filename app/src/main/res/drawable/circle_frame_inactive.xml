@@ -5,15 +5,15 @@
         <shape android:shape="oval">
             <solid android:color="@android:color/transparent" />
             <stroke
-                android:width="2dp"
+                android:width="3dp"
                 android:color="@android:color/white" />
         </shape>
     </item>
 
     <!-- Inner White Circle -->
     <item
-        android:width="32dp"
-        android:height="32dp"
+        android:width="@dimen/_20sdp"
+        android:height="@dimen/_20sdp"
         android:gravity="center">
         <shape android:shape="oval">
             <solid android:color="@color/cool_grey" />

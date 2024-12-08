@@ -200,11 +200,10 @@
                         android:id="@+id/constraintLayout7"
                         android:layout_width="wrap_content"
                         android:layout_height="match_parent"
-                        android:layout_marginTop="8dp"
                         android:paddingHorizontal="@dimen/_10sdp"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/labelsView">
+                        app:layout_constraintTop_toTopOf="parent">
 
 
                         <TextView

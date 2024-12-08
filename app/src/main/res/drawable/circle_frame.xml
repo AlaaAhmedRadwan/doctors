@@ -12,8 +12,8 @@
 
     <!-- Inner White Circle -->
     <item
-        android:width="32dp"
-        android:height="32dp"
+        android:width="@dimen/_18sdp"
+        android:height="@dimen/_18sdp"
         android:gravity="center">
         <shape android:shape="oval">
             <solid android:color="@color/primary_color1" />
