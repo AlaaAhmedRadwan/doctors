@@ -9,6 +9,7 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -62,6 +63,22 @@ class AddPatientFragment : BaseFragment(false) {
 
             }
         }
+        val maritalStates = listOf("Single", "Married", "Divorced", "Widowed")
+        val languages = listOf("English", "Arabic", "French", "Spanish")
+
+// Marital State Spinner
+        val maritalAdapter =
+            ArrayAdapter(requireContext(), android.R.layout.simple_spinner_item, maritalStates).apply {
+                setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+            }
+        binding.spinnerMaritalState.adapter = maritalAdapter
+
+// Language Spinner
+        val languageAdapter =
+            ArrayAdapter(requireContext(), android.R.layout.simple_spinner_item, languages).apply {
+                setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+            }
+        binding.spinnerLanguage.adapter = languageAdapter
 
         observeUiState()
 
@@ -120,11 +137,11 @@ class AddPatientFragment : BaseFragment(false) {
             val secondaryDiagnosis = getSecondaryDiagnosis()?.trim()
 
             if (birthDay.isNullOrBlank()) {
-          //      binding.textInputLayoutBirthDate.error = "Birth date is required"
-           //     binding.textInputLayoutBirthDate.requestFocus()
+                //      binding.textInputLayoutBirthDate.error = "Birth date is required"
+                //     binding.textInputLayoutBirthDate.requestFocus()
                 return
             } else {
-             //   binding.textInputLayoutBirthDate.error = null
+                //   binding.textInputLayoutBirthDate.error = null
             }
 
 
@@ -169,8 +186,7 @@ class AddPatientFragment : BaseFragment(false) {
             }
         }
 
-}
-
+    }
 
 
     override fun onDestroyView() {
