@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/AddPatientFragment">
+    app:startDestination="@id/MedicationFragment">
 
     <fragment
         android:id="@+id/splashScreenFragment"
@@ -106,13 +106,46 @@
         android:id="@+id/AddPatientFragment"
         android:name="com.codesroots.doctors.ui.addpatient.AddPatientFragment"
         tools:layout="@layout/add_patient_fragment">
-        <action
-            android:id="@+id/action_to_Home"
-            app:destination="@id/HomeFragment" />
 
+        <action
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"
+            android:id="@+id/action_AddPatientFragment_to_NextAddPatientFragment"
+            app:destination="@id/NextAddPatientFragment" />
+
+    </fragment>
+    <fragment
+        android:id="@+id/NextAddPatientFragment"
+        android:name="com.codesroots.doctors.ui.addpatient.NextAddPatientFragment"
+        tools:layout="@layout/add_patient_fragment_step2">
+
+        <action
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"
+            android:id="@+id/action_NextAddPatientFragment_to_CompleteAddPatientFragment"
+            app:destination="@id/CompleteAddPatientFragment" />
 
     </fragment>
 
+    <fragment
+        android:id="@+id/CompleteAddPatientFragment"
+        android:name="com.codesroots.doctors.ui.addpatient.CompleteAddPatientFragment"
+        tools:layout="@layout/add_patient_fragment_step3">
+
+        <action
+            android:id="@+id/action_CompleteAddPatientFragment_to_HomeFragment"
+            app:destination="@id/HomeFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"
+            />
+
+    </fragment>
     <fragment
         android:id="@+id/LabsFragment"
         android:name="com.codesroots.doctors.ui.labsfragment.LabsFragment"
@@ -170,25 +203,59 @@
         android:id="@+id/MedicationFragment"
         android:name="com.codesroots.doctors.ui.medicationfragments.MedicationFragment"
         tools:layout="@layout/medications_fragment">
+
+      <action
+            android:id="@+id/action_MedicationFragment_to_AddMedicineFragment"
+            app:destination="@id/addMedicineFragment">
+<!--            <argument-->
+<!--                android:name="medicineModel"-->
+<!--                app:argType="com.codesroots.data.models.ui.MedicineModel" />-->
+        </action>
+     <action
+            android:id="@+id/action_MedicationFragment_to_MedicineDetailsFragment"
+            app:destination="@id/MedicineDetailsFragment">
+            <argument
+                android:name="medicineModell"
+                app:argType="com.codesroots.data.models.response.medicine_list.MedicineListData" />
+        </action>
+
+    </fragment>
+    <fragment
+        android:id="@+id/addMedicineFragment"
+        android:name="com.codesroots.doctors.ui.medicationfragments.AddMedicineReminderFragment"
+
+        tools:layout="@layout/fragment_add_medicine_reminder">
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/MedicineDetailsFragment"
+        android:name="com.codesroots.doctors.ui.medicinedetailsfragment.MedicineDetailsFragment"
+        tools:layout="@layout/medicine_details">
+        <argument
+            android:name="medicineModell"
+            app:argType="com.codesroots.data.models.response.medicine_list.MedicineListData" />
         <action
             android:id="@+id/action_MedicationFragment_to_EditMedicineReminderFragment"
             app:destination="@id/EditMedicineReminderFragment">
             <argument
                 android:name="medicineModel"
-                app:argType="com.codesroots.data.models.ui.MedicineModel" />
+                app:argType="com.codesroots.data.models.response.medicine_details.MedicineDetailsData" />
         </action>
 
     </fragment>
-
     <fragment
         android:id="@+id/EditMedicineReminderFragment"
         android:name="com.codesroots.doctors.ui.medicationfragments.EditMedicineReminderFragment"
-
         tools:layout="@layout/fragment_add_medicine_reminder">
         <argument
             android:name="medicineModel"
-            app:argType="com.codesroots.data.models.ui.MedicineModel" />
+            app:argType="com.codesroots.data.models.response.medicine_details.MedicineDetailsData" />
+
+
     </fragment>
+
+
     <fragment
         android:id="@+id/AppointmentsFragment"
         android:name="com.codesroots.doctors.ui.appointmentsfragment.AppointmentsFragment"
@@ -212,11 +279,15 @@
     <fragment
         android:id="@+id/VitalFragment"
         android:name="com.codesroots.doctors.ui.vitalsignsfragment.VitalSignsFragment"
-        tools:layout="@layout/vital_signs_fragment"></fragment>
+        tools:layout="@layout/vital_signs_fragment">
+
+    </fragment>
     <fragment
         android:id="@+id/ReportsFragment"
         android:name="com.codesroots.doctors.ui.reportsfragment.ReportsFragment"
-        tools:layout="@layout/reports_fragment"></fragment>
+        tools:layout="@layout/reports_fragment">
+
+    </fragment>
     <fragment
         android:id="@+id/ProfileFragment"
         android:name="com.codesroots.doctors.ui.myaccount.morefragment.MoreFragment"

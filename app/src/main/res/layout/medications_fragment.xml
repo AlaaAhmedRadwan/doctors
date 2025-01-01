@@ -8,30 +8,43 @@
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:background="#F2F2F2"
+        >
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
 
-            android:background="@color/white">
+            android:background="#F2F2F2">
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/constraintLayout3"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/_110sdp"
-                android:background="@drawable/signup_bg"
+                android:layout_height="@dimen/_80sdp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent">
 
                 <!-- Notification Icon at the Start -->
                 <ImageView
-                    android:id="@+id/notificationIcon"
-                    android:layout_width="@dimen/_32sdp"
-                    android:layout_height="@dimen/_32sdp"
+                    android:id="@+id/add_medicine_ic"
+                    android:layout_width="@dimen/_28sdp"
+                    android:layout_height="@dimen/_28sdp"
+                    android:layout_marginEnd="8dp"
+                    android:src="@drawable/add_medicine_ic"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@+id/notification_ic"
+                    app:layout_constraintTop_toTopOf="parent" />
+                <!-- Notification Icon at the Start -->
+                <ImageView
+                    android:id="@+id/notification_ic"
+                    android:layout_width="@dimen/_28sdp"
+                    android:layout_height="@dimen/_28sdp"
                     android:layout_marginEnd="16dp"
-                    android:src="@drawable/tablet_ic"
+                    android:background="@drawable/white_circle_thumb"
+                    android:padding="@dimen/_4sdp"
+                    android:src="@drawable/notification_ic"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
@@ -41,21 +54,23 @@
                     android:id="@+id/middleText"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Medicine Reminder"
-                    android:textColor="@android:color/white"
+                    android:layout_marginStart="16dp"
+                    android:fontFamily="@font/poppins"
+                    android:text="Medications"
+                    android:textColor="@android:color/black"
                     android:textSize="18sp"
+                    android:textStyle="bold"
                     app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toStartOf="@+id/notificationIcon"
                     app:layout_constraintStart_toEndOf="@+id/backIcon"
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <!-- Back Icon at the End -->
                 <ImageView
                     android:id="@+id/backIcon"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
                     android:layout_marginStart="16dp"
-                    android:src="@drawable/ic_back"
+                    android:src="@drawable/arrow_left"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
@@ -63,96 +78,41 @@
             </androidx.constraintlayout.widget.ConstraintLayout>
             <!-- Reminder Button with Rounded Corners -->
 
-            <LinearLayout
-                android:id="@+id/linearLayout8"
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/_50sdp"
-                android:gravity="center"
 
-                android:orientation="horizontal"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/constraintLayout3">
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="@dimen/_42sdp"
-                android:background="@drawable/add_reminder_bg"
-                android:gravity="center"
-                android:layout_marginStart="@dimen/_4sdp"
-                android:layout_weight="1"
-                android:orientation="horizontal"
-                app:layout_constraintBottom_toBottomOf="@+id/reminderButton"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="@+id/reminderButton">
-
-                <TextView
-                    android:id="@+id/reminderButton"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:gravity="center"
-                    android:text="@string/add_reminder"
-                    android:layout_weight="1"
-                    android:textColor="@android:color/white"
-                    />
-            </LinearLayout>
-                <LinearLayout
-                    android:id="@+id/linearLayout2"
-                    android:layout_width="0dp"
-                    android:layout_height="@dimen/_42sdp"
-                    android:background="@drawable/add_reminder_bg"
-                    android:gravity="center"
-                    android:layout_marginHorizontal="@dimen/_4sdp"
-                    android:layout_weight="1"
-                    android:orientation="horizontal"
-                    app:layout_constraintBottom_toBottomOf="@+id/reminderButton"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="@+id/reminderButton">
-
-                    <ImageView
-                        android:layout_width="@dimen/_24sdp"
-                        android:layout_height="@dimen/_24sdp"
-                        android:visibility="gone"
-                       android:layout_marginStart="@dimen/_8sdp"
-                        android:src="@drawable/ic_renew" />
-
-                    <TextView
-                        android:id="@+id/reNewTextView"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:textAlignment="center"
-                        android:layout_marginHorizontal="@dimen/_12sdp"
-                        android:text="Renew"
-                        android:textColor="@color/white"
-                        android:textSize="@dimen/_12sdp"
-                        android:textStyle="bold" />
-
-                </LinearLayout>
-            </LinearLayout>
-            <TextView
-                android:id="@+id/textView8"
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerViewFilter"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:layout_marginTop="16dp"
-                android:layout_marginEnd="16dp"
-                android:text="Medicine Reminder"
-                android:textSize="@dimen/_12sdp"
-                android:textStyle="bold"
+                android:orientation="horizontal"
+             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/linearLayout8" />
+                app:layout_constraintTop_toBottomOf="@+id/constraintLayout3"
+                tools:listitem="@layout/medicine_time_item" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerView"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:layout_margin="@dimen/_8sdp"
                 android:layout_marginTop="8dp"
-                app:layout_constraintTop_toBottomOf="@+id/textView8"
+                app:layout_constraintTop_toBottomOf="@+id/recyclerViewFilter"
                 tools:itemCount="3"
-                tools:layout_editor_absoluteX="10dp"
                 tools:listitem="@layout/item_medicine_reminder" />
 
+            <TextView
+                android:id="@+id/emptyView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="No medicines available"
+                android:textColor="@android:color/darker_gray"
+                android:textSize="16sp"
+                android:gravity="center"
+                android:layout_marginTop="16dp"
+                android:visibility="gone"
+                app:layout_constraintTop_toTopOf="@id/recyclerView"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
             <ImageView
                 android:layout_width="@dimen/_48sdp"
                 android:layout_height="@dimen/_48sdp"

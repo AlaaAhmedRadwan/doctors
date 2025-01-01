@@ -1,5 +1,8 @@
-package com.codesroots.doctors.ui.medicationfragments// AddMedicineReminderFragment.kt
+package com.codesroots.doctors.ui.medicationfragments
 
+
+
+import android.R
 import android.app.Activity
 import android.content.Intent
 import android.graphics.Bitmap
@@ -9,30 +12,42 @@ import android.provider.MediaStore
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ArrayAdapter
+import android.widget.AutoCompleteTextView
 import android.widget.Spinner
 import android.widget.Toast
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import com.codesroots.data.models.response.medications.Medicine
 import com.codesroots.data.models.response.medications.addmedicine.AddMedicineResponse
+import com.codesroots.data.models.response.medicine_details.MedicineDetailsData
+import com.codesroots.data.models.response.medicine_list.MedicineListData
 import com.codesroots.data.models.ui.MedicineModel
 import com.codesroots.doctors.base.BaseFragment
 import com.codesroots.doctors.databinding.FragmentAddMedicineReminderBinding
 import com.codesroots.doctors.ui.medicationfragments.viewmodel.MedicineIntent
 import com.codesroots.doctors.ui.medicationfragments.viewmodel.MedicineViewModel
 import com.codesroots.doctors.util.FileUtils
+import com.codesroots.doctors.util.image.bindImage
 import kotlinx.coroutines.launch
 
 
 class EditMedicineReminderFragment constructor() : BaseFragment(true) {
-    private lateinit var spinnerMedicine: Spinner
-    private lateinit var spinnerAmount: Spinner
-    private lateinit var spinnerTime: Spinner
-    private lateinit var spinnerRepeats: Spinner
+    private lateinit var spinnerRoute: Spinner
+    private lateinit var spinnerDose: Spinner
+    private lateinit var spinnerFrequency: Spinner
+    private val selectedTimes = mutableListOf<String>()
+
+    private lateinit var spinnerDuration: Spinner
+    private lateinit var spinnerForm: Spinner
     private var _binding: FragmentAddMedicineReminderBinding? = null
     private val binding get() = _binding!!
     private val PICK_IMAGE_REQUEST = 1
-    private lateinit var medicineModel: MedicineModel
+
+    private lateinit var medicineDetailsModel: MedicineDetailsData
+    val autoCompleteMedicineName: AutoCompleteTextView = binding.autoCompleteMedicineName
+    val medicineNames =
+        listOf("Paracetamol", "Ibuprofen", "Amoxicillin", "Cough Syrup", "Vitamin C")
 
     private var photoUri: Uri? = null
     private val viewModel: MedicineViewModel by viewModels()
@@ -41,20 +56,41 @@ class EditMedicineReminderFragment constructor() : BaseFragment(true) {
         savedInstanceState: Bundle?
     ): View? {
         _binding = FragmentAddMedicineReminderBinding.inflate(inflater, container, false)
+        spinnerRoute = binding.spinnerRoute
+        spinnerForm = binding.spinnerForm
+        spinnerDose = binding.spinnerDose
+        spinnerFrequency = binding.spinnerFrequency
 
-        spinnerMedicine = binding.spinnerMedicine
-        spinnerAmount = binding.spinnerAmount
-        spinnerTime = binding.spinnerDays
-        spinnerRepeats = binding.spinnerRepeats
+        spinnerDuration = binding.spinnerDuration
         arguments?.let {
-            medicineModel = EditMedicineReminderFragmentArgs.fromBundle(it).medicineModel
+            medicineDetailsModel = EditMedicineReminderFragmentArgs.fromBundle(it).medicineModel
         }
+        setUIData(binding)
         observeUiState()
         setupSpinners()
+
+// Attach Adapter
+        val adapter = ArrayAdapter(
+            requireContext(),
+            android.R.layout.simple_dropdown_item_1line,
+            medicineNames
+        )
+        autoCompleteMedicineName.setAdapter(adapter)
+
+// Show dropdown on focus or click
+        autoCompleteMedicineName.setOnFocusChangeListener { _, hasFocus ->
+            if (hasFocus) {
+                autoCompleteMedicineName.showDropDown()
+            }
+        }
+
+        autoCompleteMedicineName.setOnClickListener {
+            autoCompleteMedicineName.showDropDown()
+        }
         binding.textViewImageUpload.setOnClickListener {
             openImagePicker()
         }
-        binding.medicineName.setText(medicineModel.name)
+        binding.tvMedicineName.setText(medicineDetailsModel.name)
         binding.buttonAddRecord.setOnClickListener {
             if (photoUri != null) {
                 editMedicine()
@@ -93,6 +129,12 @@ class EditMedicineReminderFragment constructor() : BaseFragment(true) {
         }
     }
 
+
+    private fun setUIData(binding: FragmentAddMedicineReminderBinding){
+        binding.autoCompleteMedicineName.setText(medicineDetailsModel.name)
+        bindImage(binding.imageViewUploaded,medicineDetailsModel.photo)
+    }
+
     private fun observeResponse(data: AddMedicineResponse?) {
         data?.let {
             if (it.data != null) {
@@ -109,12 +151,16 @@ class EditMedicineReminderFragment constructor() : BaseFragment(true) {
         lifecycleScope.launch {
             viewModel.intentChannel.send(
                 MedicineIntent.AddMedicine(
-                    name = binding.medicineName.text.toString(),
+                    "",
+                    name = binding.tvMedicineName.text.toString(),
                     amount = 1,
                     duration = 1,
                     alarm = 1,
                     repeat = 3,
                     weeklyrepeat = 1,
+                    form = "1",
+                    dosesTimes = listOf("12","24"),
+                    medicationtimes = "1",
                     dailyrepeat = 1,
                     notes = binding.editTextNotes.text.toString(),
                     photo = FileUtils.uriToFile(requireContext(), photoUri!!)
@@ -124,38 +170,34 @@ class EditMedicineReminderFragment constructor() : BaseFragment(true) {
         }
     }
 
-    // val name: String, val amount: Int, val duration: Int,
-//        val alarm: String,
-//        val repeat: String,
-//        val weeklyrepeat: String,
-//        val dailyrepeat: String,
-//        val notes: String,
-//        val photo: File,
+
     private fun setupSpinners() {
-        val medicines = listOf(
-            Medicine("Medicine A"),
-            Medicine("Medicine A"),
+        val routeOptions = listOf(
+            "PO (oral)",
+            "SC (subcutaneous)",
+            "IV ( intravenous)",
+            "IM ( intramuscular)",
+            "PR ( per rectum"
         )
+        val formOptions = listOf("Oral", "Injection", "IV", "Topical")
+        val doseOptions = listOf("1 Dose", "2 Doses", "3 Doses")
+        val frequencyOptions =
+            listOf("Once daily", "Twice daily", "Three times daily", "Every 6 hours")
 
-        val repeats = listOf(
-            1, 2, 3, 4, 5, 6, 7
+        val durationOptions = listOf("3 days", "5 days", "7 days", "10 days", "1 month")
 
-        )
-
-        val weeklyRepeats = listOf(
-            1, 2, 3, 4, 5, 6, 7
-        )
-
-        val adapter = MedicineSpinnerAdapter(requireContext(), medicines)
-        val adapterAmount = IntegerSpinnerAdapter(requireContext(), repeats)
-        val adapterWeeklyRepeats = IntegerSpinnerAdapter(requireContext(), weeklyRepeats)
-        spinnerMedicine.adapter = adapter
-        spinnerAmount.adapter = adapterAmount
-        spinnerTime.adapter = adapter
-        spinnerTime.adapter = adapter
-        spinnerRepeats.adapter = adapterWeeklyRepeats
+        setupSpinner(spinnerRoute, routeOptions)
+        setupSpinner(spinnerForm, formOptions)
+        setupSpinner(spinnerDose, doseOptions)
+        setupSpinner(spinnerFrequency, frequencyOptions)
+        setupSpinner(spinnerDuration, durationOptions)
     }
 
+    private fun setupSpinner(spinner: Spinner, data: List<String>) {
+        val adapter = ArrayAdapter(requireContext(), R.layout.simple_spinner_item, data)
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        spinner.adapter = adapter
+    }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)

@@ -1,5 +1,6 @@
 package com.codesroots.doctors.util.image
 
+import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.databinding.BindingAdapter
@@ -39,7 +40,10 @@ fun bindImage(imgView: ImageView, imgUrl: String?) {
     }
 }
 
-
+@BindingAdapter("android:visibility")
+fun setVisibility(view: View, value: Int) {
+    view.visibility = if (value == 1) View.VISIBLE else View.GONE
+}
 @BindingAdapter("formattedDouble")
 fun bindFormattedDouble(textView: TextView, value: Double?) {
     value?.let {

@@ -8,6 +8,7 @@ class AddPatientFieldsObservable : BaseObservable() {
 
     private var birthDay: String? = null
     private var mitralStatus: String? = null
+    private var firstName: String? = null
     private var gender: String? = null
     private var height: String? = null
     private var address: String? = null
@@ -26,6 +27,14 @@ class AddPatientFieldsObservable : BaseObservable() {
     private var heightError: String? = null
     private var weightError: String? = null
     private var addressError: String? = null
+    @Bindable
+    fun getFirstName(): String? {
+        return firstName
+    }
+    fun setFirstName(firstName: String?) {
+        this.firstName = firstName
+        notifyPropertyChanged(BR.firstName)
+    }
 
     @Bindable
     fun getBirthDay(): String? = birthDay

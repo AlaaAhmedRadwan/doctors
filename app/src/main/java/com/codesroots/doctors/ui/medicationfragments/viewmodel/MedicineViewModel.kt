@@ -1,28 +1,30 @@
 package com.codesroots.doctors.ui.medicationfragments.viewmodel
 
-import GetVitalRequest
-import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.codesroots.data.models.request.auth.signup.SignupRequest
 import com.codesroots.data.models.request.medicine.AddMedicineRequest
+import com.codesroots.data.models.request.medicine.CheckMedicine
 import com.codesroots.data.models.request.medicine.DeleteMedicineReminder
+import com.codesroots.data.models.request.medicine.GetMedicineDetailsRequest
+import com.codesroots.data.models.request.medicine.GetMedicineListRequest
 import com.codesroots.data.models.request.medicine.GetMedicineRequest
-import com.codesroots.doctors.ui.myaccount.auth.signup.uistate.SignUpMessageState
-
-import com.codesroots.doctors.ui.reportsfragment.uistate.ReportsMessageState
-import com.codesroots.doctors.ui.reportsfragment.uistate.ReportsUiState
+import com.codesroots.data.models.request.medicine_times.GetMedicineTimesRequest
 import com.codesroots.domain.usecase.medicine.DeleteMedicineReminderUseCase
+import com.codesroots.domain.usecase.medicine.MedicineDetailsUseCase
+import com.codesroots.domain.usecase.medicine.MedicineListUseCase
 import com.codesroots.domain.usecase.medicine.MedicineUseCase
 import com.codesroots.domain.usecase.medicine.add.AddMedicineUseCase
-import com.codesroots.domain.usecase.vital.VitalUseCase
-
+import com.codesroots.domain.usecase.medicine.time.CheckUseCase
+import com.codesroots.domain.usecase.medicine.time.MedicineTimeUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.consumeAsFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.io.File
 import javax.inject.Inject
@@ -30,6 +32,10 @@ import javax.inject.Inject
 @HiltViewModel
 class MedicineViewModel @Inject constructor(
     val medicineUseCase: MedicineUseCase,
+    val medicineListUseCase: MedicineListUseCase,
+    val medicineDetailsUseCase: MedicineDetailsUseCase,
+    val medicineTimeUseCase: MedicineTimeUseCase,
+    val checkUseCase: CheckUseCase,
     val addMedicineUseCase: AddMedicineUseCase,
     val deleteMedicineUseCase: DeleteMedicineReminderUseCase,
 ) : ViewModel() {
@@ -42,6 +48,7 @@ class MedicineViewModel @Inject constructor(
     val uiState: StateFlow<MedicineUiState> get() = _uiState
     private val _deleteEvent = MutableLiveData<Event<Boolean>>()
     val deleteEvent: LiveData<Event<Boolean>> = _deleteEvent
+
     init {
         processIntent()
     }
@@ -51,9 +58,30 @@ class MedicineViewModel @Inject constructor(
             intentChannel.consumeAsFlow().collect {
                 when (it) {
                     is MedicineIntent.UserMessageShown -> userMessageShown()
+                    is MedicineIntent.MedicineList -> getMedicineList(it.timeId, it.patientID)
                     is MedicineIntent.Medicine -> loadMedicines()
+                    is MedicineIntent.MedicineDetails -> getMedicineDetails(
+                        it.medicineId,
+                        it.patientID
+                    )
+
+                    is MedicineIntent.MedicineTime -> loadMedicinesTimes()
+                    is MedicineIntent.CheckMedicine -> checkMedicines(it.id, it.done)
                     is MedicineIntent.DeleteMedicineReminder -> deleteMedicineReminder(it.id)
-                    is MedicineIntent.AddMedicine -> addMedicines(it.name!!,it.amount!!,it.duration!!,it.alarm,it.repeat,it.weeklyrepeat,it.dailyrepeat,it.notes,it.photo!!)
+                    is MedicineIntent.AddMedicine -> addMedicines(it.patientID!!,
+                        it.name!!,
+                        it.amount!!,
+                        it.duration!!,
+                        it.alarm,
+                        it.repeat,
+                        it.weeklyrepeat,
+                        it.dailyrepeat,
+                        it.notes,
+                        it.form,
+                        it.dosesTimes,
+                        it.medicationtimes,
+                        it.photo!!
+                    )
                 }
             }
         }
@@ -62,7 +90,7 @@ class MedicineViewModel @Inject constructor(
 
     private fun loadMedicines() {
         if (uiState.value.data.isNullOrEmpty()) {
-            viewModelJob?.cancel()
+
             viewModelJob = viewModelScope.launch {
                 try {
                     val requestBody = GetMedicineRequest().buildRequestBody()
@@ -86,16 +114,111 @@ class MedicineViewModel @Inject constructor(
             }
         }
     }
-    private fun addMedicines(
 
-        name:String,
-        amount:Int,
-        duration:Int,
-        alarm:Int,
-        repeat:Int,
-        weeklyrepeat:Int,
-        dailyrepeat:Int,
-        notes:String,
+    private fun loadMedicinesTimes() {
+        if (uiState.value.time.isNullOrEmpty()) {
+
+            viewModelJob = viewModelScope.launch {
+                try {
+                    val requestBody = GetMedicineTimesRequest().buildRequestBody()
+                    medicineTimeUseCase(requestBody).collect { response ->
+                        _uiState.update { currentUiState ->
+                            currentUiState.copy(
+                                isLoadingFullScreen = response.loading,
+                                userMessage = MedicineMessageState(response.errorEntity),
+                                time = response.data,
+                                message = response.message
+                            )
+                        }
+                    }
+                } catch (e: Exception) {
+                    _uiState.update { currentUiState ->
+                        currentUiState.copy(
+                            // Handle any errors or updates as needed
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    private fun checkMedicines(id: String, done: String) {
+
+        viewModelJob = viewModelScope.launch {
+            try {
+                val requestBody = CheckMedicine(id, done).buildRequestBody()
+                checkUseCase(requestBody).collect { response ->
+                    _uiState.update { currentUiState ->
+                        currentUiState.copy(
+                            isLoadingFullScreen = response.loading,
+                            userMessage = MedicineMessageState(response.errorEntity),
+                            checkMedicine = response.data,
+                            message = response.message
+                        )
+                    }
+                }
+            } catch (e: Exception) {
+                _uiState.update { currentUiState ->
+                    currentUiState.copy(
+                        // Handle any errors or updates as needed
+                    )
+                }
+
+            }
+        }
+    }
+
+    private fun getMedicineList(timeId: String, patientID: String) {
+        viewModelJob = viewModelScope.launch {
+            medicineListUseCase(
+                GetMedicineListRequest(medicationtimes = timeId),
+                patientID
+            ).collect { response ->
+                _uiState.update { currentUiState ->
+                    currentUiState.copy(
+                        isLoadingFullScreen = response.loading,
+                        userMessage = MedicineMessageState(response.errorEntity),
+                        medicineList = response.data,
+                        message = response.data?.message
+                            ?: response.errorEntity?.errorResponse?.message
+                    )
+                }
+            }
+        }
+    }
+
+    private fun getMedicineDetails(medicationId: String, patientID: String) {
+        viewModelJob = viewModelScope.launch {
+            medicineDetailsUseCase(
+                GetMedicineDetailsRequest(medicationId = medicationId),
+                patientID
+            ).collect { response ->
+                _uiState.update { currentUiState ->
+                    currentUiState.copy(
+                        isLoadingFullScreen = response.loading,
+                        userMessage = MedicineMessageState(response.errorEntity),
+                        medicineDetails = response.data,
+                        message = response.data?.message
+                            ?: response.errorEntity?.errorResponse?.message
+                    )
+                }
+            }
+        }
+    }
+
+    private fun addMedicines(
+        patientID: String,
+        name: String,
+        amount: Int,
+        duration: Int,
+        alarm: Int,
+        repeat: Int,
+        weeklyrepeat: Int,
+        dailyrepeat: Int,
+        notes: String,
+        form: String,
+        dosesTimes: List<String>,
+        medicationtimes: String,
         photo: File,
 
 
@@ -105,17 +228,21 @@ class MedicineViewModel @Inject constructor(
             viewModelJob = viewModelScope.launch {
                 addMedicineUseCase(
                     AddMedicineRequest(
+
                         name = name,
                         amount = amount,
-                        alarm =alarm,
-                        duration =duration,
-                        repeat =repeat,
-                        weeklyrepeat =weeklyrepeat,
-                        dailyrepeat =dailyrepeat,
-                        notes =notes,
-                        photo =photo,
+                        alarm = alarm,
+                        duration = duration,
+                        repeat = repeat,
+                        weeklyrepeat = weeklyrepeat,
+                        dailyrepeat = dailyrepeat,
+                        notes = notes,
+                        form = form,
+                        dosesTimes = dosesTimes,
+                        medicationtimes = medicationtimes,
+                        photo = photo,
 
-                    )
+                        )  , patientID
                 ).collect { response ->
                     _uiState.update { currentUiState ->
                         currentUiState.copy(

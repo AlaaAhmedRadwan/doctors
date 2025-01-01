@@ -5,15 +5,25 @@ import android.content.Context
 import com.codesroots.core.error.ErrorHandlerImpl
 import com.codesroots.core.network.BaseDataSource
 import com.codesroots.core.network.DataState
-import com.codesroots.core.utils.toRequestBody
 import com.codesroots.data.GraphqlQueryRequest
 import com.codesroots.data.GraphqlRequest
 import com.codesroots.data.mapper.medicine.DeleteMedicineReminderMapper
 import com.codesroots.data.mapper.medicine.MedicineMapper
 import com.codesroots.data.mapper.medicine.add.AddMedicineMapper
+import com.codesroots.data.mapper.medicine.medicine_time.MedicineTimesMapper
+import com.codesroots.data.mapper.medicine_details.CheckMedicineMapper
+import com.codesroots.data.mapper.medicine_details.MedicineDetailsMapper
+import com.codesroots.data.mapper.medicine_list.MedicineListMapper
 import com.codesroots.data.models.request.medicine.AddMedicineRequest
+import com.codesroots.data.models.request.medicine.CheckMedicine
 import com.codesroots.data.models.request.medicine.DeleteMedicineReminder
+import com.codesroots.data.models.request.medicine.GetMedicineDetailsRequest
+import com.codesroots.data.models.request.medicine.GetMedicineListRequest
 import com.codesroots.data.models.response.medications.addmedicine.AddMedicineResponse
+import com.codesroots.data.models.response.medications.check_medicine.CheckMedicineResponse
+import com.codesroots.data.models.response.medications_time.Medicationtime
+import com.codesroots.data.models.response.medicine_details.MedicineDetailsModel
+import com.codesroots.data.models.response.medicine_list.MedicineListModel
 import com.codesroots.data.models.ui.MedicineModel
 import com.codesroots.data.remote.ApiService
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -34,12 +44,44 @@ class MedicineDataSourceImpl @Inject constructor(
     override suspend fun getMedicine(requestBody: GraphqlQueryRequest): DataState<List<MedicineModel>> =
         getResultRemote(MedicineMapper()) { apiService.getMedicine(body = requestBody) }
 
-    override suspend fun addMedicine(request: AddMedicineRequest): DataState<AddMedicineResponse> {
+    override suspend fun getMedicineList(
+        requestBody: GetMedicineListRequest,
+        patientID: String
+    ): DataState<MedicineListModel> =
+        getResultRemote(MedicineListMapper()) {
+            apiService.getMedicineList(
+                body = requestBody,
+                patientID
+            )
+        }
+
+    override suspend fun getMedicineDetailsList(
+        requestBody: GetMedicineDetailsRequest,
+        patientID: String
+    ): DataState<MedicineDetailsModel> =
+        getResultRemote(MedicineDetailsMapper()) {
+            apiService.getMedicineDetails(
+                body = requestBody,
+                patientID
+            )
+        }
+
+    override suspend fun getMedicineTimes(requestBody: GraphqlQueryRequest): DataState<List<Medicationtime>> =
+        getResultRemote(MedicineTimesMapper()) { apiService.getMedicineTimes(body = requestBody) }
+
+
+    override suspend fun checkMedicine(requestBody: GraphqlRequest<CheckMedicine>): DataState<CheckMedicineResponse> =
+        getResultRemote(CheckMedicineMapper()) {
+            apiService.checkMedicine(body = requestBody)
+        }
+
+    override suspend fun addMedicine(request: AddMedicineRequest,patientID: String): DataState<AddMedicineResponse> {
         val requestBodyMap = createAddMedicineRequestBody(request)
         val photoPart = createPhotoPart(request.photo)
 
         return getResultRemote(AddMedicineMapper()) {
             apiService.addMedicine(
+                patientID,
                 name = requestBodyMap["name"],
                 amount = requestBodyMap["amount"],
                 duration = requestBodyMap["duration"],
@@ -48,6 +90,9 @@ class MedicineDataSourceImpl @Inject constructor(
                 weeklyrepeat = requestBodyMap["weeklyrepeat"],
                 dailyrepeat = requestBodyMap["dailyrepeat"],
                 notes = requestBodyMap["notes"],
+                form = requestBodyMap["form"],
+                dosesTimes = requestBodyMap["dosesTimes"],
+                medicationtimes = requestBodyMap["medicationtimes"],
                 photo = photoPart
             )
         }
@@ -57,6 +102,7 @@ class MedicineDataSourceImpl @Inject constructor(
         getResultRemote(DeleteMedicineReminderMapper()) {
             apiService.deleteMedicineReminder(body = requestBody)
         }
+
     private fun createAddMedicineRequestBody(request: AddMedicineRequest): Map<String, RequestBody> {
         val requestBodyMap = mutableMapOf<String, RequestBody>()
 
@@ -75,7 +121,8 @@ class MedicineDataSourceImpl @Inject constructor(
         }
 
         request.duration?.let {
-            requestBodyMap["duration"] = it.toString().toRequestBody("text/plain".toMediaTypeOrNull())
+            requestBodyMap["duration"] =
+                it.toString().toRequestBody("text/plain".toMediaTypeOrNull())
         }
 
         request.alarm?.let {
@@ -87,11 +134,23 @@ class MedicineDataSourceImpl @Inject constructor(
         }
 
         request.weeklyrepeat?.let {
-            requestBodyMap["weeklyrepeat"] = it.toString().toRequestBody("text/plain".toMediaTypeOrNull())
+            requestBodyMap["weeklyrepeat"] =
+                it.toString().toRequestBody("text/plain".toMediaTypeOrNull())
         }
 
         request.dailyrepeat?.let {
-            requestBodyMap["dailyrepeat"] = it.toString().toRequestBody("text/plain".toMediaTypeOrNull())
+            requestBodyMap["dailyrepeat"] =
+                it.toString().toRequestBody("text/plain".toMediaTypeOrNull())
+        }
+        request.form?.let {
+            requestBodyMap["form"] = it.toString().toRequestBody("text/plain".toMediaTypeOrNull())
+        }
+        request.dosesTimes?.let {
+            requestBodyMap["dosesTimes"] = it.toString().toRequestBody("text/plain".toMediaTypeOrNull())
+        }
+
+        request.medicationtimes?.let {
+            requestBodyMap["medicationtimes"] = it.toString().toRequestBody("text/plain".toMediaTypeOrNull())
         }
 
         return requestBodyMap

@@ -87,51 +87,55 @@
                         <!-- Step 1 -->
                         <LinearLayout
                             android:id="@+id/step1"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
+                            android:layout_width="@dimen/_24sdp"
+                            android:layout_height="@dimen/_24sdp"
                             android:gravity="center"
-                            android:layout_weight="1"
+
 
                             android:orientation="vertical">
 
                             <!-- Circle -->
                             <TextView
                                 android:id="@+id/step1_circle"
-                                android:layout_width="@dimen/_30sdp"
-                                android:layout_height="@dimen/_30sdp"
+                                android:layout_width="@dimen/_24sdp"
+                                android:layout_height="@dimen/_24sdp"
                                 android:background="@drawable/step_point"
                                 android:gravity="center"
 
                                 android:textColor="@android:color/white"
-                                android:textSize="@dimen/_14sdp" />
+                                android:textSize="@dimen/_12sdp" />
                         </LinearLayout>
 
 
                         <!-- Gray Section -->
                         <View
-                            android:layout_width="@dimen/_80sdp"
+                            android:layout_width="0dp"
+
                             android:layout_height="4dp"
+
+                            android:layout_weight="3"
+
                             android:background="@color/primary_color1" />
 
                         <!-- Step 2 -->
                         <LinearLayout
                             android:id="@+id/step2"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
+                            android:layout_width="@dimen/_24sdp"
+                            android:layout_height="@dimen/_24sdp"
+
                             android:gravity="center"
                             android:orientation="vertical">
 
                             <!-- Circle -->
                             <TextView
                                 android:id="@+id/step2_circle"
-                                android:layout_width="@dimen/_30sdp"
-                                android:layout_height="@dimen/_30sdp"
+                                android:layout_width="@dimen/_24sdp"
+                                android:layout_height="@dimen/_24sdp"
                                 android:background="@drawable/circle_frame"
                                 android:gravity="center"
                                 android:text="2"
                                 android:textColor="@android:color/white"
-                                android:textSize="@dimen/_14sdp" />
+                                android:textSize="@dimen/_11sdp" />
                         </LinearLayout>
                         <!-- Orange Section -->
                         <View
@@ -152,22 +156,23 @@
                         <!-- Step 3 -->
                         <LinearLayout
                             android:id="@+id/step3"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
+                            android:layout_width="@dimen/_24sdp"
+                            android:layout_height="@dimen/_24sdp"
+
                             android:gravity="center"
                             android:orientation="vertical">
 
                             <!-- Circle -->
                             <TextView
                                 android:id="@+id/step3_circle"
-                                android:layout_width="@dimen/_30sdp"
-                                android:layout_height="@dimen/_30sdp"
+                                android:layout_width="@dimen/_24sdp"
+                                android:layout_height="@dimen/_24sdp"
                                 android:background="@drawable/circle_frame_inactive"
                                 android:gravity="center"
                                 android:text="3"
+
                                 android:textColor="@android:color/white"
-                                android:textSize="@dimen/_14sdp" />
+                                android:textSize="@dimen/_11sdp" />
                         </LinearLayout>
                     </LinearLayout>
 
@@ -188,7 +193,6 @@
                             android:gravity="center"
                             android:text="Personal Data"
                             android:textColor="#386DD8"
-                            android:textStyle="bold"
                             android:textSize="14sp" />
 
                         <!-- Label 2 -->
@@ -196,10 +200,11 @@
                             android:id="@+id/step2_label"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_weight="1"
+                            android:layout_weight="0.5"
                             android:gravity="center"
                             android:text="Diagnosis"
-                            android:textColor="#BCC3CF"
+                            android:textColor="#386DD8"
+                            android:textStyle="bold"
                             android:textSize="14sp" />
 
                         <!-- Label 3 -->
@@ -207,8 +212,8 @@
                             android:id="@+id/step3_label"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_weight="0.4"
-                            android:gravity="start"
+                            android:layout_weight="0.25"
+                            android:gravity="center"
                             android:text="Finish"
                             android:textColor="#BCC3CF"
                             android:textSize="14sp" />
@@ -216,17 +221,31 @@
                 </LinearLayout>
 
 
-            
+                <TextView
+                    android:id="@+id/tvDiagnosis"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_16sdp"
+                    android:text="Diagnosis"
+                    android:textStyle="bold"
+                    android:textSize="@dimen/_12sdp"
+
+                    android:textColor="@color/text_gray"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/stepsView"/>
+
 
                 <LinearLayout
                     android:id="@+id/linearLayout6"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:padding="@dimen/_8sdp"
-                    app:layout_constraintTop_toBottomOf="@+id/tvDiagnosis"
-                    tools:layout_editor_absoluteX="16dp">
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvDiagnosis">
 
                     <!-- Primary Spinner -->
                     <com.google.android.material.textfield.TextInputLayout
@@ -235,18 +254,16 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="@dimen/_8sdp"
-                        android:hint="Primary"
-                       >
+                        android:hint="Primary">
 
                         <Spinner
                             android:id="@+id/spinnerPrimary"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:background="@drawable/selected_category_background"
+                            android:background="@drawable/spinner_background"
                             android:padding="@dimen/_16sdp"
                             android:spinnerMode="dropdown"
-                            app:endIconDrawable="@drawable/ic_dropdown"
-                            />
+                            app:endIconDrawable="@drawable/ic_dropdown" />
                     </com.google.android.material.textfield.TextInputLayout>
 
                     <!-- Secondary Spinner -->
@@ -257,18 +274,17 @@
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="@dimen/_8sdp"
                         android:hint="Secondary"
-                        app:endIconDrawable="@drawable/ic_dropdown"
-                      >
+                        app:endIconDrawable="@drawable/ic_dropdown">
 
                         <Spinner
                             android:id="@+id/spinnerSecondary"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:background="@drawable/selected_category_background"
+                            android:background="@drawable/spinner_background"
                             android:padding="@dimen/_16sdp"
-                            app:endIconDrawable="@drawable/ic_dropdown"
+                            android:spinnerMode="dropdown"
 
-                            android:spinnerMode="dropdown" />
+                            app:endIconDrawable="@drawable/ic_dropdown" />
                     </com.google.android.material.textfield.TextInputLayout>
 
                     <!-- Tertiary Spinner -->
@@ -278,43 +294,261 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:hint="Tertiary"
-                        app:endIconDrawable="@drawable/ic_dropdown"
-                      >
+                        app:endIconDrawable="@drawable/ic_dropdown">
 
                         <Spinner
                             android:id="@+id/spinnerTertiary"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:background="@drawable/selected_category_background"
-                            android:padding="@dimen/_16sdp"
+                            android:background="@drawable/spinner_background"
                             android:drawableStart="@drawable/ic_dropdown"
+                            android:padding="@dimen/_16sdp"
                             android:spinnerMode="dropdown" />
                     </com.google.android.material.textfield.TextInputLayout>
 
                 </LinearLayout>
 
                 <TextView
-                    android:id="@+id/tvDiagnosis"
+                    android:id="@+id/tvNextOfKin"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_16sdp"
-                    android:text="Diagnosis"
+                    android:text="Next of Kin"
                     android:textStyle="bold"
+                    android:textSize="@dimen/_12sdp"
                     android:textColor="@color/text_gray"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/stepsView"/>
+                    app:layout_constraintTop_toBottomOf="@+id/linearLayout6"/>
+
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/textInputLayoutFirstName"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    firstNameValidator="@{signupFieldsObservable.firstName}"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:background="@android:color/transparent"
+                    app:boxStrokeErrorColor="@color/coral_red"
+                    app:endIconMode="clear_text"
+                    app:endIconTint="@color/spanish_gray"
+                    app:errorIconTint="@color/red"
+                    app:errorTextColor="@color/red"
+                    app:hintEnabled="false"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvNextOfKin">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/editTextFirstName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/selected_category_background"
+                        android:hint="@string/name"
+                        android:inputType="text"
+                        android:text="@={signupFieldsObservable.firstName}" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/inputLayoutMobile"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:maxLength="13"
+                    app:boxStrokeErrorColor="@color/coral_red"
+                    app:endIconTint="@color/spanish_gray"
+                    app:errorIconTint="@color/red"
+                    app:errorTextColor="@color/red"
+                    app:hintEnabled="false"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/textInputLayoutFirstName">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/selected_category_background"
+                        android:orientation="horizontal">
+
+                        <com.hbb20.CountryCodePicker
+                            android:id="@+id/countryCodePicker"
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:layout_gravity="center_vertical"
+                            android:layout_margin="8dp"
+                            android:visibility="gone"
+                            app:ccpDialog_textColor="@color/spanish_gray"
+                            app:ccp_defaultNameCode="EG"
+                            app:ccp_hintExampleNumber="true"
+                            app:ccp_showFullName="false"
+                            app:ccp_showNameCode="false"
+                            app:ccp_showPhoneCode="true"
+                            app:ccp_textSize="@dimen/_12sdp" />
+
+                        <!-- Divider Line -->
+                        <View
+                            android:layout_width="1dp"
+                            android:layout_height="match_parent"
+                            android:layout_margin="@dimen/_6sdp"
+                            android:background="#6A6565"
+                            android:visibility="gone"
+
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <!-- Phone Number Input -->
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/enterMobile"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:hint="@string/mobile"
+                            android:inputType="phone"
+                            android:maxLength="15"
+                            android:text="@={signupFieldsObservable.mobileNumber}"
+                            />
+                    </LinearLayout>
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+
+
+                <TextView
+                    android:id="@+id/tvClinicName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_16sdp"
+                    android:text="Clinic  Name"
+                    android:textStyle="bold"
+                    android:textSize="@dimen/_12sdp"
+                    android:textColor="@color/text_gray"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/inputLayoutMobile"/>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/textInputLayoutClinicName"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    firstNameValidator="@{signupFieldsObservable.firstName}"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:background="@android:color/transparent"
+                    app:boxStrokeErrorColor="@color/coral_red"
+                    app:endIconMode="clear_text"
+                    app:endIconTint="@color/spanish_gray"
+                    app:errorIconTint="@color/red"
+                    app:errorTextColor="@color/red"
+                    app:hintEnabled="false"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvClinicName">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/editTextClinicName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/selected_category_background"
+                        android:inputType="text"
+                        android:text="@={signupFieldsObservable.firstName}" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+
+                <TextView
+                    android:id="@+id/tvTeamName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_16sdp"
+                    android:text="Physician/Team Name"
+                    android:textStyle="bold"
+                    android:textSize="@dimen/_12sdp"
+                    android:textColor="@color/text_gray"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/textInputLayoutClinicName"/>
+
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/textInputLayoutTeamName"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    firstNameValidator="@{signupFieldsObservable.firstName}"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:background="@android:color/transparent"
+                    app:boxStrokeErrorColor="@color/coral_red"
+                    app:endIconMode="clear_text"
+                    app:endIconTint="@color/spanish_gray"
+                    app:errorIconTint="@color/red"
+                    app:errorTextColor="@color/red"
+                    app:hintEnabled="false"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvTeamName">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/editTextTeamName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/selected_category_background"
+                        android:inputType="text"
+                        android:text="@={signupFieldsObservable.firstName}" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <TextView
+                    android:id="@+id/tvNurseName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_16sdp"
+                    android:text="Nurse Name"
+                    android:textStyle="bold"
+                    android:textSize="@dimen/_12sdp"
+                    android:textColor="@color/text_gray"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/textInputLayoutTeamName"/>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/textInputLayoutNurseName"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    firstNameValidator="@{signupFieldsObservable.firstName}"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:background="@android:color/transparent"
+                    app:boxStrokeErrorColor="@color/coral_red"
+                    app:endIconMode="clear_text"
+                    app:endIconTint="@color/spanish_gray"
+                    app:errorIconTint="@color/red"
+                    app:errorTextColor="@color/red"
+                    app:hintEnabled="false"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvNurseName">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/editTextNurseName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/selected_category_background"
+                        android:inputType="text"
+                        android:text="@={signupFieldsObservable.firstName}" />
+                </com.google.android.material.textfield.TextInputLayout>
 
                 <TextView
                     android:id="@+id/save"
                     android:layout_width="0dp"
                     android:layout_height="@dimen/_45sdp"
+                    android:layout_marginTop="24dp"
                     android:background="@drawable/login_button_background"
                     android:gravity="center"
+
                     android:text="@string/next"
                     android:textColor="@color/white"
+                    app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/linearLayout6" />
+                    app:layout_constraintTop_toBottomOf="@+id/textInputLayoutNurseName" />
 
 
             </androidx.constraintlayout.widget.ConstraintLayout>

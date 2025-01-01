@@ -19,7 +19,10 @@ import com.codesroots.data.models.request.doctordetails.DoctorDetailsRequest
 import com.codesroots.data.models.request.doctordetails.GetDoctorsRequest
 import com.codesroots.data.models.request.home.userinfo.GetUserInfoRequest
 import com.codesroots.data.models.request.medicine.AddMedicineRequest
+import com.codesroots.data.models.request.medicine.CheckMedicine
 import com.codesroots.data.models.request.medicine.DeleteMedicineReminder
+import com.codesroots.data.models.request.medicine.GetMedicineDetailsRequest
+import com.codesroots.data.models.request.medicine.GetMedicineListRequest
 import com.codesroots.data.models.request.vital.addbeats.AddBeatsRecordRequest
 import com.codesroots.data.models.request.vital.addbloodsugar.AddRBSRecordRequest
 import com.codesroots.data.models.request.vital.addfluids.AddFluidsRecordRequest
@@ -42,6 +45,10 @@ import com.codesroots.data.models.response.images.ImagesModel
 import com.codesroots.data.models.response.images.upload.UploadImageResponse
 import com.codesroots.data.models.response.medications.MedicationsModel
 import com.codesroots.data.models.response.medications.addmedicine.AddMedicineResponse
+import com.codesroots.data.models.response.medications.check_medicine.CheckMedicineResponse
+import com.codesroots.data.models.response.medications_time.MedicationsTimeModel
+import com.codesroots.data.models.response.medicine_details.MedicineDetailsModel
+import com.codesroots.data.models.response.medicine_list.MedicineListModel
 import com.codesroots.data.models.response.reports.VitalSignsData
 import com.codesroots.data.models.response.vitalsign.VitalSignResponse
 import com.codesroots.data.models.response.vitalsign.addbeats.AddBeatsResponse
@@ -165,6 +172,37 @@ interface ApiService {
         @Url url: String = "https://imake-app.com:4001/graphql",
         @Body body: GraphqlQueryRequest
     ): Response<MedicationsModel>
+    @POST
+    suspend fun getMedicineNames(
+        @Url url: String = "https://imake-app.com:4001/graphql",
+        @Body body: GraphqlQueryRequest
+    ): Response<MedicationsModel>
+
+    @POST("https://imake-app.com:4001/api/medicine/getMedicineList")
+    suspend fun getMedicineList(
+        @Body body: GetMedicineListRequest,
+        @Header("PatientId") patientId: String
+    ): Response<MedicineListModel>
+    @POST("https://imake-app.com:4001/api/medicine/getMedicineDetailsList")
+    suspend fun getMedicineDetails(
+        @Body body: GetMedicineDetailsRequest,
+        @Header("PatientId") patientId: String
+    ): Response<MedicineDetailsModel>
+
+  @POST
+    suspend fun getMedicineTimes(
+        @Url url: String = "https://imake-app.com:4001/graphql",
+        @Body body: GraphqlQueryRequest
+    ): Response<MedicationsTimeModel>
+
+     @POST
+    suspend fun checkMedicine(
+        @Url url: String = "https://imake-app.com:4001/graphql",
+        @Body body: GraphqlRequest<CheckMedicine>
+    ): Response<CheckMedicineResponse>
+
+
+
 
     @POST
     suspend fun deleteMedicineReminder(
@@ -176,6 +214,7 @@ interface ApiService {
     @Multipart
     @POST("medicine/addMedicine")
     suspend fun addMedicine(
+        @Header("PatientId") patientId: String,
         @Part("name") name: RequestBody?,
         @Part("amount") amount: RequestBody?,
         @Part("duration") duration: RequestBody?,
@@ -184,7 +223,10 @@ interface ApiService {
         @Part("weeklyrepeat") weeklyrepeat: RequestBody?,
         @Part("dailyrepeat") dailyrepeat: RequestBody?,
         @Part("notes") notes: RequestBody?,
-        @Part photo: MultipartBody.Part?
+        @Part photo: MultipartBody.Part?,
+        @Part("medicationtimes") medicationtimes: RequestBody?,
+        @Part("form") form: RequestBody?,
+        @Part("dosesTimes") dosesTimes: RequestBody?,
     ): Response<AddMedicineResponse>
     @POST
     suspend fun getImages(

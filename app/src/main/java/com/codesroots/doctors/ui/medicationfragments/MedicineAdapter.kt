@@ -5,21 +5,21 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.codesroots.data.models.ui.MedicineModel
+import com.codesroots.data.models.response.medicine_list.MedicineListData
 import com.codesroots.doctors.databinding.ItemMedicineReminderBinding
 
 class MedicineAdapter(
-    private val onItemClick: (MedicineModel) -> Unit,
-    private val onItemRemove: (MedicineModel) -> Unit,
-    private val onItemEdit: (MedicineModel) -> Unit,
-) : ListAdapter<MedicineModel, MedicineAdapter.VitalsSignsViewHolder>(DiffCallback) {
+    private val onItemClick: (MedicineListData) -> Unit,
+    private val onItemRemove: (MedicineListData) -> Unit,
+    private val onItemEdit: (MedicineListData) -> Unit,
+) : ListAdapter<MedicineListData, MedicineAdapter.VitalsSignsViewHolder>(DiffCallback) {
 
-    companion object DiffCallback : DiffUtil.ItemCallback<MedicineModel>() {
-        override fun areItemsTheSame(oldItem: MedicineModel, newItem: MedicineModel): Boolean {
-            return oldItem.id == newItem.id
+    companion object DiffCallback : DiffUtil.ItemCallback<MedicineListData>() {
+        override fun areItemsTheSame(oldItem: MedicineListData, newItem: MedicineListData): Boolean {
+            return oldItem._id == newItem._id
         }
 
-        override fun areContentsTheSame(oldItem: MedicineModel, newItem: MedicineModel): Boolean {
+        override fun areContentsTheSame(oldItem: MedicineListData, newItem: MedicineListData): Boolean {
             return oldItem == newItem
         }
     }
@@ -64,13 +64,17 @@ class MedicineAdapter(
                 onItemClick(getItem(adapterPosition))
             }
 
+            itemBinding.medicineImage.setOnClickListener {
+                onItemClick(getItem(adapterPosition))
+            }
+
             itemBinding.editButton.setOnClickListener {
                 onItemClick(getItem(adapterPosition))
             }
         }
 
-        fun bind(item: MedicineModel) {
-            itemBinding.reminder = item
+        fun bind(item: MedicineListData) {
+            itemBinding.data = item
         }
     }
 }

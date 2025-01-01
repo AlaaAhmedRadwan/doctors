@@ -36,7 +36,7 @@ class HomeFragment : BaseFragment(true) {
 
 
         // Example to reset to Step 1
-        resetSteps()
+
 
         return binding.root
     }

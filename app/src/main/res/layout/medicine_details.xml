@@ -1,0 +1,721 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <import type="android.view.View" />
+      <variable
+          name="data"
+          type="com.codesroots.data.models.response.medicine_details.MedicineDetailsData" />
+    </data>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#F2F2F2">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#F2F2F2"
+            android:orientation="vertical">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/constraintLayout3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+
+                <!-- TextView in the Middle -->
+                <TextView
+                    android:id="@+id/middleText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:fontFamily="@font/poppins"
+                    android:text="Details"
+                    android:textColor="@android:color/black"
+                    android:textSize="@dimen/_16sdp"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/backIcon"
+                    app:layout_constraintTop_toTopOf="parent" />
+                <!-- Back Icon at the End -->
+                <ImageView
+                    android:id="@+id/backIcon"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_8sdp"
+                    android:src="@drawable/arrow_left"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/tvDetails"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins"
+                    android:text="Medications / Details"
+                    android:textColor="#A3ADBC"
+                    android:textSize="@dimen/_12sdp"
+                    app:layout_constraintStart_toStartOf="@+id/middleText"
+                    app:layout_constraintTop_toBottomOf="@+id/middleText" />
+
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="@dimen/_8sdp">
+
+                <!-- Pill Image -->
+                <ImageView
+                    android:id="@+id/imagePill"
+                    android:layout_width="@dimen/_80sdp"
+                    android:layout_height="@dimen/_200sdp"
+                    android:layout_alignParentTop="true"
+                    imageUrl="@{data.photo}"
+                    android:contentDescription="Pill Image"
+                    android:elevation="8dp"
+                    android:src="@drawable/pill_image"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+
+                <!-- Information Section -->
+
+                <!-- Step Progress Indicator -->
+                <LinearLayout
+                    android:id="@+id/infoSection"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_marginStart="@dimen/_32sdp"
+                    android:orientation="vertical"
+                    app:layout_constraintBottom_toBottomOf="@+id/imagePill"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="1.0"
+                    app:layout_constraintStart_toEndOf="@+id/imagePill"
+                    app:layout_constraintTop_toTopOf="@+id/imagePill"
+                    app:layout_constraintVertical_bias="0.0">
+
+                    <!-- Name Section -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Name"
+                        android:textColor="#AAAAAA"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/medicineName"
+
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@{data.name}"
+                        android:textColor="#06283D"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <!-- Dose Section -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="Dose"
+                        android:textColor="#AAAAAA"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/medicineDose"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@{data.name}"
+                        android:textColor="#06283D"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <!-- Next Dose Section -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="Next Dose"
+                        android:textColor="#AAAAAA"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="After Lunch"
+                        android:textColor="#06283D"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <!-- Doctor Info -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="By: Dr. Walid Ahmed"
+                        android:textColor="#666666"
+                        android:textSize="14sp" />
+
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/stepsOneDoseView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    app:layout_constraintTop_toBottomOf="@+id/imagePill"
+                    tools:layout_editor_absoluteX="16dp">
+
+                    <!-- Steps Row -->
+                    <LinearLayout
+                        android:id="@+id/stepsRow"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="@dimen/_16sdp"
+                        android:gravity="center"
+                        android:orientation="horizontal">
+
+                        <!-- Step 1 -->
+                        <LinearLayout
+                            android:id="@+id/step1"
+                            android:layout_width="@dimen/_24sdp"
+                            android:layout_height="@dimen/_24sdp"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <!-- Circle -->
+                            <TextView
+                                android:id="@+id/step1_circle"
+                                android:layout_width="@dimen/_24sdp"
+                                android:layout_height="@dimen/_24sdp"
+                                android:background="@drawable/check_dose_done"
+                                android:gravity="center"
+                                android:text="1"
+                                android:textColor="@android:color/white"
+                                android:textSize="@dimen/_11sdp" />
+
+                        </LinearLayout>
+                        <!-- Line -->
+                        <View
+                            android:id="@+id/step1_line_complete"
+                            android:layout_width="0dp"
+                            android:layout_height="4dp"
+                            android:layout_gravity="center_vertical"
+                            android:layout_weight="3"
+                            android:visibility="gone"
+                            android:background="#06283D" />
+                        <!-- Orange Section -->
+                        <View
+                            android:id="@+id/step1_line_orange"
+                            android:layout_width="0dp"
+                            android:layout_height="4dp"
+                            android:layout_weight="1"
+                            android:background="@android:color/holo_orange_dark" />
+
+                        <!-- Gray Section -->
+                        <View
+                            android:id="@+id/step1_line_grey"
+                            android:layout_width="0dp"
+                            android:layout_height="4dp"
+                            android:layout_weight="2"
+                            android:background="#06283D" />
+
+                        <!-- Step 2 -->
+                        <LinearLayout
+                            android:id="@+id/step2"
+                            android:layout_width="@dimen/_24sdp"
+                            android:layout_height="@dimen/_24sdp"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <!-- Circle -->
+                            <TextView
+                                android:id="@+id/step2_circle"
+                                android:layout_width="@dimen/_24sdp"
+                                android:layout_height="@dimen/_24sdp"
+                                android:background="@drawable/circle_frame_inactive"
+                                android:gravity="center"
+                                android:text="2"
+                                android:textColor="@android:color/white"
+                                android:textSize="@dimen/_11sdp" />
+                        </LinearLayout>
+
+                        <!-- Line -->
+                        <View
+                            android:id="@+id/step2_line"
+                            android:layout_width="0dp"
+                            android:layout_height="4dp"
+                            android:layout_gravity="center_vertical"
+                            android:layout_weight="3"
+                            android:background="#06283D" />
+                        <!-- Orange Section -->
+                        <View
+                            android:id="@+id/step2_line_orange"
+                            android:layout_width="0dp"
+                            android:layout_height="4dp"
+                            android:layout_weight="1"
+                            android:visibility="gone"
+                            android:background="@android:color/holo_orange_dark" />
+
+                        <!-- Gray Section -->
+                        <View
+                            android:id="@+id/step2_line_grey"
+                            android:layout_width="0dp"
+                            android:layout_height="4dp"
+                            android:layout_weight="2"
+                            android:visibility="gone"
+                            android:background="#06283D" />
+                        <!-- Step 3 -->
+                        <LinearLayout
+                            android:id="@+id/step3"
+                            android:layout_width="@dimen/_24sdp"
+                            android:layout_height="@dimen/_24sdp"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <!-- Circle -->
+                            <TextView
+                                android:id="@+id/step3_circle"
+                                android:layout_width="@dimen/_24sdp"
+                                android:layout_height="@dimen/_24sdp"
+                                android:background="@drawable/circle_frame_inactive"
+                                android:gravity="center"
+                                android:text="3"
+                                android:textColor="@android:color/white"
+                                android:textSize="@dimen/_11sdp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Labels Row -->
+                    <LinearLayout
+                        android:id="@+id/labelsRow"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:orientation="horizontal">
+
+                        <!-- Label 1 -->
+                        <TextView
+                            android:id="@+id/step1_label"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="start"
+                            android:layout_marginStart="@dimen/_12sdp"
+                            android:text="Dose 1"
+                            android:textColor="#386DD8"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                        <!-- Label 2 -->
+                        <TextView
+                            android:id="@+id/step2_label"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="start"
+                            android:layout_marginStart="@dimen/_12sdp"
+
+                            android:text="Dose 2"
+                            android:textColor="#BCC3CF"
+                            android:textSize="14sp" />
+
+                        <!-- Label 3 -->
+                        <TextView
+                            android:id="@+id/step3_label"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:text="Dose 3"
+                            android:textColor="#BCC3CF"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginTop="@dimen/_12sdp"
+                android:padding="@dimen/_8sdp"
+                android:background="@drawable/top_background_shadow_white">
+
+                <!-- Progress Bar -->
+                <com.codesroots.doctors.ui.medicationfragments.seekbar.CustomSeekBar
+                    android:id="@+id/progressBar"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="24dp"
+                    android:layout_marginEnd="16dp"
+                    android:clickable="false"
+                    android:indeterminate="false"
+                    android:max="100"
+                    android:maxHeight="@dimen/_16sdp"
+                    android:minHeight="@dimen/_16sdp"
+                    app:progress="@{(int)(data.percentageTaken )}"                    android:progressDrawable="@drawable/progress_limit_green"
+                    android:thumb="@drawable/white_circle_thumb"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/parentLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    app:layout_constraintTop_toBottomOf="@+id/progressBar">
+
+                    <!-- Row 1: Form -->
+                    <LinearLayout
+                        android:id="@+id/formLayout"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="8dp"
+                        android:background="@drawable/item_background"
+                        android:orientation="vertical"
+                        android:padding="8dp"
+                        app:layout_constraintEnd_toStartOf="@id/doseLayout"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Form"
+                            android:textColor="@color/black"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Tablets"
+                            android:textColor="@color/gray"
+
+                            />
+                    </LinearLayout>
+
+                    <!-- Row 1: Dose -->
+                    <LinearLayout
+                        android:id="@+id/doseLayout"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="8dp"
+                        android:background="@drawable/item_background"
+                        android:orientation="vertical"
+                        android:padding="8dp"
+                        app:layout_constraintEnd_toStartOf="@id/frequencyLayout"
+                        app:layout_constraintStart_toEndOf="@id/formLayout"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Dose"
+                            android:textColor="@color/black"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="1 tablet"
+                            android:textColor="@color/gray" />
+                    </LinearLayout>
+
+                    <!-- Row 1: Frequency -->
+                    <LinearLayout
+                        android:id="@+id/frequencyLayout"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="8dp"
+                        android:background="@drawable/item_background"
+                        android:orientation="vertical"
+                        android:padding="8dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/doseLayout"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Frequency"
+                            android:textColor="@color/black"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="3 times"
+                            android:textColor="@color/gray" />
+                    </LinearLayout>
+
+                    <!-- Row 2: Duration -->
+                    <LinearLayout
+                        android:id="@+id/durationLayout"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="8dp"
+                        android:background="@drawable/item_background"
+                        android:orientation="vertical"
+                        android:padding="8dp"
+                        app:layout_constraintEnd_toStartOf="@id/routeLayout"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/formLayout">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Duration"
+                            android:textColor="@color/black"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="3 Months"
+                            android:textColor="@color/gray" />
+                    </LinearLayout>
+
+                    <!-- Row 2: Route -->
+                    <LinearLayout
+                        android:id="@+id/routeLayout"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="8dp"
+                        android:background="@drawable/item_background"
+                        android:orientation="vertical"
+                        android:padding="8dp"
+                        app:layout_constraintEnd_toStartOf="@id/preferredTimeLayout"
+                        app:layout_constraintStart_toEndOf="@id/durationLayout"
+                        app:layout_constraintTop_toBottomOf="@id/doseLayout">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Route"
+                            android:textColor="@color/black"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Per Month"
+                            android:textColor="@color/gray" />
+                    </LinearLayout>
+
+                    <!-- Row 2: Preferred Time -->
+                    <LinearLayout
+                        android:id="@+id/preferredTimeLayout"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="8dp"
+                        android:background="@drawable/item_background"
+                        android:orientation="vertical"
+                        android:padding="8dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/routeLayout"
+                        app:layout_constraintTop_toBottomOf="@id/frequencyLayout">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Preferred Time"
+                            android:textColor="@color/black"
+                            android:lines="1"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="AM/PM"
+                            android:textColor="@color/gray" />
+                    </LinearLayout>
+
+
+                    <LinearLayout
+                        android:id="@+id/InstructionLayout"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="8dp"
+                        android:background="@drawable/item_background"
+                        android:orientation="vertical"
+                        android:padding="8dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/routeLayout">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Specials Instruction"
+                            android:textColor="@color/black"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Should be taken after food"
+                            android:textColor="@color/gray" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/DateLayout"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="8dp"
+                        android:background="@drawable/item_background"
+                        android:orientation="vertical"
+                        android:padding="8dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/routeLayout">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Date"
+                            android:textColor="@color/black"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="01, Sep 2024 - 30, Des 2024"
+                            android:textColor="@color/gray" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/DescriptionLayout"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="8dp"
+                        android:background="@drawable/item_background"
+                        android:orientation="vertical"
+                        android:padding="8dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/InstructionLayout">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Description"
+                            android:textColor="@color/black"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Should be taken after food"
+                            android:textColor="@color/gray" />
+                    </LinearLayout>
+
+                    <!-- Bottom Buttons -->
+                    <LinearLayout
+                        android:id="@+id/bottomButtons"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="24dp"
+                        android:padding="8dp"
+
+                        android:gravity="center_horizontal"
+                        android:orientation="horizontal"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/DescriptionLayout">
+
+                        <ImageView
+                            android:id="@+id/deleteIcon"
+                            android:layout_width="@dimen/_32sdp"
+                            android:layout_height="@dimen/_48sdp"
+                            android:layout_weight="1"
+                            android:contentDescription="Delete Icon"
+                            android:src="@drawable/delete_icon" />
+
+                        <ImageView
+                            android:id="@+id/editIcon"
+                            android:layout_width="@dimen/_32sdp"
+                            android:layout_height="@dimen/_48sdp"
+                            android:layout_marginStart="16dp"
+                            android:layout_weight="1"
+                            android:contentDescription="Edit Icon"
+                            android:src="@drawable/edit_icon" />
+
+                        <LinearLayout
+                            android:id="@+id/checkDonBtn"
+                            android:layout_width="wrap_content"
+                            android:layout_height="59dp"
+                            android:layout_marginStart="16dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/item_background"
+                            android:gravity="center"
+
+                            >
+
+                            <ImageView
+                                android:id="@+id/check_done_ic"
+                                android:layout_width="@dimen/_16sdp"
+                                android:layout_height="@dimen/_16sdp"
+                                android:layout_marginEnd="16dp"
+                                android:contentDescription="Edit Icon"
+                                android:src="@drawable/check_done_ic" />
+
+                            <TextView
+                                android:id="@+id/buttonCheckDone"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Check Done "
+                                android:textColor="@color/black"
+                                android:textSize="16sp" />
+
+
+                        </LinearLayout>
+                        <LinearLayout
+                            android:id="@+id/checkDoneView"
+                            android:layout_width="wrap_content"
+                            android:layout_height="@dimen/_48sdp"
+                            android:layout_weight="1"
+                            android:backgroundTint="#EDFCF4"
+                            android:gravity="center"
+                            android:layout_marginStart="16dp"
+                            android:background="@drawable/item_background"
+
+                            >
+
+
+                            <TextView
+
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Done 💪"
+                                android:textColor="@color/black"
+                                android:textSize="16sp" />
+
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</layout>

@@ -25,8 +25,12 @@ import com.codesroots.domain.usecase.home.UserInfoUseCase
 import com.codesroots.domain.usecase.images.ImagesUseCase
 import com.codesroots.domain.usecase.images.UploadImagesUseCase
 import com.codesroots.domain.usecase.medicine.DeleteMedicineReminderUseCase
+import com.codesroots.domain.usecase.medicine.MedicineDetailsUseCase
+import com.codesroots.domain.usecase.medicine.MedicineListUseCase
 import com.codesroots.domain.usecase.medicine.MedicineUseCase
 import com.codesroots.domain.usecase.medicine.add.AddMedicineUseCase
+import com.codesroots.domain.usecase.medicine.time.CheckUseCase
+import com.codesroots.domain.usecase.medicine.time.MedicineTimeUseCase
 import com.codesroots.domain.usecase.vital.VitalUseCase
 import com.codesroots.domain.usecase.vital.VitalsTablesUseCase
 import com.codesroots.domain.usecase.vital.beats.AddBeatsUseCase
@@ -125,6 +129,22 @@ object UseCaseModule {
     @Provides
     fun provideMedicineUseCase(repository: MedicineRepositoryImpl) =
      MedicineUseCase(repository)
+
+    @Singleton
+    @Provides
+    fun provideMedicineListUseCase(repository: MedicineRepositoryImpl) =
+        MedicineListUseCase(repository)    @Singleton
+    @Provides
+    fun provideMedicineDetailsUseCase(repository: MedicineRepositoryImpl) =
+        MedicineDetailsUseCase(repository)
+    @Singleton
+    @Provides
+    fun provideMedicineTimeUseCase(repository: MedicineRepositoryImpl) =
+     MedicineTimeUseCase(repository)
+    @Singleton
+    @Provides
+    fun provideCheckUseCaseUseCase(repository: MedicineRepositoryImpl) =
+        CheckUseCase(repository)
  @Singleton
     @Provides
     fun provideAddMedicineUseCase(repository: MedicineRepositoryImpl) =

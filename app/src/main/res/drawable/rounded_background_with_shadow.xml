@@ -10,7 +10,7 @@
 
     <stroke
         android:width="1dp"
-        android:color="@android:color/transparent" />
+        android:color="#E4E4E4" />
     <corners android:radius="8dp" />
     <gradient
         android:angle="270"

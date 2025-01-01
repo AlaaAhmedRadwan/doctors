@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <variable
+            name="data"
+            type="com.codesroots.data.models.response.medications_time.Medicationtime" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="@dimen/_3sdp"
+        android:layout_margin="@dimen/_4sdp"
+        android:gravity="center"
+        android:background="@drawable/category_background">
+
+        <TextView
+            android:id="@+id/tvTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="8dp"
+            android:textColor="@color/black"
+            android:text="@{data.name}"
+            android:textSize="14sp"
+            tools:text="Morning"
+            />
+
+        <TextView
+            android:id="@+id/tvDoses"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="8dp"
+            android:text="3"
+            android:textColor="@color/black"
+            android:textSize="14sp"
+            tools:text="3"
+            android:background="@drawable/rounded_grey_bg"
+            />
+
+    </LinearLayout>
+</layout>

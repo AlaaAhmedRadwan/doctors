@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Outer Orange Stroke -->
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="@android:color/transparent" />
+            <stroke
+                android:width="3dp"
+                android:color="@android:color/holo_orange_dark" />
+        </shape>
+    </item>
+
+    <!-- Inner White Circle -->
+    <item
+        android:width="@dimen/_18sdp"
+        android:height="@dimen/_18sdp"
+        android:gravity="center">
+        <shape android:shape="oval">
+            <solid android:color="#06283D" />
+        </shape>
+    </item>
+</layer-list>
