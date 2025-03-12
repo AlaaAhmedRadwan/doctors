@@ -5,14 +5,18 @@ import com.codesroots.core.error.ErrorEntity
 import com.codesroots.core.local.SharedPrefEncryptionUtil
 import com.codesroots.core.network.DataState
 import com.codesroots.core.network.executeRemoteAPI
+import com.codesroots.data.GraphqlQueryRequest
 import com.codesroots.data.GraphqlRequest
 import com.codesroots.data.models.request.addpatient.AddPatientRequest
+import com.codesroots.data.models.request.addpatient.GetPatientDataRequest
 import com.codesroots.data.models.request.auth.forgotpassword.ForgotPasswordRequest
 import com.codesroots.data.models.request.auth.google.GoogleLoginRequest
 import com.codesroots.data.models.response.auth.login.LoginResponse
 import com.codesroots.data.models.request.auth.login.LoginRequest
 import com.codesroots.data.models.request.auth.resetpassword.ResetPasswordRequest
 import com.codesroots.data.models.request.auth.signup.SignupRequest
+import com.codesroots.data.models.request.diagnosis.GetDiagnosisRequest
+import com.codesroots.data.models.response.addpatient.getpatient.User
 import com.codesroots.data.models.response.auth.google_login.GoogleLoginResponse
 import com.codesroots.data.models.response.auth.resetpassword.ResetPasswordResponse
 import com.codesroots.data.models.response.auth.signup.SignupResponse
@@ -100,11 +104,34 @@ class AuthRepositoryImpl @Inject constructor(
             }
         }
 
-    override suspend fun addPatient(requestBody: GraphqlRequest<AddPatientRequest>): Flow<DataState<List<Diagnosis>>> =
+    override suspend fun addPatient(requestBody: GraphqlRequest<AddPatientRequest>): Flow<DataState<List<User>>> =
         withContext(Dispatchers.IO) {
             executeRemoteAPI {
                 try {
                     remoteDataSource.addPatient(requestBody)
+                } catch (e: Exception) {
+                    Log.e("AuthRepositoryImpl", "Error during addPatient", e)
+                    DataState.error(ErrorEntity.ApiError.Network(e.toString())) // Adjust the ErrorEntity type as needed
+                }
+            }
+        }
+
+    override suspend fun getDiagnosis(requestBody: GraphqlQueryRequest): Flow<DataState<List<com.codesroots.data.models.response.diagnosis.Diagnosis>>> =
+        withContext(Dispatchers.IO) {
+            executeRemoteAPI {
+                try {
+                    remoteDataSource.getDiagnosis(requestBody)
+                } catch (e: Exception) {
+                    Log.e("AuthRepositoryImpl", "Error during addPatient", e)
+                    DataState.error(ErrorEntity.ApiError.Network(e.toString())) // Adjust the ErrorEntity type as needed
+                }
+            }
+        }
+    override suspend fun getPatientData(requestBody: GraphqlRequest<GetPatientDataRequest>): Flow<DataState<List<User>>> =
+        withContext(Dispatchers.IO) {
+            executeRemoteAPI {
+                try {
+                    remoteDataSource.getPatientData(requestBody)
                 } catch (e: Exception) {
                     Log.e("AuthRepositoryImpl", "Error during addPatient", e)
                     DataState.error(ErrorEntity.ApiError.Network(e.toString())) // Adjust the ErrorEntity type as needed

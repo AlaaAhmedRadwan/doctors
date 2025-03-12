@@ -6,7 +6,7 @@
     <data>
         <variable
             name="data"
-            type="com.codesroots.data.models.response.vitalsign.alltabels.VitalTabelsResponse" />
+            type="com.codesroots.data.models.response.vitalsign.alltabels.VitalTablesResponse" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout

@@ -20,6 +20,12 @@ class AddPatientFieldsObservable : BaseObservable() {
     private var patient: String? = null
     private var basicDiagnosis: String? = null
     private var secondaryDiagnosis: String? = null
+    private var tertiaryDiagnosis: String? = null
+    private var nextOfKin: String? = null
+    private var nextOfKinNumber: String? = null
+    private var clinicName: String? = null
+    private var teamName: String? = null
+    private var nurseName: String? = null
 
     private var birthDayError: String? = null
     private var mitralStatusError: String? = null
@@ -27,6 +33,7 @@ class AddPatientFieldsObservable : BaseObservable() {
     private var heightError: String? = null
     private var weightError: String? = null
     private var addressError: String? = null
+
     @Bindable
     fun getFirstName(): String? {
         return firstName
@@ -158,6 +165,8 @@ class AddPatientFieldsObservable : BaseObservable() {
 
     @Bindable
     fun getBasicDiagnosis(): String? = basicDiagnosis
+
+    @Bindable
     fun setBasicDiagnosis(value: String?) {
         basicDiagnosis = value
         notifyPropertyChanged(BR.basicDiagnosis)
@@ -169,4 +178,45 @@ class AddPatientFieldsObservable : BaseObservable() {
         secondaryDiagnosis = value
         notifyPropertyChanged(BR.secondaryDiagnosis)
     }
+    @Bindable
+    fun getTertiaryDiagnosis(): String? = tertiaryDiagnosis
+    fun setTertiaryDiagnosis(value: String?) {
+        tertiaryDiagnosis = value
+        notifyPropertyChanged(BR.tertiaryDiagnosis)
+    }
+
+    @Bindable
+    fun getNextOfKin(): String? = nextOfKin
+    fun setNextOfKin(value: String?) {
+        nextOfKin = value
+        notifyPropertyChanged(BR.nextOfKin)
+    }
+
+    @Bindable
+    fun getNextOfKinNumber(): String? = nextOfKinNumber
+    fun setNextOfKinNumber(value: String?) {
+        nextOfKinNumber = value
+        notifyPropertyChanged(BR.nextOfKinNumber)
+    }
+
+    @Bindable
+    fun getClinicName(): String? = clinicName
+    fun setClinicName(value: String?) {
+        clinicName = value
+        notifyPropertyChanged(BR.clinicName)
+    }
+    @Bindable
+    fun getTeamName(): String? = teamName
+    fun setTeamName(value: String?) {
+        teamName = value
+        notifyPropertyChanged(BR.teamName)
+    }
+
+    @Bindable
+    fun getNurseName(): String? = nurseName
+    fun setNurseName(value: String?) {
+        nurseName = value
+        notifyPropertyChanged(BR.nurseName)
+    }
+
 }

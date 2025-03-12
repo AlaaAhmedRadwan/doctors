@@ -3,26 +3,27 @@ package com.codesroots.data.remote
 
 import com.codesroots.data.models.request.images.GetImagesRequest
 import GetVitalRequest
-import com.codesroots.data.models.request.images.UploadImagesRequest
 import com.codesroots.data.GraphqlQueryRequest
 import com.codesroots.data.GraphqlRequest
 import com.codesroots.data.models.request.addpatient.AddPatientRequest
+import com.codesroots.data.models.request.addpatient.GetPatientDataRequest
 import com.codesroots.data.models.request.auth.forgotpassword.ForgotPasswordRequest
 import com.codesroots.data.models.request.auth.google.GoogleLoginRequest
 import com.codesroots.data.models.response.auth.login.LoginResponse
 import com.codesroots.data.models.request.auth.login.LoginRequest
 import com.codesroots.data.models.request.auth.resetpassword.ResetPasswordRequest
 import com.codesroots.data.models.request.auth.signup.SignupRequest
-import com.codesroots.data.models.request.categories.GetCategoriesRequest
 import com.codesroots.data.models.request.categories.filter.FilterRequestData
+import com.codesroots.data.models.request.chart.ChartRequest
 import com.codesroots.data.models.request.doctordetails.DoctorDetailsRequest
 import com.codesroots.data.models.request.doctordetails.GetDoctorsRequest
 import com.codesroots.data.models.request.home.userinfo.GetUserInfoRequest
-import com.codesroots.data.models.request.medicine.AddMedicineRequest
 import com.codesroots.data.models.request.medicine.CheckMedicine
+import com.codesroots.data.models.request.medicine.DelayMedicineRequest
 import com.codesroots.data.models.request.medicine.DeleteMedicineReminder
 import com.codesroots.data.models.request.medicine.GetMedicineDetailsRequest
 import com.codesroots.data.models.request.medicine.GetMedicineListRequest
+import com.codesroots.data.models.request.medicine.takemedicine.TakeMedicineRequest
 import com.codesroots.data.models.request.vital.addbeats.AddBeatsRecordRequest
 import com.codesroots.data.models.request.vital.addbloodsugar.AddRBSRecordRequest
 import com.codesroots.data.models.request.vital.addfluids.AddFluidsRecordRequest
@@ -30,6 +31,7 @@ import com.codesroots.data.models.request.vital.addoxygen.AddOxygenRecordRequest
 import com.codesroots.data.models.request.vital.addpressurerecord.AddPressureRecordRequest
 import com.codesroots.data.models.request.vital.weight.AddWeightRecordRequest
 import com.codesroots.data.models.response.addpatient.AddPatientResponse
+import com.codesroots.data.models.response.addpatient.getpatient.GetPatientResponse
 import com.codesroots.data.models.response.appointments.DoctorsData
 import com.codesroots.data.models.response.appointments.filter.FilterResponse
 import com.codesroots.data.models.response.auth.google_login.GoogleLoginResponse
@@ -37,6 +39,8 @@ import com.codesroots.data.models.response.auth.resetpassword.ResetPasswordRespo
 
 import com.codesroots.data.models.response.auth.signup.SignupResponse
 import com.codesroots.data.models.response.categories.DoctorsCategoriesResponse
+import com.codesroots.data.models.response.chartdata.ChartDataResponse
+import com.codesroots.data.models.response.delay_reminder.DelayReminderResponse
 import com.codesroots.data.models.response.doctordetails.DoctorDetailsData
 import com.codesroots.data.models.response.forgotpassword.ForgotPasswordResponse
 import com.codesroots.data.models.response.homereport.HomeReportResponse
@@ -50,11 +54,11 @@ import com.codesroots.data.models.response.medications_time.MedicationsTimeModel
 import com.codesroots.data.models.response.medicine_details.MedicineDetailsModel
 import com.codesroots.data.models.response.medicine_list.MedicineListModel
 import com.codesroots.data.models.response.reports.VitalSignsData
-import com.codesroots.data.models.response.vitalsign.VitalSignResponse
+import com.codesroots.data.models.response.takemedicine.TakeMedicineResponse
 import com.codesroots.data.models.response.vitalsign.addbeats.AddBeatsResponse
 import com.codesroots.data.models.response.vitalsign.addpressure.AddPressureResponse
 import com.codesroots.data.models.response.vitalsign.addweight.AddWeightResponse
-import com.codesroots.data.models.response.vitalsign.alltabels.VitalTabelsResponse
+import com.codesroots.data.models.response.vitalsign.alltabels.VitalTablesResponse
 import com.codesroots.data.models.response.vitalsign.fluids.FluidsResponse
 import com.codesroots.data.models.response.vitalsign.rbs.BloodSugarResponse
 import com.codesroots.data.models.ui.vitalsigns.addoxygen.AddOxygenUi
@@ -114,10 +118,24 @@ interface ApiService {
         @Url url: String = "https://imake-app.com:4001/graphql",
         @Body body: GraphqlRequest<AddPatientRequest>
     ): Response<AddPatientResponse>
+
+    @POST
+    suspend fun getDiagnosis(
+        @Url url: String = "https://imake-app.com:4001/graphql",
+        @Body body: GraphqlQueryRequest
+    ): Response<com.codesroots.data.models.response.diagnosis.DiagnosisResponse>
+
+
     @GET("vitals/getvitalstables")
     suspend fun getVitalTables(
         @Header("PatientId") patientId: String
-    ): Response<VitalTabelsResponse>
+    ): Response<VitalTablesResponse>
+
+    @POST("vitals/getChartData")
+    suspend fun getChartsData(
+        @Header("PatientId") patientId: String,
+        @Body body: ChartRequest
+    ): Response<ChartDataResponse>
 
     @POST
     suspend fun getVitals(
@@ -172,22 +190,39 @@ interface ApiService {
         @Url url: String = "https://imake-app.com:4001/graphql",
         @Body body: GraphqlQueryRequest
     ): Response<MedicationsModel>
-    @POST
-    suspend fun getMedicineNames(
-        @Url url: String = "https://imake-app.com:4001/graphql",
-        @Body body: GraphqlQueryRequest
-    ): Response<MedicationsModel>
+
 
     @POST("https://imake-app.com:4001/api/medicine/getMedicineList")
     suspend fun getMedicineList(
         @Body body: GetMedicineListRequest,
         @Header("PatientId") patientId: String
     ): Response<MedicineListModel>
+
+
+
     @POST("https://imake-app.com:4001/api/medicine/getMedicineDetailsList")
     suspend fun getMedicineDetails(
         @Body body: GetMedicineDetailsRequest,
         @Header("PatientId") patientId: String
     ): Response<MedicineDetailsModel>
+
+
+
+
+    @POST("https://imake-app.com:4001/api/medicine/delayMedicine")
+    suspend fun delayMedicineReminder(
+        @Body body: DelayMedicineRequest,
+    ): Response<DelayReminderResponse>
+
+
+@POST("https://imake-app.com:4001/api/medicine/takeMedicine")
+    suspend fun takeMedicine(
+    @Header("PatientId") patientId: String,
+    @Body body: TakeMedicineRequest,
+    ): Response<TakeMedicineResponse>
+
+
+
 
   @POST
     suspend fun getMedicineTimes(
@@ -224,10 +259,11 @@ interface ApiService {
         @Part("dailyrepeat") dailyrepeat: RequestBody?,
         @Part("notes") notes: RequestBody?,
         @Part photo: MultipartBody.Part?,
-        @Part("medicationtimes") medicationtimes: RequestBody?,
+        @Part("medicationTimes") medicationTimes: RequestBody?,
         @Part("form") form: RequestBody?,
         @Part("dosesTimes") dosesTimes: RequestBody?,
     ): Response<AddMedicineResponse>
+
     @POST
     suspend fun getImages(
         @Url url: String = "https://imake-app.com:4001/graphql",
@@ -244,6 +280,12 @@ interface ApiService {
         @Url url: String = "https://imake-app.com:4001/graphql",
         @Body body: GraphqlRequest<GetDoctorsRequest>
     ): Response<DoctorsData>
+
+    @POST
+    suspend fun getPatientData(
+        @Url url: String = "https://imake-app.com:4001/graphql",
+        @Body body: GraphqlRequest<GetPatientDataRequest>
+    ): Response<GetPatientResponse>
 
     @POST("doctors/doctorFilter")
     suspend fun doctorFilter(

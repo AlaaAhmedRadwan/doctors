@@ -39,6 +39,7 @@ class NextSignUpFragment : BaseFragment(false) , PopupFragment.PopupListener{
     var mobile: String? = null
     var email: String? = null
 
+    val signUpFields = SignUpFieldsObservable()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -53,21 +54,31 @@ class NextSignUpFragment : BaseFragment(false) , PopupFragment.PopupListener{
         email = arguments?.getString("email")
 
 
+
         binding.apply {
             signupFieldsObservable = SignUpFieldsObservable()
-
         }
         binding.ivBack.setOnClickListener {
             findNavController().navigateUp()
         }
         observeUiState()
+
+        binding.signUpFragment = this
         return binding.root
 
     }
     override fun onAddPatientClicked() {
         findNavController().navigate(R.id.action_NextSignUpFragment_to_AddPatientFragment)
     }
-
+    fun onCompleteClick() {
+        if (signUpFields.validateFields()) {
+            // Proceed with signup
+            Log.d("SignUp", "Signup successful!")
+            completeSignUp()
+        } else {
+            Log.d("SignUp", "Please fix errors")
+        }
+    }
     override fun onUserIdReceived(userId: String) {
         TODO("Not yet implemented")
     }
@@ -107,9 +118,11 @@ class NextSignUpFragment : BaseFragment(false) , PopupFragment.PopupListener{
         binding.apply {
             signupFieldsObservable = SignUpFieldsObservable()
         }
+
         binding.completeBtn.setOnClickListener {
-            completeSignUp()
-        }
+            onCompleteClick()        }
+
+
     }
 
     private fun observeSignUpResult(signupResult: SignupResponse?) {
@@ -136,7 +149,6 @@ class NextSignUpFragment : BaseFragment(false) , PopupFragment.PopupListener{
 
 
     private fun completeSignUp() {
-        binding.signupFieldsObservable?.apply {
             lifecycleScope.launch {
                 viewModel.intentChannel.send(
                     SignUpIntent.SignUp(
@@ -146,12 +158,12 @@ class NextSignUpFragment : BaseFragment(false) , PopupFragment.PopupListener{
                         mobile = mobile?.trim() ?: "",
                         email = email?.trim() ?: "",
                         userGroup = "653279ad4d239a1c71f88baf",
-                        nationalId = getNationalID()?.trim() ?: "",
-                        password = getPassword()?.trim() ?: "",
+                        nationalId = binding.nationalIdET.text.toString()?.trim() ?: "",
+                        password = binding.passwordEditText.text.toString()?.trim() ?: "",
 
                     )
                 )
-            }
+
         }
     }
 

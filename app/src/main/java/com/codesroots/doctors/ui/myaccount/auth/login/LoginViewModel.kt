@@ -47,7 +47,7 @@ class LoginViewModel @Inject constructor(
                 when (intent) {
                     is LoginIntent.UserMessageShown -> userMessageShown()
 
-                    is LoginIntent.Login -> login(intent.username, intent.password)
+                    is LoginIntent.Login -> login(intent.username, intent.password,intent.fcm_id)
                     is LoginIntent.ForgotPassword -> forgotPassword(intent.email)
                     is LoginIntent.GoogleLogin -> googleLogin(
                         intent.email,
@@ -71,9 +71,9 @@ class LoginViewModel @Inject constructor(
         }
     }
 
-    private fun login(username: String, password: String) {
+    private fun login(username: String, password: String, fcm_id: String) {
         viewModelJob = viewModelScope.launch {
-            loginUseCase(LoginRequest(username, password)).collect { response ->
+            loginUseCase(LoginRequest(username, password,fcm_id)).collect { response ->
                 _uiState.update { currentUiState ->
                     currentUiState.copy(
                         isLoadingFullScreen = response.loading,

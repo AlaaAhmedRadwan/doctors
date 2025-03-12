@@ -1,18 +1,29 @@
 package com.codesroots.doctors.ui.medicinedetailsfragment// AddMedicineReminderFragment.kt
 
 
+import android.annotation.SuppressLint
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.content.pm.PackageManager
 import android.graphics.Color
+import android.os.Build
+import android.os.Build.*
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.core.content.ContextCompat
+import androidx.core.content.ContextCompat.checkSelfPermission
+import androidx.core.content.ContextCompat.getSystemService
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.isVisible
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
+import androidx.navigation.fragment.navArgs
+import com.codesroots.core.utils.Constants.TAG
 import com.codesroots.data.models.response.medications.addmedicine.AddMedicineResponse
 import com.codesroots.data.models.response.medicine_details.MedicineDetailsData
 import com.codesroots.data.models.response.medicine_details.MedicineDetailsModel
@@ -24,6 +35,8 @@ import com.codesroots.doctors.ui.medicationfragments.MedicationFragmentDirection
 import com.codesroots.doctors.ui.medicationfragments.viewmodel.MedicineIntent
 import com.codesroots.doctors.ui.medicationfragments.viewmodel.MedicineViewModel
 import com.codesroots.doctors.util.image.bindImage
+import com.google.android.gms.tasks.OnCompleteListener
+import com.google.firebase.messaging.FirebaseMessaging
 
 import kotlinx.coroutines.launch
 
@@ -37,6 +50,7 @@ class MedicineDetailsFragment constructor() : BaseFragment(true) {
     private lateinit var medicineDetailsModel: MedicineDetailsData
 
     private val viewModel: MedicineViewModel by viewModels()
+    @SuppressLint("StringFormatInvalid")
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -48,12 +62,11 @@ class MedicineDetailsFragment constructor() : BaseFragment(true) {
         }
 
 
-
         observeUiState()
         getAllData()
 
-        updateDoseStatus(true, true, false, 3)
 
+binding.backIcon.setOnClickListener { findNavController().navigateUp() }
         return binding.root
     }
 
@@ -61,9 +74,6 @@ class MedicineDetailsFragment constructor() : BaseFragment(true) {
     private fun observeDeleteResponse(isDeleted: Boolean?) {
         isDeleted?.let {
             if (it) {
-                Toast.makeText(requireContext(), getString(R.string.delete), Toast.LENGTH_SHORT)
-                    .show()
-
                 findNavController().popBackStack()
             }
 
@@ -84,6 +94,8 @@ class MedicineDetailsFragment constructor() : BaseFragment(true) {
 
 
     private fun editMedicineFragment(medicineModel:MedicineDetailsData) {
+        Log.d("editMedicineFragment", "MedicineModel: $medicineModel")
+
         val action =
             MedicineDetailsFragmentDirections.actionMedicationFragmentToEditMedicineReminderFragment(
                 medicineModel
@@ -108,8 +120,18 @@ class MedicineDetailsFragment constructor() : BaseFragment(true) {
                 }
 
                 if (state.medicineDetails != null) {
+
+                    if (state.medicineDetails.data[0].matchingDoseTime.isNullOrEmpty()){
+                        binding.checkDonBtn.isVisible = false
+                        binding.checkDoneView.isVisible = true
+                    }else{
+                        binding.checkDoneView.isVisible = false
+                        binding.checkDonBtn.isVisible = true
+                    }
                     val medicineId = state.medicineDetails.data[0]._id
+
                     medicineDetailsModel = state.medicineDetails.data[0]
+
                     binding.editIcon.setOnClickListener {
                         editMedicineFragment(medicineDetailsModel)
                     }
@@ -119,33 +141,37 @@ class MedicineDetailsFragment constructor() : BaseFragment(true) {
                     binding.deleteIcon.setOnClickListener {
                         showDeleteConfirmationDialog(medicineId?:"")
                     }
+
                     binding.checkDonBtn.setOnClickListener {
-                        lifecycleScope.launch {
-                            viewModel.intentChannel.send(
-                                MedicineIntent.CheckMedicine(
-                                    medicineId?:"",
-                                    "1"
-                                )
+
+                        val action =
+                            MedicineDetailsFragmentDirections.actionMedicationDetailsFragmentToReminderFragment(
+                                medicineDetailsModel
                             )
-                        }
+                        findNavController().navigate(action)
+//                        lifecycleScope.launch {
+//                            viewModel.intentChannel.send(
+//                                MedicineIntent.TakeMedicine(
+//                                    medicineId?:"",prefUtil.getUserID()?:""
+//                                )
+//                            )
+//                        }
                     }
+                    val data = state.medicineDetails.data[0]
+                    val took1 = data.took!! >= 1  // This sets took1 to true if data.took is 1 or less, otherwise false
+                    val took2 = data.took !! >= 2  // This sets took1 to true if data.took == 1, otherwise false
+                    val took3 = data.took !! >= 3 // This sets took1 to true if data.took == 1, otherwise false
 
 
+                    updateDoseStatus(took1, took2, took3, state.medicineDetails.data[0].totalDoses!!)
 
-                  if (state.medicineDetails.data[0].done == 0){
-                      binding.checkDonBtn.isVisible = true
-                      binding.checkDoneView.isVisible = false
+                    val remainingDoses = ( state.medicineDetails.data[0].totalDoses ?: 0) - ( state.medicineDetails.data[0].dosesTaken ?: 0)
+                    "$remainingDoses Capsules left".also { binding.tvRemainingCapsules.text = it }
 
-                  }else{
-                      binding.checkDoneView.isVisible = true
-                      binding.checkDonBtn.isVisible = false
-
-                  }
 
                 }
-                if (!state.checkMedicine?.data?.medications.isNullOrEmpty()) {
-                    observeCheckDoneResponse()
-                }
+
+
 
                 observeResponse(state.addMedicineData)
             }
@@ -175,7 +201,7 @@ class MedicineDetailsFragment constructor() : BaseFragment(true) {
             viewModel.intentChannel.send(
                 MedicineIntent.MedicineDetails(
                     medicineModel._id ?: "",
-                    "6534e0d1290137a889a7c78e"
+                    prefUtil.getUserID()?:""
                 )
             )
 
@@ -191,76 +217,70 @@ class MedicineDetailsFragment constructor() : BaseFragment(true) {
                     viewModel.intentChannel.send(MedicineIntent.Medicine)
                 }
             } else {
-                Toast.makeText(requireContext(), it.message, Toast.LENGTH_SHORT).show()
+           //     Toast.makeText(requireContext(), it.message, Toast.LENGTH_SHORT).show()
             }
         }
     }
 
 
-    // Sample function to update the UI based on backend data
     private fun updateDoseStatus(
         dose1Taken: Boolean,
         dose2Taken: Boolean,
         dose3Taken: Boolean,
         totalDoses: Int
     ) {
-        // Define Colors
-        val activeColor = Color.parseColor("#386DD8") // Active color for labels
-        val inactiveColor = Color.parseColor("#BCC3CF") // Inactive color for labels
-        // Handle different dose counts based on `totalDoses`
+        binding.stepsTwoDoseView.isVisible = (totalDoses == 2)
+        binding.stepsThreeDoseView.isVisible = (totalDoses == 3)
+
+        when (totalDoses) {
+            3 -> {
+                binding.step3Circle.visibility = View.VISIBLE
+                binding.step3Label.visibility = View.VISIBLE
+                binding.step2Line.visibility = View.VISIBLE
+            }
+
+            2 -> {
+                binding.step3Circle.visibility = View.GONE
+                binding.step3Label.visibility = View.GONE
+                binding.step2Line.visibility = View.VISIBLE
+            }
+
+            1 -> {
+                binding.stepsThreeDoseView.isVisible = false
+            }
+
+            0 -> {
+                binding.step1Circle.visibility = View.GONE
+                binding.step1Label.visibility = View.GONE
+                binding.step2Circle.visibility = View.GONE
+                binding.step2Label.visibility = View.GONE
+                binding.step3Circle.visibility = View.GONE
+                binding.step3Label.visibility = View.GONE
+                binding.step2Line.visibility = View.GONE
+            }
+        }
+
 
         // Step 1
         val step1Circle = binding.step1Circle
-        val step1Label = binding.step1Label
+        val step1Label = binding.step1Text
         val step1Line = binding.step1LineComplete
         val stepOrangeLine = binding.step1LineOrange
         val stepGreyLine = binding.step1LineGrey
 
         // Step 2
         val step2Circle = binding.step2Circle
-        val step2Label = binding.step2Label
+        val step2Label = binding.step2Text
         val step2Line = binding.step2Line
         val stepOrangeLine2 = binding.step2LineOrange
         val stepGreyLine2 = binding.step2LineGrey
         // Step 3
         val step3Circle = binding.step3Circle
         val step3Label = binding.step3Label
-        when (totalDoses) {
-            3 -> {
-                // All 3 steps visible
-                step3Circle.visibility = View.VISIBLE
-                step3Label.visibility = View.VISIBLE
-                step2Line.visibility = View.VISIBLE
-            }
 
-            2 -> {
-                // Show only the first two steps, hide third step
-                step3Circle.visibility = View.GONE
-                step3Label.visibility = View.GONE
-                step2Line.visibility = View.VISIBLE
-            }
-
-            1 -> {
-                // Show only the first step, hide second and third steps
-                step2Circle.visibility = View.GONE
-                step2Label.visibility = View.GONE
-                step3Circle.visibility = View.GONE
-                step3Label.visibility = View.GONE
-                step2Line.visibility = View.GONE
-            }
-
-            0 -> {
-                // If no doses taken, hide everything
-                step1Circle.visibility = View.GONE
-                step1Label.visibility = View.GONE
-                step2Circle.visibility = View.GONE
-                step2Label.visibility = View.GONE
-                step3Circle.visibility = View.GONE
-                step3Label.visibility = View.GONE
-                step2Line.visibility = View.GONE
-            }
-        }
-
+        // Define Colors
+        val activeColor = Color.parseColor("#386DD8") // Active color for labels
+        val inactiveColor = Color.parseColor("#BCC3CF") // Inactive
 
         if (dose1Taken) {
             step1Circle.setBackgroundResource(R.drawable.check_dose_done) // Active circle style

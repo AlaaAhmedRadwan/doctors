@@ -13,7 +13,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:padding="@dimen/_3sdp"
+        android:padding="@dimen/_1sdp"
         android:layout_margin="@dimen/_4sdp"
         android:gravity="center"
         android:background="@drawable/category_background">
@@ -34,12 +34,13 @@
             android:id="@+id/tvDoses"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:paddingHorizontal="16dp"
-            android:paddingVertical="8dp"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="2dp"
             android:text="3"
-            android:textColor="@color/black"
+            android:textColor="@color/primary_color"
             android:textSize="14sp"
             tools:text="3"
+            android:visibility="gone"
             android:background="@drawable/rounded_grey_bg"
             />
 

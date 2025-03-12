@@ -228,62 +228,47 @@ object SignUpDataBindingValidation {
     }
 }
 // SignUpValidator.kt
-
 object SignUpValidator {
     fun validateAndNavigate(
         binding: SignUpFragmentBinding?,
         findNavController: () -> NavController
     ): Boolean {
-        binding?.signupFieldsObservable?.apply {
+        if (binding == null) return false
+
+        binding.signupFieldsObservable?.apply {
             val firstName = getFirstName()?.trim()
             val lastName = getLastName()?.trim()
             val username = getUserName()?.trim()
             val mobile = getMobileNumber()?.trim()
             val email = getEmail()?.trim()
 
-            if (firstName.isNullOrBlank()) {
-                binding.textInputLayoutFirstName.error = "First Name is required"
-                binding.textInputLayoutFirstName.requestFocus()
-                return false
-            } else if (firstName.length < 3) {
-                binding.textInputLayoutFirstName.error = "The first name cannot be less than two letters"
-                binding.textInputLayoutFirstName.requestFocus()
-            } else  {
-                binding.textInputLayoutFirstName.error = null
+            // Helper function to validate fields
+            fun validateField(value: String?, inputLayout: TextInputLayout, fieldName: String, minLength: Int = 1): Boolean {
+                return when {
+                    value.isNullOrBlank() -> {
+                        inputLayout.error = "$fieldName is required"
+                        inputLayout.requestFocus()
+                        false
+                    }
+                    value.length < minLength -> {
+                        inputLayout.error = "$fieldName must be at least $minLength characters"
+                        inputLayout.requestFocus()
+                        false
+                    }
+                    else -> {
+                        inputLayout.error = null
+                        true
+                    }
+                }
             }
 
-            if (lastName.isNullOrBlank()) {
-                binding.inputLayoutLastName.error = "Last Name is required"
-                binding.inputLayoutLastName.requestFocus()
-                return false
-            }    else if (lastName.length < 3) {
-            binding.inputLayoutLastName.error = "The last name cannot be less than two letters"
-            binding.inputLayoutLastName.requestFocus()}
-            else {
-                binding.inputLayoutLastName.error = null
-            }
+            // Perform validations
+            if (!validateField(firstName, binding.textInputLayoutFirstName, "First Name", minLength = 2)) return false
+            if (!validateField(lastName, binding.inputLayoutLastName, "Last Name", minLength = 2)) return false
+            if (!validateField(username, binding.inputUserName, "Username", minLength = 5)) return false
+            if (!validateField(mobile, binding.inputLayoutMobile, "Mobile Number", minLength = 10)) return false
 
-            if (username.isNullOrBlank()) {
-                binding.inputUserName.error = "Username is required"
-                binding.inputUserName.requestFocus()
-                return false
-            }
-           else if (username.length < 5) {
-            binding.inputUserName.error = "The username cannot be less than five letters"
-            binding.inputUserName.requestFocus()
-        }
-            else {
-                binding.inputUserName.error = null
-            }
-
-            if (mobile.isNullOrBlank()) {
-                binding.inputLayoutMobile.error = "Mobile Number is required"
-                binding.inputLayoutMobile.requestFocus()
-                return false
-            } else {
-                binding.inputLayoutMobile.error = null
-            }
-
+            // Email validation
             if (email.isNullOrBlank()) {
                 binding.inputLayoutEmail.error = "Email is required"
                 binding.inputLayoutEmail.requestFocus()
@@ -296,19 +281,20 @@ object SignUpValidator {
                 binding.inputLayoutEmail.error = null
             }
 
-            // If all fields are valid, proceed with navigation
+            // If all fields are valid, navigate
             val action = SignUpFragmentDirections.actionSignUpFragmentToNextFragment(
-                firstName = firstName,
-                lastName = lastName,
-                username = username,
-                mobile = mobile,
+                firstName = firstName!!,
+                lastName = lastName!!,
+                username = username!!,
+                mobile = mobile!!,
                 userGroup = "653279ad4d239a1c71f88baf",
-                email = email
+                email = email!!
             )
             findNavController().navigate(action)
             return true
         }
-
         return false
     }
 }
+
+

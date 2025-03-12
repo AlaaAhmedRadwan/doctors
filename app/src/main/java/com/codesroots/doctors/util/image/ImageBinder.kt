@@ -2,7 +2,9 @@ package com.codesroots.doctors.util.image
 
 import android.view.View
 import android.widget.ImageView
+import android.widget.ProgressBar
 import android.widget.TextView
+import androidx.core.content.ContextCompat
 import androidx.databinding.BindingAdapter
 import androidx.fragment.app.FragmentManager
 import androidx.viewpager.widget.ViewPager
@@ -90,6 +92,42 @@ fun bindImageFull(imgView: ImageView, imgUrl: String?) {
             }
         }
     }
+}
+@BindingAdapter("setTextColorByValue")
+fun setTextColorByValue(textView: TextView, value: Double?) {
+    value?.let {
+        val color = when {
+            it > 0 -> ContextCompat.getColor(textView.context, R.color.orange)  // Green for positive
+            it < 0 -> ContextCompat.getColor(textView.context, R.color.red)    // Red for negative
+            else -> ContextCompat.getColor(textView.context, R.color.green)   // Orange for zero
+        }
+        textView.setTextColor(color)
+    }
+}
+@BindingAdapter("intToString")
+fun setIntToString(view: TextView, value: Int?) {
+    view.text = value?.toString() ?: "N/A" // Default text when null
+}
+    @BindingAdapter("doubleToString")
+    fun setDoubleToString(view: TextView, value: Double?) {
+        value?.let {
+            view.text = String.format("%.2f", it) // يعرض برقمين عشريين فقط
+        } ?: run {
+            view.text = "N/A"
+        }
+
+}
+    @BindingAdapter("setArrowIcon")
+    fun setArrowIcon(view: ImageView, value: Double?) {
+        if (value != null) {
+            view.setImageResource(if (value > 0) R.drawable.arrow_rise else if (value < 0) R.drawable.arrow_down else R.drawable.arrow_zero)
+        } else {
+            view.setImageResource(R.drawable.arrow_zero) // Optional: Handle null case
+        }
+    }
+@BindingAdapter("app:progress")
+fun setProgress(progressBar: ProgressBar, value: Double?) {
+    progressBar.progress = value?.let { Math.round(it).toInt() } ?: 0
 }
 
 

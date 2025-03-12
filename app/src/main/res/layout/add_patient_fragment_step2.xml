@@ -9,8 +9,8 @@
             name="patientFieldsObservable"
             type="com.codesroots.doctors.ui.addpatient.AddPatientFieldsObservable" />
         <variable
-            name="signupFieldsObservable"
-            type="com.codesroots.doctors.ui.myaccount.auth.signup.SignUpFieldsObservable" />
+            name="data"
+            type="com.codesroots.data.models.response.addpatient.getpatient.User" />
 
 
     </data>
@@ -262,6 +262,7 @@
                             android:layout_height="wrap_content"
                             android:background="@drawable/spinner_background"
                             android:padding="@dimen/_16sdp"
+
                             android:spinnerMode="dropdown"
                             app:endIconDrawable="@drawable/ic_dropdown" />
                     </com.google.android.material.textfield.TextInputLayout>
@@ -324,7 +325,6 @@
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/textInputLayoutFirstName"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                    firstNameValidator="@{signupFieldsObservable.firstName}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
@@ -340,13 +340,14 @@
                     app:layout_constraintTop_toBottomOf="@+id/tvNextOfKin">
 
                     <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/editTextFirstName"
+                        android:id="@+id/editTextNextOfKinName"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:background="@drawable/selected_category_background"
                         android:hint="@string/name"
-                        android:inputType="text"
-                        android:text="@={signupFieldsObservable.firstName}" />
+                        android:textColor="#9CA4AB"
+                        android:text="@{data.first_name}"
+                        android:inputType="text"/>
                 </com.google.android.material.textfield.TextInputLayout>
 
 
@@ -408,8 +409,8 @@
                             android:hint="@string/mobile"
                             android:inputType="phone"
                             android:maxLength="15"
-                            android:text="@={signupFieldsObservable.mobileNumber}"
-                            />
+
+                            android:textColor="#9CA4AB" />
                     </LinearLayout>
 
                 </com.google.android.material.textfield.TextInputLayout>
@@ -431,7 +432,6 @@
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/textInputLayoutClinicName"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                    firstNameValidator="@{signupFieldsObservable.firstName}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
@@ -452,7 +452,9 @@
                         android:layout_height="wrap_content"
                         android:background="@drawable/selected_category_background"
                         android:inputType="text"
-                        android:text="@={signupFieldsObservable.firstName}" />
+                        android:textColor="#9CA4AB"
+
+                      />
                 </com.google.android.material.textfield.TextInputLayout>
 
 
@@ -472,7 +474,7 @@
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/textInputLayoutTeamName"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                    firstNameValidator="@{signupFieldsObservable.firstName}"
+
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
@@ -493,7 +495,9 @@
                         android:layout_height="wrap_content"
                         android:background="@drawable/selected_category_background"
                         android:inputType="text"
-                        android:text="@={signupFieldsObservable.firstName}" />
+                        android:textColor="#9CA4AB"
+
+            />
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <TextView
@@ -511,7 +515,6 @@
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/textInputLayoutNurseName"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                    firstNameValidator="@{signupFieldsObservable.firstName}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
@@ -531,8 +534,10 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:background="@drawable/selected_category_background"
+                        android:textColor="#9CA4AB"
+
                         android:inputType="text"
-                        android:text="@={signupFieldsObservable.firstName}" />
+                      />
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <TextView

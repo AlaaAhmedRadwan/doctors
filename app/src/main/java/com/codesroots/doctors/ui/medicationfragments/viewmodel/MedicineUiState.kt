@@ -8,6 +8,7 @@ import com.codesroots.data.models.response.medications.check_medicine.CheckMedic
 import com.codesroots.data.models.response.medications_time.Medicationtime
 import com.codesroots.data.models.response.medicine_details.MedicineDetailsModel
 import com.codesroots.data.models.response.medicine_list.MedicineListModel
+import com.codesroots.data.models.response.takemedicine.TakeMedicineResponse
 import com.codesroots.data.models.ui.MedicineModel
 
 
@@ -20,6 +21,7 @@ data class MedicineUiState(
     val data:  List<MedicineModel>? = null,
     val medicineList:  MedicineListModel? = null,
     val medicineDetails:  MedicineDetailsModel? = null,
+    val takeMedicineData:  TakeMedicineResponse? = null,
     val time:  List<Medicationtime>? = null,
     val checkMedicine:  CheckMedicineResponse? = null,
     val addMedicineData:  AddMedicineResponse? = null,

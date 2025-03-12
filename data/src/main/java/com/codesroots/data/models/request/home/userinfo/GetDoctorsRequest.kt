@@ -11,6 +11,7 @@ data class GetUserInfoRequest(val id: String) {
                 first_name
                 last_name
                 email
+                mobile
                 photo
                 biography
                 gender

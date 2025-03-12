@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">طبيب</string>
+    <string name="app_name">Doctors</string>
     <string name="action_settings">Settings</string>
     <!-- Strings used for fragments for navigation -->
     <string name="first_fragment_label">First Fragment</string>
@@ -78,7 +78,7 @@
     <string name="edit_profile">تعديل الملف الشخصي</string>
     <string name="history">السجل</string>
     <string name="about_app">عن التطبيق</string>
-    <string name="contact_us">تواصل معنا</string>
+    <string name="contact_us">contact</string>
     <string name="delete_acc">مسح الحساب</string>
     <string name="log_out">تسجيل خروج</string>
     <string name="terms">شروط الاستخدام</string>
@@ -87,7 +87,7 @@
     <string name="more">المزيد</string>
     <string name="medication">الادوية</string>
     <string name="vital">Vital</string>
-    <string name="welcome_user">   اهلا بك</string>
+    <string name="welcome_user">   اهلا بك,</string>
     <string name="add_reminder">إضافة تذكير </string>
     <string name="message">رسالة</string>
     <string name="vital_signs">علامات حيوية</string>
@@ -104,7 +104,7 @@
     <string name="reorder">اعادة</string>
     <string name="clicking_next_means_you_agree_to">الضغط فوق التالي يعني موافقتك على</string>
     <string name="or_continue_with">او التسجيل بواسطة</string>
-    <string name="we_have_sent_a_verification_code">لقد أرسلنا رمز التحقق</string>
+    <string name="we_have_sent_a_verification_code">We , have sent a verification code</string>
     <string name="weight">الوزن</string>
     <string name="send">ارسال</string>
     <string name="enterNewPw"> كلمة المرور الجديدة</string>
@@ -135,5 +135,11 @@
     <string name="are_you_sure_you_want_to_delete">Are you sure you want to delete this medicine?</string>
 
     <string name="cancel">Cancel</string>
+    <string name="dismiss" />
+    <string name="remind_me" />
+    <string name="check_done" />
+    <string name="care_givers">Care Givers</string>
+    <string name="user">User</string>
+    <string name="check_the_message_we_sent">Check the message we sent</string>
 
 </resources>

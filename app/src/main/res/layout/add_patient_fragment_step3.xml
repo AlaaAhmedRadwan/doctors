@@ -226,19 +226,33 @@
 
                 <TextView
                     android:id="@+id/tvSuccess"
-                    android:layout_width="@dimen/_200sdp"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_16sdp"
                     android:lines="2"
-                    android:text=" Your Info Added successfully  "
+                    android:gravity="center"
+                    android:text=" Your Info Added"
                     android:textAlignment="center"
                     android:textColor="@color/black"
                     android:textFontWeight="700"
                     android:textSize="@dimen/_16sdp"
-                     android:lineHeight="32dp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/successIV" />
+
+                <TextView
+                    android:id="@+id/tvSuccess2"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="successfully"
+                    android:textAlignment="center"
+                    android:textColor="@color/black"
+                    android:textFontWeight="700"
+                    android:textSize="@dimen/_16sdp"
+                    app:layout_constraintEnd_toEndOf="@+id/tvSuccess"
+                    app:layout_constraintStart_toStartOf="@+id/tvSuccess"
+                    app:layout_constraintTop_toBottomOf="@+id/tvSuccess" />
 
 
 
@@ -249,11 +263,13 @@
                 android:id="@+id/save"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/_45sdp"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
                 android:layout_marginBottom="32dp"
                 android:background="@drawable/login_button_background"
+
                 android:gravity="center"
                 android:text="@string/home"
-
                 android:textColor="@color/white"
                 android:textFontWeight="700"
                 android:textSize="@dimen/_14sdp"

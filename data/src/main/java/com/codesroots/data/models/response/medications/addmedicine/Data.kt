@@ -11,6 +11,7 @@ data class Data(
     val dosesTaken: Int,
     val dosesTimes: String,
     val duration: Int,
+    val route: Int,
     val form: String,
     val medicationtimes: String,
     val name: String,

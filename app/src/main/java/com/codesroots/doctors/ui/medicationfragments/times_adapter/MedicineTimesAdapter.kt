@@ -70,7 +70,7 @@ class MedicineTimesAdapter(
 
             binding.root.setOnClickListener {
                 selectedItem = item
-                onItemClick(item.id?:"") // Send selected item ID
+                item.id?.let { it1 -> onItemClick(it1) } // Send selected item ID
                 notifyDataSetChanged() // Refresh the UI
 
             }

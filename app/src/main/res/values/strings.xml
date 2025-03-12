@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name" translatable="false">doctor</string>
+    <string name="app_name" translatable="false">Doctors</string>
     <string name="action_settings">Settings</string>
     <!-- Strings used for fragments for navigation -->
     <string name="first_fragment_label">First Fragment</string>
@@ -24,7 +24,7 @@
     <string name="board_title2">Monitor vital signs and case progress</string>
     <string name="board_title3">Medications reminder</string>
     <string name="board_title4">Connect with the Experts</string>
-    <string name="board_title5">Instantadvise and help.</string>
+    <string name="board_title5">Instant advise and help.</string>
 
 
     <string name="start">get Start</string>
@@ -56,7 +56,7 @@
     <string name="enterFirstName">Enter your first name</string>
     <string name="have_an_account">Already have an account ?</string>
     <string name="enterMobileNum">Please add your mobile number</string>
-    <string name="hospital_id">Please Add ID</string>
+    <string name="hospital_id">Your Hospital  ID</string>
     <string name="confirmPW">Confirm password</string>
     <string name="patient_info">Patient Info</string>
     <string name="birth_of_date">Birth of date</string>
@@ -78,16 +78,16 @@
     <string name="edit_profile">Edit Profile</string>
     <string name="history">History</string>
     <string name="about_app">About App</string>
-    <string name="contact_us">Contact Us</string>
+    <string name="contact_us">Contact</string>
     <string name="delete_acc">Delete Acc</string>
     <string name="log_out">Logout</string>
-    <string name="terms">terms of use</string>
+    <string name="terms">Terms of use</string>
     <string name="home">Home</string>
     <string name="appointment">Appointments</string>
     <string name="more">More</string>
     <string name="medication">medication</string>
     <string name="vital">Vital</string>
-    <string name="welcome_user">Welcome  </string>
+    <string name="welcome_user">Welcome  ,</string>
     <string name="add_reminder">Add Reminder</string>
     <string name="message">message</string>
     <string name="vital_signs">Vital signs</string>
@@ -108,7 +108,7 @@
 
     <string name="edit">Edit</string>
     <string name="reorder">Reorder</string>
-    <string name="clicking_next_means_you_agree_to">Clicking next means you agree to</string>
+    <string name="clicking_next_means_you_agree_to">Clicking next means you agree to </string>
     <string name="or_continue_with">Or continue with</string>
     <string name="we_have_sent_a_verification_code">We , have sent a verification code</string>
     <string name="weight">Weight</string>
@@ -129,6 +129,13 @@
     <string name="marital_state">Marital State</string>
     <string name="language">language</string>
     <string name="name">Name</string>
+    <string name="dismiss">Dismiss</string>
+    <string name="remind_me" >Remind me</string>
+    <string name="check_done">Check done</string>
+    <string name="msg_token_fmt" />
+    <string name="care_givers">Care Givers</string>
+    <string name="user">User</string>
+    <string name="check_the_message_we_sent">Check the message we sent</string>
     <string-array name="vital_categories">
         <item>pressures</item>
         <item>beats</item>

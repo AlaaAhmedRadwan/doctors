@@ -9,8 +9,8 @@
         <shape>
             <solid android:color="@color/white" />
             <corners
-                android:topLeftRadius="@dimen/_18sdp"
-                android:topRightRadius="@dimen/_18sdp" />
+                android:topLeftRadius="@dimen/_24sdp"
+                android:topRightRadius="@dimen/_24sdp" />
         </shape>
     </item>
 

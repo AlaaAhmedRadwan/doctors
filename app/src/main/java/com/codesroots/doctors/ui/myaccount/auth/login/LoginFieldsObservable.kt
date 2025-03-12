@@ -5,6 +5,7 @@ import androidx.databinding.Bindable
 import com.codesroots.doctors.BR
 class LoginFieldsObservable: BaseObservable() {
     private var username: String? = null
+    private var email: String? = null
     private var password: String? = null
 
     @Bindable
@@ -15,6 +16,16 @@ class LoginFieldsObservable: BaseObservable() {
     fun setUsername(username: String?) {
         this.username = username
         notifyPropertyChanged(BR.username)
+    }
+
+    @Bindable
+    fun getEmail(): String? {
+        return email
+    }
+
+    fun setEmail(email: String?) {
+        this.email = email
+        notifyPropertyChanged(BR.email)
     }
 
     @Bindable

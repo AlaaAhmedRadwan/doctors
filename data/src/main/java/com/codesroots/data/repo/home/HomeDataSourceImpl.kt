@@ -8,12 +8,9 @@ import com.codesroots.core.network.DataState
 import com.codesroots.data.GraphqlRequest
 import com.codesroots.data.mapper.home.reports.HomeReportsMapper
 import com.codesroots.data.mapper.home.userinfo.UserInfoMapper
-import com.codesroots.data.mapper.medicine.DeleteMedicineReminderMapper
 import com.codesroots.data.models.request.home.userinfo.GetUserInfoRequest
-import com.codesroots.data.models.request.medicine.DeleteMedicineReminder
 import com.codesroots.data.models.response.homereport.HomeReportResponse
 import com.codesroots.data.models.response.homereport.UserInfoModel
-import com.codesroots.data.models.response.homereport.UserInfoResponse
 
 import com.codesroots.data.remote.ApiService
 import dagger.hilt.android.qualifiers.ApplicationContext

@@ -28,15 +28,24 @@
             android:orientation="vertical">
             <!-- Image positioned halfway inside and halfway outside -->
 
+            <ImageView
+                android:id="@+id/ivBack"
+                android:layout_width="@dimen/_24sdp"
+                android:layout_height="@dimen/_24sdp"
+                android:layout_marginStart="12dp"
+                android:src="@drawable/close_ic"
+                app:layout_constraintBottom_toBottomOf="@+id/textViewCheckMessage"
+                app:layout_constraintStart_toStartOf="parent"
+                />
 
             <TextView
                 android:id="@+id/textViewCheckMessage"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="32dp"
-                android:text="Check the message we sent"
+                android:text="@string/check_the_message_we_sent"
                 android:textColor="#000000"
-                android:textSize="@dimen/_18sdp"
+                android:textSize="@dimen/_16sdp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />

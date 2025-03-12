@@ -1,6 +1,7 @@
 package com.codesroots.doctors.ui.vitalsignsfragment
 
 import android.annotation.SuppressLint
+import android.app.DatePickerDialog
 import android.content.ContentValues
 import android.graphics.Color
 import android.os.Build
@@ -10,22 +11,15 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.AdapterView
-import android.widget.ArrayAdapter
 import androidx.annotation.RequiresApi
-import androidx.core.view.isVisible
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
-import com.codesroots.data.models.response.vitalsign.VitalSign
-import com.codesroots.data.models.response.vitalsign.alltabels.Beat
-import com.codesroots.data.models.response.vitalsign.alltabels.Fluid
-import com.codesroots.data.models.response.vitalsign.alltabels.Oxygen
-import com.codesroots.data.models.response.vitalsign.alltabels.Pressure
-import com.codesroots.data.models.response.vitalsign.alltabels.Rb
-import com.codesroots.data.models.response.vitalsign.alltabels.VitalTabelsResponse
-import com.codesroots.data.models.response.vitalsign.alltabels.Weight
+import com.codesroots.data.models.response.chartdata.ChartData
+import com.codesroots.data.models.response.chartdata.ChartDataResponse
+import com.codesroots.data.models.response.vitalsign.alltabels.VitalTablesResponse
 import com.codesroots.doctors.base.BaseFragment
 import com.codesroots.doctors.databinding.VitalSignsFragmentBinding
 import com.codesroots.doctors.ui.reportsfragment.ReportsIntent
@@ -36,9 +30,14 @@ import com.github.mikephil.charting.data.Entry
 import com.github.mikephil.charting.data.LineData
 import com.github.mikephil.charting.data.LineDataSet
 import com.github.mikephil.charting.formatter.IndexAxisValueFormatter
+import com.google.android.material.datepicker.MaterialDatePicker
 import kotlinx.coroutines.launch
+import java.text.SimpleDateFormat
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
+import java.util.Calendar
+import java.util.Date
+import java.util.Locale
 
 
 class VitalSignsFragment : BaseFragment(true) {
@@ -46,7 +45,8 @@ class VitalSignsFragment : BaseFragment(true) {
     private lateinit var binding: VitalSignsFragmentBinding
 
     private val viewModel: ReportsViewModel by viewModels()
-
+    private var startDate:String=""
+    private val  endDate: String =""
     @RequiresApi(Build.VERSION_CODES.O)
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -59,7 +59,10 @@ class VitalSignsFragment : BaseFragment(true) {
         }
         setupInitialChart()
         observeUiState()
-        getAllData()
+        getAllData("","")
+        binding.filterIcon.setOnClickListener {
+            showDateRangePicker()
+        }
         return binding.root
     }
 
@@ -78,8 +81,8 @@ class VitalSignsFragment : BaseFragment(true) {
                     }
                     Log.i(ContentValues.TAG, "observeUiState: ${it.message}")
 
-                    it.vitalTablesData?.let { it1 -> setupSpinner(it1) }
-                    it.vitalTablesData?.let { it1 -> updateChartData(it1, "pressures") }
+                    it.chartData?.let { it1 -> setupSpinner(it1) }
+                    it.chartData?.let { it1 -> updateChartData(it1, "pressures") }
                 }
             }
         }
@@ -89,13 +92,37 @@ class VitalSignsFragment : BaseFragment(true) {
 
 
     @SuppressLint("HardwareIds")
-    private fun getAllData() {
+    private fun getAllData(startDate: String, endDate: String) {
         lifecycleScope.launch {
-            viewModel.intentChannel.send(ReportsIntent.VitalTables(prefUtil.getUserID()!!))
+            viewModel.intentChannel.send(
+                ReportsIntent.GetChartData(prefUtil.getUserID()!!, startDate, endDate)
+            )
         }
     }
+    private fun showDateRangePicker() {
+        val builder = MaterialDatePicker.Builder.dateRangePicker()
+        builder.setTitleText("Select Date Range")
 
-    private fun setupSpinner(data: VitalTabelsResponse) {
+        val dateRangePicker = builder.build()
+
+        dateRangePicker.addOnPositiveButtonClickListener { selection ->
+            val startDateMillis = selection.first
+            val endDateMillis = selection.second
+
+            val startDate = formatDate(startDateMillis)
+            val endDate = formatDate(endDateMillis)
+
+            // Update UI
+            binding.textSelectDate.text = "$startDate to $endDate"
+
+            // Send data to fragment to update chart
+            getAllData(startDate, endDate)
+        }
+
+        dateRangePicker.show(parentFragmentManager, "DATE_PICKER")
+    }
+
+    private fun setupSpinner(data: ChartDataResponse) {
         binding.dropdownMenu.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             @RequiresApi(Build.VERSION_CODES.O)
             override fun onItemSelected(
@@ -115,54 +142,49 @@ class VitalSignsFragment : BaseFragment(true) {
     }
 
     @RequiresApi(Build.VERSION_CODES.O)
-    private fun updateChartData(vitalData: VitalTabelsResponse, category: String) {
+    private fun updateChartData(chartDataResponse: ChartDataResponse, category: String) {
+        val chartData = chartDataResponse.data.chartData ?: ChartData()
+
         val (readings, dates) = when (category) {
             "pressures" -> {
-                val values = vitalData.pressures?.mapNotNull { it.sys } ?: emptyList()
-                val createdAtDates =
-                    vitalData.pressures?.mapNotNull { it.createdAt?.let { formatDate(it) } }
-                        ?: emptyList()
+                binding.name.text = "Blood Pressure"
+                val values = chartDataResponse.data.pressures?.mapNotNull { it.sys?.toDouble() } ?: emptyList()
+                val createdAtDates = chartData.latestPressure.mapNotNull { it.createdAt?.let { formatDate(it) } }
                 values to createdAtDates
             }
 
             "beats" -> {
-                val values = vitalData.beats?.mapNotNull { it.value } ?: emptyList()
-                val createdAtDates =
-                    vitalData.beats?.mapNotNull { it.createdAt?.let { formatDate(it) } }
-                        ?: emptyList()
+                binding.name.text = "Heart Rate"
+                val values = chartDataResponse.data.beats?.mapNotNull { it.value?.toDouble() } ?: emptyList()
+                val createdAtDates = chartData.latestBeats.mapNotNull { it.createdAt?.let { formatDate(it) } }
                 values to createdAtDates
             }
 
             "fluids" -> {
-                val values = vitalData.fluids?.mapNotNull { it.balance } ?: emptyList()
-                val createdAtDates =
-                    vitalData.fluids?.mapNotNull { it.createdAt?.let { formatDate(it) } }
-                        ?: emptyList()
+                binding.name.text = "Fluids Balance"
+                val values = chartDataResponse.data.fluids?.mapNotNull { it.balance?.toDouble() } ?: emptyList()
+                val createdAtDates = chartData.latestFluids.mapNotNull { it.createdAt?.let { formatDate(it) } }
                 values to createdAtDates
             }
 
             "oxygen" -> {
-                val values = vitalData.oxygen?.mapNotNull { it.value } ?: emptyList()
-                val createdAtDates =
-                    vitalData.oxygen?.mapNotNull { it.createdAt?.let { formatDate(it) } }
-                        ?: emptyList()
+                binding.name.text = "Oxygen Level"
+                val values = chartDataResponse.data.oxygen?.mapNotNull { it.value?.toDouble() } ?: emptyList()
+                val createdAtDates = chartData.latestOxygen.mapNotNull { it.createdAt?.let { formatDate(it) } }
                 values to createdAtDates
             }
 
-
             "rbs" -> {
-                val values = vitalData.rbs?.mapNotNull { it.value } ?: emptyList()
-                val createdAtDates =
-                    vitalData.rbs?.mapNotNull { it.createdAt?.let { formatDate(it) } }
-                        ?: emptyList()
+                binding.name.text = "Blood Sugar Level"
+                val values = chartDataResponse.data.rbs?.mapNotNull { it.value?.toDouble() } ?: emptyList()
+                val createdAtDates = chartData.latestRBS.mapNotNull { it.createdAt?.let { formatDate(it) } }
                 values to createdAtDates
             }
 
             "weight" -> {
-                val values = vitalData.weight?.mapNotNull { it.value } ?: emptyList()
-                val createdAtDates =
-                    vitalData.weight?.mapNotNull { it.createdAt?.let { formatDate(it) } }
-                        ?: emptyList()
+                binding.name.text = "Weight"
+                val values = chartDataResponse.data.weight?.mapNotNull { it.value?.toDouble() } ?: emptyList()
+                val createdAtDates = chartData.latestWeight.mapNotNull { it.createdAt?.let { formatDate(it) } }
                 values to createdAtDates
             }
 
@@ -171,12 +193,13 @@ class VitalSignsFragment : BaseFragment(true) {
 
         setupChart(binding.lineChart, readings, dates)
     }
+
     @RequiresApi(Build.VERSION_CODES.O)
     private fun setupInitialChart() {
         // Load pressures data initially when the fragment is opened
         lifecycleScope.launch {
             viewModel.uiState.collect { uiState ->
-                uiState.vitalTablesData?.let {
+                uiState.chartData?.let {
                     updateChartData(it, "pressures")
                 }
             }
@@ -189,7 +212,10 @@ class VitalSignsFragment : BaseFragment(true) {
         val formatter = DateTimeFormatter.ofPattern("MMM dd, yyyy")
         return zonedDateTime.format(formatter)
     }
-
+    private fun formatDate(timeInMillis: Long): String {
+        val sdf = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+        return sdf.format(Date(timeInMillis))
+    }
 
     private fun setupChart(chart: LineChart, readings: List<Double>, dates: List<String>) {
         val entries = readings.mapIndexed { index, value ->
@@ -202,9 +228,9 @@ class VitalSignsFragment : BaseFragment(true) {
         }
 
         val dataSet = LineDataSet(entries, "Vital Data").apply {
-            color = Color.parseColor("#ab9afe")
+            color = Color.parseColor("#065180")
             valueTextColor = Color.TRANSPARENT
-            lineWidth = 4f
+            lineWidth = 5f
             setDrawCircles(false)
             setDrawValues(false)
             mode = LineDataSet.Mode.CUBIC_BEZIER
@@ -249,5 +275,7 @@ class VitalSignsFragment : BaseFragment(true) {
             invalidate()  // Force a redraw of the chart
         }
     }
+
+
 }
 

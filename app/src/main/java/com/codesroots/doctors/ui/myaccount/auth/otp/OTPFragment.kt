@@ -79,6 +79,7 @@ class OTPFragment : BaseFragment(false) {
 
                 }
             }
+            ivBack.setOnClickListener { findNavController().popBackStack() }
             sendCode.setOnClickListener {
                 if (!editTextEmail.text.isNullOrEmpty()) {
                     forgotPassword()

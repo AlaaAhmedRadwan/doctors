@@ -5,7 +5,6 @@ import com.codesroots.data.GraphqlRequest
 import com.codesroots.data.models.request.home.userinfo.GetUserInfoRequest
 import com.codesroots.data.models.response.homereport.HomeReportResponse
 import com.codesroots.data.models.response.homereport.UserInfoModel
-import com.codesroots.data.models.ui.doctors.filter.FilterDataUI
 
 import kotlinx.coroutines.flow.Flow
 

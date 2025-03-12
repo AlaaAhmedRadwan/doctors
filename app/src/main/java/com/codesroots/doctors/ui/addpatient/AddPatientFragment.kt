@@ -7,26 +7,31 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
+import android.widget.Spinner
 import android.widget.Toast
+import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
+import com.codesroots.data.models.response.addpatient.getpatient.Data
+import com.codesroots.data.models.response.addpatient.getpatient.User
 import com.codesroots.data.models.ui.addpatient.Diagnosis
 import com.codesroots.doctors.R
 import com.codesroots.doctors.base.BaseFragment
 import com.codesroots.doctors.databinding.AddPatientFragmentBinding
 import com.codesroots.doctors.ui.addpatient.viewmodel.AddPatientViewModel
 import com.codesroots.doctors.ui.addpatient.viewmodel.addPatientIntent
+import com.codesroots.doctors.ui.medicinedetailsfragment.MedicineDetailsFragmentDirections
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
-
 class AddPatientFragment : BaseFragment(false) {
 
     private var _binding: AddPatientFragmentBinding? = null
     private val binding get() = _binding!!
-    private val viewModel: AddPatientViewModel by viewModels()
+    private val viewModel: AddPatientViewModel by activityViewModels()
+    private var patientData: User? = null
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -35,142 +40,101 @@ class AddPatientFragment : BaseFragment(false) {
         _binding = AddPatientFragmentBinding.inflate(inflater, container, false)
         setupUI()
         observeUiState()
+        fetchPatientData()
         return binding.root
+    }
+
+    private fun fetchPatientData() {
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewModel.intentChannel.send(addPatientIntent.GetPatientData(prefUtil.getUserID()!!))
+        }
     }
 
     private fun setupUI() {
         binding.apply {
             patientFieldsObservable = AddPatientFieldsObservable()
-            save.setOnClickListener { addPatient() }
             ivBack.setOnClickListener { findNavController().popBackStack() }
-
-            // Setup spinners
-            setupSpinner(
-                spinner = spinnerMaritalState,
-                items = listOf("Single", "Married", "Divorced", "Widowed")
-            )
-            setupSpinner(
-                spinner = spinnerLanguage,
-                items = listOf("English", "Arabic", "French", "Spanish")
-            )
+            setupSpinners()
         }
     }
 
-    private fun setupSpinner(spinner: android.widget.Spinner, items: List<String>) {
-        val adapter = ArrayAdapter(
-            requireContext(),
-            android.R.layout.simple_spinner_item,
-            items
-        ).apply {
-            setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        }
-        spinner.adapter = adapter
+    private fun setupSpinners() {
+        setupSpinner(binding.spinnerMaritalState, listOf("Single", "Married", "Divorced", "Widowed"))
+        setupSpinner(binding.spinnerGender, listOf("Male", "Female"))
+
+        setupSpinner(binding.spinnerLanguage, listOf("English", "Arabic", "French", "Spanish"))
+    }
+
+    private fun setupSpinner(spinner: Spinner, items: List<String>) {
+        spinner.adapter = ArrayAdapter(
+            requireContext(), android.R.layout.simple_spinner_item, items
+        ).apply { setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item) }
     }
 
     private fun observeUiState() {
         viewLifecycleOwner.lifecycleScope.launchWhenStarted {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.uiState.collect { uiState ->
-                    onLoading(uiState.isLoading)
-                    onFullScreenLoading(uiState.isLoadingFullScreen)
-                    onMessageError(uiState.message)
-                    handleUserMessage(uiState.userMessage?.message)
-                    observeResponse(uiState.data)
+                    handleLoading(uiState.isLoading, uiState.isLoadingFullScreen)
+                    handleMessages(uiState.message, uiState.userMessage?.message)
+                    updatePatientData(uiState.patientData)
                 }
             }
         }
     }
 
-    private fun handleUserMessage(errorEntity: String?) {
-        errorEntity?.let {
-            lifecycleScope.launch {
-                viewModel.intentChannel.send(addPatientIntent.UserMessageShown)
-            }
+    private fun handleLoading(isLoading: Boolean, isFullScreen: Boolean) {
+        if (isLoading) showToast("Loading...")
+        if (isFullScreen) showSnackbar("Full screen loading...")
+    }
+
+    private fun handleMessages(message: String?, userMessage: String?) {
+        message?.let { showToast(it) }
+        userMessage?.let {
+            lifecycleScope.launch { viewModel.intentChannel.send(addPatientIntent.UserMessageShown) }
         }
     }
 
-    private fun observeResponse(data: List<Diagnosis>?) {
-        data?.let {
-            if (it.isNotEmpty()) {
-                navigateToNextFragment()
-                showSnackbar("Data loaded successfully")
-            } else {
-                showToast("No data available")
-            }
+    private fun updatePatientData(data: List<User>?) {
+        data?.firstOrNull()?.let {
+            patientData = it
+            binding.data = it
+            binding.save.setOnClickListener { prepareAndSendUpdatedData() }
         }
     }
 
-    private fun navigateToNextFragment() {
-        findNavController().navigate(R.id.action_AddPatientFragment_to_NextAddPatientFragment)
+    private fun prepareAndSendUpdatedData() {
+        patientData?.let { oldData ->
+            val updatedData = oldData.copy(
+                first_name = getUpdatedValue(binding.editTextFirstName.text.toString(), oldData.first_name),
+                last_name = getUpdatedValue(binding.editTextLastName.text.toString(), oldData.last_name),
+                email = getUpdatedValue(binding.enterEmail.text.toString(), oldData.email),
+                mobile = getUpdatedValue(binding.enterMobile.text.toString(), oldData.mobile),
+                age = getUpdatedValue(binding.editTextAge.text.toString(), oldData.age),
+                address = getUpdatedValue(binding.editTextAddress.text.toString(), oldData.address),
+                gender = getUpdatedValue(binding.spinnerGender.selectedItem.toString(), oldData.gender),
+                weight = getUpdatedValue(binding.editTextWeight.text.toString(), oldData.weight),
+                height = getUpdatedValue(binding.editTextHeight.text.toString(), oldData.height),
+                race = getUpdatedValue(binding.editTextRace.text.toString(), oldData.race),
+                bsa = getUpdatedValue(binding.editTextBSA.text.toString(), oldData.bsa),
+                bmi = getUpdatedValue(binding.editTextBMI.text.toString(), oldData.bmi)
+            )
+
+            navigateToNextFragment(updatedData)
+        } ?: showToast("No patient data available")
     }
 
+    private fun getUpdatedValue(newValue: String, oldValue: String?): String {
+        return if (newValue.isNotEmpty()) newValue else oldValue ?: ""
+    }
 
+    private fun navigateToNextFragment(patientData: User) {
+        val action = AddPatientFragmentDirections.actionAddPatientFragmentToNextAddPatientFragment(patientData)
+        findNavController().navigate(action)
+    }
 
     private fun showToast(message: String) {
         Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
-    }
-
-    private fun addPatient() {
-        binding.patientFieldsObservable?.apply {
-            val firstName = getFirstName()?.trim()
-            val height = getHeight()?.trim()
-            val weight = getWeight()?.trim()
-
-            var isValid = true
-
-            // Validate First Name
-            if (firstName.isNullOrBlank()) {
-                binding.textInputLayoutFirstName.error = "First Name is required"
-                if (isValid) {
-                    binding.scrollView.smoothScrollTo(0, binding.textInputLayoutFirstName.top)
-                    binding.textInputLayoutFirstName.requestFocus()
-                }
-                isValid = false
-            } else if (firstName.length < 3) {
-                binding.textInputLayoutFirstName.error =
-                    "The first name cannot be less than three letters"
-                if (isValid) {
-                    binding.scrollView.smoothScrollTo(0, binding.textInputLayoutFirstName.top)
-                    binding.textInputLayoutFirstName.requestFocus()
-                }
-                isValid = false
-            } else {
-                binding.textInputLayoutFirstName.error = null // Clear error
-            }
-
-
-            // Proceed if all fields are valid
-            if (isValid) {
-                sendAddPatientIntent(height, weight, firstName)
-            }
-        }
-    }
-
-
-    private fun clearValidationErrors() {
-        binding.apply {
-            textInputLayoutFirstName.error = null
-            textInputLayoutHeight.error = null
-            textInputLayoutWeight.error = null
-        }
-    }
-
-    private fun sendAddPatientIntent(height: String?, weight: String?, firstName: String?) {
-        lifecycleScope.launch {
-            viewModel.intentChannel.send(
-                addPatientIntent.AddPatient(
-                    id = prefUtil.getUserID() ?: "",
-                    tall = height?.toIntOrNull() ?: 0,
-                    weight = weight?.toIntOrNull() ?: 0,
-                    pmi = "50",
-                    age =  0,
-                    patient = prefUtil.getUserID() ?: "",
-                    basic_diagnosis = "",
-                    secondary_diagnosis = ""
-                )
-            )
-        }
-        navigateToNextFragment()
     }
 
     override fun onDestroyView() {

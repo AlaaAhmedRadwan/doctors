@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/MedicationFragment">
+    app:startDestination="@id/splashScreenFragment">
 
     <fragment
         android:id="@+id/splashScreenFragment"
@@ -113,7 +113,13 @@
             app:popEnterAnim="@anim/slide_in_left"
             app:popExitAnim="@anim/slide_out_right"
             android:id="@+id/action_AddPatientFragment_to_NextAddPatientFragment"
-            app:destination="@id/NextAddPatientFragment" />
+            app:destination="@id/NextAddPatientFragment" >
+
+            <argument
+                android:name="patientData"
+                app:argType="com.codesroots.data.models.response.addpatient.getpatient.User" />
+
+    </action>
 
     </fragment>
     <fragment
@@ -128,6 +134,10 @@
             app:popExitAnim="@anim/slide_out_right"
             android:id="@+id/action_NextAddPatientFragment_to_CompleteAddPatientFragment"
             app:destination="@id/CompleteAddPatientFragment" />
+        <argument
+            android:name="patientData"
+            app:argType="com.codesroots.data.models.response.addpatient.getpatient.User"
+            />
 
     </fragment>
 
@@ -150,17 +160,17 @@
         android:id="@+id/LabsFragment"
         android:name="com.codesroots.doctors.ui.labsfragment.LabsFragment"
         tools:layout="@layout/labs_fragment">
-
-
     </fragment>
+
     <fragment
         android:id="@+id/OnBoardFragment"
-        android:name="com.codesroots.doctors.ui.myaccount.auth.onboard.OnBoardFragment"
-        tools:layout="@layout/onboard_fragment">
+        android:name="com.codesroots.doctors.ui.onboard.OnBoardFragment"
+        tools:layout="@layout/splash_fragment">
         <action
             android:id="@+id/action_OnBoardFragment_to_Login"
             app:destination="@id/LoginFragment" />
     </fragment>
+
     <fragment
         android:id="@+id/HomeFragment"
         android:name="com.codesroots.doctors.ui.home.HomeFragment"
@@ -192,6 +202,8 @@
             app:destination="@id/MedicationFragment" />
 
     </fragment>
+
+
     <fragment
         android:id="@+id/ImagesFragment"
         android:name="com.codesroots.doctors.ui.imagesfragment.ImagesFragment"
@@ -199,11 +211,23 @@
         tools:layout="@layout/images_fragment">
 
     </fragment>
+
+
     <fragment
         android:id="@+id/MedicationFragment"
         android:name="com.codesroots.doctors.ui.medicationfragments.MedicationFragment"
         tools:layout="@layout/medications_fragment">
+        <action
+            android:id="@+id/action_homeFragment_to_reminderFragment"
+            app:destination="@id/reminderFragment">
 
+            <argument
+                android:name="title"
+                app:argType="string" />
+            <argument
+                android:name="body"
+                app:argType="string" />
+        </action>
       <action
             android:id="@+id/action_MedicationFragment_to_AddMedicineFragment"
             app:destination="@id/addMedicineFragment">
@@ -220,6 +244,26 @@
         </action>
 
     </fragment>
+
+
+    <fragment
+        android:id="@+id/reminderFragment"
+        android:name="com.codesroots.doctors.ui.medication_reminder.ReminderFragment"
+        android:label="Reminder">
+        <argument
+            android:name="title"
+            app:argType="string" />
+        <argument
+            android:name="body"
+            app:argType="string" />
+    </fragment>
+  <fragment
+        android:id="@+id/medicineStatusFragment"
+        android:name="com.codesroots.doctors.ui.medication_reminder.MedicineStatusFragment"
+        android:label="Reminder">
+
+    </fragment>
+
     <fragment
         android:id="@+id/addMedicineFragment"
         android:name="com.codesroots.doctors.ui.medicationfragments.AddMedicineReminderFragment"
@@ -235,12 +279,24 @@
         <argument
             android:name="medicineModell"
             app:argType="com.codesroots.data.models.response.medicine_list.MedicineListData" />
+
         <action
             android:id="@+id/action_MedicationFragment_to_EditMedicineReminderFragment"
             app:destination="@id/EditMedicineReminderFragment">
+
             <argument
                 android:name="medicineModel"
                 app:argType="com.codesroots.data.models.response.medicine_details.MedicineDetailsData" />
+
+        </action>
+   <action
+            android:id="@+id/action_MedicationDetailsFragment_to_ReminderFragment"
+            app:destination="@id/medicineStatusFragment">
+
+            <argument
+                android:name="medicineModel"
+                app:argType="com.codesroots.data.models.response.medicine_details.MedicineDetailsData" />
+
         </action>
 
     </fragment>
@@ -314,7 +370,7 @@
 
         <action
             android:id="@+id/action_more_to_patient"
-            app:destination="@id/PatientInfoFragment" />
+            app:destination="@id/AddPatientFragment" />
 
         <action
             android:id="@+id/action_more_to_login"

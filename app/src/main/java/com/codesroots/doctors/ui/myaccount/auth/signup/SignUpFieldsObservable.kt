@@ -20,7 +20,9 @@ class SignUpFieldsObservable : BaseObservable() {
     private var emailError: String? = null
     private var mobileError: String? = null
     private var id: String? = null
-
+    private var passwordError: String? = null
+    private var rePasswordError: String? = null
+    private var nationalIDError: String? = null
     @get:Bindable
     var countryCode: String? = null
         set(value) {
@@ -162,5 +164,54 @@ class SignUpFieldsObservable : BaseObservable() {
     fun setMobileError(mobileError: String?) {
         this.mobileError = mobileError
         notifyPropertyChanged(BR.mobileError)
+    }
+
+    fun validateFields(): Boolean {
+        var isValid = true
+        if (password.isNullOrEmpty() || password!!.length < 6) {
+            setPasswordError("Password must be at least 6 characters")
+            isValid = false
+        } else {
+            setPasswordError(null)
+        }
+        if (rePassword.isNullOrEmpty() || rePassword != password) {
+            setRePasswordError("Passwords do not match")
+            isValid = false
+        } else {
+            setRePasswordError(null)
+        }
+        if (nationalID.isNullOrEmpty()) {
+            setNationalIDError("National ID is required")
+            isValid = false
+        } else {
+            setNationalIDError(null)
+        }
+        return isValid
+    }
+
+
+
+    @Bindable
+    fun getPasswordError(): String? = passwordError
+
+    fun setPasswordError(value: String?) {
+        passwordError = value
+        notifyPropertyChanged(BR.passwordError)
+    }
+
+    @Bindable
+    fun getRePasswordError(): String? = rePasswordError
+
+    fun setRePasswordError(value: String?) {
+        rePasswordError = value
+        notifyPropertyChanged(BR.rePasswordError)
+    }
+
+    @Bindable
+    fun getNationalIDError(): String? = nationalIDError
+
+    fun setNationalIDError(value: String?) {
+        nationalIDError = value
+        notifyPropertyChanged(BR.nationalIDError)
     }
 }

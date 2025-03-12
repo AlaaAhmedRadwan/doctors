@@ -6,7 +6,7 @@ class GetMedicineTimesRequest {
     fun buildRequestBody(): GraphqlQueryRequest {
         val query = """
        {
-    medicationtimes {id name}
+    medicationTimes {id name}
 }
     """.trimIndent()
 

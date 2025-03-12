@@ -12,18 +12,24 @@ import com.codesroots.data.mapper.medicine.MedicineMapper
 import com.codesroots.data.mapper.medicine.add.AddMedicineMapper
 import com.codesroots.data.mapper.medicine.medicine_time.MedicineTimesMapper
 import com.codesroots.data.mapper.medicine_details.CheckMedicineMapper
+import com.codesroots.data.mapper.medicine_details.DelayMedicineReminderMapper
 import com.codesroots.data.mapper.medicine_details.MedicineDetailsMapper
+import com.codesroots.data.mapper.medicine_details.TakeMedicineMapper
 import com.codesroots.data.mapper.medicine_list.MedicineListMapper
 import com.codesroots.data.models.request.medicine.AddMedicineRequest
 import com.codesroots.data.models.request.medicine.CheckMedicine
+import com.codesroots.data.models.request.medicine.DelayMedicineRequest
 import com.codesroots.data.models.request.medicine.DeleteMedicineReminder
 import com.codesroots.data.models.request.medicine.GetMedicineDetailsRequest
 import com.codesroots.data.models.request.medicine.GetMedicineListRequest
+import com.codesroots.data.models.request.medicine.takemedicine.TakeMedicineRequest
+import com.codesroots.data.models.response.delay_reminder.DelayReminderResponse
 import com.codesroots.data.models.response.medications.addmedicine.AddMedicineResponse
 import com.codesroots.data.models.response.medications.check_medicine.CheckMedicineResponse
 import com.codesroots.data.models.response.medications_time.Medicationtime
 import com.codesroots.data.models.response.medicine_details.MedicineDetailsModel
 import com.codesroots.data.models.response.medicine_list.MedicineListModel
+import com.codesroots.data.models.response.takemedicine.TakeMedicineResponse
 import com.codesroots.data.models.ui.MedicineModel
 import com.codesroots.data.remote.ApiService
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -66,6 +72,29 @@ class MedicineDataSourceImpl @Inject constructor(
             )
         }
 
+    override suspend fun delayMedicineReminder(
+        requestBody: DelayMedicineRequest,
+
+    ): DataState<DelayReminderResponse> =
+        getResultRemote(DelayMedicineReminderMapper()) {
+            apiService.delayMedicineReminder(
+                body = requestBody,
+
+            )
+        }
+
+    override suspend fun takeMedicine(
+        requestBody: TakeMedicineRequest,
+        patientID: String
+    ): DataState<TakeMedicineResponse> =
+        getResultRemote(TakeMedicineMapper()) {
+            apiService.takeMedicine(
+                patientID,
+                body = requestBody,
+
+            )
+        }
+
     override suspend fun getMedicineTimes(requestBody: GraphqlQueryRequest): DataState<List<Medicationtime>> =
         getResultRemote(MedicineTimesMapper()) { apiService.getMedicineTimes(body = requestBody) }
 
@@ -92,7 +121,7 @@ class MedicineDataSourceImpl @Inject constructor(
                 notes = requestBodyMap["notes"],
                 form = requestBodyMap["form"],
                 dosesTimes = requestBodyMap["dosesTimes"],
-                medicationtimes = requestBodyMap["medicationtimes"],
+                medicationTimes = requestBodyMap["medicationTimes"],
                 photo = photoPart
             )
         }
@@ -106,61 +135,71 @@ class MedicineDataSourceImpl @Inject constructor(
     private fun createAddMedicineRequestBody(request: AddMedicineRequest): Map<String, RequestBody> {
         val requestBodyMap = mutableMapOf<String, RequestBody>()
 
-        // Convert String properties
+        // Convert String properties safely
         request.name?.let {
             requestBodyMap["name"] = it.toRequestBody("text/plain".toMediaTypeOrNull())
         }
-
         request.notes?.let {
             requestBodyMap["notes"] = it.toRequestBody("text/plain".toMediaTypeOrNull())
         }
+        request.form?.let {
+            requestBodyMap["form"] = it.toRequestBody("text/plain".toMediaTypeOrNull())
+        }
+        request.medicationTimes?.let {
+            requestBodyMap["medicationTimes"] = it.toRequestBody("text/plain".toMediaTypeOrNull())
+        }
+        request.route?.let {
+            requestBodyMap["route"] = it.toRequestBody("text/plain".toMediaTypeOrNull())
+        }
 
-        // Convert Int properties
+        // Convert List<String> to JSON array safely
+        request.dosesTimes?.takeIf { it.isNotEmpty() }?.let { dosesTimesList ->
+            val dosesTimesJson = dosesTimesList.joinToString(prefix = "[", postfix = "]") { "\"$it\"" }
+            requestBodyMap["dosesTimes"] = dosesTimesJson.toRequestBody("application/json".toMediaTypeOrNull())
+        }
+
+        // Convert List<String> medicationList to JSON array safely
+        request.medicationList?.let {
+
+            requestBodyMap["medicationList"] = it.toRequestBody("text/plain".toMediaTypeOrNull())
+        }
+
+        // Convert List<String> medicationList to JSON array safely
+        request.nextDoseTime?.let {
+
+            requestBodyMap["nextDoseTime"] = it.toRequestBody("text/plain".toMediaTypeOrNull())
+        }
+
+        // Convert Int properties safely
         request.amount?.let {
             requestBodyMap["amount"] = it.toString().toRequestBody("text/plain".toMediaTypeOrNull())
         }
-
         request.duration?.let {
-            requestBodyMap["duration"] =
-                it.toString().toRequestBody("text/plain".toMediaTypeOrNull())
+            requestBodyMap["duration"] = it.toString().toRequestBody("text/plain".toMediaTypeOrNull())
         }
-
         request.alarm?.let {
             requestBodyMap["alarm"] = it.toString().toRequestBody("text/plain".toMediaTypeOrNull())
         }
-
         request.repeat?.let {
             requestBodyMap["repeat"] = it.toString().toRequestBody("text/plain".toMediaTypeOrNull())
         }
-
         request.weeklyrepeat?.let {
-            requestBodyMap["weeklyrepeat"] =
-                it.toString().toRequestBody("text/plain".toMediaTypeOrNull())
+            requestBodyMap["weeklyrepeat"] = it.toString().toRequestBody("text/plain".toMediaTypeOrNull())
         }
-
         request.dailyrepeat?.let {
-            requestBodyMap["dailyrepeat"] =
-                it.toString().toRequestBody("text/plain".toMediaTypeOrNull())
-        }
-        request.form?.let {
-            requestBodyMap["form"] = it.toString().toRequestBody("text/plain".toMediaTypeOrNull())
-        }
-        request.dosesTimes?.let {
-            requestBodyMap["dosesTimes"] = it.toString().toRequestBody("text/plain".toMediaTypeOrNull())
-        }
-
-        request.medicationtimes?.let {
-            requestBodyMap["medicationtimes"] = it.toString().toRequestBody("text/plain".toMediaTypeOrNull())
+            requestBodyMap["dailyrepeat"] = it.toString().toRequestBody("text/plain".toMediaTypeOrNull())
         }
 
         return requestBodyMap
     }
 
     fun createPhotoPart(photo: File?): MultipartBody.Part? {
-        return photo?.let {
+        return photo?.takeIf { it.exists() }?.let {
             val requestFile = it.asRequestBody("image/*".toMediaTypeOrNull())
             MultipartBody.Part.createFormData("photo", it.name, requestFile)
         }
     }
+
+
 
 }

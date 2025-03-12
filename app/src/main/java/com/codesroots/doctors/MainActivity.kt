@@ -1,7 +1,13 @@
 package com.codesroots.doctors
 
 
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
@@ -10,10 +16,13 @@ import android.view.WindowManager
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.navigation.findNavController
+import androidx.navigation.fragment.findNavController
 import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.navigateUp
 import com.codesroots.doctors.databinding.ActivityMainBinding
 import com.codesroots.doctors.databinding.ProgressBarBinding
+import com.codesroots.doctors.ui.medicationfragments.MedicationFragmentDirections
+import com.codesroots.doctors.ui.medicinedetailsfragment.MedicineDetailsFragmentDirections
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import dagger.hilt.android.AndroidEntryPoint
 import java.util.Locale
@@ -32,8 +41,41 @@ class MainActivity : AppCompatActivity(), BottomNavigationView.OnNavigationItemS
         progressBarBinding = ProgressBarBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        val navController = findNavController(R.id.nav_host_fragment_content_main)
         binding.activityMainBottomNavigationView.setOnNavigationItemSelectedListener(this)
 
+        // Extract intent data
+        val title = intent.getStringExtra("title")?:""
+        val body = intent.getStringExtra("body")?:""
+        val medicineID = intent.getStringExtra("medicineid")
+        val doseTime = intent.getStringExtra("dosetime")
+        val doseTimeID = intent.getStringExtra("dosetimeId")
+
+        // Handle fragment navigation based on intent
+        if (intent.getStringExtra("open_fragment") == "reminder_fragment") {
+            val bundle = Bundle().apply {
+                putString("title", title)
+                putString("body", body)
+                putString("medicineid", medicineID)
+                putString("dosetime", doseTime)
+                putString("dosetimeId", doseTimeID)
+            }
+            navController.navigate(R.id.reminderFragment, bundle)
+        } else if (savedInstanceState == null) {
+            navController.setGraph(R.navigation.nav_graph)
+        }
+
+        // Log intent data
+        Log.d("MainActivity", "Title: $title, Body: $body, MedicineID: $medicineID, DoseTime: $doseTime")
+
+        // Show popup if title and body are valid
+        if (!medicineID.isNullOrEmpty()) {
+            Handler(Looper.getMainLooper()).postDelayed({
+                showReminderPopup(title, body, medicineID ?: "", doseTime ?: "", doseTimeID ?: "")
+            }, 500)
+        } else {
+            Log.d("MainActivity", "Notification data is missing or invalid")
+        }
     }
 
     fun changeLocale(locale: String) {
@@ -41,8 +83,7 @@ class MainActivity : AppCompatActivity(), BottomNavigationView.OnNavigationItemS
     }
 
     fun displayLoading(show: Boolean) {
-        if (show) progressBarBinding.progress.visibility = View.VISIBLE
-        else progressBarBinding.progress.visibility = View.GONE
+        progressBarBinding.progress.visibility = if (show) View.VISIBLE else View.GONE
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -50,25 +91,19 @@ class MainActivity : AppCompatActivity(), BottomNavigationView.OnNavigationItemS
         return true
     }
 
-
-
     override fun onSupportNavigateUp(): Boolean {
         val navController = findNavController(R.id.nav_host_fragment_content_main)
         return navController.navigateUp(appBarConfiguration) || super.onSupportNavigateUp()
     }
 
     fun setupNavigationTitles(titles: List<String>) {
-        for (i in titles.indices) {
-            binding.activityMainBottomNavigationView.menu.getItem(i).title = titles[i]
+        titles.forEachIndexed { index, title ->
+            binding.activityMainBottomNavigationView.menu.getItem(index).title = title
         }
     }
 
     fun displayMenu(show: Boolean) {
-        if (show) {
-            binding.activityMainBottomNavigationView.visibility = View.VISIBLE
-        } else {
-            binding.activityMainBottomNavigationView.visibility = View.GONE
-        }
+        binding.activityMainBottomNavigationView.visibility = if (show) View.VISIBLE else View.GONE
     }
 
     override fun onNavigationItemSelected(item: MenuItem): Boolean {
@@ -78,7 +113,7 @@ class MainActivity : AppCompatActivity(), BottomNavigationView.OnNavigationItemS
                 navController.navigate(R.id.HomeFragment)
                 true
             }
-            R.id.AppointmentFragment -> {
+            R.id.contact_us -> {
                 navController.navigate(R.id.AppointmentsFragment)
                 true
             }
@@ -94,9 +129,22 @@ class MainActivity : AppCompatActivity(), BottomNavigationView.OnNavigationItemS
                 navController.navigate(R.id.ProfileFragment)
                 true
             }
-
-
             else -> false
         }
+    }
+
+    private fun showReminderPopup(title: String, body: String, medicineID: String, doseTime: String, doseTimeID: String) {
+        Log.d("MainActivity", "Notification received: $title - $body")
+
+        val navController = findNavController(R.id.nav_host_fragment_content_main)
+        val bundle = Bundle().apply {
+            putString("title", title)
+            putString("body", body)
+            putString("medicineid", medicineID)
+            putString("dosetime", doseTime)
+            putString("dosetimeId", doseTimeID)
+        }
+
+        navController.navigate(R.id.reminderFragment, bundle)
     }
 }

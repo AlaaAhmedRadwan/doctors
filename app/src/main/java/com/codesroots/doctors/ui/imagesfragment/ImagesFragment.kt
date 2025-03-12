@@ -57,7 +57,7 @@ class ImagesFragment : BaseFragment(true) {
         binding.buttonAddRays.setOnClickListener {
             showUploadBottomSheet()
         }
-       binding.backIcon.setOnClickListener {  }
+       binding.backIcon.setOnClickListener { findNavController().popBackStack() }
         setupRecyclerView()
         observeUiState()
         getAllData()

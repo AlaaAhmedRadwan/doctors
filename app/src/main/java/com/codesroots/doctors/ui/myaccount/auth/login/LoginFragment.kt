@@ -37,12 +37,14 @@ import com.google.android.gms.auth.api.signin.GoogleSignInStatusCodes
 import com.google.android.gms.common.api.ApiException
 import com.google.android.gms.tasks.Task
 import com.google.android.material.snackbar.Snackbar
+import com.google.firebase.messaging.FirebaseMessaging
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import java.util.concurrent.Executor
 
 @AndroidEntryPoint
 class LoginFragment : BaseFragment(false) {
+
 
     private var _binding: LoginFragmentBinding? = null
     private val viewModel: LoginViewModel by viewModels()
@@ -52,7 +54,7 @@ class LoginFragment : BaseFragment(false) {
     private lateinit var executor: Executor
     private lateinit var biometricPrompt: BiometricPrompt
     private lateinit var promptInfo: BiometricPrompt.PromptInfo
-
+private var FCM_ID : String ?=""
     private val binding get() = _binding!!
 
     override fun onCreateView(
@@ -65,7 +67,7 @@ class LoginFragment : BaseFragment(false) {
         setupViews()
         configureGoogleSignIn()
         observeUiState()
-
+        getFcmToken()
         return binding.root
     }
 
@@ -77,6 +79,8 @@ class LoginFragment : BaseFragment(false) {
 
             tvForgotPW.setOnClickListener {
                 findNavController().navigate(R.id.action_LoginToOTPFragment)
+            }
+            ivBack.setOnClickListener {     requireActivity().finishAffinity()
             }
 
             googleBtn.setOnClickListener {
@@ -96,7 +100,20 @@ class LoginFragment : BaseFragment(false) {
             }
         }
     }
+    fun getFcmToken() {
+        FirebaseMessaging.getInstance().token
+            .addOnCompleteListener { task ->
+                if (!task.isSuccessful) {
+                    Log.w("FCM", "Fetching FCM token failed", task.exception)
+                    return@addOnCompleteListener
+                }
 
+                // Get the FCM registration token
+                val token = task.result
+                Log.d("FCM Token", "Your FCM Token: $token")
+                FCM_ID = token
+            }
+    }
     private fun configureGoogleSignIn() {
         val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
             .requestEmail()
@@ -189,7 +206,7 @@ class LoginFragment : BaseFragment(false) {
 
     private fun login() {
         binding.loginFieldsObservable?.apply {
-            val username = getUsername()?.trim()
+            val username = getEmail()?.trim()
             val password = getPassword()?.trim()
 
             if (username.isNullOrBlank()) {
@@ -214,7 +231,7 @@ class LoginFragment : BaseFragment(false) {
 
             lifecycleScope.launch {
                 viewModel.intentChannel.send(
-                    LoginIntent.Login(username, password)
+                    LoginIntent.Login(username, password,FCM_ID!!)
                 )
             }
         }

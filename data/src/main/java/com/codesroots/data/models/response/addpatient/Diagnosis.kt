@@ -5,7 +5,7 @@ data class DiagnosisResponse(
     val basic_diagnosis: String?=null,
     val id: String?=null,
     val pmi: String?=null,
-    val secondary_diagnosis: String?=null,
+    val secondary_diagnosis: Any?=null,
     val tall: Int?=null,
     val weight: Int?=null
 )

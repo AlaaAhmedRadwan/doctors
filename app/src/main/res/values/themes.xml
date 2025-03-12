@@ -27,6 +27,11 @@
             @style/Filters.TextAppearance.Criteria.SliderSectionItem.SliderLabel
         </item>
     </style>
+    <style name="BottomNavIndicatorStyle">
+        <item name="android:state_checked">true</item>
+        <item name="android:drawable">@drawable/bottom_nav_indicator</item>
+        <item name="android:gravity">bottom</item>
+    </style>
     <style name="CircleImage" parent="">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">50%</item>

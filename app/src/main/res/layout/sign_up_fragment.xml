@@ -110,6 +110,8 @@
                     app:errorIconTint="@color/red"
                     app:errorTextColor="@color/red"
                     app:hintEnabled="false"
+                    android:textColor="#9CA4AB"
+
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/tvFirstName">
@@ -120,6 +122,7 @@
                         android:layout_height="wrap_content"
                         android:background="@drawable/selected_category_background"
                         android:hint="@string/enterFirstName"
+                        android:textColor="#9CA4AB"
                         android:inputType="text"
                         android:text="@={signupFieldsObservable.firstName}" />
                 </com.google.android.material.textfield.TextInputLayout>
@@ -156,6 +159,8 @@
                         android:id="@+id/editTextPassword"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:textColor="#9CA4AB"
+
                         android:background="@drawable/selected_category_background"
                         android:hint="@string/enterLastName"
                         android:inputType="textEmailAddress"
@@ -204,6 +209,9 @@
                             android:layout_margin="8dp"
                             app:ccp_showFullName="false"
                             app:ccp_showNameCode="false"
+                            app:ccpDialog_showFlag="false"
+                            app:ccpDialog_showPhoneCode="false"
+                            app:ccp_showFlag="false"
                             app:ccp_showPhoneCode="true"
                             app:ccp_hintExampleNumber="true"/>
 
@@ -223,6 +231,8 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:maxLength="15"
+                            android:textColor="#9CA4AB"
+
                             android:textSize="@dimen/_9sdp"
                             android:hint="@string/enterMobileNum"
                             android:inputType="phone"
@@ -239,6 +249,7 @@
                     android:layout_marginTop="16dp"
                     android:text="@string/user_name"
                     android:textColor="@color/black"
+android:visibility="gone"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/inputLayoutMobile" />
 
@@ -250,6 +261,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
+                    android:visibility="gone"
+
                     android:background="@android:color/transparent"
                     app:boxStrokeErrorColor="@color/coral_red"
                     app:endIconMode="clear_text"
@@ -267,6 +280,8 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:background="@drawable/selected_category_background"
+                        android:textColor="#9CA4AB"
+                       android:visibility="gone"
                         android:hint="@string/user_name"
                         android:inputType="textPersonName"
                         android:text="@={signupFieldsObservable.userName}" />
@@ -307,6 +322,8 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:background="@drawable/selected_category_background"
+                        android:textColor="#9CA4AB"
+
                         android:hint="@string/enterEmail"
                         android:inputType="textEmailAddress"
                         android:text="@={signupFieldsObservable.email}" />
@@ -318,6 +335,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
+                    android:textSize="@dimen/_10sdp"
+                    android:textColor="#6A6565"
                     android:text="@string/clicking_next_means_you_agree_to"
                     app:layout_constraintStart_toStartOf="@+id/inputLayoutEmail"
                     app:layout_constraintTop_toBottomOf="@+id/inputLayoutEmail" />
@@ -327,8 +346,10 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/terms"
+                    android:textStyle="bold"
+                    android:layout_marginHorizontal="@dimen/_2sdp"
+                    android:textSize="@dimen/_10sdp"
                     android:textColor="@color/black"
-                    android:textStyle="bold|italic"
                     app:layout_constraintBottom_toBottomOf="@+id/checkBoxAgree"
                     app:layout_constraintStart_toEndOf="@+id/checkBoxAgree"
                     app:layout_constraintTop_toTopOf="@+id/checkBoxAgree" />
@@ -365,7 +386,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/have_an_account"
-                        android:textColor="@android:color/black"
+                        android:textColor="#66707A"
                         android:textSize="16sp" />
 
                     <!-- "Sign up" TextView -->

@@ -18,25 +18,25 @@
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@color/white">
+            android:background="#F2F2F2">
             <!-- Top Bar Layout -->
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/constraintLayout3"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_110sdp"
-                android:background="@drawable/signup_bg"
                 app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="1.0"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent">
 
                 <!-- Notification Icon at the Start -->
                 <ImageView
-                    android:id="@+id/notificationIcon"
+                    android:id="@+id/filterIcon"
                     android:layout_width="@dimen/_32sdp"
                     android:layout_height="@dimen/_32sdp"
                     android:layout_marginEnd="16dp"
-                    android:src="@drawable/tablet_ic"
+                    android:src="@drawable/ic_filter"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintRight_toRightOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
@@ -46,21 +46,22 @@
                     android:id="@+id/middleText"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
                     android:text="@string/vital_signs"
-                    android:textColor="@android:color/white"
+                    android:textColor="@color/primary_color"
                     android:textSize="18sp"
+                    android:textStyle="bold"
                     app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/backIcon"
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <!-- Back Icon at the End -->
                 <ImageView
                     android:id="@+id/backIcon"
-                    android:layout_width="@dimen/_36sdp"
-                    android:layout_height="@dimen/_36sdp"
+                    android:layout_width="@dimen/_24sdp"
+                    android:layout_height="@dimen/_24sdp"
                     android:layout_marginStart="16dp"
-                    android:src="@drawable/ic_back"
+                    android:src="@drawable/ic_back_black"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintLeft_toLeftOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
@@ -83,62 +84,33 @@
 
                 <Spinner
                     android:id="@+id/dropdown_menu"
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:entries="@array/vital_categories"
                     android:padding="8dp"
                     android:textColor="#2c93e7"
                     android:textSize="@dimen/_12sdp"
-                    app:layout_constraintEnd_toStartOf="@+id/vertical_separator"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
-                <!-- Vertical Separator -->
-                <View
-                    android:id="@+id/vertical_separator"
-                    android:layout_width="1dp"
-                    android:layout_height="0dp"
-                    android:background="#CCCCCC"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+
 
                 <!-- Calendar Icon TextView -->
                 <TextView
                     android:id="@+id/text_select_date"
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Select Date"
+                    android:layout_marginTop="16dp"
+                    android:textAlignment="center"
                     android:textColor="#2c93e7"
                     android:textSize="@dimen/_12sdp"
                     android:textStyle="bold"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toStartOf="@+id/icon_calendar_dropdown"
-                    app:layout_constraintStart_toEndOf="@+id/icon_calendar"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <!-- Calendar Icon -->
-                <ImageView
-                    android:id="@+id/icon_calendar"
-                    android:layout_width="@dimen/_18sdp"
-                    android:layout_height="@dimen/_18sdp"
-                    android:layout_marginStart="16dp"
-                    android:src="@drawable/ic_calendar"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintStart_toEndOf="@+id/vertical_separator"
-                    app:layout_constraintTop_toTopOf="parent" />
-                <!-- Heart Rate Dropdown Icon -->
-                <ImageView
-                    android:id="@+id/icon_calendar_dropdown"
-                    android:layout_width="@dimen/_10sdp"
-                    android:layout_height="@dimen/_10sdp"
-                    android:src="@drawable/ic_dropdown"
-                    app:layout_constraintBottom_toBottomOf="parent"
+                    android:visibility="gone"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/dropdown_menu" />
 
-            </androidx.constraintlayout.widget.ConstraintLayout>
+      </androidx.constraintlayout.widget.ConstraintLayout>
 
             <TextView
                 android:id="@+id/text_selected_date"
@@ -157,45 +129,42 @@
                 android:id="@+id/chart"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@{vitalSign.backgroundColor}"
+                android:background="@drawable/rounded_background_white"
                 android:orientation="vertical"
+                android:layout_margin="@dimen/_16sdp"
                 android:padding="16dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/text_selected_date">
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:layout_margin="@dimen/_8sdp">
+    <TextView
+        android:id="@+id/name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="start"
+        android:textColor="@android:color/black"
+        tools:text="heart rate"
+        android:textSize="@dimen/_12sdp" />
+    <ImageView
+        android:layout_width="@dimen/_16sdp"
+        android:layout_height="@dimen/_16sdp"
+        android:src="@drawable/note_ic"
+        android:layout_marginHorizontal="@dimen/_8sdp"
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:text="@{vitalSign.value + ` ` + vitalSign.unit}"
-                    android:textColor="@android:color/black"
-                    android:textSize="24sp" />
+        />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:text="@{vitalSign.name}"
-                    android:textColor="@android:color/black"
-                    android:textSize="18sp" />
+</LinearLayout>
 
-                <!-- Add your chart view here -->
+           <!-- Add your chart view here -->
                 <com.github.mikephil.charting.charts.LineChart
                     android:id="@+id/lineChart"
-
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/_200sdp" />
+                    android:layout_height="@dimen/_260sdp" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:layout_marginTop="@dimen/_16sdp"
-                    android:layout_marginBottom="@dimen/_8sdp"
-                    android:text="@{vitalSign.name}"
-                    android:textColor="@android:color/black"
-                    android:textSize="18sp" />
             </LinearLayout>
 
             <TextView
@@ -205,8 +174,10 @@
                 android:layout_margin="@dimen/_16sdp"
                 android:background="@drawable/login_button_background"
                 android:gravity="center"
+                android:padding="@dimen/_8sdp"
                 android:textStyle="bold"
                 android:text="@string/download_report"
+                android:visibility="gone"
                 android:textColor="@color/white"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"

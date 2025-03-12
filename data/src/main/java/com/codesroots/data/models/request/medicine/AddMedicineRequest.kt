@@ -3,18 +3,21 @@ package com.codesroots.data.models.request.medicine
 import java.io.File
 
 data class AddMedicineRequest(
-    val name: String? = null,
-    val amount: Int? = null,
-    val duration: Int? = null,
-    val alarm: Int? = null,
-    val repeat: Int? = null,
-    val weeklyrepeat: Int? = null,
-    val dailyrepeat: Int? = null,
-    val notes: String? = null,
-    val form: String,
-    val dosesTimes: List<String>,
-    val medicationtimes: String,
-    val photo: File? = null,
+    val name: String?,
+    val amount: Int?,
+    val duration: Int?,
+    val alarm: Int?,
+    val repeat: Int?,
+    val route: String?,
+    val weeklyrepeat: Int?,
+    val dailyrepeat: Int?,
+    val notes: String?="",
+    val form: String?,
+    val nextDoseTime: String?="",
+    val medicationList: String?,
+    val dosesTimes:List<String>?,
+    val medicationTimes:  String?,
+    val photo: File?,
 
     )
 

@@ -18,27 +18,39 @@
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@color/white">
+            android:background="#F2F2F2">
 
             <!-- Top Bar Layout -->
+
+            <!-- Date Selection Layout -->
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/constraintLayout3"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_110sdp"
-                android:background="@drawable/tob_bar_bg"
                 app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.0"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent">
 
                 <!-- Notification Icon at the Start -->
                 <ImageView
-                    android:id="@+id/notificationIcon"
+                    android:id="@+id/filterIcon"
                     android:layout_width="@dimen/_32sdp"
                     android:layout_height="@dimen/_32sdp"
                     android:layout_marginEnd="16dp"
-                    android:src="@drawable/report_ic"
+                    android:src="@drawable/ic_filter"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+                <!-- Notification Icon at the Start -->
+                <ImageView
+                    android:id="@+id/addButton"
+                    android:layout_width="@dimen/_32sdp"
+                    android:layout_height="@dimen/_32sdp"
+                    android:layout_marginEnd="8dp"
+                    android:src="@drawable/add_medicine_ic"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@+id/filterIcon"
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <!-- TextView in the Middle -->
@@ -46,28 +58,28 @@
                     android:id="@+id/middleText"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_12sdp"
                     android:text="@string/report"
-                    android:textColor="@android:color/white"
+                    android:textColor="@color/primary_color"
                     android:textSize="18sp"
+                    android:textStyle="bold"
                     app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toStartOf="@+id/notificationIcon"
                     app:layout_constraintStart_toEndOf="@+id/backIcon"
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <!-- Back Icon at the End -->
                 <ImageView
                     android:id="@+id/backIcon"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_width="@dimen/_24sdp"
+                    android:layout_height="@dimen/_24sdp"
                     android:layout_marginStart="16dp"
-                    android:src="@drawable/ic_back"
+                    android:src="@drawable/ic_back_black"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <!-- Date Selection Layout -->
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/dateSelectionLayout"
                 android:layout_width="match_parent"
@@ -162,50 +174,34 @@
                 </RelativeLayout>
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <!-- Add Button -->
-            <TextView
-                android:id="@+id/addButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="@string/add"
-                android:textColor="@android:color/black"
-                android:textSize="@dimen/_16sdp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/dateSelectionLayout" />
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/pressureLayoutMain"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:layout_constraintTop_toBottomOf="@+id/addButton">
+                android:layout_margin="@dimen/_8sdp"
+                android:paddingBottom="@dimen/_8sdp"
+                android:background="@drawable/corner_radius_background"
+                app:layout_constraintTop_toBottomOf="@+id/constraintLayout3">
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:id="@+id/pressureTitle"
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginEnd="16dp"
+                    app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent">
 
-                    <View
-                        android:id="@+id/view2"
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/_2sdp"
-                        android:layout_margin="16dp"
-                        android:background="#D7DEF0"
-                        app:layout_constraintBottom_toTopOf="@+id/pressureTextView"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
                     <!-- Vitals Signs TextView -->
                     <TextView
                         android:id="@+id/pressureTextView"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="16dp"
                         android:text="pressure"
+                        android:layout_marginStart="16dp"
                         android:textColor="@android:color/black"
                         android:textSize="@dimen/_16sdp"
                         app:layout_constraintBottom_toBottomOf="parent"
@@ -214,24 +210,16 @@
 
                     <ImageView
                         android:id="@+id/expandPressureIcon"
-
-                        android:layout_width="@dimen/_30sdp"
-                        android:layout_height="@dimen/_30sdp"
-                        android:layout_marginEnd="16dp"
-                        android:src="@drawable/expand_ic"
+                        android:layout_width="@dimen/_28sdp"
+                        android:layout_height="@dimen/_28sdp"
+                        android:background="@drawable/up_arrow_background"
+                        android:backgroundTint="#F1F6FD"
+                        android:padding="@dimen/_10sdp"
+                        android:src="@drawable/ic_dropdown"
                         app:layout_constraintBottom_toBottomOf="@+id/pressureTextView"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="@+id/pressureTextView" />
 
-                    <View
-                        android:id="@+id/view3"
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/_2sdp"
-                        android:layout_margin="16dp"
-                        android:background="#D7DEF0"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/pressureTextView" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -240,17 +228,19 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
+                    android:visibility="gone"
+                    android:layout_marginTop="@dimen/_8sdp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/pressureTitle">
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="@dimen/_42sdp"
-                        android:layout_margin="16dp"
-                        android:background="@drawable/vtial_top_bg"
+                        android:layout_height="@dimen/_28sdp"
+                        android:background="#F1F6FD"
+                        android:gravity="center"
                         android:orientation="horizontal"
-                        android:padding="@dimen/_12sdp">
+                       >
 
                         <TextView
                             android:id="@+id/pressureDateTextViewHeader"
@@ -259,7 +249,7 @@
                             android:layout_weight="1"
                             android:text="Date"
                             android:textAlignment="center"
-                            android:textColor="@android:color/white"
+                            android:textColor="@color/primary_color"
                             android:textSize="16sp" />
 
                         <TextView
@@ -269,7 +259,7 @@
                             android:layout_weight="1"
                             android:text="Mean"
                             android:textAlignment="center"
-                            android:textColor="@android:color/white"
+                            android:textColor="@color/primary_color"
                             android:textSize="16sp" />
 
                         <TextView
@@ -279,7 +269,7 @@
                             android:layout_weight="1"
                             android:text="Dys"
                             android:textAlignment="center"
-                            android:textColor="@android:color/white"
+                            android:textColor="@color/primary_color"
                             android:textSize="16sp" />
 
                         <TextView
@@ -289,7 +279,7 @@
                             android:layout_weight="1"
                             android:text="Sys"
                             android:textAlignment="center"
-                            android:textColor="@android:color/white"
+                            android:textColor="@color/primary_color"
                             android:textSize="16sp" />
 
                     </LinearLayout>
@@ -298,7 +288,6 @@
                         android:id="@+id/pressureRecyclerView"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_margin="16dp"
                         tools:itemCount="2"
                         tools:listitem="@layout/item_vital_signs_pressure" />
 
@@ -310,25 +299,24 @@
                 android:id="@+id/beatsLayoutMain"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:layout_constraintTop_toBottomOf="@+id/pressureLayoutMain">
+                android:paddingBottom="@dimen/_8sdp"
+
+                app:layout_constraintTop_toBottomOf="@+id/pressureLayoutMain"
+                android:layout_margin="@dimen/_8sdp"
+                android:background="@drawable/corner_radius_background"
+
+                >
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:id="@+id/beatsTitle"
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginEnd="16dp"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent">
 
-                    <View
-                        android:id="@+id/view5"
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/_2sdp"
-                        android:layout_margin="16dp"
-                        android:background="#D7DEF0"
-                        app:layout_constraintBottom_toTopOf="@+id/beatsTextView"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
                     <!-- Vitals Signs TextView -->
                     <TextView
                         android:id="@+id/beatsTextView"
@@ -344,24 +332,15 @@
 
                     <ImageView
                         android:id="@+id/expandBeatsIcon"
-
-                        android:layout_width="@dimen/_30sdp"
-                        android:layout_height="@dimen/_30sdp"
-                        android:layout_marginEnd="16dp"
-                        android:src="@drawable/expand_ic"
+                        android:layout_width="@dimen/_28sdp"
+                        android:layout_height="@dimen/_28sdp"
+                        android:background="@drawable/up_arrow_background"
+                        android:backgroundTint="#F1F6FD"
+                        android:padding="@dimen/_10sdp"
+                        android:src="@drawable/ic_dropdown"
                         app:layout_constraintBottom_toBottomOf="@+id/beatsTextView"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="@+id/beatsTextView" />
-
-                    <View
-                        android:id="@+id/view4"
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/_2sdp"
-                        android:layout_margin="16dp"
-                        android:background="#D7DEF0"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/beatsTextView" />
 
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
@@ -371,16 +350,19 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
+                    android:background="@drawable/corner_radius_background"
+                    android:layout_marginTop="@dimen/_8sdp"
+                    android:visibility="gone"
+
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/beatsTitle">
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="@dimen/_42sdp"
-                        android:layout_margin="16dp"
-                        android:background="@drawable/vtial_top_bg"
-                        android:padding="@dimen/_12sdp"
+                        android:layout_height="@dimen/_28sdp"
+                        android:background="#F1F6FD"
+                        android:gravity="center"
                         android:orientation="horizontal">
 
                         <!-- Date TextView -->
@@ -391,7 +373,7 @@
                             android:layout_weight="1"
                             android:text="Date"
                             android:textAlignment="center"
-                            android:textColor="@android:color/white"
+                            android:textColor="@color/primary_color"
                             android:textSize="16sp" />
 
                         <TextView
@@ -401,7 +383,7 @@
                             android:layout_weight="1"
                             android:text="Value"
                             android:textAlignment="center"
-                            android:textColor="@android:color/white"
+                            android:textColor="@color/primary_color"
                             android:textSize="16sp" />
 
                         <TextView
@@ -411,7 +393,7 @@
                             android:layout_weight="1"
                             android:text="Avg"
                             android:textAlignment="center"
-                            android:textColor="@android:color/white"
+                            android:textColor="@color/primary_color"
                             android:textSize="16sp" />
                     </LinearLayout>
 
@@ -419,8 +401,8 @@
                         android:id="@+id/beatsRecyclerView"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_margin="16dp"
                         tools:itemCount="3"
+
                         tools:listitem="@layout/item_vital_signs_beats" />
                 </LinearLayout>
 
@@ -430,62 +412,51 @@
                 android:id="@+id/oxygenLayoutMain"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_margin="@dimen/_8sdp"
+                android:paddingBottom="@dimen/_8sdp"
+
+                android:background="@drawable/corner_radius_background"
                 app:layout_constraintTop_toBottomOf="@+id/beatsLayoutMain">
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:id="@+id/titleAddVital"
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginEnd="16dp"
+
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent">
 
 
-                    <View
-                        android:id="@+id/view6"
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/_2sdp"
-                        android:layout_margin="16dp"
-                        android:background="#D7DEF0"
-                        app:layout_constraintBottom_toTopOf="@+id/vitalsSignsTextView"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
                     <!-- Vitals Signs TextView -->
                     <TextView
                         android:id="@+id/vitalsSignsTextView"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="16dp"
-                        android:layout_marginTop="16dp"
-                        android:text="oxygen"
 
+                        android:text="oxygen"
                         android:textColor="@android:color/black"
                         android:textSize="@dimen/_16sdp"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintVertical_bias="0.0" />
 
                     <ImageView
                         android:id="@+id/expandOxygenIcon"
-
-                        android:layout_width="@dimen/_30sdp"
-                        android:layout_height="@dimen/_30sdp"
-                        android:layout_marginEnd="16dp"
-                        android:src="@drawable/expand_ic"
+                        android:layout_width="@dimen/_28sdp"
+                        android:layout_height="@dimen/_28sdp"
+                        android:background="@drawable/up_arrow_background"
+                        android:backgroundTint="#F1F6FD"
+                        android:padding="@dimen/_10sdp"
+                        android:src="@drawable/ic_dropdown"
                         app:layout_constraintBottom_toBottomOf="@+id/vitalsSignsTextView"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="@+id/vitalsSignsTextView" />
-
-                    <View
-                        android:id="@+id/view7"
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/_2sdp"
-                        android:layout_margin="16dp"
-                        android:background="#D7DEF0"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/vitalsSignsTextView" />
 
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
@@ -495,16 +466,17 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
+                    android:visibility="gone"
+
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/titleAddVital">
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="@dimen/_42sdp"
-                        android:layout_margin="16dp"
-                        android:background="@drawable/vtial_top_bg"
-                        android:padding="@dimen/_12sdp"
+                        android:layout_height="@dimen/_28sdp"
+                        android:background="#F1F6FD"
+                        android:gravity="center"
                         android:orientation="horizontal">
 
                         <!-- Date TextView -->
@@ -515,7 +487,7 @@
                             android:layout_weight="1"
                             android:text="Date"
                             android:textAlignment="center"
-                            android:textColor="@android:color/white"
+                            android:textColor="@color/primary_color"
                             android:textSize="16sp" />
 
                         <TextView
@@ -525,7 +497,7 @@
                             android:layout_weight="1"
                             android:text="Value"
                             android:textAlignment="center"
-                            android:textColor="@android:color/white"
+                            android:textColor="@color/primary_color"
                             android:textSize="16sp" />
                     </LinearLayout>
 
@@ -534,7 +506,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_margin="16dp"
-                        tools:itemCount="3"
+                        tools:itemCount="1"
                         tools:listitem="@layout/item_vital_signs_oxygen" />
                 </LinearLayout>
 
@@ -544,25 +516,21 @@
                 android:id="@+id/weightLayoutMain"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_margin="@dimen/_8sdp"
+                android:paddingBottom="@dimen/_8sdp"
+
+                android:background="@drawable/corner_radius_background"
                 app:layout_constraintTop_toBottomOf="@+id/oxygenLayoutMain">
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:id="@+id/weightTitle"
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginEnd="16dp"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent">
-
-                    <View
-                        android:id="@+id/view10"
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/_2sdp"
-                        android:layout_margin="16dp"
-                        android:background="#D7DEF0"
-                        app:layout_constraintBottom_toTopOf="@+id/weightTextView"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
 
                     <!-- Vitals Signs TextView -->
                     <TextView
@@ -570,8 +538,8 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="16dp"
-                        android:text="Weight"
 
+                        android:text="Weight"
                         android:textColor="@android:color/black"
                         android:textSize="@dimen/_16sdp"
                         app:layout_constraintBottom_toBottomOf="parent"
@@ -580,24 +548,15 @@
 
                     <ImageView
                         android:id="@+id/expandWeightIcon"
-
-                        android:layout_width="@dimen/_30sdp"
-                        android:layout_height="@dimen/_30sdp"
-                        android:layout_marginEnd="16dp"
-                        android:src="@drawable/expand_ic"
+                        android:layout_width="@dimen/_28sdp"
+                        android:layout_height="@dimen/_28sdp"
+                        android:background="@drawable/up_arrow_background"
+                        android:backgroundTint="#F1F6FD"
+                        android:padding="@dimen/_10sdp"
+                        android:src="@drawable/ic_dropdown"
                         app:layout_constraintBottom_toBottomOf="@+id/weightTextView"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="@+id/weightTextView" />
-
-                    <View
-                        android:id="@+id/view9"
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/_2sdp"
-                        android:layout_margin="16dp"
-                        android:background="#D7DEF0"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/weightTextView" />
 
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
@@ -607,16 +566,17 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
+                    android:visibility="gone"
+
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/weightTitle">
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="@dimen/_42sdp"
-                        android:layout_margin="16dp"
-                        android:background="@drawable/vtial_top_bg"
-                        android:padding="@dimen/_12sdp"
+                        android:layout_height="@dimen/_28sdp"
+                        android:background="#F1F6FD"
+                        android:gravity="center"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@+id/weightTitle">
@@ -629,7 +589,7 @@
                             android:layout_weight="1"
                             android:text="Date"
                             android:textAlignment="center"
-                            android:textColor="@android:color/white"
+                            android:textColor="@color/primary_color"
                             android:textSize="16sp"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent" />
@@ -642,7 +602,7 @@
                             android:layout_weight="1"
                             android:text="value"
                             android:textAlignment="center"
-                            android:textColor="@android:color/white"
+                            android:textColor="@color/primary_color"
                             android:textSize="16sp"
                             app:layout_constraintStart_toEndOf="@+id/dateTextView"
                             app:layout_constraintTop_toTopOf="parent" />
@@ -666,25 +626,21 @@
                 android:id="@+id/fluidsLayoutMain"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_margin="@dimen/_8sdp"
+                android:paddingBottom="@dimen/_8sdp"
+                android:background="@drawable/corner_radius_background"
                 app:layout_constraintTop_toBottomOf="@+id/weightLayoutMain">
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:id="@+id/fluidsTitle"
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginEnd="16dp"
+
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent">
-
-                    <View
-                        android:id="@+id/view11"
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/_2sdp"
-                        android:layout_margin="16dp"
-                        android:background="#D7DEF0"
-                        app:layout_constraintBottom_toTopOf="@+id/fluidsTextView"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
 
 
                     <!-- Vitals Signs TextView -->
@@ -693,8 +649,6 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="16dp"
-                        android:layout_marginTop="16dp"
-                        android:layout_marginEnd="16dp"
                         android:text="Fluids"
                         android:textColor="@android:color/black"
                         android:textSize="@dimen/_16sdp"
@@ -705,24 +659,16 @@
 
                     <ImageView
                         android:id="@+id/expandFluidIcon"
-
-                        android:layout_width="@dimen/_30sdp"
-                        android:layout_height="@dimen/_30sdp"
-                        android:layout_marginEnd="16dp"
-                        android:src="@drawable/expand_ic"
+                        android:layout_width="@dimen/_28sdp"
+                        android:layout_height="@dimen/_28sdp"
+                        android:background="@drawable/up_arrow_background"
+                        android:backgroundTint="#F1F6FD"
+                        android:padding="@dimen/_10sdp"
+                        android:src="@drawable/ic_dropdown"
                         app:layout_constraintBottom_toBottomOf="@+id/fluidsTextView"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="@+id/fluidsTextView" />
 
-                    <View
-                        android:id="@+id/view12"
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/_2sdp"
-                        android:layout_margin="16dp"
-                        android:background="#D7DEF0"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/fluidsTextView" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -731,16 +677,17 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
+                    android:visibility="gone"
+
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/fluidsTitle">
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="@dimen/_42sdp"
-                        android:layout_margin="16dp"
-                        android:background="@drawable/vtial_top_bg"
-                        android:padding="@dimen/_12sdp"
+                        android:layout_height="@dimen/_28sdp"
+                        android:background="#F1F6FD"
+                        android:gravity="center"
                         android:orientation="horizontal">
 
                         <!-- Date TextView -->
@@ -751,7 +698,7 @@
                             android:layout_weight="1"
                             android:text="Date"
                             android:textAlignment="center"
-                            android:textColor="@android:color/white"
+                            android:textColor="@color/primary_color"
                             android:textSize="16sp" />
 
                         <TextView
@@ -761,7 +708,7 @@
                             android:layout_weight="1"
                             android:text="In"
                             android:textAlignment="center"
-                            android:textColor="@android:color/white"
+                            android:textColor="@color/primary_color"
                             android:textSize="16sp" />
 
                         <TextView
@@ -771,7 +718,7 @@
                             android:layout_weight="1"
                             android:text="Out"
                             android:textAlignment="center"
-                            android:textColor="@android:color/white"
+                            android:textColor="@color/primary_color"
                             android:textSize="16sp" />
 
                         <TextView
@@ -781,7 +728,7 @@
                             android:layout_weight="1"
                             android:text="Balance"
                             android:textAlignment="center"
-                            android:textColor="@android:color/white"
+                            android:textColor="@color/primary_color"
                             android:textSize="16sp" />
                     </LinearLayout>
 
@@ -789,7 +736,6 @@
                         android:id="@+id/fluidsRecyclerView"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_margin="16dp"
                         tools:itemCount="3"
                         tools:listitem="@layout/item_vital_signs_fluid" />
                 </LinearLayout>
@@ -800,25 +746,21 @@
                 android:id="@+id/rbsLayoutMain"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_margin="@dimen/_8sdp"
+                android:paddingBottom="@dimen/_8sdp"
+
+                android:background="@drawable/corner_radius_background"
                 app:layout_constraintTop_toBottomOf="@+id/fluidsLayoutMain">
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:id="@+id/rbsTitle"
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginEnd="16dp"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent">
-
-                    <View
-                        android:id="@+id/view13"
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/_2sdp"
-                        android:layout_margin="16dp"
-                        android:background="#D7DEF0"
-                        app:layout_constraintBottom_toTopOf="@+id/rbsTextView"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
 
 
                     <!-- Vitals Signs TextView -->
@@ -827,8 +769,6 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="16dp"
-                        android:layout_marginTop="16dp"
-
                         android:text="RBS"
                         android:textColor="@android:color/black"
                         android:textSize="@dimen/_16sdp"
@@ -839,24 +779,16 @@
 
                     <ImageView
                         android:id="@+id/expandRbsIcon"
-
-                        android:layout_width="@dimen/_30sdp"
-                        android:layout_height="@dimen/_30sdp"
-                        android:layout_marginEnd="16dp"
-                        android:src="@drawable/expand_ic"
+                        android:layout_width="@dimen/_28sdp"
+                        android:layout_height="@dimen/_28sdp"
+                        android:background="@drawable/up_arrow_background"
+                        android:backgroundTint="#F1F6FD"
+                        android:padding="@dimen/_10sdp"
+                        android:src="@drawable/ic_dropdown"
                         app:layout_constraintBottom_toBottomOf="@+id/rbsTextView"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="@+id/rbsTextView" />
 
-                    <View
-                        android:id="@+id/view14"
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/_2sdp"
-                        android:layout_margin="16dp"
-                        android:background="#D7DEF0"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/rbsTextView" />
 
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
@@ -866,17 +798,17 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
+                    android:visibility="gone"
+
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/rbsTitle">
 
                     <LinearLayout
-
                         android:layout_width="match_parent"
-                        android:layout_height="@dimen/_42sdp"
-                        android:layout_margin="16dp"
-                        android:background="@drawable/vtial_top_bg"
-                        android:padding="@dimen/_12sdp"
+                        android:layout_height="@dimen/_28sdp"
+                        android:background="#F1F6FD"
+                        android:gravity="center"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@+id/rbsTitle">
@@ -889,7 +821,7 @@
                             android:layout_weight="1"
                             android:text="Date"
                             android:textAlignment="center"
-                            android:textColor="@android:color/white"
+                            android:textColor="@color/primary_color"
                             android:textSize="16sp"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent" />
@@ -902,7 +834,7 @@
                             android:layout_weight="1"
                             android:text="avg"
                             android:textAlignment="center"
-                            android:textColor="@android:color/white"
+                            android:textColor="@color/primary_color"
                             android:textSize="16sp"
                             app:layout_constraintStart_toEndOf="@+id/dateTextView"
                             app:layout_constraintTop_toTopOf="parent" />
@@ -915,7 +847,7 @@
                             android:layout_weight="1"
                             android:text="value"
                             android:textAlignment="center"
-                            android:textColor="@android:color/white"
+                            android:textColor="@color/primary_color"
                             android:textSize="16sp"
                             app:layout_constraintStart_toEndOf="@+id/dateTextView"
                             app:layout_constraintTop_toTopOf="parent" />
@@ -928,7 +860,7 @@
                             android:layout_weight="1"
                             android:text="date"
                             android:textAlignment="center"
-                            android:textColor="@android:color/white"
+                            android:textColor="@color/primary_color"
                             android:textSize="16sp"
                             app:layout_constraintStart_toEndOf="@+id/dateTextView"
                             app:layout_constraintTop_toTopOf="parent" />

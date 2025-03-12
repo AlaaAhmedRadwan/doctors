@@ -17,7 +17,8 @@
             android:id="@+id/fluidsLayout"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_42sdp"
-            android:padding="@dimen/_12sdp"
+            android:paddingVertical="@dimen/_12sdp"
+            android:gravity="center"
             android:orientation="horizontal"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
@@ -31,10 +32,11 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 tools:text="08/03/2024"
+                android:gravity="center"
 
                 app:formattedDate="@{data.createdAt}"
                 android:textColor="@android:color/black"
-                android:textSize="@dimen/_8sdp" />
+                android:textSize="16sp" />
 
             <TextView
                 android:id="@+id/inTextView"
@@ -42,6 +44,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 tools:text="1.67"
+                android:gravity="center"
 
                 app:formattedDouble="@{data.in}"
                 android:textColor="@android:color/black"
@@ -53,6 +56,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 tools:text="1.67"
+                android:gravity="center"
 
                 app:formattedDouble="@{data.out}"
                 android:textColor="@android:color/black"
@@ -64,6 +68,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 tools:text="1.67"
+                android:gravity="center"
 
                 app:formattedDouble="@{data.balance}"
                 android:textColor="@android:color/black"

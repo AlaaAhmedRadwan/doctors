@@ -4,11 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.LinearLayout
-import android.widget.TextView
 import android.widget.Toast
-import androidx.core.content.ContextCompat
-import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
@@ -32,6 +28,8 @@ class HomeFragment : BaseFragment(true) {
         savedInstanceState: Bundle?
     ): View {
         _binding = HomeFragmentBinding.inflate(inflater, container, false)
+
+
         setupUI()
 
 
@@ -41,23 +39,14 @@ class HomeFragment : BaseFragment(true) {
         return binding.root
     }
 
-    private fun resetSteps() {
-        listOf(R.id.step1, R.id.step2, R.id.step3).forEach { id ->
-            val step = requireActivity().findViewById<LinearLayout>(id)
-            val circle = step.findViewById<TextView>(R.id.step1_circle)
-            val label = step.findViewById<TextView>(R.id.step1_label)
 
-            circle.setBackgroundResource(R.drawable.step_inactive)
-            label.setTextColor(ContextCompat.getColor(requireContext(), android.R.color.black))
-        }
-    }
     private fun setupUI() {
         binding.apply {
             notifications.setOnClickListener { navigateTo(R.id.action_home_to_notifications) }
             cardViewVitals.setOnClickListener { navigateTo(R.id.action_home_to_vitals) }
             cardViewMedications.setOnClickListener { navigateTo(R.id.action_home_to_medication) }
             cardViewImages.setOnClickListener { navigateTo(R.id.action_home_to_images) }
-            cardViewAppointments.setOnClickListener { navigateTo(R.id.action_home_to_appointments) }
+          //  cardViewAppointments.setOnClickListener { navigateTo(R.id.action_home_to_appointments) }
             cardViewLabs.setOnClickListener { navigateTo(R.id.action_home_to_labs) }
             cardViewReports.setOnClickListener { navigateTo(R.id.action_home_to_reports) }
 
@@ -96,13 +85,20 @@ class HomeFragment : BaseFragment(true) {
                         onFullScreenLoading(false)
                         onLoading(false)
                     }
-                    state.data != null -> {
+                    state.userInfoData != null && state.data != null -> {
+                        // Both userInfoData and data exist, so display them together
+                        observeUserInfoResponse(state.userInfoData)
                         observeReportsResponse(state.data)
                         onFullScreenLoading(false)
                         onLoading(false)
                     }
                     state.userInfoData != null -> {
                         observeUserInfoResponse(state.userInfoData)
+                        onFullScreenLoading(false)
+                        onLoading(false)
+                    }
+                    state.data != null -> {
+                        observeReportsResponse(state.data)
                         onFullScreenLoading(false)
                         onLoading(false)
                     }
@@ -127,7 +123,7 @@ class HomeFragment : BaseFragment(true) {
 
     private fun observeReportsResponse(data: HomeReportResponse?) {
         data?.let {
-            binding.homeReportsData = it
+            binding.homeReportsData = data.data
 
 
         } ?: run {

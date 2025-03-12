@@ -1,56 +1,49 @@
 {
   "project_info": {
-    "project_number": "978398923168",
-    "project_id": "heart-care-f8023",
-    "storage_bucket": "heart-care-f8023.appspot.com"
+    "project_number": "663431325020",
+    "project_id": "heartcare-594fb",
+    "storage_bucket": "heartcare-594fb.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:978398923168:android:2bbc2ec9e944ea60e9fcc5",
+        "mobilesdk_app_id": "1:663431325020:android:5dd631498c101d96f5cd99",
         "android_client_info": {
           "package_name": "com.codesroots.doctors"
         }
       },
       "oauth_client": [
         {
-          "client_id": "978398923168-86etcjkovl3ccklfqbpqh5gl1hcme1v0.apps.googleusercontent.com",
+          "client_id": "663431325020-mr8sgeup64nv77jgviimfiluoh2jcgcc.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.codesroots.doctors",
-            "certificate_hash": "d2aae3dbb2ec8bac7c0401f973bc3a96a202edbc"
+            "certificate_hash": "da7255d2ab205c48edcc3691505846503c3c9daf"
           }
         },
         {
-          "client_id": "978398923168-v4p4ld1rnfpscv2ujq1sgm6gvf00fobh.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.codesroots.doctors",
-            "certificate_hash": "33999f3934506e38e51769e82051121d334167ed"
-          }
-        },
-        {
-          "client_id": "978398923168-dnq1q3vui6a21od1nblu0jguj7sd8n17.apps.googleusercontent.com",
+          "client_id": "663431325020-sl6ddh1k0vbfeh4cmogfbig05ho6o4dr.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyCgDqTQpzpedEdnNRvD9BAcK7uMSukmprs"
+          "current_key": "AIzaSyCk10i2l7E8WTXz8Am3O7lvYIsgContzrQ"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "978398923168-dnq1q3vui6a21od1nblu0jguj7sd8n17.apps.googleusercontent.com",
+              "client_id": "663431325020-sl6ddh1k0vbfeh4cmogfbig05ho6o4dr.apps.googleusercontent.com",
               "client_type": 3
             },
             {
-              "client_id": "978398923168-4daiod857cq253nahe49j71i8renhvfa.apps.googleusercontent.com",
+              "client_id": "663431325020-o332pabcpv877v3o5mkbddbpthvrkcor.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.codesroots.medical"
+                "bundle_id": "com.healthApp.healthCare",
+                "app_store_id": "6503368591"
               }
             }
           ]

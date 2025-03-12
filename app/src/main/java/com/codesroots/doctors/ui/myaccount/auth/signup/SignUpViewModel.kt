@@ -1,5 +1,8 @@
 package com.codesroots.doctors.ui.myaccount.auth.signup
 
+import android.util.Log
+import android.view.View
+import android.widget.Toast
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.codesroots.core.local.SharedPrefEncryptionUtil
@@ -25,12 +28,21 @@ class SignUpViewModel @Inject constructor(
     private var viewModelJob: Job? = null
 
     val intentChannel = Channel<SignUpIntent>(Channel.UNLIMITED)
-    val signUpFields = SignUpFieldsObservable()
     private val _uiState = MutableStateFlow(SignUpUiState())
     val uiState: SharedFlow<SignUpUiState> = _uiState.asSharedFlow()
+    val signUpFields = SignUpFieldsObservable()
 
+    fun onCompleteClick() {
+        if (signUpFields.validateFields()) {
+            // Proceed with signup
+            Log.d("SignUp", "Signup successful!")
+        } else {
+            Log.d("SignUp", "Please fix errors")
+        }
+    }
     init {
         processIntent()
+
     }
 
     private fun processIntent() {

@@ -26,7 +26,8 @@
             android:fontFamily="@font/poppins"
             android:gravity="start"
             android:text="@{data.name}"
-            android:textColor="@color/black"
+            android:textColor="#444F5F"
+            android:textStyle="bold"
             android:textSize="@dimen/_14sdp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@+id/medicineCard"
@@ -36,11 +37,9 @@
         <androidx.cardview.widget.CardView
             android:id="@+id/medicineCard"
             android:layout_width="wrap_content"
-            android:layout_height="0dp"
-            android:layout_margin="@dimen/_6sdp"
-
+            android:layout_height="@dimen/_100sdp"
+            android:layout_margin="@dimen/_8sdp"
             app:cardCornerRadius="@dimen/_8sdp"
-            app:layout_constraintBottom_toTopOf="@+id/progressBar"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 
@@ -48,7 +47,7 @@
                 android:id="@+id/medicineImage"
                 imageUrl="@{data.photo}"
                 android:layout_width="@dimen/_100sdp"
-                android:layout_height="match_parent"
+                android:layout_height="@dimen/_100sdp"
                 android:layout_alignParentStart="true"
                 android:scaleType="fitXY"
                 tools:src="@tools:sample/avatars" />
@@ -60,10 +59,9 @@
             android:id="@+id/medicineTime"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textColor="#728098"
-            android:textSize="14sp"
+            android:textColor="#444F5F"
+            android:textSize="@dimen/_10sdp"
             android:textStyle="bold"
-           android:text="@{data.alarm}"
             app:layout_constraintStart_toEndOf="@+id/tvTime"
             app:layout_constraintTop_toTopOf="@+id/tvTime"
             tools:text="11:00 P.M" />
@@ -73,10 +71,9 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="@dimen/_10sdp"
             android:text="Time : "
-            android:textColor="#A3ADBC"
-
+            android:textColor="#5C6C84"
             app:layout_constraintStart_toEndOf="@+id/medicineCard"
             app:layout_constraintTop_toBottomOf="@+id/medicineName"
             tools:text="Time : " />
@@ -86,163 +83,178 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
-            android:layout_marginTop="8dp"
-            android:textColor="#A3ADBC"
-            android:textSize="14sp"
-            android:text="Dose  : "
+            android:layout_marginTop="@dimen/_6sdp"
+            android:textColor="#5C6C84"
+            android:textSize="@dimen/_10sdp"
+            android:text="Dose :  "
             app:layout_constraintStart_toEndOf="@+id/medicineCard"
             app:layout_constraintTop_toBottomOf="@+id/tvTime"
-            tools:text="Dose  : " />
+            tools:text="Dose  :  " />
 
 
         <TextView
             android:id="@+id/medicineDose"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textColor="#728098"
-            android:textSize="14sp"
+            android:text="@{` `+data.totalDoses.toString()+` `+`doses`}"
+            android:textColor="#444F5F"
+            android:textSize="@dimen/_10sdp"
             android:textStyle="bold"
-            app:layout_constraintStart_toEndOf="@+id/tvTime"
+            app:layout_constraintStart_toEndOf="@+id/tvDose"
             app:layout_constraintTop_toTopOf="@+id/tvDose"
-            tools:text="   1 tablet " />
+            tools:text="1 tablet " />
+
+
 
         <TextView
-            android:id="@+id/medicineRemaining"
+            android:id="@+id/route"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="8dp"
-            android:text="12 Capsules left"
-            android:textColor="#8A97AA"
-            android:textSize="@dimen/_9sdp"
-            app:layout_constraintBottom_toBottomOf="@+id/medicineDose"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/tvDose"
-            tools:text="12 Capsules left" />
+            android:layout_marginTop="@dimen/_6sdp"
+            android:text="Route : "
+            android:textColor="#5C6C84"
+            android:textSize="@dimen/_10sdp"
+            app:layout_constraintStart_toStartOf="@+id/tvDose"
+            app:layout_constraintTop_toBottomOf="@+id/tvDose"
+            tools:text="Route  : " />
 
         <TextView
-            android:id="@+id/medicineDosage"
-            android:layout_width="0dp"
+            android:id="@+id/routeName"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_below="@id/medicineTime"
-            android:layout_marginStart="8dp"
-            android:layout_marginTop="8dp"
-            android:layout_marginEnd="8dp"
-            android:background="@drawable/rounded_edittext_background"
-            android:backgroundTint="#F1F6FD"
-            android:padding="@dimen/_8sdp"
-            android:textAlignment="center"
-            android:textColor="@color/primary_color"
-            android:textSize="14sp"
+            android:text="@{`oral`+data.route.toString()}"
+            android:textColor="#444F5F"
+            android:textSize="@dimen/_10sdp"
             android:textStyle="bold"
-            android:text="Done 💪"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@+id/medicineCard"
-            app:layout_constraintTop_toBottomOf="@+id/tvDose"
-            tools:text="Done 💪" />
+            app:layout_constraintStart_toEndOf="@+id/route"
+            app:layout_constraintTop_toTopOf="@+id/route"
+            tools:text="1 tablet " />
 
-        <com.codesroots.doctors.ui.medicationfragments.seekbar.CustomSeekBar
-            android:id="@+id/progressBar"
-            android:layout_width="match_parent"
+        <TextView
+            android:id="@+id/description"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:layout_marginTop="16dp"
-            android:layout_marginEnd="16dp"
-            android:clickable="false"
-            android:indeterminate="false"
-            android:max="100"
-            android:maxHeight="@dimen/_16sdp"
-            android:minHeight="@dimen/_16sdp"
-            app:progress="@{(int)(data.percentageTaken)}"
-            android:progressDrawable="@drawable/progress_limit"
-            android:thumb="@drawable/white_circle_thumb"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/medicineDosage" />
+            android:layout_marginTop="@dimen/_6sdp"
+            android:text="Description : "
+            android:textColor="#5C6C84"
+            android:textSize="@dimen/_10sdp"
+            app:layout_constraintStart_toStartOf="@+id/tvDose"
+            app:layout_constraintTop_toBottomOf="@+id/route"
+            tools:text="Description :  " />
 
+        <TextView
+            android:id="@+id/descriptionText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@{` `+data.notes.toString()}"
+            android:textColor="#444F5F"
+            android:textSize="@dimen/_10sdp"
+            android:textStyle="bold"
+            android:maxLength="32"
+            app:layout_constraintStart_toEndOf="@+id/description"
+            app:layout_constraintTop_toTopOf="@+id/description"
+            tools:text="no description" />
 
         <LinearLayout
-            android:id="@+id/linearLayout"
-            android:layout_width="match_parent"
+            android:id="@+id/checkDonBtn"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_below="@id/progressBar"
-            android:layout_marginTop="8dp"
+            android:layout_margin="@dimen/_8sdp"
+            android:layout_weight="1"
+            android:background="@drawable/item_background"
             android:gravity="center"
-            android:orientation="horizontal"
-            android:visibility="gone"
+            android:padding="@dimen/_7sdp"
+            app:layout_constraintBottom_toTopOf="@+id/progressBarLayout"
+
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-          >
+            app:layout_constraintTop_toBottomOf="@+id/description">
 
             <ImageView
-                android:id="@+id/deleteButton"
-                android:layout_width="@dimen/_18sdp"
-                android:layout_height="@dimen/_18sdp"
-                android:layout_gravity="center"
-                android:contentDescription="@string/delete"
-                android:src="@drawable/ic_delete" />
+                android:id="@+id/check_done_ic"
+                android:layout_width="@dimen/_16sdp"
+                android:layout_height="@dimen/_16sdp"
+                android:layout_marginEnd="16dp"
+                android:contentDescription="Edit Icon"
+                android:src="@drawable/check_done_ic" />
 
             <TextView
-                android:id="@+id/deleteText"
+                android:id="@+id/buttonCheckDone"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:layout_marginHorizontal="@dimen/_8sdp"
-                android:text="@string/delete"
-                android:textColor="@color/primary_color"
-                android:textSize="@dimen/_10sdp" />
+                android:text="Check Done "
+                android:textColor="@color/black"
+                android:textSize="16sp" />
 
-            <View
-                android:layout_width="1dp"
-                android:layout_height="match_parent"
-                android:layout_marginHorizontal="@dimen/_16sdp"
-                android:layout_marginVertical="@dimen/_4sdp"
-                android:background="@color/primary_color" />
-
-            <ImageView
-                android:id="@+id/editButton"
-                android:layout_width="@dimen/_18sdp"
-                android:layout_height="@dimen/_18sdp"
-                android:layout_gravity="center"
-                android:layout_marginHorizontal="@dimen/_8sdp"
-
-                android:background="?attr/selectableItemBackground"
-                android:src="@drawable/ic_edit2" />
-
-            <TextView
-                android:id="@+id/editText"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:text="@string/edit"
-                android:textColor="@color/primary_color"
-                android:textSize="@dimen/_10sdp" />
-
-            <View
-                android:layout_width="1dp"
-                android:layout_height="match_parent"
-                android:layout_marginHorizontal="@dimen/_16sdp"
-                android:layout_marginVertical="@dimen/_4sdp"
-                android:background="@color/primary_color" />
-
-            <ImageView
-                android:id="@+id/reorderButton"
-                android:layout_width="@dimen/_18sdp"
-                android:layout_height="@dimen/_18sdp"
-                android:layout_gravity="center"
-                android:layout_marginHorizontal="@dimen/_8sdp"
-                android:background="?attr/selectableItemBackground"
-                android:src="@drawable/ic_reorder" />
-
-            <TextView
-                android:id="@+id/reorderText"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:enabled="false"
-                android:text="@string/reorder"
-                android:textColor="@color/primary_color"
-                android:textSize="@dimen/_10sdp" />
         </LinearLayout>
+
+        <TextView
+            android:id="@+id/doneView"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/_8sdp"
+            android:background="@drawable/rounded_edittext_background"
+            android:backgroundTint="#EDFCF4"
+
+            android:padding="@dimen/_8sdp"
+            android:text="Done 💪"
+            android:textAlignment="center"
+            android:textColor="@color/primary_color"
+            android:textSize="@dimen/_10sdp"
+            android:textStyle="bold"
+            android:visibility="visible"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/description"
+            tools:text="Done 💪" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/progressBarLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_64sdp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/medicineCard">
+
+            <!-- Custom SeekBar -->
+            <com.codesroots.doctors.ui.medicationfragments.seekbar.CustomSeekBar
+                android:id="@+id/progressBar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
+                android:clickable="false"
+                android:indeterminate="false"
+                android:max="100"
+                android:maxHeight="@dimen/_16sdp"
+                android:minHeight="@dimen/_16sdp"
+                android:progress="0"
+                android:progressDrawable="@drawable/progress_limit"
+                android:thumb="@drawable/white_circle_thumb"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:progress="@{(int)(data.percentageTaken)}" />
+
+            <!-- TextView to show remaining capsules -->
+            <TextView
+                android:id="@+id/tvRemainingCapsules"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="16dp"
+                android:gravity="center"
+                android:text="12 Capsules left"
+                android:textColor="#BCC3CF"
+                android:textSize="@dimen/_8sdp"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="@+id/progressBar"
+                app:layout_constraintEnd_toEndOf="@+id/progressBar"
+                app:layout_constraintTop_toTopOf="@+id/progressBar" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 </layout>

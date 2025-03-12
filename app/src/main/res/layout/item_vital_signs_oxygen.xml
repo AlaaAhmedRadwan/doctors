@@ -11,14 +11,19 @@
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:gravity="center"
+
+        >
 
         <LinearLayout
             android:id="@+id/oxygenLayout"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_42sdp"
-            android:padding="@dimen/_12sdp"
+            android:paddingVertical="@dimen/_12sdp"
             android:orientation="horizontal"
+            android:gravity="center"
+
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -30,6 +35,8 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
+                android:gravity="center"
+                tools:text="@string/add_patient_info"
                 app:formattedDate="@{data.createdAt}"
                 android:textColor="@android:color/black"
                 android:textSize="16sp" />
@@ -39,6 +46,10 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
+                android:gravity="center"
+
+                tools:text="50"
+                android:textAlignment="center"
                 app:formattedDouble="@{data.value}"
                 android:textColor="@android:color/black"
                 android:textSize="16sp" />

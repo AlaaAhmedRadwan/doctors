@@ -18,6 +18,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.fragment.findNavController
+import com.codesroots.data.models.response.addpatient.getpatient.User
 import com.codesroots.data.models.ui.addpatient.Diagnosis
 import com.codesroots.data.models.ui.images.FileItem
 import com.codesroots.data.models.ui.images.Xray
@@ -96,7 +97,7 @@ class CompleteAddPatientFragment : BaseFragment(false) {
         }
     }
 
-    private fun observeResponse(data: List<Diagnosis>?) {
+    private fun observeResponse(data: List<User>?) {
         data?.let {
             if (it.isNotEmpty()) {
                 findNavController().navigate(R.id.action_CompleteAddPatientFragment_to_HomeFragment)
@@ -111,64 +112,6 @@ class CompleteAddPatientFragment : BaseFragment(false) {
 
 
     private fun addPatient() {
-        binding.patientFieldsObservable?.apply {
-            val birthDay = getBirthDay()?.trim()
-            val mitralStatus = getMitralStatus()?.trim()
-            val height = getHeight()?.trim()
-            val weight = getWeight()?.trim()
-            val pmi = getPmi()?.trim()
-            val basicDiagnosis = getBasicDiagnosis()?.trim()
-            val secondaryDiagnosis = getSecondaryDiagnosis()?.trim()
-
-            if (birthDay.isNullOrBlank()) {
-                //      binding.textInputLayoutBirthDate.error = "Birth date is required"
-                //     binding.textInputLayoutBirthDate.requestFocus()
-                return
-            } else {
-                //   binding.textInputLayoutBirthDate.error = null
-            }
-
-
-            if (height.isNullOrBlank()) {
-           //     binding.textInputLayoutHeight.error = "Height is required"
-                //      binding.textInputLayoutHeight.requestFocus()
-                return
-            } else {
-                //            binding.textInputLayoutHeight.error = null
-            }
-
-            if (weight.isNullOrBlank()) {
-                //              binding.textInputLayoutWeight.error = "Weight is required"
-                //               binding.textInputLayoutWeight.requestFocus()
-                return
-            } else {
-                //          binding.textInputLayoutWeight.error = null
-            }
-
-//            if (pmi.isNullOrBlank()) {
-//                // Assuming PMI is optional or has a default value
-//                binding.inputLayoutPmi.error = "PMI is required"
-//                binding.inputLayoutPmi.requestFocus()
-//                return
-//            } else {
-//                binding.inputLayoutPmi.error = null
-//            }
-
-            lifecycleScope.launch {
-                viewModel.intentChannel.send(
-                    addPatientIntent.AddPatient(
-                        id = prefUtil.getUserID() ?: "",
-                        tall = height.toIntOrNull() ?: 0,
-                        weight = weight.toIntOrNull() ?: 0,
-                        pmi = pmi ?: "50",
-                        age = birthDay.toIntOrNull() ?: 0,
-                        patient = prefUtil.getUserID() ?: "",
-                        basic_diagnosis = basicDiagnosis ?: "",
-                        secondary_diagnosis = secondaryDiagnosis ?: ""
-                    )
-                )
-            }
-        }
 
     }
 

@@ -1,4 +1,4 @@
-package com.codesroots.doctors.ui.myaccount.auth.onboard
+package com.codesroots.doctors.ui.onboard
 
 import ImageSliderAdapter
 import android.os.Bundle
@@ -50,9 +50,9 @@ class OnBoardFragment : BaseFragment(false) {
         val titleList = listOf(
             requireActivity().getString(R.string.board_title1),
             requireActivity().getString(R.string.board_title2),
-            requireActivity().getString(R.string.board_title2),
-            requireActivity().getString(R.string.board_title2),
-            requireActivity().getString(R.string.board_title3)
+            requireActivity().getString(R.string.board_title3),
+            requireActivity().getString(R.string.board_title4),
+            requireActivity().getString(R.string.board_title5)
         )
 
         val textList = listOf(

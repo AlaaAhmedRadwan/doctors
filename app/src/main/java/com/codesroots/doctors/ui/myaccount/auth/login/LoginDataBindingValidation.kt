@@ -7,6 +7,7 @@ import android.text.TextUtils
 import android.view.View
 import android.widget.TextView
 import android.widget.Toast
+import androidx.core.widget.doAfterTextChanged
 import androidx.databinding.BindingAdapter
 import com.codesroots.doctor.util.Constants.MIN_PASSWORD_LENGTH
 import com.codesroots.doctors.R
@@ -49,24 +50,26 @@ object LoginDataBindingValidation {
         }
     }
     @JvmStatic
-    @BindingAdapter("rePasswordValidator")
-    fun rePasswordValidator(inputLayout: TextInputLayout, password: String?) {
-        password?.let {
-            if (TextUtils.isEmpty(password)) {
+    @BindingAdapter("app:rePasswordValidator", "app:passwordReference")
+    fun rePasswordValidator(inputLayout: TextInputLayout, rePassword: String?, password: String?) {
+        val editText = inputLayout.editText
+
+        // Show error only if the field has been focused at least once
+        if (editText?.isFocused == true || !TextUtils.isEmpty(rePassword)) {
+            if (TextUtils.isEmpty(rePassword)) {
                 inputLayout.isErrorEnabled = true
                 inputLayout.error = inputLayout.context.getString(R.string.error_field_required)
-            } else if (password.length < MIN_PASSWORD_LENGTH) {
+            } else if (password != null && rePassword != password) {
                 inputLayout.isErrorEnabled = true
-                inputLayout.error = inputLayout.context.getString(
-                    R.string.error_password_length,
-                    MIN_PASSWORD_LENGTH
-                )
+                inputLayout.error = inputLayout.context.getString(R.string.error_password_mismatch)
             } else {
                 inputLayout.isErrorEnabled = false
                 inputLayout.error = null
             }
         }
     }
+
+
 
     @SuppressLint("UseCompatLoadingForDrawables")
     @JvmStatic

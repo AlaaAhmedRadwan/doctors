@@ -12,10 +12,13 @@ import com.codesroots.data.mapper.medicine.DeleteMedicineReminderMapper
 import com.codesroots.data.mapper.medicine_list.MedicineListMapper
 import com.codesroots.data.models.request.medicine.AddMedicineRequest
 import com.codesroots.data.models.request.medicine.CheckMedicine
+import com.codesroots.data.models.request.medicine.DelayMedicineRequest
 import com.codesroots.data.models.request.medicine.DeleteMedicineReminder
 import com.codesroots.data.models.request.medicine.GetMedicineDetailsRequest
 import com.codesroots.data.models.request.medicine.GetMedicineListRequest
 import com.codesroots.data.models.request.medicine.GetMedicineRequest
+import com.codesroots.data.models.request.medicine.takemedicine.TakeMedicineRequest
+import com.codesroots.data.models.response.delay_reminder.DelayReminderResponse
 import com.codesroots.data.models.response.medications.addmedicine.AddMedicineResponse
 import com.codesroots.data.models.response.medications.check_medicine.CheckMedicineResponse
 import com.codesroots.data.models.response.medications_time.Medicationtime
@@ -23,6 +26,7 @@ import com.codesroots.data.models.response.medicine_details.MedicineDetailsModel
 import com.codesroots.data.models.response.medicine_list.MedicineListModel
 
 import com.codesroots.data.models.response.reports.VitalSignsData
+import com.codesroots.data.models.response.takemedicine.TakeMedicineResponse
 import com.codesroots.data.models.ui.MedicineModel
 
 import kotlinx.coroutines.Dispatchers
@@ -49,6 +53,20 @@ class MedicineRepositoryImpl @Inject constructor(
         withContext(Dispatchers.IO) {
             executeRemoteAPI {
                 remoteDataSource.getMedicineDetailsList(requestBody,patientID)
+            }
+        }
+
+    override suspend fun delayMedicineReminder(requestBody: DelayMedicineRequest): Flow<DataState<DelayReminderResponse>> =
+        withContext(Dispatchers.IO) {
+            executeRemoteAPI {
+                remoteDataSource.delayMedicineReminder(requestBody)
+            }
+        }
+
+    override suspend fun takeMedicine(requestBody: TakeMedicineRequest,patientID: String): Flow<DataState<TakeMedicineResponse>> =
+        withContext(Dispatchers.IO) {
+            executeRemoteAPI {
+                remoteDataSource.takeMedicine(requestBody,patientID)
             }
         }
 

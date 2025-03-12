@@ -3,6 +3,7 @@ package com.codesroots.doctors.ui.reportsfragment
 import GetVitalRequest
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.codesroots.data.models.request.chart.ChartRequest
 import com.codesroots.data.models.request.vital.addbeats.AddBeatsRecordRequest
 import com.codesroots.data.models.request.vital.addbloodsugar.AddRBSRecordRequest
 import com.codesroots.data.models.request.vital.addfluids.AddFluidsRecordRequest
@@ -12,6 +13,7 @@ import com.codesroots.data.models.request.vital.weight.AddWeightRecordRequest
 
 import com.codesroots.doctors.ui.reportsfragment.uistate.ReportsMessageState
 import com.codesroots.doctors.ui.reportsfragment.uistate.ReportsUiState
+import com.codesroots.domain.usecase.vital.ChartDataUseCase
 import com.codesroots.domain.usecase.vital.VitalUseCase
 import com.codesroots.domain.usecase.vital.VitalsTablesUseCase
 import com.codesroots.domain.usecase.vital.beats.AddBeatsUseCase
@@ -33,6 +35,7 @@ import javax.inject.Inject
 class ReportsViewModel @Inject constructor(
     val vitalUseCase: VitalUseCase,
     val vitalTablesUseCase: VitalsTablesUseCase,
+    val chartDataUseCase: ChartDataUseCase,
     val addPressureUseCase: AddPressureUseCase,
     val addBeatsUseCase: AddBeatsUseCase,
     val addOxygenUseCase: AddOxygenUseCase,
@@ -65,6 +68,7 @@ class ReportsViewModel @Inject constructor(
                     is ReportsIntent.AddRbs -> addRandomBloodSugar(it.average,it.value,it.patientId)
                     is ReportsIntent.AddWeight -> addWeightRecord(it.value,it.patientId)
                     is ReportsIntent.VitalTables -> vitalTables(it.patientId)
+                    is ReportsIntent.GetChartData -> chartData(it.patientId,it.startDate,it.endDate)
                 }
             }
         }
@@ -108,6 +112,30 @@ class ReportsViewModel @Inject constructor(
                             isLoadingFullScreen = response.loading,
                             userMessage = ReportsMessageState(response.errorEntity),
                             vitalTablesData = response.data,
+                            message = response.message
+                        )
+                    }
+                }
+            } catch (e: Exception) {
+                // Handle exceptions and update UI state accordingly
+                _uiState.update { currentUiState ->
+                    currentUiState.copy(
+
+                    )
+                }
+            }
+        }
+    }
+    private fun chartData(patientId: String, startDate:String, endDate:String) {
+        viewModelJob?.cancel() // Cancel any previous job before starting a new one
+        viewModelJob = viewModelScope.launch {
+            try {
+                chartDataUseCase(patientId, ChartRequest(startDate,endDate)).collect { response ->
+                    _uiState.update { currentUiState ->
+                        currentUiState.copy(
+                            isLoadingFullScreen = response.loading,
+                            userMessage = ReportsMessageState(response.errorEntity),
+                            chartData = response.data,
                             message = response.message
                         )
                     }

@@ -11,6 +11,8 @@ import com.codesroots.data.repo.images.ImagesRepositoryImpl
 import com.codesroots.data.repo.medicine.MedicineRepositoryImpl
 import com.codesroots.data.repo.vital.VitalRepositoryImpl
 import com.codesroots.domain.usecase.addpatient.AddPatientUseCase
+import com.codesroots.domain.usecase.addpatient.GetDiagnosisUseCase
+import com.codesroots.domain.usecase.addpatient.GetPatientUseCase
 import com.codesroots.domain.usecase.auth.ForgotPasswordUseCase
 import com.codesroots.domain.usecase.auth.GoogleLoginUseCase
 import com.codesroots.domain.usecase.auth.LoginUseCase
@@ -24,13 +26,16 @@ import com.codesroots.domain.usecase.home.HomeUseCase
 import com.codesroots.domain.usecase.home.UserInfoUseCase
 import com.codesroots.domain.usecase.images.ImagesUseCase
 import com.codesroots.domain.usecase.images.UploadImagesUseCase
+import com.codesroots.domain.usecase.medicine.DelayMedicineReminderUseCase
 import com.codesroots.domain.usecase.medicine.DeleteMedicineReminderUseCase
 import com.codesroots.domain.usecase.medicine.MedicineDetailsUseCase
 import com.codesroots.domain.usecase.medicine.MedicineListUseCase
 import com.codesroots.domain.usecase.medicine.MedicineUseCase
+import com.codesroots.domain.usecase.medicine.TakeMedicineUseCase
 import com.codesroots.domain.usecase.medicine.add.AddMedicineUseCase
 import com.codesroots.domain.usecase.medicine.time.CheckUseCase
 import com.codesroots.domain.usecase.medicine.time.MedicineTimeUseCase
+import com.codesroots.domain.usecase.vital.ChartDataUseCase
 import com.codesroots.domain.usecase.vital.VitalUseCase
 import com.codesroots.domain.usecase.vital.VitalsTablesUseCase
 import com.codesroots.domain.usecase.vital.beats.AddBeatsUseCase
@@ -66,10 +71,18 @@ object UseCaseModule {
     @Provides
     fun provideVitalUseCase(repository: VitalRepositoryImpl) =
         VitalUseCase(repository)
+
     @Singleton
     @Provides
     fun provideVitalsTablesUseCase(repository: VitalRepositoryImpl) =
         VitalsTablesUseCase(repository)
+
+    @Singleton
+    @Provides
+    fun provideChartDataUseCase(repository: VitalRepositoryImpl) =
+        ChartDataUseCase(repository)
+
+
     @Singleton
     @Provides
     fun provideAddPressureUseCase(repository: VitalRepositoryImpl) =
@@ -125,6 +138,16 @@ object UseCaseModule {
     fun provideAddPatientUseCase(repository: AuthRepositoryImpl) =
      AddPatientUseCase(repository)
 
+  @Singleton
+    @Provides
+    fun provideGetDiagnosisUseCase(repository: AuthRepositoryImpl) =
+      GetDiagnosisUseCase(repository)
+
+  @Singleton
+    @Provides
+    fun provideGetPatientUseCaseUseCase(repository: AuthRepositoryImpl) =
+      GetPatientUseCase(repository)
+
  @Singleton
     @Provides
     fun provideMedicineUseCase(repository: MedicineRepositoryImpl) =
@@ -137,6 +160,15 @@ object UseCaseModule {
     @Provides
     fun provideMedicineDetailsUseCase(repository: MedicineRepositoryImpl) =
         MedicineDetailsUseCase(repository)
+
+    @Provides
+    fun provideDelayMedicineReminderUseCase(repository: MedicineRepositoryImpl) =
+        DelayMedicineReminderUseCase(repository)
+
+      @Provides
+    fun provideTakeMedicineUseCase(repository: MedicineRepositoryImpl) =
+        TakeMedicineUseCase(repository)
+
     @Singleton
     @Provides
     fun provideMedicineTimeUseCase(repository: MedicineRepositoryImpl) =

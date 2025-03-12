@@ -76,10 +76,10 @@ class ReportsFragment : BaseFragment(true) {
         expandIcon.setOnClickListener {
             if (linearLayout.visibility == View.VISIBLE) {
                 linearLayout.visibility = View.GONE
-                expandIcon.setImageResource(expandIconResId)
+                expandIcon.setImageResource(collapseIconResId)
             } else {
                 linearLayout.visibility = View.VISIBLE
-                expandIcon.setImageResource(collapseIconResId)
+                expandIcon.setImageResource(expandIconResId)
             }
         }
     }
@@ -95,42 +95,42 @@ class ReportsFragment : BaseFragment(true) {
         setupExpandableSection(
             view.findViewById(R.id.expandPressureIcon),
             view.findViewById(R.id.pressureLayout),
-            R.drawable.expand_ic, // Expand icon
-            R.drawable.expand_ic // Collapse icon
+            R.drawable. arrow_up, // Expand icon
+            R.drawable.ic_dropdown // Collapse icon
         )
 
         setupExpandableSection(
             view.findViewById(R.id.expandBeatsIcon),
             view.findViewById(R.id.beatsLayout),
-            R.drawable.expand_ic, // Expand icon
-            R.drawable.expand_ic // Collapse icon
+            R.drawable. arrow_up, // Expand icon
+            R.drawable.ic_dropdown // Collapse icon
         )
         setupExpandableSection(
             view.findViewById(R.id.expandOxygenIcon),
             view.findViewById(R.id.oxygenLayout),
-            R.drawable.expand_ic, // Expand icon
-            R.drawable.expand_ic // Collapse icon
+            R.drawable. arrow_up, // Expand icon
+            R.drawable.ic_dropdown // Collapse icon
         )
 
               setupExpandableSection(
             view.findViewById(R.id.expandFluidIcon),
             view.findViewById(R.id.fluidsLayout),
-            R.drawable.expand_ic, // Expand icon
-            R.drawable.expand_ic // Collapse icon
+            R.drawable. arrow_up, // Expand icon
+            R.drawable.ic_dropdown // Collapse icon
         )
 
               setupExpandableSection(
             view.findViewById(R.id.expandWeightIcon),
             view.findViewById(R.id.weightLayout),
-            R.drawable.expand_ic, // Expand icon
-            R.drawable.expand_ic // Collapse icon
+            R.drawable. arrow_up, // Expand icon
+            R.drawable.ic_dropdown // Collapse icon
         )
 
-                    setupExpandableSection(
+          setupExpandableSection(
             view.findViewById(R.id.expandRbsIcon),
             view.findViewById(R.id.rbsLayout),
-            R.drawable.expand_ic, // Expand icon
-            R.drawable.expand_ic // Collapse icon
+            R.drawable.arrow_up, // Expand icon
+            R.drawable.ic_dropdown // Collapse icon
         )
 
 
@@ -167,12 +167,12 @@ class ReportsFragment : BaseFragment(true) {
 
     private fun observeVitalResponse(uiState: ReportsUiState) {
         uiState.vitalTablesData?.let { vitalTablesData ->
-            pressuresAdapter.submitList(vitalTablesData.pressures)
-            beatsAdapter.submitList(vitalTablesData.beats)
-            oxygenAdapter.submitList(vitalTablesData.oxygen)
-            weightAdapter.submitList(vitalTablesData.weight)
-            fluidsAdapter.submitList(vitalTablesData.fluids)
-            rbsAdapter.submitList(vitalTablesData.rbs)
+            pressuresAdapter.submitList(vitalTablesData.data.pressures)
+            beatsAdapter.submitList(vitalTablesData.data.beats)
+            oxygenAdapter.submitList(vitalTablesData.data.oxygen)
+            weightAdapter.submitList(vitalTablesData.data.weight)
+            fluidsAdapter.submitList(vitalTablesData.data.fluids)
+            rbsAdapter.submitList(vitalTablesData.data.rbs)
 
             Snackbar.make(binding.root, "Data loaded successfully", Snackbar.LENGTH_LONG).show()
         } ?: run {

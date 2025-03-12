@@ -29,9 +29,9 @@ class CustomSeekBar @JvmOverloads constructor(
         // Draw the progress text
         val progressText = "$progress%"
         if (thumbX<500)
-        canvas.drawText(progressText, thumbX.toFloat() , thumbY + 10, paint)
+        canvas.drawText(progressText, thumbX.toFloat() + 15 , thumbY + 15, paint)
         else
-        canvas.drawText(progressText, 500F , thumbY + 10, paint)
+        canvas.drawText(progressText, 400F , thumbY + 15, paint)
 
     }
     override fun onTouchEvent(event: MotionEvent?): Boolean {

@@ -24,8 +24,9 @@
         <color name="light_gray4">#ced1da</color>
         <color name="coral_red">#F44336</color>
 
+        <color name="orange">#E8734B</color>
 
-        <color name="red">#E53935</color>
+        <color name="red">#DB2731</color>
         <color name="selected_background">#E5F2FF</color>
         <color name="unselected_background">#F7F7F7</color>
         <color name="selected_category_background_color">#E5F2FF</color>
@@ -35,7 +36,7 @@
         <color name="button_pressed_color">#E53935</color>
         <color name="button_normal_color">#F6F8FE</color>
         <color name="rusty_red">#de313d</color>
-        <color name="green">#509b54</color>
+        <color name="green">#18A86B</color>
         <color name="yellow_green">#3fad14</color>
         <color name="yellow_green2">#3bac04</color>
         <color name="wageningen_green">#2db030</color>
@@ -106,6 +107,6 @@
         <color name="vendor_secondary_color">#f5ec08</color>
         <color name="vendor_text_color">#ffffff</color>
         <color name="colorPrimaryDark">#000000</color>
-    <color name="your_sign_up_text_color">#279EFF</color>
+    <color name="your_sign_up_text_color">#121942</color>
 
 </resources>

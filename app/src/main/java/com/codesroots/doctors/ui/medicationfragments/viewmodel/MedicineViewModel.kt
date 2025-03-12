@@ -10,11 +10,15 @@ import com.codesroots.data.models.request.medicine.DeleteMedicineReminder
 import com.codesroots.data.models.request.medicine.GetMedicineDetailsRequest
 import com.codesroots.data.models.request.medicine.GetMedicineListRequest
 import com.codesroots.data.models.request.medicine.GetMedicineRequest
+import com.codesroots.data.models.request.medicine.takemedicine.TakeMedicineRequest
 import com.codesroots.data.models.request.medicine_times.GetMedicineTimesRequest
+import com.codesroots.doctors.util.FileUtils
+import com.codesroots.domain.usecase.medicine.DelayMedicineReminderUseCase
 import com.codesroots.domain.usecase.medicine.DeleteMedicineReminderUseCase
 import com.codesroots.domain.usecase.medicine.MedicineDetailsUseCase
 import com.codesroots.domain.usecase.medicine.MedicineListUseCase
 import com.codesroots.domain.usecase.medicine.MedicineUseCase
+import com.codesroots.domain.usecase.medicine.TakeMedicineUseCase
 import com.codesroots.domain.usecase.medicine.add.AddMedicineUseCase
 import com.codesroots.domain.usecase.medicine.time.CheckUseCase
 import com.codesroots.domain.usecase.medicine.time.MedicineTimeUseCase
@@ -36,6 +40,7 @@ class MedicineViewModel @Inject constructor(
     val medicineDetailsUseCase: MedicineDetailsUseCase,
     val medicineTimeUseCase: MedicineTimeUseCase,
     val checkUseCase: CheckUseCase,
+    val takeMedicineUseCase: TakeMedicineUseCase,
     val addMedicineUseCase: AddMedicineUseCase,
     val deleteMedicineUseCase: DeleteMedicineReminderUseCase,
 ) : ViewModel() {
@@ -46,8 +51,7 @@ class MedicineViewModel @Inject constructor(
 
     private val _uiState = MutableStateFlow(MedicineUiState())
     val uiState: StateFlow<MedicineUiState> get() = _uiState
-    private val _deleteEvent = MutableLiveData<Event<Boolean>>()
-    val deleteEvent: LiveData<Event<Boolean>> = _deleteEvent
+
 
     init {
         processIntent()
@@ -68,18 +72,23 @@ class MedicineViewModel @Inject constructor(
                     is MedicineIntent.MedicineTime -> loadMedicinesTimes()
                     is MedicineIntent.CheckMedicine -> checkMedicines(it.id, it.done)
                     is MedicineIntent.DeleteMedicineReminder -> deleteMedicineReminder(it.id)
+                    is MedicineIntent.TakeMedicine -> takeMedicine(it.id,it.patientID)
                     is MedicineIntent.AddMedicine -> addMedicines(it.patientID!!,
                         it.name!!,
                         it.amount!!,
                         it.duration!!,
-                        it.alarm,
-                        it.repeat,
-                        it.weeklyrepeat,
-                        it.dailyrepeat,
-                        it.notes,
-                        it.form,
-                        it.dosesTimes,
-                        it.medicationtimes,
+                        it.alarm!!,
+                        it.repeat!!,
+                        it.route,
+                        it.weeklyrepeat!!,
+
+                        it.dailyrepeat!!,
+                        it.notes!!,
+                        it.form!!,
+                        it.nextDoseTime,
+                        it.medicationList,
+                        it.dosesTimes!!,
+                        it.medicationTimes!!,
                         it.photo!!
                     )
                 }
@@ -90,7 +99,6 @@ class MedicineViewModel @Inject constructor(
 
     private fun loadMedicines() {
         if (uiState.value.data.isNullOrEmpty()) {
-
             viewModelJob = viewModelScope.launch {
                 try {
                     val requestBody = GetMedicineRequest().buildRequestBody()
@@ -143,7 +151,6 @@ class MedicineViewModel @Inject constructor(
     }
 
     private fun checkMedicines(id: String, done: String) {
-
         viewModelJob = viewModelScope.launch {
             try {
                 val requestBody = CheckMedicine(id, done).buildRequestBody()
@@ -164,6 +171,23 @@ class MedicineViewModel @Inject constructor(
                     )
                 }
 
+            }
+        }
+    }
+
+    private fun takeMedicine(medicationId: String,patientID: String) {
+        viewModelJob = viewModelScope.launch {
+            takeMedicineUseCase(
+                TakeMedicineRequest(id = medicationId,),patientID
+
+            ).collect { response ->
+                _uiState.update { currentUiState ->
+                    currentUiState.copy(
+                        isLoadingFullScreen = response.loading,
+                        userMessage = MedicineMessageState(response.errorEntity),
+                        takeMedicineData = response.data
+                    )
+                }
             }
         }
     }
@@ -207,42 +231,44 @@ class MedicineViewModel @Inject constructor(
     }
 
     private fun addMedicines(
-        patientID: String,
-        name: String,
-        amount: Int,
-        duration: Int,
-        alarm: Int,
-        repeat: Int,
-        weeklyrepeat: Int,
-        dailyrepeat: Int,
-        notes: String,
-        form: String,
-        dosesTimes: List<String>,
-        medicationtimes: String,
-        photo: File,
-
-
+         patientID: String?,
+         name: String?,
+         amount: Int?,
+         duration: Int?,
+         alarm: Int?,
+         repeat: Int?,
+        route: String?,
+         weeklyrepeat: Int?,
+         dailyrepeat: Int?,
+         notes: String?="",
+         form: String?,
+         nextDoseTime: String?="",
+         medicationList: String?,
+         dosesTimes:List<String>?,
+         medicationtimes:  String?,
+         photo: File?,
         ) {
-        if (uiState.value.data.isNullOrEmpty()) {
-            viewModelJob?.cancel()
+
             viewModelJob = viewModelScope.launch {
                 addMedicineUseCase(
                     AddMedicineRequest(
-
                         name = name,
                         amount = amount,
-                        alarm = alarm,
                         duration = duration,
-                        repeat = repeat,
+                        alarm = alarm,
+                        repeat =repeat,
+                        route = route,
                         weeklyrepeat = weeklyrepeat,
-                        dailyrepeat = dailyrepeat,
-                        notes = notes,
                         form = form,
                         dosesTimes = dosesTimes,
-                        medicationtimes = medicationtimes,
-                        photo = photo,
+                        nextDoseTime = nextDoseTime,
+                        medicationList = medicationList,
+                        medicationTimes = medicationtimes,
+                        dailyrepeat = dailyrepeat,
+                        notes = notes,
+                        photo = photo
 
-                        )  , patientID
+                        )  , patientID!!
                 ).collect { response ->
                     _uiState.update { currentUiState ->
                         currentUiState.copy(
@@ -253,7 +279,7 @@ class MedicineViewModel @Inject constructor(
                     }
                 }
             }
-        }
+
     }
 
     private fun deleteMedicineReminder(id: String) {
@@ -277,6 +303,6 @@ class MedicineViewModel @Inject constructor(
 
     override fun onCleared() {
         super.onCleared()
-        viewModelJob?.cancel()
+
     }
 }
