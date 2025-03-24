@@ -5,5 +5,5 @@ import kotlinx.serialization.Serializable
 @Serializable
 
 data class Xray(
-    val id: String
+    val _id: String
 )

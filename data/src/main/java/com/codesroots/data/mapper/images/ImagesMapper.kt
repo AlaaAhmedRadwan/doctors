@@ -1,12 +1,13 @@
 package com.codesroots.data.mapper.images
 
 import com.codesroots.core.mapping.Mapper
-import com.codesroots.data.models.response.images.ImagesModel
+import com.codesroots.data.models.response.images.xray.Data
+import com.codesroots.data.models.response.images.xray.XrayModel
 
-class ImagesMapper: Mapper<ImagesModel, List<com.codesroots.data.models.ui.images.Xray>> {
-        override fun map(input: ImagesModel): List<com.codesroots.data.models.ui.images.Xray> {
-            kotlin.io.println("Mapping Data: ${input.data.xrays}")
-            return input.data.xrays.map {
+class ImagesMapper: Mapper<XrayModel, List<Data>> {
+        override fun map(input: XrayModel): List<Data> {
+            kotlin.io.println("Mapping Data: ${input.data}")
+            return input.data.map {
                 XrayMapper().map(it)!!
             }
         }

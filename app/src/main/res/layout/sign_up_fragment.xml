@@ -249,16 +249,14 @@
                     android:layout_marginTop="16dp"
                     android:text="@string/user_name"
                     android:textColor="@color/black"
-android:visibility="gone"
+                    android:visibility="gone"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/inputLayoutMobile" />
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/inputUserName"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                    userNameValidator="@{signupFieldsObservable.userName}"
-                    usernameValidatorError="@{signupFieldsObservable.getUserNameError}"
-                    android:layout_width="match_parent"
+                   android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:visibility="gone"
@@ -283,8 +281,7 @@ android:visibility="gone"
                         android:textColor="#9CA4AB"
                        android:visibility="gone"
                         android:hint="@string/user_name"
-                        android:inputType="textPersonName"
-                        android:text="@={signupFieldsObservable.userName}" />
+                        android:inputType="textPersonName" />
 
                 </com.google.android.material.textfield.TextInputLayout>
 

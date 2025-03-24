@@ -51,9 +51,9 @@
             <argument
                 android:name="lastName"
                 app:argType="string" />
-            <argument
-                android:name="username"
-                app:argType="string" />
+<!--            <argument-->
+<!--                android:name="username"-->
+<!--                app:argType="string" />-->
             <argument
                 android:name="mobile"
                 app:argType="string" />
@@ -207,8 +207,23 @@
     <fragment
         android:id="@+id/ImagesFragment"
         android:name="com.codesroots.doctors.ui.imagesfragment.ImagesFragment"
-
         tools:layout="@layout/images_fragment">
+
+        <action
+            android:id="@+id/action_imagesFragment_to_addXrayFragment"
+            app:destination="@id/uploadXrayFragment"
+            app:enterAnim="@anim/slide_in_bottom"
+            app:exitAnim="@anim/slide_out_bottom"
+            app:popEnterAnim="@anim/slide_in_bottom"
+            app:popExitAnim="@anim/slide_out_bottom"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/uploadXrayFragment"
+        android:name="com.codesroots.doctors.ui.imagesfragment.UploadBottomSheetFragment"
+        tools:layout="@layout/images_fragment">
+
+
 
     </fragment>
 

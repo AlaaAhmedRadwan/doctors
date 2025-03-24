@@ -19,15 +19,11 @@
     app:layout_constraintStart_toStartOf="parent"
     app:layout_constraintTop_toTopOf="parent"
     android:gravity="center"
+    android:layout_margin="@dimen/_8sdp"
     android:padding="@dimen/_8sdp"
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
-    <ImageView
-        android:id="@+id/dismissBtn"
-        android:layout_width="@dimen/_24sdp"
-        android:layout_height="@dimen/_24sdp"
-        android:src="@drawable/ic_close"
-        />
+
     <TextView
         android:id="@+id/uploadTv"
         android:layout_width="0dp"
@@ -35,7 +31,6 @@
         android:text="@string/upload_image"
         android:layout_weight="1"
         android:textSize="@dimen/_16sdp"
-        android:textAlignment="center"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -60,25 +55,45 @@
 <LinearLayout
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:orientation="vertical"
     >
-    <ImageView
-        android:layout_width="@dimen/_40sdp"
-        android:layout_height="@dimen/_40sdp"
-        android:scaleType="fitXY"
-        android:src="@drawable/upload_image_ic"
-        android:layout_marginEnd="8dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent" />
 
-    <com.google.android.material.textfield.TextInputEditText
-        android:id="@+id/textInputImageName"
-        android:layout_width="0dp"
+    <TextView
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:hint="@string/image_name"
-        android:textColor="@color/black"
-        />
+        android:text="Select Category"/>
+    <LinearLayout
+        android:id="@+id/autoCompleteMedicineNameLayout"
+
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/rounded_background_with_shadow"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="@dimen/_6sdp">
+
+        <AutoCompleteTextView
+            android:id="@+id/autoCompleteXrayCategory"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            android:completionThreshold="1"
+            android:dropDownHeight="wrap_content"
+            android:hint="X-Ray"
+            android:inputType="text"
+            android:padding="12dp" />  <!-- Dropdown icon -->
+        <ImageView
+            android:id="@+id/dropdownIcon"
+            android:layout_width="@dimen/_12sdp"
+            android:layout_height="@dimen/_12sdp"
+            android:layout_marginEnd="12dp"
+            android:contentDescription="Dropdown Icon"
+            android:src="@drawable/dropdown_icon" />
+
+    </LinearLayout>
+
 
 
 </LinearLayout>
@@ -93,6 +108,7 @@
         android:layout_marginStart="16dp"
         android:layout_marginEnd="16dp"
         android:padding="@dimen/_8sdp"
+        android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent"
         android:background="?attr/selectableItemBackground"
         app:layout_constraintStart_toStartOf="parent"
@@ -127,22 +143,14 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:layout_marginEnd="16dp"
+        android:orientation="vertical"
         android:padding="@dimen/_8sdp"
         app:layout_constraintEnd_toEndOf="parent"
         android:background="?attr/selectableItemBackground"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/buttonTakePhotoLayout">
-        <ImageView
-            android:layout_width="@dimen/_30sdp"
-            android:layout_height="@dimen/_30sdp"
-            android:scaleType="fitXY"
-            android:src="@drawable/choose_file_ic"
-            android:layout_marginEnd="8dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent" />
 
-    <Button
+    <TextView
         android:id="@+id/buttonChooseFile"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -153,24 +161,93 @@
         android:background="?attr/selectableItemBackground"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
+        <LinearLayout
+            android:id="@+id/buttonChooseFileLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/rounded_edittext_grey_border"
+            android:gravity="center"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:orientation="vertical"
+            android:padding="@dimen/_8sdp">
 
+            <ImageView
+                android:id="@+id/imageUpload"
+
+                android:layout_width="@dimen/_108sdp"
+                android:layout_height="@dimen/_48sdp"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:src="@drawable/upload_ic" />
+
+            <TextView
+                android:id="@+id/textViewImageUpload"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                android:text="Choose file"
+                android:textColor="@android:color/black"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/textViewFormImageUpload"
+
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                android:text="JPG, PNG, max file size is 5mb"
+                android:textColor="#AFAFAF"
+                android:textSize="14sp" />
+            <!-- ImageView for uploaded image -->
+            <ImageView
+                android:id="@+id/imageViewUploaded"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_140sdp"
+                android:layout_marginTop="8dp"
+                android:scaleType="centerCrop"
+                android:visibility="gone" />
+        </LinearLayout>
 
     </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerViewFiles"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        tools:itemCount="3"
+
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        app:layout_constraintTop_toBottomOf="@+id/buttonTChooseFileLayout"
+        tools:listitem="@layout/item_selected_file" />
 
     <TextView
         android:id="@+id/buttonAdd"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
+        android:layout_height="@dimen/_48sdp"
         android:layout_margin="16dp"
         android:background="@drawable/login_button_background"
-        android:text="Add"
         android:gravity="center"
+        android:text="Add"
         android:textColor="@android:color/white"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/buttonTChooseFileLayout" />
+        app:layout_constraintTop_toBottomOf="@+id/recyclerViewFiles" />
 
+    <TextView
+        android:id="@+id/dismissBtn"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/cancel"
+        android:textAlignment="center"
+        android:textColor="#06283D"
+        android:padding="@dimen/_16sdp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@+id/buttonAdd"
+        app:layout_constraintStart_toStartOf="@+id/buttonAdd"
+        app:layout_constraintTop_toBottomOf="@+id/buttonAdd" />
 </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.core.widget.NestedScrollView>
 

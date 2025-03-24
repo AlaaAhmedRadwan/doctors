@@ -3,6 +3,7 @@ package com.codesroots.doctors.ui.imagesfragment
 
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.app.AlertDialog
 import android.content.ContentValues
 import android.content.Intent
 import android.net.Uri
@@ -11,17 +12,28 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
+import android.widget.LinearLayout
+import android.widget.PopupWindow
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AppCompatActivity
+import androidx.fragment.app.DialogFragment.STYLE_NO_FRAME
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.lifecycle.viewModelScope
 import androidx.navigation.NavController
+import androidx.navigation.NavOptions
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.codesroots.data.models.request.images.delete.DeleteXrayRequest
+import com.codesroots.data.models.response.images.category.Raycat
+import com.codesroots.data.models.response.images.delete.DeleteXrayResponse
+import com.codesroots.data.models.response.images.xray.Data
 import com.codesroots.data.models.ui.images.FileItem
 import com.codesroots.data.models.ui.images.Xray
 import com.codesroots.doctors.R
@@ -29,9 +41,11 @@ import com.codesroots.doctors.base.BaseFragment
 import com.codesroots.doctors.databinding.HomeFragmentBinding
 import com.codesroots.doctors.databinding.ImagesFragmentBinding
 import com.codesroots.doctors.databinding.MedicationsFragmentBinding
+import com.codesroots.doctors.ui.imagesfragment.gallery.ImageGalleryFragment
 import com.codesroots.doctors.ui.imagesfragment.viewmodel.ImagesIntent
 import com.codesroots.doctors.ui.imagesfragment.viewmodel.ImagesUiState
 import com.codesroots.doctors.ui.imagesfragment.viewmodel.ImagesViewModel
+import com.codesroots.doctors.ui.medicationfragments.MedicationFragmentDirections
 import com.codesroots.doctors.ui.reportsfragment.ReportsIntent
 import com.codesroots.doctors.util.FileUtils
 import com.google.android.material.snackbar.Snackbar
@@ -47,6 +61,10 @@ class ImagesFragment : BaseFragment(true) {
 
     private val fileItems = mutableListOf<FileItem>()
     private lateinit var adapter: FilesAdapter
+    private lateinit var xrayCatsAdapter: XrayCatsAdapter
+
+
+
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -54,47 +72,132 @@ class ImagesFragment : BaseFragment(true) {
     ): View? {
         _binding = ImagesFragmentBinding.inflate(inflater, container, false)
 
-        binding.buttonAddRays.setOnClickListener {
-            showUploadBottomSheet()
-        }
+
        binding.backIcon.setOnClickListener { findNavController().popBackStack() }
         setupRecyclerView()
         observeUiState()
         getAllData()
-
+        setupXrayCatsRecycle()
         return binding.root
     }
 
+    private fun showPopup(anchorView: View, fileItem: FileItem,position: Int) {
+        val inflater = LayoutInflater.from(requireActivity())
+        val popupView = inflater.inflate(R.layout.popup_more_menu, null)
+
+        val popupWindow = PopupWindow(
+            popupView,
+            LinearLayout.LayoutParams.WRAP_CONTENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT,
+            true
+        )
+
+        val btnShare = popupView.findViewById<LinearLayout>(R.id.btnShare)
+        val btnDelete = popupView.findViewById<LinearLayout>(R.id.btnDelete)
+
+        btnShare.setOnClickListener {
+            when (fileItem) {
+                is FileItem.UriItem -> shareFile(fileItem.uri)
+                is FileItem.XrayItem -> shareXray(fileItem.xray)
+            }
+            popupWindow.dismiss()
+        }
+
+        btnDelete.setOnClickListener {
+            when (fileItem) {
+                is FileItem.UriItem -> deleteFile(fileItem)
+                is FileItem.XrayItem -> deleteXray(fileItem.xray,position)
+            }
+            popupWindow.dismiss()
+        }
+
+        popupWindow.elevation = 10f
+        popupWindow.showAsDropDown(anchorView, 0, 10)
+    }
+    private fun deleteXray(xray: Data, position: Int) {
+        AlertDialog.Builder(requireContext())
+            .setTitle("Delete X-ray")
+            .setMessage("Are you sure you want to delete this X-ray?")
+            .setPositiveButton("Yes") { _, _ ->
+                lifecycleScope.launch {
+                    try {
+                        viewModel.intentChannel.send(ImagesIntent.DeleteXrayData(DeleteXrayRequest(xray._id!!)))
+                        observeDeleteXrayResponse(position)
+                    } catch (e: Exception) {
+                        Toast.makeText(requireContext(), "Failed to send delete request", Toast.LENGTH_SHORT).show()
+                    }
+                }
+            }
+            .setNegativeButton("No", null)
+            .show()
+    }
+
+
+
+
+    // Share file
+    private fun shareFile(uri: Uri) {
+        val shareIntent = Intent(Intent.ACTION_SEND).apply {
+            type = requireContext().contentResolver.getType(uri)
+            putExtra(Intent.EXTRA_STREAM, uri)
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+        startActivity(Intent.createChooser(shareIntent, "Share file via"))
+    }
+
+    // Delete file
+    private fun deleteFile(fileItem: FileItem.UriItem) {
+        fileItems.remove(fileItem)
+        adapter.submitList(fileItems.toList())
+        Toast.makeText(requireContext(), "File deleted", Toast.LENGTH_SHORT).show()
+    }
 
     private fun showUploadBottomSheet() {
-        val uploadBottomSheet = UploadBottomSheetFragment()
-        uploadBottomSheet.show(childFragmentManager, "UploadBottomSheetFragment")
+        val action = ImagesFragmentDirections.actionImagesFragmentToAddXrayFragment()
+        findNavController().navigate(
+            action,
+            NavOptions.Builder()
+                .setEnterAnim(R.anim.slide_in_bottom)
+                .setExitAnim(R.anim.slide_out_bottom)
+                .setPopEnterAnim(R.anim.slide_in_bottom)
+                .setPopExitAnim(R.anim.slide_out_bottom)
+                .build()
+        )
+
     }
 
     private fun observeUiState() {
-        viewLifecycleOwner.lifecycleScope.launchWhenStarted {
+        viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.uiState.collect {
-                    onLoading(it.isLoading)
-                    onFullScreenLoading(it.isLoadingFullScreen)
-                    onMessageError(it.message)
-                    handleError(it.userMessage?.errorEntity)?.let {
-                        lifecycleScope.launch {
-                            viewModel.intentChannel.send(ImagesIntent.UserMessageShown)
-                        }
+                viewModel.uiState.collect { state ->
+                    onLoading(state.isLoading)
+                    onFullScreenLoading(state.isLoadingFullScreen)
+                    onMessageError(state.message)
+
+                    handleError(state.userMessage?.errorEntity)?.let {
+                        viewModel.intentChannel.send(ImagesIntent.UserMessageShown)
                     }
-                    Log.i(ContentValues.TAG, "observeUiState: ${it.message}")
-                    observeImagesResponse(it.data)
-                 //   observeUploadImagesResponse(it.uploadData)
+
+                    observeImagesResponse(state.data)
+                    observeXrayCatsResponse(state.xrayCats)
                 }
             }
         }
     }
 
-    private fun observeImagesResponse(data: List<Xray>?) {
+    private fun shareXray(xray: Data) {
+        val shareIntent = Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(Intent.EXTRA_SUBJECT, "X-ray Report")
+            putExtra(Intent.EXTRA_TEXT, "Check this X-ray: ${xray.photo}") // Assuming `imageUrl` exists
+        }
+        startActivity(Intent.createChooser(shareIntent, "Share X-ray via"))
+    }
+
+    private fun observeImagesResponse(data: List<Data>?) {
         data?.let {
-            if (it.isNotEmpty()) {
-                val xrayItems = it.map { xray -> FileItem.XrayItem(xray) }
+            val xrayItems = it.map { xray -> FileItem.XrayItem(xray) }
+            if (xrayItems.isNotEmpty()) {
                 fileItems.clear()
                 fileItems.addAll(xrayItems)
                 adapter.submitList(fileItems.toList())
@@ -107,11 +210,14 @@ class ImagesFragment : BaseFragment(true) {
         }
     }
 
-    private fun observeUploadImagesResponse(data: com.codesroots.data.models.response.images.upload.Xray?) {
+    private fun observeXrayCatsResponse(data: List<Raycat?>?) {
         data?.let {
-            if (it.id != null) {
-                val uploadBottomSheet = UploadBottomSheetFragment()
-                uploadBottomSheet.dismiss()
+            if (it.isNotEmpty()) {
+
+                binding.buttonAddRays.setOnClickListener {
+                    showUploadBottomSheet()
+                }
+                xrayCatsAdapter.submitList(data)
                 view?.let { view ->
                     Snackbar.make(view, "Data loaded successfully", Snackbar.LENGTH_LONG).show()
                 }
@@ -121,50 +227,66 @@ class ImagesFragment : BaseFragment(true) {
         }
     }
 
+    private fun observeDeleteXrayResponse(position:Int) {
+                view?.let { view ->
+                    adapter.removeItem(position) // Remove item only if deletion is successful
+                    Snackbar.make(view, "X-Ray and associated images deleted successfully", Snackbar.LENGTH_LONG).show()
+                }
+        }
+
+
     @SuppressLint("HardwareIds")
     private fun getAllData() {
         lifecycleScope.launch {
-            viewModel.intentChannel.send(ImagesIntent.Images("65327a67bdf268f7e2363be7"))
-
+            viewModel.intentChannel.send(ImagesIntent.Images(prefUtil.getUserID()?:""))
+            viewModel.intentChannel.send(ImagesIntent.XrayCats)
         }
     }
+private fun setupXrayCatsRecycle() {
+    xrayCatsAdapter = XrayCatsAdapter {
 
-    fun updateFileList(newUris: List<Uri>) {
-        Log.i("ImagesFragment", "Updating file list with ${newUris.size} new URIs")
-        val currentUris = adapter.currentList.map { (it as? FileItem.UriItem)?.uri }
-        Log.i("ImagesFragment", "Current URIs: $currentUris")
-        val newItems = newUris
-            .filterNot { uri -> currentUris.contains(uri) }
-            .map { FileItem.UriItem(it) }
-        val updatedList = adapter.currentList.toMutableList()
-        updatedList.addAll(newItems)
-        Log.i("ImagesFragment", "Updated list size: ${updatedList.size}")
-        adapter.submitList(updatedList)
     }
+    binding.recyclerViewFilterImages.layoutManager =  LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
 
-    fun uploadImages(photoFiles: List<File>,imageName:String) {
-        viewModel.uploadImages("65327a67bdf268f7e2363be7", imageName, photoFiles)
-    }
-
+    binding.recyclerViewFilterImages.adapter = xrayCatsAdapter
+}
     private fun setupRecyclerView() {
-        adapter = FilesAdapter(requireContext()) { item ->
-            when (item) {
-                is FileItem.XrayItem -> {
-                    // Handle Xray item click
-                }
-                is FileItem.UriItem -> {
-                    val uri = item.uri
-                    val intent = Intent(Intent.ACTION_VIEW).apply {
-                        setDataAndType(uri, requireContext().contentResolver.getType(uri))
-                        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        adapter = FilesAdapter(
+            requireContext(),
+            onItemClick = { item ->
+                when (item) {
+                    is FileItem.XrayItem -> {
+                        // Get only the images related to the clicked item
+                        val imageList = item.xray.xraysImages?.mapNotNull { it.photo } ?: emptyList()
+
+                        // Find position of clicked image in its own list
+                        val clickedImage = item.xray.xraysImages?.firstOrNull()?.photo
+                        val position = imageList.indexOf(clickedImage)
+
+                        if (position != -1 && imageList.isNotEmpty()) { // Ensure position is valid
+                            val fragment = ImageGalleryFragment.newInstance(imageList, position)
+                            fragment.show((requireActivity()).supportFragmentManager, "ImageGallery")
+                        }
                     }
-                    startActivity(intent)
+                    is FileItem.UriItem -> {
+                        val uri = item.uri
+                        val intent = Intent(Intent.ACTION_VIEW).apply {
+                            setDataAndType(uri, requireContext().contentResolver.getType(uri))
+                            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                        }
+                        startActivity(intent)
+                    }
                 }
             }
-        }
+,
+                    onShowPopup = { view, fileItem, position -> showPopup(view, fileItem , position) }
+        )
+
         binding.recyclerViewFiles.layoutManager = GridLayoutManager(requireContext(), 2)
         binding.recyclerViewFiles.adapter = adapter
     }
+
+
 
     override fun onDestroyView() {
         super.onDestroyView()

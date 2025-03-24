@@ -265,7 +265,7 @@ object SignUpValidator {
             // Perform validations
             if (!validateField(firstName, binding.textInputLayoutFirstName, "First Name", minLength = 2)) return false
             if (!validateField(lastName, binding.inputLayoutLastName, "Last Name", minLength = 2)) return false
-            if (!validateField(username, binding.inputUserName, "Username", minLength = 5)) return false
+          //  if (!validateField(username, binding.inputUserName, "Username", minLength = 5)) return false
             if (!validateField(mobile, binding.inputLayoutMobile, "Mobile Number", minLength = 10)) return false
 
             // Email validation
@@ -285,7 +285,7 @@ object SignUpValidator {
             val action = SignUpFragmentDirections.actionSignUpFragmentToNextFragment(
                 firstName = firstName!!,
                 lastName = lastName!!,
-                username = username!!,
+            //    username = username!!,
                 mobile = mobile!!,
                 userGroup = "653279ad4d239a1c71f88baf",
                 email = email!!

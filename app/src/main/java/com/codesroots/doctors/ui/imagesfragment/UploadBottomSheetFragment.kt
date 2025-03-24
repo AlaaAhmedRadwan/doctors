@@ -1,8 +1,10 @@
 package com.codesroots.doctors.ui.imagesfragment
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.ContentValues
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -13,7 +15,9 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ArrayAdapter
 import android.widget.Button
+import android.widget.ImageView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.app.ActivityCompat
@@ -27,6 +31,13 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.NavDirections
+import androidx.navigation.fragment.findNavController
+import androidx.navigation.fragment.navArgs
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.codesroots.data.models.response.images.category.ImagesCategoryResponse
+import com.codesroots.data.models.response.images.category.ImagesCategoryResponseX
+import com.codesroots.data.models.response.images.category.Raycat
 import com.codesroots.doctors.R
 import com.codesroots.doctors.base.BaseBottomSheetFragment
 import com.codesroots.doctors.base.BaseFragment
@@ -52,42 +63,97 @@ import javax.inject.Inject
 
 
 @AndroidEntryPoint
-class UploadBottomSheetFragment constructor() : BaseBottomSheetFragment(true) {
+class UploadBottomSheetFragment constructor() : BaseFragment(true) {
     private var _binding: FragmentUploadImageBinding? = null
     private val binding get() = _binding!!
     private val viewModel: ImagesViewModel by viewModels()
     private val newUris = mutableListOf<Uri>() // Declare newUris as a member variable
     private var photoUri: Uri? = null
-    private val selectFilesLauncher =
-        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-            if (result.resultCode == Activity.RESULT_OK) {
-                result.data?.let { intent ->
-                    handleSelectedFiles(intent)
-                }
+    private val selectedFiles = mutableListOf<Uri>()
+    private lateinit var adapter: SelectedFilesAdapter
+     private  var xrayCat : String ?= ""
+    private val pickFilesLauncher =
+        registerForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
+            if (uris.isNotEmpty()) {
+                updateFileList(uris)
             }
         }
 
+    private var xrayCatId: String? = null // Store selected category ID
+
+    private fun observeXrayCatsResponse(data: List<Raycat?>?) {
+        data?.let {
+            if (it.isNotEmpty()) {
+                // Create a mapping of category names to IDs
+                val categoryMap = it.filterNotNull().associateBy({ it.name ?: "Unknown" }, { it.id ?: "" })
+                val categories = categoryMap.keys.toList() // Extract category names
+
+                val adapter = ArrayAdapter(requireContext(), android.R.layout.simple_dropdown_item_1line, categories)
+                binding.autoCompleteXrayCategory.setAdapter(adapter)
+
+                // Ensure dropdown opens when clicking the field
+                binding.autoCompleteXrayCategory.setOnClickListener {
+                    binding.autoCompleteXrayCategory.showDropDown()
+                }
+
+                // Set the first item as the default selection
+                if (categories.isNotEmpty()) {
+                    binding.autoCompleteXrayCategory.setText(categories[0], false) // Set first item text
+                    xrayCatId = categoryMap[categories[0]] // Set first item ID
+                }
+
+                // Handle selection and store the corresponding ID
+                binding.autoCompleteXrayCategory.setOnItemClickListener { parent, _, position, _ ->
+                    val selectedCategory = parent.getItemAtPosition(position).toString()
+                    xrayCatId = categoryMap[selectedCategory] // Get corresponding ID
+
+                    Toast.makeText(requireContext(), "Selected ID: $xrayCatId", Toast.LENGTH_SHORT).show()
+                }
+            } else {
+                Toast.makeText(requireContext(), "No data available", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+
+    @SuppressLint("HardwareIds")
+    private fun getXrayCatsData() {
+        lifecycleScope.launch {
+            viewModel.intentChannel.send(ImagesIntent.XrayCats)
+        }
+    }
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
         _binding = FragmentUploadImageBinding.inflate(inflater, container, false)
-
+        getXrayCatsData()
         binding.buttonTakePhoto.setOnClickListener {
             checkCameraPermission()
         }
 
-        binding.buttonChooseFile.setOnClickListener {
+        binding.buttonChooseFileLayout.setOnClickListener {
             openGalleryForFiles()
         }
         binding.dismissBtn.setOnClickListener {
-            dismiss()
+            findNavController().popBackStack()
         }
+        // Handle selection
+        binding.autoCompleteXrayCategory.setOnItemClickListener { parent, view, position, id ->
+            val selectedCategory = parent.getItemAtPosition(position).toString()
+             xrayCat = selectedCategory
+        }
+
+   binding.dropdownIcon.setOnClickListener {
+            binding.autoCompleteXrayCategory.showDropDown()
+        }
+
 
         binding.buttonAdd.setOnClickListener {
             handleAddButtonClick()
         }
         observeUiState()
+        setupRecyclerView()
         return binding.root
     }
 
@@ -97,88 +163,67 @@ class UploadBottomSheetFragment constructor() : BaseBottomSheetFragment(true) {
             putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("image/*", "application/pdf"))
             putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
         }
-        selectFilesLauncher.launch(intent)
+
+        showUploadBottomSheet()
+    }
+    private fun showUploadBottomSheet() {
+        pickFilesLauncher.launch(arrayOf("image/*", "application/pdf"))
     }
 
-    private val takePhotoLauncher =
-        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-            if (result.resultCode == Activity.RESULT_OK) {
-                photoUri?.let {
-                    newUris.add(it)
-                    Log.d("UploadBottomSheetFragment", "Photo URI: $it")
-                }
-            } else {
-                // Handle cancellation
-                photoUri = null
-            }
-        }
-
-    private fun handleSelectedFiles(intent: Intent) {
-        newUris.clear() // Clear previous URIs
-
-        // Handle single URI
-        intent.data?.let { uri ->
-            newUris.add(uri)
-        }
-
-        // Handle multiple URIs
-        intent.clipData?.let { clipData ->
-            for (i in 0 until clipData.itemCount) {
-                clipData.getItemAt(i).uri?.let { uri ->
-                    newUris.add(uri)
-                }
-            }
-        }
-
-        // Debug logging
-        Log.d("UploadBottomSheetFragment", "Selected URIs: $newUris")
+    fun updateFileList(newUris: List<Uri>) {
+        selectedFiles.addAll(newUris)
+        adapter.submitList(selectedFiles.toList()) // Update RecyclerView
     }
+    private fun setupRecyclerView() {
+        adapter = SelectedFilesAdapter(requireContext()) { uri ->
+            selectedFiles.remove(uri)
+            adapter.submitList(selectedFiles.toList()) // Refresh list
+        }
+
+        binding.recyclerViewFiles.layoutManager = GridLayoutManager(requireContext(), 2)
+        binding.recyclerViewFiles.adapter = adapter
+    }
+
+
+
 
     private fun handleAddButtonClick() {
-        val imageName = binding.textInputImageName.text.toString().trim()
-        if (imageName.isEmpty()) {
-            Toast.makeText(requireContext(), "Please fill all fields", Toast.LENGTH_SHORT).show()
-            return
-        }
-
-        // Convert URIs to files
-        val photoFiles = newUris.mapNotNull { uri ->
+        val photoFiles = selectedFiles.mapNotNull { uri ->
             val file = FileUtils.uriToFile(requireContext(), uri)
-            if (file != null && file.exists()) {
-                file
-            } else {
-                // Log and show invalid file path
+            file?.takeIf { it.exists() } ?: run {
                 Log.e("UploadBottomSheetFragment", "Invalid file path from URI: $uri")
-                Toast.makeText(requireContext(), "Invalid file path: $uri", Toast.LENGTH_SHORT)
-                    .show()
+                Toast.makeText(requireContext(), "Invalid file path: $uri", Toast.LENGTH_SHORT).show()
                 null
             }
         }
-        if (photoFiles.isNotEmpty()) {
-            viewModel.uploadImages("65327a67bdf268f7e2363be7", imageName, photoFiles)
 
+        if (photoFiles.isNotEmpty()) {
+            lifecycleScope.launch {
+                viewModel.intentChannel.send(ImagesIntent.XrayCats)
+                viewModel.intentChannel.send(ImagesIntent.UploadImages(prefUtil.getUserID().toString(), xrayCatId!!,"","imageName", photoFiles))
+            }
         } else {
-            Toast.makeText(
-                requireContext(),
-                "No valid files selected for upload",
-                Toast.LENGTH_SHORT
-            ).show()
+            Toast.makeText(requireContext(), "No valid files selected for upload", Toast.LENGTH_SHORT).show()
         }
     }
+
 
     private fun observeUiState() {
         viewLifecycleOwner.lifecycleScope.launchWhenStarted {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.uiState.collect {
-                    BaseFragment(false).onFullScreenLoading(it.isLoadingFullScreen)
-                    BaseFragment(false).onMessageError(it.message)
-                    BaseFragment(false).handleError(it.userMessage?.errorEntity)?.let {
+                    onLoading(it.isLoading)
+
+                    onFullScreenLoading(it.isLoadingFullScreen)
+                  onMessageError(it.message)
+                  handleError(it.userMessage?.errorEntity)?.let {
                         lifecycleScope.launch {
                             viewModel.intentChannel.send(ImagesIntent.UserMessageShown)
                         }
                     }
 
                     observeUploadImagesResponse(it.uploadData)
+                    observeXrayCatsResponse(it.xrayCats)
                 }
             }
         }
@@ -196,7 +241,7 @@ class UploadBottomSheetFragment constructor() : BaseBottomSheetFragment(true) {
                         it
                     )
                     intent.putExtra(MediaStore.EXTRA_OUTPUT, photoUri)
-                    takePhotoLauncher.launch(intent)
+//                    takePhotoLauncher.launch(intent)
                 }
             } catch (ex: IOException) {
                 Toast.makeText(
@@ -263,29 +308,68 @@ class UploadBottomSheetFragment constructor() : BaseBottomSheetFragment(true) {
             }
         }
     }
-
-    private fun observeUploadImagesResponse(data: com.codesroots.data.models.response.images.upload.Xray?) {
+    private fun observeUploadImagesResponse(data: ImagesCategoryResponseX?) {
         data?.let {
-            if (it.id != null) {
-                dismiss()
-                view?.let { view ->
+            if (it._id != null) {
+                findNavController().popBackStack()
 
-                    Snackbar.make(view, "Data loaded successfully", Snackbar.LENGTH_LONG).show()
-                }
             } else {
                 Toast.makeText(requireContext(), "No data available", Toast.LENGTH_SHORT).show()
             }
         }
     }
-
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
     }
-
     companion object {
         private const val REQUEST_CAMERA_PERMISSION = 1001
         private var currentPhotoPath: String? = null
     }
+}
 
+
+class SelectedFilesAdapter(
+    private val context: Context,
+    private val onRemove: (Uri) -> Unit
+) : RecyclerView.Adapter<SelectedFilesAdapter.SelectedFileViewHolder>() {
+
+    private val files = mutableListOf<Uri>()
+
+    fun submitList(newList: List<Uri>) {
+        files.clear()
+        files.addAll(newList)
+        notifyDataSetChanged()
+    }
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): SelectedFileViewHolder {
+        val view = LayoutInflater.from(parent.context)
+            .inflate(R.layout.item_selected_file, parent, false)
+        return SelectedFileViewHolder(view)
+    }
+
+    override fun onBindViewHolder(holder: SelectedFileViewHolder, position: Int) {
+        val uri = files[position]
+        holder.bind(uri)
+    }
+
+    override fun getItemCount(): Int = files.size
+
+    inner class SelectedFileViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+        private val imageView: ImageView = view.findViewById(R.id.imageViewFileIcon)
+        private val deleteButton: ImageView = view.findViewById(R.id.deleteFile)
+
+        fun bind(uri: Uri) {
+            val mimeType = context.contentResolver.getType(uri)
+            if (mimeType?.startsWith("image") == true) {
+                imageView.setImageURI(uri) // Show image
+            } else {
+                imageView.setImageResource(R.drawable.ic_pdf) // Show PDF icon
+            }
+
+            deleteButton.setOnClickListener {
+                onRemove(uri)
+            }
+        }
+    }
 }

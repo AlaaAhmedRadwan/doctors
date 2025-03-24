@@ -24,8 +24,10 @@ import com.codesroots.domain.usecase.doctors.DoctorsUseCase
 import com.codesroots.domain.usecase.doctors.FilterDoctorsUseCase
 import com.codesroots.domain.usecase.home.HomeUseCase
 import com.codesroots.domain.usecase.home.UserInfoUseCase
+import com.codesroots.domain.usecase.images.DeleteXrayUseCase
 import com.codesroots.domain.usecase.images.ImagesUseCase
 import com.codesroots.domain.usecase.images.UploadImagesUseCase
+import com.codesroots.domain.usecase.images.XrayCategoriesUseCase
 import com.codesroots.domain.usecase.medicine.DelayMedicineReminderUseCase
 import com.codesroots.domain.usecase.medicine.DeleteMedicineReminderUseCase
 import com.codesroots.domain.usecase.medicine.MedicineDetailsUseCase
@@ -199,11 +201,19 @@ object UseCaseModule {
     @Provides
     fun provideImagesUseCase(repository: ImagesRepositoryImpl) =
      ImagesUseCase(repository)
+ @Singleton
+    @Provides
+    fun provideDeleteXrayUseCase(repository: ImagesRepositoryImpl) =
+     DeleteXrayUseCase(repository)
 
  @Singleton
     @Provides
     fun provideUploadImagesUseCase(repository: ImagesDataSourceImpl) =
      UploadImagesUseCase(repository)
 
+    @Singleton
+    @Provides
+    fun provideXrayCategoriesUseCase(repository: ImagesRepositoryImpl) =
+        XrayCategoriesUseCase(repository)
 
 }

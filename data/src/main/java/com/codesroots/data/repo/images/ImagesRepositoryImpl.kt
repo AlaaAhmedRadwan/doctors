@@ -6,8 +6,14 @@ import android.util.Log
 import com.codesroots.data.models.request.images.GetImagesRequest
 import com.codesroots.core.network.DataState
 import com.codesroots.core.network.executeRemoteAPI
+import com.codesroots.data.GraphqlQueryRequest
 import com.codesroots.data.GraphqlRequest
 import com.codesroots.data.models.request.images.UploadImagesRequest
+import com.codesroots.data.models.request.images.delete.DeleteXrayRequest
+import com.codesroots.data.models.response.images.category.Raycat
+import com.codesroots.data.models.response.images.delete.DeleteXrayResponse
+import com.codesroots.data.models.response.images.xray.Data
+import com.codesroots.data.models.ui.categories.CategoryItemUI
 
 import com.codesroots.data.models.ui.images.Xray
 
@@ -24,11 +30,24 @@ class ImagesRepositoryImpl @Inject constructor(
 ) : ImagesRepository {
 
 
-    override suspend fun getImages(requestBody:GraphqlRequest<GetImagesRequest>): Flow<DataState<List<Xray>>> =
+    override suspend fun getImages(patientID:String): Flow<DataState<List<Data>>> =
         withContext(Dispatchers.IO) {
             executeRemoteAPI {
-                remoteDataSource.getImages(requestBody)
+                remoteDataSource.getImages(patientID)
+            }
+        }
+    override suspend fun deleteXray(request: DeleteXrayRequest): Flow<DataState<DeleteXrayResponse>> =
+        withContext(Dispatchers.IO) {
+            executeRemoteAPI {
+                remoteDataSource.deleteXray(request)
             }
         }
 
+
+    override suspend fun getXrayCategories(requestBody: GraphqlQueryRequest): Flow<DataState<List<Raycat?>>> =
+        withContext(Dispatchers.IO) {
+            executeRemoteAPI {
+                remoteDataSource.getImagesCategories(requestBody)
+            }
+        }
 }

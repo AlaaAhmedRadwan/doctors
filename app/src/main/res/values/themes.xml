@@ -20,7 +20,11 @@
         <item name="android:drawablePadding">8dp</item> <!-- Adjust this value -->
     </style>
     <style name="Theme.Doctors" parent="Base.Theme.Doctors" />
-
+    <style name="TransparentDialogTheme" parent="Theme.MaterialComponents.DayNight.Dialog">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
     <style name="Filters.Style.Criteria.SliderSectionItem.SliderLabel" parent="Widget.MaterialComponents.Tooltip">
         <item name="backgroundTint">@color/primary_color</item>
         <item name="android:textAppearance">

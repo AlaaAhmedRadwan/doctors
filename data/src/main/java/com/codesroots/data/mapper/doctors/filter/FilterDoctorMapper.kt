@@ -4,7 +4,6 @@ import com.codesroots.core.mapping.Mapper
 import com.codesroots.data.models.response.appointments.Doctorz
 import com.codesroots.data.models.response.appointments.filter.Category
 import com.codesroots.data.models.response.appointments.filter.Data
-import com.codesroots.data.models.response.images.Xray
 import com.codesroots.data.models.response.medications.Medication
 import com.codesroots.data.models.ui.MedicineModel
 import com.codesroots.data.models.ui.categories.CategoryItemUI

@@ -114,8 +114,8 @@
     <string name="weight">Weight</string>
     <string name="send">send</string>
     <string name="enterNewPw">Enter new password</string>
-    <string name="upload_image">Upload Images</string>
-    <string name="choose_from_your_file">Choose from your file</string>
+    <string name="upload_image">Upload</string>
+    <string name="choose_from_your_file">Choose file</string>
     <string name="take_a_photo">Take a photo</string>
     <string name="image_name">IMAGE NAME</string>
     <string name="add_vital_signs_record">Add Vital Signs Record</string>

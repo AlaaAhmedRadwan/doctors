@@ -7,12 +7,21 @@ import androidx.core.content.ContentProviderCompat.requireContext
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.codesroots.data.GraphqlRequest
+import com.codesroots.data.mapper.images.categories.XrayCategoryMapper
+import com.codesroots.data.models.request.categories.GetCategoriesRequest
+import com.codesroots.data.models.request.doctordetails.DoctorDetailsRequest
+import com.codesroots.data.models.request.images.GetImagesCatsRequest
 import com.codesroots.data.models.request.images.GetImagesRequest
 import com.codesroots.data.models.request.images.UploadImagesRequest
+import com.codesroots.data.models.request.images.delete.DeleteXrayRequest
 import com.codesroots.doctors.base.LOG_TAG
+import com.codesroots.doctors.ui.appointmentsfragment.viewmodel.DoctorsMessageState
+import com.codesroots.doctors.ui.doctordetailsfragment.uistate.DoctorDetailsMessageState
+import com.codesroots.domain.usecase.images.DeleteXrayUseCase
 
 import com.codesroots.domain.usecase.images.ImagesUseCase
 import com.codesroots.domain.usecase.images.UploadImagesUseCase
+import com.codesroots.domain.usecase.images.XrayCategoriesUseCase
 
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
@@ -26,6 +35,8 @@ import javax.inject.Inject
 class ImagesViewModel @Inject constructor(
     val imagesUseCase: ImagesUseCase,
     val uploadImagesUseCase: UploadImagesUseCase,
+    val xrayCategoriesUseCase: XrayCategoriesUseCase,
+    val deleteXrayUseCase: DeleteXrayUseCase
 ) : ViewModel() {
 
     private var viewModelJob: Job? = null
@@ -44,26 +55,26 @@ class ImagesViewModel @Inject constructor(
             intentChannel.consumeAsFlow().collect {
                 when (it) {
                     is ImagesIntent.UserMessageShown -> userMessageShown()
-                    is ImagesIntent.Images -> images(it.id)
-                    is ImagesIntent.UploadImages -> uploadImages(it.patient, it.name,it.photoFile)
-                    // is LoginIntent.ContinueWithGoogle -> continueWithGoogle(it.googleSignInAccount)
+                    is ImagesIntent.Images -> getXrayData(it.id)
+                    is ImagesIntent.UploadImages -> uploadImages(it.patientId,it.patient, it.xRaycatID,it.name,it.photoFile)
+                    ImagesIntent.XrayCats -> getXrayCategories()
+                    is ImagesIntent.DeleteXrayData -> deleteXrayData(it.id)
                 }
             }
         }
     }
 
-
-    fun images(id: String) {
-        viewModelJob?.cancel() // Cancel any previous job before starting a new one
-        viewModelJob = viewModelScope.launch {
+    private fun getXrayCategories() {
+        viewModelScope.launch {
+            _uiState.update { it.copy(isLoadingFullScreen = true) } // Set loading state
             try {
-                val requestBody = GetImagesRequest(id).buildRequestBody()
-                imagesUseCase(requestBody).collect { response ->
+                val requestBody = GetImagesCatsRequest().buildRequestBody()
+                xrayCategoriesUseCase(requestBody).collect { response ->
                     _uiState.update { currentUiState ->
                         currentUiState.copy(
                             isLoadingFullScreen = response.loading,
                             userMessage = ImagesMessageState(response.errorEntity),
-                            data = response.data,
+                            xrayCats = response.data,
                             message = response.message
                         )
                     }
@@ -72,7 +83,39 @@ class ImagesViewModel @Inject constructor(
                 // Handle exceptions and update UI state accordingly
                 _uiState.update { currentUiState ->
                     currentUiState.copy(
-
+                        isLoadingFullScreen = false // Ensure loading state is reset on error
+                    )
+                }
+            }
+        }
+    }
+    private fun getXrayData(id: String) {
+        viewModelJob = viewModelScope.launch {
+            imagesUseCase(
+                id
+            ).collect { response ->
+                _uiState.update { currentUiState ->
+                    currentUiState.copy(
+                        isLoadingFullScreen = response.loading,
+                        userMessage = ImagesMessageState(response.errorEntity),
+                        data = response.data,
+                        message = response.message
+                    )
+                }
+            }
+        }
+    }
+    private fun deleteXrayData(request: DeleteXrayRequest) {
+        viewModelJob = viewModelScope.launch {
+            deleteXrayUseCase(
+                request
+            ).collect { response ->
+                _uiState.update { currentUiState ->
+                    currentUiState.copy(
+                        isLoadingFullScreen = response.loading,
+                        userMessage = ImagesMessageState(response.errorEntity),
+                        deleteResponse = response.data,
+                        message = response.message
                     )
                 }
             }
@@ -80,11 +123,16 @@ class ImagesViewModel @Inject constructor(
     }
 
 
-    fun uploadImages(patient: String, name: String, photoFiles: List<File>) {
+
+    fun uploadImages(patientID:String,patient: String, xRaycatID: String,name: String, photoFiles: List<File>) {
         viewModelScope.launch {
             try {
-                val requestBody = UploadImagesRequest(patient, name).buildRequestBody()
-                val result = uploadImagesUseCase(requestBody, photoFiles)
+                _uiState.value = _uiState.value.copy(isLoading = true)
+
+                // Call the updated use case
+                val result = uploadImagesUseCase(patientID, xRaycatID,patient, name,photoFiles)
+
+                // Update UI state with the response
                 _uiState.value = _uiState.value.copy(
                     uploadData = result.data,
                     message = result.message,
@@ -92,7 +140,7 @@ class ImagesViewModel @Inject constructor(
                 )
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(
-
+                    message = e.localizedMessage ?: "Error uploading images",
                     isLoading = false
                 )
             }

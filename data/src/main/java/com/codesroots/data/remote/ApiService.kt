@@ -18,6 +18,7 @@ import com.codesroots.data.models.request.chart.ChartRequest
 import com.codesroots.data.models.request.doctordetails.DoctorDetailsRequest
 import com.codesroots.data.models.request.doctordetails.GetDoctorsRequest
 import com.codesroots.data.models.request.home.userinfo.GetUserInfoRequest
+import com.codesroots.data.models.request.images.delete.DeleteXrayRequest
 import com.codesroots.data.models.request.medicine.CheckMedicine
 import com.codesroots.data.models.request.medicine.DelayMedicineRequest
 import com.codesroots.data.models.request.medicine.DeleteMedicineReminder
@@ -45,8 +46,11 @@ import com.codesroots.data.models.response.doctordetails.DoctorDetailsData
 import com.codesroots.data.models.response.forgotpassword.ForgotPasswordResponse
 import com.codesroots.data.models.response.homereport.HomeReportResponse
 import com.codesroots.data.models.response.homereport.UserInfoResponse
-import com.codesroots.data.models.response.images.ImagesModel
+import com.codesroots.data.models.response.images.category.ImagesCategoryResponse
+import com.codesroots.data.models.response.images.category.ImagesCategoryResponseX
+import com.codesroots.data.models.response.images.delete.DeleteXrayResponse
 import com.codesroots.data.models.response.images.upload.UploadImageResponse
+import com.codesroots.data.models.response.images.xray.XrayModel
 import com.codesroots.data.models.response.medications.MedicationsModel
 import com.codesroots.data.models.response.medications.addmedicine.AddMedicineResponse
 import com.codesroots.data.models.response.medications.check_medicine.CheckMedicineResponse
@@ -72,6 +76,7 @@ import retrofit2.http.Header
 import retrofit2.http.Multipart
 import retrofit2.http.POST
 import retrofit2.http.Part
+import retrofit2.http.Query
 import retrofit2.http.Url
 
 interface ApiService {
@@ -245,7 +250,6 @@ interface ApiService {
         @Body body: GraphqlRequest<DeleteMedicineReminder>
     ): Response<ResponseGraph<MedicationsModel>>
 
-
     @Multipart
     @POST("medicine/addMedicine")
     suspend fun addMedicine(
@@ -266,9 +270,11 @@ interface ApiService {
 
     @POST
     suspend fun getImages(
-        @Url url: String = "https://imake-app.com:4001/graphql",
-        @Body body: GraphqlRequest<GetImagesRequest>
-    ): Response<ImagesModel>
+        @Url url: String = "https://imake-app.com:4001/api/xrays/getXrays",
+        @Header("PatientId") patientId: String
+    ): Response<XrayModel>
+
+
 
     @POST("doctors/doctorDetails")
     suspend fun getDoctorDetails(
@@ -299,6 +305,13 @@ interface ApiService {
     ): Response<DoctorsCategoriesResponse>
 
 
+    @POST
+    suspend fun getXrayCategories(
+        @Url url: String = "https://imake-app.com:4001/graphql",
+        @Body body: GraphqlQueryRequest
+    ): Response<ImagesCategoryResponse>
+
+
     @Multipart
     @POST
     suspend fun uploadImage(
@@ -308,4 +321,18 @@ interface ApiService {
         @Part photo: List<MultipartBody.Part>
     ): Response<UploadImageResponse>
 
+    @Multipart
+    @POST("xrays/AddXrays")
+    suspend fun uploadXrays(
+        @Header("PatientId") patientId: String,
+        @Part("data") data: RequestBody,
+        @Part photos: List<MultipartBody.Part> // Multiple images
+    ): Response<ImagesCategoryResponseX>
+
+    @POST("xrays/DeleteXrays")
+    suspend fun deleteXray(@Body request: DeleteXrayRequest): Response<DeleteXrayResponse>
+
+
 }
+
+

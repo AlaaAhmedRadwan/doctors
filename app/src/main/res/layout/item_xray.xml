@@ -6,32 +6,125 @@
     <data>
         <variable
             name="xray"
-            type="com.codesroots.data.models.ui.images.Xray" />
+            type="com.codesroots.data.models.response.images.xray.Data" />
     </data>
 
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/_190sdp"
+        android:background="@drawable/rounded_background_white"
         android:orientation="vertical"
+        android:padding="@dimen/_8sdp"
         android:layout_margin="@dimen/_8sdp"
        >
+<androidx.cardview.widget.CardView
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
 
+    app:cardCornerRadius="@dimen/_8sdp"
+    >
+
+    <ImageView
+        android:id="@+id/imageViewFileIcon"
+        android:layout_width="@dimen/_120sdp"
+        android:layout_height="@dimen/_135sdp"
+        android:contentDescription="@null"
+        android:scaleType="fitXY"
+        app:imageUrl="@{xray.photo}"
+        tools:src="@drawable/xray_img" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/_8sdp"
+        android:layout_gravity="end"
+        android:layout_margin="@dimen/_3sdp"
+        android:gravity="center"
+        android:background="@drawable/rounded_background_white"
+        >
         <ImageView
-            android:id="@+id/imageViewFileIcon"
+            android:layout_width="@dimen/_12sdp"
+            android:layout_height="@dimen/_12sdp"
+            android:layout_marginEnd="@dimen/_4sdp"
+            android:layout_marginTop="@dimen/_1sdp"
+            android:src="@drawable/photo">
+
+        </ImageView>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="2"
+            android:padding="0dp"
+            android:textAlignment="center"
+            android:textSize="@dimen/_12sdp"
+            />
+    </LinearLayout>
+</androidx.cardview.widget.CardView>
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="@dimen/_136sdp"
-            android:layout_gravity="center"
-            android:scaleType="fitXY"
-            app:imageUrl="@{xray.photo}"
-            android:contentDescription="@null" />
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+        <LinearLayout
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+            android:layout_weight="2"
+    android:orientation="vertical">
+
+
+ <LinearLayout
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:layout_marginTop="@dimen/_8sdp"
+    >
+    <ImageView
+        android:layout_width="@dimen/_13sdp"
+        android:layout_height="@dimen/_13sdp"
+        android:src="@drawable/date_ic"
+
+        />
+<TextView
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="@dimen/_4sdp"
+    android:text="1-8-2022"
+    android:textSize="@dimen/_9sdp" />
+
+
+</LinearLayout>
 
         <TextView
             android:id="@+id/textViewFileName"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:textAlignment="center"
-            android:layout_gravity="center"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/_16sdp"
+           android:paddingHorizontal="@dimen/_8sdp"
+            android:background="@drawable/rounded_grey2_bg"
             android:text="@{xray.name}"
-            android:textSize="16sp" />
+            tools:text="X-ray"
+            android:textColor="#444F5F"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:textSize="@dimen/_9sdp" />
+
+</LinearLayout>
+        <LinearLayout
+            android:id="@+id/more_layout"
+            android:layout_width="@dimen/_36sdp"
+            android:layout_height="@dimen/_22sdp"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:backgroundTint="#F1F6FD"
+            android:background="@drawable/rounded_grey2_bg"
+            >
+
+            <ImageView
+                android:layout_width="@dimen/_24sdp"
+                android:layout_height="@dimen/_16sdp"
+                android:src="@drawable/more_horiz"
+                android:layout_gravity="center"
+
+                />
+        </LinearLayout>
+        </LinearLayout>
     </LinearLayout>
 </layout>

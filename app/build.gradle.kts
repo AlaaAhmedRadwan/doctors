@@ -98,6 +98,7 @@ dependencies {
     implementation ("de.hdodenhof:circleimageview:3.1.0")
     implementation ("com.anton46:stepsview:0.0.2")
 
+    implementation ("jp.wasabeef:glide-transformations:4.3.0")
 
     implementation ("com.github.zhpanvip:viewpagerindicator:1.2.3")
     implementation ("com.google.android.flexbox:flexbox:3.0.0")

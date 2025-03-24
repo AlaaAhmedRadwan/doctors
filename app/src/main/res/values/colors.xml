@@ -12,6 +12,7 @@
         <color name="primary_color1">#386DD8</color>
 
         <color name="dark_gray">#3f4554</color>
+        <color name="blackTransparent">#80000000</color>
 
         <color name="chinese_white">#dff1db</color>
         <color name="anti_flash_white">#f2f2f2</color>

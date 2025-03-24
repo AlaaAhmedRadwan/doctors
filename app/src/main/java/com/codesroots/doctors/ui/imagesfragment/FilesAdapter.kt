@@ -1,30 +1,25 @@
 package com.codesroots.doctors.ui.imagesfragment
 
 import android.content.Context
-import android.content.Intent
 import android.net.Uri
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
-import android.widget.TextView
-import androidx.core.content.ContextCompat.startActivity
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.codesroots.data.models.response.images.xray.Data
 import com.codesroots.data.models.ui.images.FileItem
-import com.codesroots.data.models.ui.images.Xray
 import com.codesroots.doctors.R
 
 
 import com.codesroots.doctors.databinding.ItemFileBinding
 import com.codesroots.doctors.databinding.ItemXrayBinding
-
-
 class FilesAdapter(
     private val context: Context,
-    private val onItemClick: (FileItem) -> Unit
+    private val onItemClick: (FileItem) -> Unit,
+    private val onShowPopup: (View, FileItem,Int) -> Unit,
 ) : ListAdapter<FileItem, RecyclerView.ViewHolder>(Companion) {
 
     companion object : DiffUtil.ItemCallback<FileItem>() {
@@ -41,6 +36,14 @@ class FilesAdapter(
         }
     }
 
+    fun removeItem(position: Int) {
+        val currentList = currentList.toMutableList()
+        if (position in currentList.indices) {
+            currentList.removeAt(position)
+            submitList(currentList)
+        }
+    }
+
     override fun getItemViewType(position: Int): Int {
         return when (getItem(position)) {
             is FileItem.XrayItem -> R.layout.item_xray
@@ -52,11 +55,11 @@ class FilesAdapter(
         return when (viewType) {
             R.layout.item_xray -> {
                 val binding = ItemXrayBinding.inflate(LayoutInflater.from(parent.context), parent, false)
-                XrayViewHolder(binding) { onItemClick(currentList[it]) }
+                XrayViewHolder(binding)
             }
             R.layout.item_file -> {
                 val binding = ItemFileBinding.inflate(LayoutInflater.from(parent.context), parent, false)
-                FileViewHolder(binding) { onItemClick(currentList[it]) }
+                FileViewHolder(binding)
             }
             else -> throw IllegalArgumentException("Invalid view type")
         }
@@ -64,36 +67,51 @@ class FilesAdapter(
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         when (val item = getItem(position)) {
-            is FileItem.XrayItem -> (holder as XrayViewHolder).bind(item.xray)
-            is FileItem.UriItem -> (holder as FileViewHolder).bind(item.uri)
+            is FileItem.XrayItem -> (holder as XrayViewHolder).bind(item)
+            is FileItem.UriItem -> (holder as FileViewHolder).bind(item)
         }
     }
 
     inner class XrayViewHolder(
-        private val binding: ItemXrayBinding,
-        onItemClick: (Int) -> Unit
+        private val binding: ItemXrayBinding
     ) : RecyclerView.ViewHolder(binding.root) {
 
         init {
-            binding.root.setOnClickListener { onItemClick(adapterPosition) }
+            binding.imageViewFileIcon.setOnClickListener {
+                val item = getItem(adapterPosition)
+                if (item is FileItem.XrayItem) {
+                    onItemClick(item)
+                }
+            }
+            binding.moreLayout.setOnClickListener {
+                onShowPopup(binding.root, getItem(adapterPosition),adapterPosition)
+            }
         }
 
-        fun bind(xray: Xray) {
-            binding.xray = xray
+        fun bind(item: FileItem.XrayItem) {
+            binding.xray = item.xray
             binding.executePendingBindings()
         }
     }
 
     inner class FileViewHolder(
-        private val binding: ItemFileBinding,
-        onItemClick: (Int) -> Unit
+        private val binding: ItemFileBinding
     ) : RecyclerView.ViewHolder(binding.root) {
 
         init {
-            binding.root.setOnClickListener { onItemClick(adapterPosition) }
+            binding.imageViewFileIcon.setOnClickListener {
+                val item = getItem(adapterPosition)
+                if (item is FileItem.UriItem) {
+                    onItemClick(item)
+                }
+            }
+            binding.moreLayout.setOnClickListener {
+                onShowPopup(binding.root, getItem(adapterPosition),adapterPosition)
+            }
         }
 
-        fun bind(uri: Uri) {
+        fun bind(item: FileItem.UriItem) {
+            val uri = item.uri
             val fileType = context.contentResolver.getType(uri)
             binding.uri = uri
             binding.fileType = fileType

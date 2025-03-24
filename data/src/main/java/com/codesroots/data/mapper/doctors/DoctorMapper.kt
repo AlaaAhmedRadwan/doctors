@@ -3,7 +3,6 @@ package com.codesroots.data.mapper.doctors
 import com.codesroots.core.mapping.Mapper
 import com.codesroots.data.models.response.appointments.Category
 import com.codesroots.data.models.response.appointments.Doctorz
-import com.codesroots.data.models.response.images.Xray
 import com.codesroots.data.models.response.medications.Medication
 import com.codesroots.data.models.ui.MedicineModel
 import com.codesroots.data.models.ui.doctors.DoctorsDataResponse

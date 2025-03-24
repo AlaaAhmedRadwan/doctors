@@ -1,20 +1,22 @@
 package com.codesroots.data.models.request.images
 
+import com.codesroots.data.GraphqlQueryRequest
 import com.codesroots.data.GraphqlRequest
 
-data class GetImagesRequest(val id: String) {
-    fun buildRequestBody(): GraphqlRequest<GetImagesRequest> {
+data class GetImagesRequest(val id: String?=null)
+
+ class GetImagesCatsRequest {
+    fun buildRequestBody(): GraphqlQueryRequest{
         val query = """
-        {
-            xrays(patient_Eq: "$id") { 
-                id
-                name
-                photo
-                date
-            }
-        }
+     
+  {Raycat {
+    count
+    name
+    id
+  }
+  }
         """.trimIndent()
 
-        return GraphqlRequest(query, this)
+        return GraphqlQueryRequest(query)
     }
 }
