@@ -214,6 +214,8 @@ class ImagesFragment : BaseFragment(true) {
         data?.let {
             if (it.isNotEmpty()) {
 
+
+
                 binding.buttonAddRays.setOnClickListener {
                     showUploadBottomSheet()
                 }
