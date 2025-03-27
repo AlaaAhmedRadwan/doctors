@@ -28,7 +28,7 @@ class XrayCatsAdapter(
         private const val TYPE_DYNAMIC = 1
     }
 
-    private val allItem = Raycat(id = "", name = "All", count = "5") // Static item "All"
+    private val allItem = Raycat(id = "", name = "All", count = "") // Static item "All"
     private var originalList = listOf<Raycat>()
     private var selectedItem: Raycat = allItem // Default to "All"
 
@@ -43,14 +43,16 @@ class XrayCatsAdapter(
             else -> DynamicViewHolder(binding)
         }
     }
-
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
-        val item = if (position == 0) allItem else getItem(position) // Adjust for "All" at position 0
+        val item = if (position == 0) allItem else getItem(position - 1)
+
         when (holder) {
             is StaticViewHolder -> holder.bind(item)
             is DynamicViewHolder -> holder.bind(item)
         }
     }
+
+
 
     inner class StaticViewHolder(private val binding: FilterImageItemBinding) : RecyclerView.ViewHolder(binding.root) {
         fun bind(item: Raycat) {
@@ -74,8 +76,9 @@ class XrayCatsAdapter(
                 selectedItem = item
                 item.id?.let { it1 -> onItemClick(it1) } // Send selected item ID
                 notifyDataSetChanged() // Refresh the UI
-
             }
+
+
         }
     }
 

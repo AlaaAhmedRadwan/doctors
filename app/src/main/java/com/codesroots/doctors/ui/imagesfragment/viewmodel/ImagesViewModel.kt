@@ -14,6 +14,7 @@ import com.codesroots.data.models.request.images.GetImagesCatsRequest
 import com.codesroots.data.models.request.images.GetImagesRequest
 import com.codesroots.data.models.request.images.UploadImagesRequest
 import com.codesroots.data.models.request.images.delete.DeleteXrayRequest
+import com.codesroots.data.models.ui.images.FileItem
 import com.codesroots.doctors.base.LOG_TAG
 import com.codesroots.doctors.ui.appointmentsfragment.viewmodel.DoctorsMessageState
 import com.codesroots.doctors.ui.doctordetailsfragment.uistate.DoctorDetailsMessageState
@@ -55,7 +56,7 @@ class ImagesViewModel @Inject constructor(
             intentChannel.consumeAsFlow().collect {
                 when (it) {
                     is ImagesIntent.UserMessageShown -> userMessageShown()
-                    is ImagesIntent.Images -> getXrayData(it.id)
+                    is ImagesIntent.Images -> getXrayData(it.id,it.categoryId)
                     is ImagesIntent.UploadImages -> uploadImages(it.patientId,it.patient, it.xRaycatID,it.name,it.photoFile)
                     ImagesIntent.XrayCats -> getXrayCategories()
                     is ImagesIntent.DeleteXrayData -> deleteXrayData(it.id)
@@ -89,22 +90,31 @@ class ImagesViewModel @Inject constructor(
             }
         }
     }
-    private fun getXrayData(id: String) {
+    private fun getXrayData(id: String, categoryId: String? = null) {
         viewModelJob = viewModelScope.launch {
-            imagesUseCase(
-                id
-            ).collect { response ->
+            imagesUseCase(id).collect { response ->
+                val filteredData = response.data?.filter { item ->
+                    categoryId.isNullOrEmpty() || (item.xRaycat == categoryId)
+                }
+
+                Log.d("FilterDebug", "Filtered Data: ${filteredData?.size} items") // Debugging
+                Log.d("FilterDebug", "Fetching Data for ID: $id and Category: $categoryId")
+
                 _uiState.update { currentUiState ->
                     currentUiState.copy(
                         isLoadingFullScreen = response.loading,
                         userMessage = ImagesMessageState(response.errorEntity),
-                        data = response.data,
+                        data = filteredData,  // Update with filtered data
                         message = response.message
                     )
                 }
             }
         }
     }
+
+
+
+
     private fun deleteXrayData(request: DeleteXrayRequest) {
         viewModelJob = viewModelScope.launch {
             deleteXrayUseCase(

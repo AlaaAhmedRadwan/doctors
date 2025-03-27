@@ -18,6 +18,7 @@ import android.widget.PopupWindow
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.isVisible
 import androidx.fragment.app.DialogFragment.STYLE_NO_FRAME
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -62,6 +63,7 @@ class ImagesFragment : BaseFragment(true) {
     private val fileItems = mutableListOf<FileItem>()
     private lateinit var adapter: FilesAdapter
     private lateinit var xrayCatsAdapter: XrayCatsAdapter
+     var lastDeletedPosition: Int ?= -1
 
 
 
@@ -105,11 +107,16 @@ class ImagesFragment : BaseFragment(true) {
 
         btnDelete.setOnClickListener {
             when (fileItem) {
-                is FileItem.UriItem -> deleteFile(fileItem)
-                is FileItem.XrayItem -> deleteXray(fileItem.xray,position)
+                is FileItem.UriItem -> {
+                    deleteFile(fileItem)
+                }
+                is FileItem.XrayItem -> {
+                    deleteXray(fileItem.xray,position)
+                }
             }
             popupWindow.dismiss()
         }
+
 
         popupWindow.elevation = 10f
         popupWindow.showAsDropDown(anchorView, 0, 10)
@@ -121,8 +128,8 @@ class ImagesFragment : BaseFragment(true) {
             .setPositiveButton("Yes") { _, _ ->
                 lifecycleScope.launch {
                     try {
+                        lastDeletedPosition = position // Store the position
                         viewModel.intentChannel.send(ImagesIntent.DeleteXrayData(DeleteXrayRequest(xray._id!!)))
-                        observeDeleteXrayResponse(position)
                     } catch (e: Exception) {
                         Toast.makeText(requireContext(), "Failed to send delete request", Toast.LENGTH_SHORT).show()
                     }
@@ -178,8 +185,9 @@ class ImagesFragment : BaseFragment(true) {
                         viewModel.intentChannel.send(ImagesIntent.UserMessageShown)
                     }
 
-                    observeImagesResponse(state.data)
+                    observeImagesResponse(state.data,state.isLoadingFullScreen)
                     observeXrayCatsResponse(state.xrayCats)
+                    state.deleteResponse?.let { observeDeleteXrayResponse(it) }
                 }
             }
         }
@@ -194,47 +202,69 @@ class ImagesFragment : BaseFragment(true) {
         startActivity(Intent.createChooser(shareIntent, "Share X-ray via"))
     }
 
-    private fun observeImagesResponse(data: List<Data>?) {
-        data?.let {
-            val xrayItems = it.map { xray -> FileItem.XrayItem(xray) }
-            if (xrayItems.isNotEmpty()) {
+    private fun observeImagesResponse(data: List<Data>?, isLoading: Boolean) {
+        if (isLoading) {
+            binding.recyclerViewFiles.isVisible = false
+            binding.emptyView.isVisible = false
+        } else {
+
+            if (!data.isNullOrEmpty()) {
+                val xrayItems = data.map { xray -> FileItem.XrayItem(xray) }
                 fileItems.clear()
                 fileItems.addAll(xrayItems)
-                adapter.submitList(fileItems.toList())
-                view?.let { view ->
-                    Snackbar.make(view, "Data loaded successfully", Snackbar.LENGTH_LONG).show()
-                }
+
+                Log.d("FilterDebug", "Updating Adapter with ${fileItems.size} items")
+
+                adapter.submitList(ArrayList(fileItems))
+                adapter.notifyDataSetChanged()
+
+                // Show RecyclerView, Hide Empty View
+                binding.recyclerViewFiles.isVisible = true
+                binding.emptyView.isVisible = false
             } else {
-                Toast.makeText(requireContext(), "No data available", Toast.LENGTH_SHORT).show()
+                // Hide RecyclerView, Show Empty View **only if loading is complete**
+                binding.recyclerViewFiles.isVisible = false
+                binding.emptyView.isVisible = true
+
+                Log.d("FilterDebug", "Filtered list is empty after loading, showing empty view.")
             }
         }
-    }
+
+}
+
+
+
+
+
 
     private fun observeXrayCatsResponse(data: List<Raycat?>?) {
         data?.let {
             if (it.isNotEmpty()) {
-
-
-
                 binding.buttonAddRays.setOnClickListener {
                     showUploadBottomSheet()
                 }
+
                 xrayCatsAdapter.submitList(data)
+
+
                 view?.let { view ->
-                    Snackbar.make(view, "Data loaded successfully", Snackbar.LENGTH_LONG).show()
                 }
             } else {
-                Toast.makeText(requireContext(), "No data available", Toast.LENGTH_SHORT).show()
             }
         }
     }
 
-    private fun observeDeleteXrayResponse(position:Int) {
-                view?.let { view ->
-                    adapter.removeItem(position) // Remove item only if deletion is successful
-                    Snackbar.make(view, "X-Ray and associated images deleted successfully", Snackbar.LENGTH_LONG).show()
+
+    private fun observeDeleteXrayResponse(response: DeleteXrayResponse) {
+
+                if (response.message.contains("X-Ray and associated images deleted successfully")) {
+                    lastDeletedPosition?.let { position ->
+                        adapter.removeItem(position)
+                        lastDeletedPosition = null // Reset after deletion
+                    }
                 }
-        }
+            }
+
 
 
     @SuppressLint("HardwareIds")
@@ -244,14 +274,22 @@ class ImagesFragment : BaseFragment(true) {
             viewModel.intentChannel.send(ImagesIntent.XrayCats)
         }
     }
-private fun setupXrayCatsRecycle() {
-    xrayCatsAdapter = XrayCatsAdapter {
+    private fun setupXrayCatsRecycle() {
+        xrayCatsAdapter = XrayCatsAdapter { categoryId ->
+            lifecycleScope.launch {
+                viewModel.intentChannel.send(
+                    ImagesIntent.Images(prefUtil.getUserID() ?: "", categoryId)
+                )
+            }
+        }
 
+        binding.recyclerViewFilterImages.layoutManager = LinearLayoutManager(
+            context, LinearLayoutManager.HORIZONTAL, false
+        )
+        binding.recyclerViewFilterImages.adapter = xrayCatsAdapter
     }
-    binding.recyclerViewFilterImages.layoutManager =  LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
 
-    binding.recyclerViewFilterImages.adapter = xrayCatsAdapter
-}
+
     private fun setupRecyclerView() {
         adapter = FilesAdapter(
             requireContext(),

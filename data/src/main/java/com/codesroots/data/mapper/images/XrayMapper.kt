@@ -18,7 +18,9 @@ class XrayMapper : Mapper<Data?, Data?> {
             createdAt = createdAt,
             patient = patient,
             updatedAt = updatedAt,
-            xraysImages = xraysImages
+            xraysImages = xraysImages,
+            cat =  cat,
+            xRaycat = xRaycat
         )
     }
 }

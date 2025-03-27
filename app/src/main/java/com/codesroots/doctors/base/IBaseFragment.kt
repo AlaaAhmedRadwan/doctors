@@ -10,6 +10,7 @@ import com.codesroots.doctors.util.loading.LoadingType
 
 interface IBaseFragment {
 
+
     fun onLoading(show: Boolean)
     fun changeLocale(locale: String)
 

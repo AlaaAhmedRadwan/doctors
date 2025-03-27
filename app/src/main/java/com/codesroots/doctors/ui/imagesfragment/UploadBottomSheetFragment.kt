@@ -34,6 +34,7 @@ import androidx.navigation.NavDirections
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.codesroots.data.models.response.images.category.ImagesCategoryResponse
 import com.codesroots.data.models.response.images.category.ImagesCategoryResponseX
@@ -79,7 +80,7 @@ class UploadBottomSheetFragment constructor() : BaseFragment(true) {
             }
         }
 
-    private var xrayCatId: String? = null // Store selected category ID
+    private var xrayCatId: String? = null
 
     private fun observeXrayCatsResponse(data: List<Raycat?>?) {
         data?.let {
@@ -180,7 +181,7 @@ class UploadBottomSheetFragment constructor() : BaseFragment(true) {
             adapter.submitList(selectedFiles.toList()) // Refresh list
         }
 
-        binding.recyclerViewFiles.layoutManager = GridLayoutManager(requireContext(), 2)
+        binding.recyclerViewFiles.layoutManager = LinearLayoutManager(requireContext(),  RecyclerView.HORIZONTAL, false)
         binding.recyclerViewFiles.adapter = adapter
     }
 

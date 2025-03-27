@@ -30,7 +30,7 @@
         android:layout_height="@dimen/_135sdp"
         android:contentDescription="@null"
         android:scaleType="fitXY"
-        app:imageUrl="@{xray.photo}"
+        app:imageUrl="@{xray.xraysImages.get(0).photo}"
         tools:src="@drawable/xray_img" />
 
     <LinearLayout
@@ -50,14 +50,14 @@
             android:src="@drawable/photo">
 
         </ImageView>
+
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="2"
             android:padding="0dp"
+            android:text="@{String.valueOf(xray.xraysImages != null ? xray.xraysImages.size() : 0)}"
             android:textAlignment="center"
-            android:textSize="@dimen/_12sdp"
-            />
+            android:textSize="@dimen/_12sdp" />
     </LinearLayout>
 </androidx.cardview.widget.CardView>
         <LinearLayout
@@ -88,7 +88,7 @@
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
     android:layout_marginHorizontal="@dimen/_4sdp"
-    android:text="1-8-2022"
+    formattedDate="@{xray.date}"
     android:textSize="@dimen/_9sdp" />
 
 
@@ -98,10 +98,9 @@
             android:id="@+id/textViewFileName"
             android:layout_width="wrap_content"
             android:layout_height="@dimen/_16sdp"
-           android:paddingHorizontal="@dimen/_8sdp"
+            android:paddingHorizontal="@dimen/_8sdp"
             android:background="@drawable/rounded_grey2_bg"
-            android:text="@{xray.name}"
-            tools:text="X-ray"
+            android:text='@{(xray.cat != null &amp;&amp; xray.cat.size() > 0) ? xray.cat.get(0).name : "N/A"}'
             android:textColor="#444F5F"
             android:layout_marginTop="@dimen/_2sdp"
             android:textSize="@dimen/_9sdp" />

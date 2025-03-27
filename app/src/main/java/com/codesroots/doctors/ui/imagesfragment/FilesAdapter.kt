@@ -2,6 +2,7 @@ package com.codesroots.doctors.ui.imagesfragment
 
 import android.content.Context
 import android.net.Uri
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -16,12 +17,13 @@ import com.codesroots.doctors.R
 
 import com.codesroots.doctors.databinding.ItemFileBinding
 import com.codesroots.doctors.databinding.ItemXrayBinding
+
 class FilesAdapter(
     private val context: Context,
     private val onItemClick: (FileItem) -> Unit,
     private val onShowPopup: (View, FileItem,Int) -> Unit,
 ) : ListAdapter<FileItem, RecyclerView.ViewHolder>(Companion) {
-
+    private var originalList = listOf<FileItem>()
     companion object : DiffUtil.ItemCallback<FileItem>() {
         override fun areItemsTheSame(oldItem: FileItem, newItem: FileItem): Boolean {
             return when {
@@ -127,5 +129,7 @@ class FilesAdapter(
                 binding.textViewFileName.text = "PDF"
             }
         }
+
     }
+
 }

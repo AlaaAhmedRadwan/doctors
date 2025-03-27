@@ -17,5 +17,7 @@ data class ImagesUiState(
     val userMessage: ImagesMessageState? = null,
     val data: List<Data>? = null,
     val xrayCats: List<Raycat?>? = null,
-    val uploadData: ImagesCategoryResponseX? = null
+    val uploadData: ImagesCategoryResponseX? = null,
+    val selectedCategoryId: String = "all" // Default to show all
+
 )
