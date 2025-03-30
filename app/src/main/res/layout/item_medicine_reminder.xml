@@ -59,12 +59,34 @@
             android:id="@+id/medicineTime"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textColor="#386DD8"
             android:textSize="@dimen/_10sdp"
             android:textStyle="bold"
             app:layout_constraintStart_toEndOf="@+id/tvTime"
             app:layout_constraintTop_toTopOf="@+id/tvTime"
             tools:text="11:00 P.M" />
+
+        <TextView
+            android:id="@+id/line"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_2sdp"
+            android:text="|"
+            android:textColor="@color/navy"
+            android:textSize="@dimen/_10sdp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toEndOf="@+id/medicineTime"
+            app:layout_constraintTop_toTopOf="@+id/tvTime" />
+
+        <TextView
+            android:id="@+id/medicineTime2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_2sdp"
+            android:textColor="@color/navy"
+            android:textSize="@dimen/_10sdp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toEndOf="@+id/line"
+            app:layout_constraintTop_toTopOf="@+id/tvTime" />
 
         <TextView
             android:id="@+id/tvTime"
@@ -145,14 +167,12 @@
             android:id="@+id/descriptionText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:maxLength="32"
             android:text="@{` `+data.notes.toString()}"
             android:textColor="#444F5F"
             android:textSize="@dimen/_10sdp"
             android:textStyle="bold"
             app:layout_constraintStart_toEndOf="@+id/description"
-            app:layout_constraintTop_toTopOf="@+id/description"
-            tools:text="no description" />
+            app:layout_constraintTop_toTopOf="@+id/description" />
 
         <LinearLayout
             android:id="@+id/checkDonBtn"

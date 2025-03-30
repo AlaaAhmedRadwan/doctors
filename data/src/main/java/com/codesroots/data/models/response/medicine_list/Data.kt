@@ -1,6 +1,7 @@
 package com.codesroots.data.models.response.medicine_list
 
 import android.os.Parcelable
+import com.codesroots.data.models.response.medicine_details.DoseTimes
 import com.codesroots.data.models.response.medicine_details.MatchingDoseTime
 import com.codesroots.data.models.response.medicine_details.Medicationtime
 import kotlinx.parcelize.Parcelize
@@ -16,6 +17,7 @@ data class MedicineListData(
     val dosesTaken: Int?=null,
     val duration: Int?=null,
     val lastalarmdate: String?=null,
+    val dosetimes: List<DoseTimes>,
     val matchingDoseTime: List<MatchingDoseTime>,
     val medicationtimes: List<Medicationtime>,
     val name: String?=null,

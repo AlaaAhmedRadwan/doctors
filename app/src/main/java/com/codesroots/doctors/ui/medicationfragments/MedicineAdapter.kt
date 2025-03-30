@@ -1,6 +1,8 @@
 package com.codesroots.doctors.ui.medicationfragments
 
 import android.annotation.SuppressLint
+import android.graphics.Color
+import android.util.Log
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
@@ -12,6 +14,7 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.codesroots.data.models.response.medicine_list.MedicineListData
+import com.codesroots.doctors.base.LOG_TAG
 import com.codesroots.doctors.databinding.ItemMedicineReminderBinding
 
 
@@ -53,22 +56,38 @@ class MedicineAdapter(
         val item = getItem(position) // Use getItem() instead of currentList[position]
         holder.bind(item)
         val remainingDoses = (item.totalDoses ?: 0) - (item.dosesTaken ?: 0)
+        val doseList = ArrayList<String>()
 
         if (!item.medicationtimes.isNullOrEmpty())
+            if (item.matchingDoseTime.isNotEmpty()) {
+                for (i in item.dosetimes.indices) {
+                    for (j in item.medicationtimes.indices) {
+                        if (item.dosetimes[i].time != item.matchingDoseTime[j].time) {
+                            doseList.add(item.dosetimes[i].time)
+                        }
+                    }
+                }
+                holder.itemBinding.medicineTime2.text = doseList.joinToString(" | ")
 
-            holder.itemBinding.medicineTime.text = if (item.matchingDoseTime.isNotEmpty()) {
-                item.matchingDoseTime.joinToString(" | ") { it.time }
+                if (item.dosetimes.size == 1) holder.itemBinding.line.isVisible = false
+
+
+                holder.itemBinding.medicineTime.text =
+                  item.matchingDoseTime.joinToString(" | ") { it.time }
+                holder.itemBinding.medicineTime.setTextColor(Color.parseColor("#386DD8"))
+
             } else {
-                "doses times" // Handle empty case
+                holder.itemBinding.medicineTime.text = "Doses taken" // Handle empty case
+                holder.itemBinding.medicineTime.setTextColor(Color.parseColor("#18A86B"))
             }
+
+
         holder.itemBinding.tvRemainingCapsules.text = "$remainingDoses Capsules left"
         holder.itemBinding.progressBar.setOnSeekBarChangeListener(object :
             OnSeekBarChangeListener {
             override fun onProgressChanged(seekBar: SeekBar, progress: Int, fromUser: Boolean) {
                 if (progress == 100) holder.itemBinding.tvRemainingCapsules.isVisible = false
                 else holder.itemBinding.tvRemainingCapsules.isVisible = true
-
-
             }
 
             override fun onStartTrackingTouch(seekBar: SeekBar) {
