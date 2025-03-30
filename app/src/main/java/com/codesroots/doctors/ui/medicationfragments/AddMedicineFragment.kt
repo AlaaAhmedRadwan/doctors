@@ -430,6 +430,7 @@ if (isValid){
                 MedicineIntent.AddMedicine(
                     prefUtil.getUserID()?:"",
                     name = binding.autoCompleteMedicineName.text.toString(),
+                    id = "",
                     amount = selectedAmount,
                     duration = selectedDuration,
                     alarm = 1,

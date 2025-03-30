@@ -114,11 +114,11 @@ class MainActivity : AppCompatActivity(), BottomNavigationView.OnNavigationItemS
                 true
             }
             R.id.contact_us -> {
-                navController.navigate(R.id.AppointmentsFragment)
+                navController.navigate(R.id.ContactUsFragment)
                 true
             }
-            R.id.vitalsFragment -> {
-                navController.navigate(R.id.VitalFragment)
+            R.id.care_givers -> {
+                navController.navigate(R.id.AppointmentsFragment)
                 true
             }
             R.id.medicationsFragment -> {

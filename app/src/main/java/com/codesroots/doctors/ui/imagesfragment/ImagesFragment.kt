@@ -76,6 +76,12 @@ class ImagesFragment : BaseFragment(true) {
 
 
        binding.backIcon.setOnClickListener { findNavController().popBackStack() }
+
+        binding.buttonAdd.setOnClickListener {
+           showUploadBottomSheet()
+       }
+
+
         setupRecyclerView()
         observeUiState()
         getAllData()
@@ -243,7 +249,6 @@ class ImagesFragment : BaseFragment(true) {
                 binding.buttonAddRays.setOnClickListener {
                     showUploadBottomSheet()
                 }
-
                 xrayCatsAdapter.submitList(data)
 
 

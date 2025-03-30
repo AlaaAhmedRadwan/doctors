@@ -8,6 +8,9 @@ import com.codesroots.data.repo.home.HomeRepositoryImpl
 import com.codesroots.data.repo.images.ImagesDataSource
 import com.codesroots.data.repo.images.ImagesDataSourceImpl
 import com.codesroots.data.repo.images.ImagesRepositoryImpl
+import com.codesroots.data.repo.labs.LabsDataSource
+import com.codesroots.data.repo.labs.LabsDataSourceImpl
+import com.codesroots.data.repo.labs.LabsRepositoryImpl
 import com.codesroots.data.repo.medicine.MedicineRepositoryImpl
 import com.codesroots.data.repo.vital.VitalRepositoryImpl
 import com.codesroots.domain.usecase.addpatient.AddPatientUseCase
@@ -28,6 +31,10 @@ import com.codesroots.domain.usecase.images.DeleteXrayUseCase
 import com.codesroots.domain.usecase.images.ImagesUseCase
 import com.codesroots.domain.usecase.images.UploadImagesUseCase
 import com.codesroots.domain.usecase.images.XrayCategoriesUseCase
+import com.codesroots.domain.usecase.labs.DeleteLabsUseCase
+import com.codesroots.domain.usecase.labs.LabsCategoriesUseCase
+import com.codesroots.domain.usecase.labs.LabsUseCase
+import com.codesroots.domain.usecase.labs.UploadLabsUseCase
 import com.codesroots.domain.usecase.medicine.DelayMedicineReminderUseCase
 import com.codesroots.domain.usecase.medicine.DeleteMedicineReminderUseCase
 import com.codesroots.domain.usecase.medicine.MedicineDetailsUseCase
@@ -215,5 +222,25 @@ object UseCaseModule {
     @Provides
     fun provideXrayCategoriesUseCase(repository: ImagesRepositoryImpl) =
         XrayCategoriesUseCase(repository)
+
+ @Singleton
+    @Provides
+    fun provideLabsUseCase(repository: LabsRepositoryImpl) =
+     LabsUseCase(repository)
+
+ @Singleton
+    @Provides
+    fun provideDeleteLabsUseCase(repository: LabsRepositoryImpl) =
+     DeleteLabsUseCase(repository)
+
+ @Singleton
+    @Provides
+    fun provideUploadLabsUseCase(repository: LabsRepositoryImpl) =
+     LabsCategoriesUseCase(repository)
+
+    @Singleton
+    @Provides
+    fun provideLabsCategoriesUseCase(repository: LabsDataSourceImpl) =
+        UploadLabsUseCase(repository)
 
 }

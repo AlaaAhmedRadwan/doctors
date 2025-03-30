@@ -75,6 +75,7 @@ class MedicineViewModel @Inject constructor(
                     is MedicineIntent.TakeMedicine -> takeMedicine(it.id,it.patientID)
                     is MedicineIntent.AddMedicine -> addMedicines(it.patientID!!,
                         it.name!!,
+                        it.id,
                         it.amount!!,
                         it.duration!!,
                         it.alarm!!,
@@ -233,6 +234,7 @@ class MedicineViewModel @Inject constructor(
     private fun addMedicines(
          patientID: String?,
          name: String?,
+         id: String?,
          amount: Int?,
          duration: Int?,
          alarm: Int?,
@@ -253,6 +255,7 @@ class MedicineViewModel @Inject constructor(
                 addMedicineUseCase(
                     AddMedicineRequest(
                         name = name,
+                        id =id ,
                         amount = amount,
                         duration = duration,
                         alarm = alarm,

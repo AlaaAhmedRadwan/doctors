@@ -161,14 +161,14 @@ class UploadBottomSheetFragment constructor() : BaseFragment(true) {
     private fun openGalleryForFiles() {
         val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
             type = "*/*"
-            putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("image/*", "application/pdf"))
+            putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("image/*"))
             putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
         }
 
         showUploadBottomSheet()
     }
     private fun showUploadBottomSheet() {
-        pickFilesLauncher.launch(arrayOf("image/*", "application/pdf"))
+        pickFilesLauncher.launch(arrayOf("image/*"))
     }
 
     fun updateFileList(newUris: List<Uri>) {

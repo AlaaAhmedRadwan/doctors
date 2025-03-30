@@ -43,12 +43,12 @@ class HomeFragment : BaseFragment(true) {
     private fun setupUI() {
         binding.apply {
             notifications.setOnClickListener { navigateTo(R.id.action_home_to_notifications) }
-            cardViewVitals.setOnClickListener { navigateTo(R.id.action_home_to_vitals) }
+            cardViewVitals.setOnClickListener { navigateTo(R.id.action_home_to_reports) }
             cardViewMedications.setOnClickListener { navigateTo(R.id.action_home_to_medication) }
             cardViewImages.setOnClickListener { navigateTo(R.id.action_home_to_images) }
-          //  cardViewAppointments.setOnClickListener { navigateTo(R.id.action_home_to_appointments) }
+          //  cardViewAppointments.setOnClickListener { navigateTo(R.id.aaction_home_to_appointments) }
             cardViewLabs.setOnClickListener { navigateTo(R.id.action_home_to_labs) }
-            cardViewReports.setOnClickListener { navigateTo(R.id.action_home_to_reports) }
+            cardViewReports.setOnClickListener { navigateTo(R.id.action_home_to_vitals) }
 
         }
     }

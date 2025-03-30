@@ -12,6 +12,7 @@ sealed interface MedicineIntent {
     data class AddMedicine(
         val patientID: String?,
         val name: String?,
+        val id: String?,
         val amount: Int?,
         val duration: Int?,
         val alarm: Int?,

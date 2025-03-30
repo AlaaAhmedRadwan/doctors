@@ -7,3 +7,6 @@ sealed class FileItem {
     data class XrayItem(val xray: Data) : FileItem()
     data class UriItem(val uri: Uri) : FileItem()
 }
+sealed class LabsItem {
+    data class XrayItem(val labs: com.codesroots.data.models.response.labs.getlabs.Data) : LabsItem()
+}

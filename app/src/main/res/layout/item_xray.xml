@@ -30,7 +30,7 @@
         android:layout_height="@dimen/_135sdp"
         android:contentDescription="@null"
         android:scaleType="fitXY"
-        app:imageUrl="@{xray.xraysImages.get(0).photo}"
+        app:imageUrl="@{(xray.xraysImages != null &amp;&amp; !xray.xraysImages.isEmpty()) ? xray.xraysImages.get(0).photo : null}"
         tools:src="@drawable/xray_img" />
 
     <LinearLayout
@@ -100,7 +100,7 @@
             android:layout_height="@dimen/_16sdp"
             android:paddingHorizontal="@dimen/_8sdp"
             android:background="@drawable/rounded_grey2_bg"
-            android:text='@{(xray.cat != null &amp;&amp; xray.cat.size() > 0) ? xray.cat.get(0).name : "N/A"}'
+            android:text='@{(xray.cat != null &amp;&amp; !xray.cat.isEmpty()) ? xray.cat.get(0).name : "N/A"}'
             android:textColor="#444F5F"
             android:layout_marginTop="@dimen/_2sdp"
             android:textSize="@dimen/_9sdp" />

@@ -160,6 +160,14 @@
         android:id="@+id/LabsFragment"
         android:name="com.codesroots.doctors.ui.labsfragment.LabsFragment"
         tools:layout="@layout/labs_fragment">
+
+        <action
+            android:id="@+id/action_LabsFragment_to_addXrayFragment"
+            app:destination="@id/uploadLabsFragment"
+            app:enterAnim="@anim/slide_in_bottom"
+            app:exitAnim="@anim/slide_out_bottom"
+            app:popEnterAnim="@anim/slide_in_bottom"
+            app:popExitAnim="@anim/slide_out_bottom"/>
     </fragment>
 
     <fragment
@@ -221,6 +229,14 @@
     <fragment
         android:id="@+id/uploadXrayFragment"
         android:name="com.codesroots.doctors.ui.imagesfragment.UploadBottomSheetFragment"
+        tools:layout="@layout/images_fragment">
+
+
+
+    </fragment>
+    <fragment
+        android:id="@+id/uploadLabsFragment"
+        android:name="com.codesroots.doctors.ui.labsfragment.UploadLabsFragment"
         tools:layout="@layout/images_fragment">
 
 

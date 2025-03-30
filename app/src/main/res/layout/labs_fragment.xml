@@ -87,14 +87,41 @@
             app:layout_constraintTop_toBottomOf="@+id/recyclerViewFilterImages"
             app:layout_constraintVertical_bias="0.0" />
 
-        <ImageView
+        <LinearLayout
             android:id="@+id/emptyView"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:src="@drawable/empty_image"
-            android:visibility="gone"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/recyclerViewFilterImages" />
-    </androidx.constraintlayout.widget.ConstraintLayout>
+            android:orientation="vertical"
+            android:visibility="gone"
+            app:layout_constraintTop_toBottomOf="@+id/recyclerViewFilterImages"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_200sdp"
+                android:src="@drawable/empty_image"
+
+                />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_48sdp"
+                android:gravity="center"
+                android:text="No Labs "
+                android:textColor="@android:color/black"
+                />
+            <TextView
+                android:id="@+id/buttonAdd"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_48sdp"
+                android:layout_margin="16dp"
+                android:background="@drawable/login_button_background"
+                android:gravity="center"
+                android:text="Add Lab"
+                android:textColor="@android:color/white"
+                />
+
+        </LinearLayout>
+  </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

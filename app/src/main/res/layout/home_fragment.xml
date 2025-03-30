@@ -235,11 +235,11 @@
                                     android:layout_height="wrap_content"
                                     android:text="BP"
                                     android:textColor="@color/primary_color"
-                                    android:textSize="@dimen/_14sdp" />
+                                    android:textSize="@dimen/_12sdp" />
                                 <ImageView
                                     android:id="@+id/bPIcon"
-                                    android:layout_width="@dimen/_14sdp"
-                                    android:layout_height="@dimen/_14sdp"
+                                    android:layout_width="@dimen/_12sdp"
+                                    android:layout_height="@dimen/_12sdp"
                                     app:setArrowIcon="@{homeReportsData.arrawStatus.latestBeats}"
                                     android:layout_marginHorizontal="@dimen/_8sdp"
                                     tools:src="@drawable/arrow_rise" />
@@ -252,7 +252,7 @@
                                 android:layout_height="wrap_content"
                                 android:gravity="start"
                                 android:textColor="@color/orange"
-                                android:textSize="@dimen/_14sdp"
+                                android:textSize="@dimen/_12sdp"
                                 app:doubleToString="@{homeReportsData.latestBeats }"
                                 app:setTextColorByValue="@{homeReportsData.arrawStatus.latestBeats}"
                                 tools:text="120/80" />
@@ -289,12 +289,12 @@
 
                                     android:text="HR"
                                     android:textColor="@color/primary_color"
-                                    android:textSize="@dimen/_14sdp" />
+                                    android:textSize="@dimen/_12sdp" />
 
                                 <ImageView
                                     android:id="@+id/hrcon"
-                                    android:layout_width="@dimen/_14sdp"
-                                    android:layout_height="@dimen/_14sdp"
+                                    android:layout_width="@dimen/_12sdp"
+                                    android:layout_height="@dimen/_12sdp"
                                     android:layout_marginHorizontal="@dimen/_8sdp"
 
                                     app:setArrowIcon="@{homeReportsData.arrawStatus.latestBeats}"
@@ -306,7 +306,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:gravity="start"
-                                android:textSize="@dimen/_14sdp"
+                                android:textSize="@dimen/_12sdp"
                                 app:doubleToString="@{homeReportsData.latestBeats }"
                                 app:setTextColorByValue="@{homeReportsData.arrawStatus.latestBeats}"
                                 tools:text="58" />
@@ -342,12 +342,12 @@
                                     android:layout_height="wrap_content"
                                     android:text="WT"
                                     android:textColor="@color/primary_color"
-                                    android:textSize="@dimen/_14sdp" />
+                                    android:textSize="@dimen/_12sdp" />
 
                                 <ImageView
                                     android:id="@+id/wtIcon"
-                                    android:layout_width="@dimen/_14sdp"
-                                    android:layout_height="@dimen/_14sdp"
+                                    android:layout_width="@dimen/_12sdp"
+                                    android:layout_height="@dimen/_12sdp"
                                     android:layout_marginHorizontal="@dimen/_8sdp"
 
                                     app:setArrowIcon="@{homeReportsData.arrawStatus.latestWeight}"
@@ -361,7 +361,7 @@
                                 android:layout_height="wrap_content"
                                 android:gravity="start"
                                 android:textColor="@color/red"
-                                android:textSize="@dimen/_14sdp"
+                                android:textSize="@dimen/_12sdp"
                                 app:doubleToString="@{homeReportsData.latestWeight }"
                                 app:setTextColorByValue="@{homeReportsData.arrawStatus.latestWeight}"
                                 tools:text="21" />
@@ -403,12 +403,12 @@
                                     android:text="RBS"
 
                                     android:textColor="@color/primary_color"
-                                    android:textSize="@dimen/_14sdp" />
+                                    android:textSize="@dimen/_12sdp" />
 
                                 <ImageView
                                     android:id="@+id/Icon"
-                                    android:layout_width="@dimen/_14sdp"
-                                    android:layout_height="@dimen/_14sdp"
+                                    android:layout_width="@dimen/_12sdp"
+                                    android:layout_height="@dimen/_12sdp"
                                     android:layout_marginHorizontal="@dimen/_8sdp"
 
                                     app:setArrowIcon="@{homeReportsData.arrawStatus.latestRBS}"
@@ -422,7 +422,7 @@
                                 android:gravity="start"
 
                                 android:textColor="@color/green"
-                                android:textSize="@dimen/_14sdp"
+                                android:textSize="@dimen/_12sdp"
                                 app:doubleToString="@{homeReportsData.latestRBS }"
                                 app:setTextColorByValue="@{homeReportsData.arrawStatus.latestRBS}"
                                 tools:text="50" />
@@ -459,12 +459,12 @@
                                     android:layout_height="wrap_content"
                                     android:text="Balance"
                                     android:textColor="@color/primary_color"
-                                    android:textSize="@dimen/_14sdp" />
+                                    android:textSize="@dimen/_12sdp" />
 
                                 <ImageView
                                     android:id="@+id/fbRiseIcon"
-                                    android:layout_width="@dimen/_14sdp"
-                                    android:layout_height="@dimen/_14sdp"
+                                    android:layout_width="@dimen/_12sdp"
+                                    android:layout_height="@dimen/_12sdp"
                                     android:layout_marginHorizontal="@dimen/_8sdp"
                                     app:setArrowIcon="@{homeReportsData.arrawStatus.latestFluids}"
                                     tools:src="@drawable/arrow_rise" />
@@ -476,7 +476,7 @@
                                 android:layout_height="wrap_content"
                                 android:gravity="start"
                                 android:textColor="@color/green"
-                                android:textSize="@dimen/_14sdp"
+                                android:textSize="@dimen/_12sdp"
                                 app:doubleToString="@{homeReportsData.latestFluids }"
 
                                 app:setTextColorByValue="@{homeReportsData.arrawStatus.latestFluids}"
@@ -513,12 +513,12 @@
                                     android:text="SATS"
 
                                     android:textColor="@color/primary_color"
-                                    android:textSize="@dimen/_14sdp" />
+                                    android:textSize="@dimen/_12sdp" />
 
                                 <ImageView
                                     android:id="@+id/satsRiseIcon"
-                                    android:layout_width="@dimen/_14sdp"
-                                    android:layout_height="@dimen/_14sdp"
+                                    android:layout_width="@dimen/_12sdp"
+                                    android:layout_height="@dimen/_12sdp"
                                     android:layout_marginHorizontal="@dimen/_8sdp"
                                     app:setArrowIcon="@{homeReportsData.arrawStatus.latestOxygen}"
 
@@ -531,7 +531,7 @@
                                 android:layout_height="wrap_content"
                                 android:gravity="start"
                                 android:textColor="@color/green"
-                                android:textSize="@dimen/_14sdp"
+                                android:textSize="@dimen/_12sdp"
                                 app:doubleToString="@{homeReportsData.latestPressure}"
                                 app:setTextColorByValue="@{homeReportsData.arrawStatus.latestPressure}"
                                 tools:text="40" />

@@ -8,7 +8,7 @@
 
 
     <item
-        android:id="@+id/vitalsFragment"
+        android:id="@+id/care_givers"
         android:icon="@drawable/nav_care_ic"
         android:title="@string/care_givers"
         android:layout="@layout/bottom_nav_item" />

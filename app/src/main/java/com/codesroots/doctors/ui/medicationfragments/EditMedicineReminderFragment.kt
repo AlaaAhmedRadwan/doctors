@@ -79,7 +79,10 @@ class EditMedicineReminderFragment constructor() : BaseFragment(true) {
         arguments?.let {
             medicineDetailsModel = EditMedicineReminderFragmentArgs.fromBundle(it).medicineModel
         }
-        setupMedicationTimeSpinner(medicineDetailsModel.medicationtimes!!)
+        medicineDetailsModel.medicationtimes?.let { setupMedicationTimeSpinner(it) } ?: run {
+            Toast.makeText(requireContext(), "No medication times available", Toast.LENGTH_SHORT).show()
+        }
+
         setUIData(binding)
         observeUiState()
         setupSpinners()
@@ -152,7 +155,6 @@ class EditMedicineReminderFragment constructor() : BaseFragment(true) {
 
         val adapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_item, routeOptions)
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        binding.spinnerRoute.adapter = adapter
         binding.spinnerDose.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(
                 parent: AdapterView<*>,
@@ -203,7 +205,7 @@ class EditMedicineReminderFragment constructor() : BaseFragment(true) {
 
 
         // Handle frequency selection
-        selectedAmount =   binding.selectedAmount.text.toString().toInt()
+        selectedAmount = binding.selectedAmount.text.toString().toIntOrNull() ?: 1
 
         // Handle duration selection
         binding.spinnerForm.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
@@ -215,15 +217,7 @@ class EditMedicineReminderFragment constructor() : BaseFragment(true) {
                 selectedForm = ""
             }
         }
-        binding.spinnerRoute.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long) {
-                selectedRoute = routeOptions[position]  // Store the selected route
-            }
 
-            override fun onNothingSelected(parent: AdapterView<*>) {
-                selectedRoute = routeOptions[0]  // Default to the first option if nothing is selected
-            }
-        }
         binding.linearStartDate.setOnClickListener {
             showDatePicker()
         }
@@ -236,6 +230,7 @@ class EditMedicineReminderFragment constructor() : BaseFragment(true) {
                 ).show()
             }
         }
+
     }
     private fun setupDoseSelection() {
         binding.spinnerDose.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
@@ -433,6 +428,7 @@ class EditMedicineReminderFragment constructor() : BaseFragment(true) {
                 MedicineIntent.AddMedicine(
                     prefUtil.getUserID()?:"",
                     name = binding.autoCompleteMedicineName.text.toString(),
+                    id = medicineDetailsModel._id,
                     amount = selectedAmount,
                     duration = selectedDuration,
                     alarm = 1,

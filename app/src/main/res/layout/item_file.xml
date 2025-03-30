@@ -12,7 +12,7 @@
             type="java.lang.String" />
         <variable
             name="xray"
-            type="com.codesroots.data.models.response.images.xray.Data" />
+            type="com.codesroots.data.models.response.labs.getlabs.Data" />
 
     </data>
 
@@ -33,11 +33,11 @@
 
             <ImageView
                 android:id="@+id/imageViewFileIcon"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="@dimen/_120sdp"
+                android:layout_height="@dimen/_135sdp"
                 android:contentDescription="@null"
                 android:scaleType="fitXY"
-                app:imageUrl="@{xray.xraysImages.get(0).photo}"
+                app:imageUrl="@{(xray.labsImages != null &amp;&amp; !xray.labsImages.isEmpty()) ? xray.labsImages.get(0).photo : null}"
                 tools:src="@drawable/xray_img" />
 
             <LinearLayout
@@ -62,7 +62,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:padding="0dp"
-                    android:text="@{String.valueOf(xray.xraysImages != null ? xray.xraysImages.size() : 0)}"
+                    android:text="@{xray.labsImages != null ? String.valueOf(xray.labsImages.size()) : '0'}"
                     android:gravity="center"
                     android:textSize="@dimen/_12sdp" />
             </LinearLayout>
@@ -110,7 +110,7 @@
                     android:layout_marginTop="@dimen/_2sdp"
                     android:background="@drawable/rounded_grey2_bg"
                     android:paddingHorizontal="@dimen/_6sdp"
-                    android:text='@{(xray.cat != null &amp;&amp; xray.cat.size() > 0) ? xray.cat.get(0).name : "N/A"}'
+                    android:text='@{(xray.labcat != null &amp;&amp; xray.cats != null &amp;&amp; !xray.cats.isEmpty()) ? xray.cats.get(0).name : "N/A"}'
                     android:textAlignment="center"
                     android:textColor="#444F5F"
                     app:layout_constrainedWidth="true"

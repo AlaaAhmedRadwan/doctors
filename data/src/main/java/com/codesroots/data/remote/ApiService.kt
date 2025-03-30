@@ -51,6 +51,9 @@ import com.codesroots.data.models.response.images.category.ImagesCategoryRespons
 import com.codesroots.data.models.response.images.delete.DeleteXrayResponse
 import com.codesroots.data.models.response.images.upload.UploadImageResponse
 import com.codesroots.data.models.response.images.xray.XrayModel
+import com.codesroots.data.models.response.labs.LabsCategoriesResponse
+import com.codesroots.data.models.response.labs.getlabs.LabsResponse
+import com.codesroots.data.models.response.labs.upload.UploadFilesResponse
 import com.codesroots.data.models.response.medications.MedicationsModel
 import com.codesroots.data.models.response.medications.addmedicine.AddMedicineResponse
 import com.codesroots.data.models.response.medications.check_medicine.CheckMedicineResponse
@@ -255,6 +258,7 @@ interface ApiService {
     suspend fun addMedicine(
         @Header("PatientId") patientId: String,
         @Part("name") name: RequestBody?,
+        @Part("id") id: RequestBody?,
         @Part("amount") amount: RequestBody?,
         @Part("duration") duration: RequestBody?,
         @Part("alarm") alarm: RequestBody?,
@@ -273,6 +277,12 @@ interface ApiService {
         @Url url: String = "https://imake-app.com:4001/api/xrays/getXrays",
         @Header("PatientId") patientId: String
     ): Response<XrayModel>
+
+    @POST
+    suspend fun getLabs(
+        @Url url: String = "https://imake-app.com:4001/api/labs/getLabs",
+        @Header("PatientId") patientId: String
+    ): Response<LabsResponse>
 
 
 
@@ -312,14 +322,6 @@ interface ApiService {
     ): Response<ImagesCategoryResponse>
 
 
-    @Multipart
-    @POST
-    suspend fun uploadImage(
-        @Url url: String = "https://imake-app.com:4001/graphql",
-        @Part("query") query: RequestBody,
-        @Part("variables") variables: RequestBody,
-        @Part photo: List<MultipartBody.Part>
-    ): Response<UploadImageResponse>
 
     @Multipart
     @POST("xrays/AddXrays")
@@ -333,6 +335,26 @@ interface ApiService {
     suspend fun deleteXray(@Body request: DeleteXrayRequest): Response<DeleteXrayResponse>
 
 
+    @POST("labs/DeleteLabs")
+    suspend fun deleteLabs(@Body request: DeleteXrayRequest): Response<DeleteXrayResponse>
+
+
+
+
+    @POST
+    suspend fun getLabsCategories(
+        @Url url: String = "https://imake-app.com:4001/graphql",
+        @Body body: GraphqlQueryRequest
+    ): Response<LabsCategoriesResponse>
+
+
+    @Multipart
+    @POST("labs/AddLabs")
+    suspend fun uploadLabs(
+        @Header("patientId") patientId: String,
+        @Part("data") data: RequestBody,
+        @Part files: List<MultipartBody.Part> // Accepts both PDFs and images
+    ): Response<UploadFilesResponse>
 }
 
 

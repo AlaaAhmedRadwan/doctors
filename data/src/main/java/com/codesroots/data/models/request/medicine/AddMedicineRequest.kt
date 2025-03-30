@@ -4,6 +4,7 @@ import java.io.File
 
 data class AddMedicineRequest(
     val name: String?,
+    val id: String?,
     val amount: Int?,
     val duration: Int?,
     val alarm: Int?,

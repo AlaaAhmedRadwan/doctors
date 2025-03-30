@@ -112,6 +112,7 @@ class MedicineDataSourceImpl @Inject constructor(
             apiService.addMedicine(
                 patientID,
                 name = requestBodyMap["name"],
+                id = requestBodyMap["id"],
                 amount = requestBodyMap["amount"],
                 duration = requestBodyMap["duration"],
                 alarm = requestBodyMap["alarm"],
@@ -138,6 +139,9 @@ class MedicineDataSourceImpl @Inject constructor(
         // Convert String properties safely
         request.name?.let {
             requestBodyMap["name"] = it.toRequestBody("text/plain".toMediaTypeOrNull())
+        }
+        request.id?.let {
+            requestBodyMap["id"] = it.toRequestBody("text/plain".toMediaTypeOrNull())
         }
         request.notes?.let {
             requestBodyMap["notes"] = it.toRequestBody("text/plain".toMediaTypeOrNull())
