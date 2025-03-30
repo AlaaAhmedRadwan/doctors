@@ -658,30 +658,6 @@
                         android:weightSum="2">
 
                         <LinearLayout
-                            android:id="@+id/durationLayout"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginEnd="@dimen/_4sdp"
-                            android:layout_weight="1"
-                            android:background="@drawable/item_background"
-                            android:orientation="vertical"
-                            android:padding="@dimen/_12sdp">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Duration"
-                                android:textColor="@color/light_gray5"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                intToString="@{data.duration}"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:textColor="@color/navy" />
-                        </LinearLayout>
-
-                        <LinearLayout
                             android:id="@+id/routeLayout"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
@@ -702,6 +678,29 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@{data.route}"
+                                android:textColor="@color/navy" />
+                        </LinearLayout>
+                        <LinearLayout
+                            android:id="@+id/DateLayout"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/_4sdp"
+                            android:layout_weight="1"
+                            android:background="@drawable/item_background"
+                            android:orientation="vertical"
+                            android:padding="@dimen/_12sdp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Timing"
+                                android:textColor="@color/light_gray5"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                formattedDate="@{data.createdAt}"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
                                 android:textColor="@color/navy" />
                         </LinearLayout>
                     </LinearLayout>
@@ -740,10 +739,10 @@
                         </LinearLayout>
 
                         <LinearLayout
-                            android:id="@+id/DateLayout"
+                            android:id="@+id/durationLayout"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="@dimen/_4sdp"
+                            android:layout_marginEnd="@dimen/_4sdp"
                             android:layout_weight="1"
                             android:background="@drawable/item_background"
                             android:orientation="vertical"
@@ -752,12 +751,12 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Timing"
+                                android:text="Duration"
                                 android:textColor="@color/light_gray5"
                                 android:textStyle="bold" />
 
                             <TextView
-                                formattedDate="@{data.createdAt}"
+                                intToString="@{data.duration}"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:textColor="@color/navy" />
