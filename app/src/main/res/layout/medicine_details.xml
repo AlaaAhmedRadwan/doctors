@@ -99,7 +99,7 @@
                     android:id="@+id/infoSection"
                     android:layout_width="0dp"
                     android:layout_height="0dp"
-                    android:layout_marginStart="@dimen/_8sdp"
+                    android:layout_marginStart="@dimen/_15sdp"
                     android:orientation="vertical"
                     app:layout_constraintBottom_toBottomOf="@+id/imagePill"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -680,6 +680,7 @@
                                 android:text="@{data.route}"
                                 android:textColor="@color/navy" />
                         </LinearLayout>
+
                         <LinearLayout
                             android:id="@+id/DateLayout"
                             android:layout_width="0dp"
@@ -727,14 +728,14 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:lines="1"
-                                android:text="Preferred Time"
+                                android:text="Form"
                                 android:textColor="@color/light_gray5"
                                 android:textStyle="bold" />
 
                             <TextView
+                                formattedDate="@{data.form}"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="AM/PM"
                                 android:textColor="@color/navy" />
                         </LinearLayout>
 
@@ -755,11 +756,23 @@
                                 android:textColor="@color/light_gray5"
                                 android:textStyle="bold" />
 
-                            <TextView
-                                intToString="@{data.duration}"
+                            <LinearLayout
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textColor="@color/navy" />
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    intToString="@{data.duration}"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:textColor="@color/navy" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="@dimen/_5sdp"
+                                    android:text="(Days)"></TextView>
+                            </LinearLayout>
                         </LinearLayout>
                     </LinearLayout>
 
@@ -827,19 +840,21 @@
 
                         <ImageView
                             android:id="@+id/deleteIcon"
-                            android:layout_width="@dimen/_32sdp"
-                            android:layout_height="@dimen/_48sdp"
+                            android:layout_width="@dimen/_55sdp"
+                            android:layout_height="@dimen/_40sdp"
                             android:layout_marginHorizontal="@dimen/_8sdp"
+                            android:layout_marginEnd="@dimen/_5sdp"
                             android:layout_weight="1"
                             android:contentDescription="Delete Icon"
                             android:src="@drawable/delete_icon" />
 
                         <ImageView
                             android:id="@+id/editIcon"
-                            android:layout_width="@dimen/_32sdp"
-                            android:layout_height="@dimen/_48sdp"
+                            android:layout_width="@dimen/_70sdp"
+                            android:layout_height="@dimen/_40sdp"
                             android:layout_marginHorizontal="@dimen/_8sdp"
                             android:layout_marginStart="16dp"
+                            android:layout_marginEnd="@dimen/_10sdp"
                             android:layout_weight="1"
                             android:contentDescription="Edit Icon"
                             android:src="@drawable/edit_icon" />
@@ -852,9 +867,7 @@
                             android:layout_marginStart="16dp"
                             android:background="@drawable/item_background"
                             android:gravity="center"
-                            android:paddingHorizontal="@dimen/_8sdp"
-
-                            >
+                            android:paddingHorizontal="@dimen/_8sdp">
 
                             <ImageView
                                 android:id="@+id/check_done_ic"
@@ -878,11 +891,10 @@
                         <LinearLayout
                             android:id="@+id/checkDoneView"
                             android:layout_width="wrap_content"
-                            android:layout_height="@dimen/_48sdp"
+                            android:layout_height="@dimen/_40sdp"
                             android:layout_marginHorizontal="@dimen/_8sdp"
-                            android:layout_marginStart="16dp"
+                            android:layout_marginStart="15dp"
                             android:layout_weight="1"
-
                             android:background="@drawable/item_background"
                             android:backgroundTint="#EDFCF4"
                             android:gravity="center"
@@ -895,7 +907,7 @@
                                 android:layout_height="wrap_content"
                                 android:text="Done 💪"
                                 android:textColor="@color/primary_color"
-                                android:textSize="@dimen/_16sdp" />
+                                android:textSize="@dimen/_10sdp" />
 
 
                         </LinearLayout>
