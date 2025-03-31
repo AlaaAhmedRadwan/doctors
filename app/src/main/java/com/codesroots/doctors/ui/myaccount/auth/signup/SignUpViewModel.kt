@@ -56,7 +56,6 @@ class SignUpViewModel @Inject constructor(
                         it.mobile,
                         it.email,
                         it.password,
-                        it.username,
                         it.nationalId,
                         it.userGroup
                     )
@@ -71,7 +70,6 @@ class SignUpViewModel @Inject constructor(
         mobileNumber: String,
         email: String,
         password: String,
-        username: String,
         nationalId: String,
         userGroup: String,
     ) {
@@ -84,7 +82,6 @@ class SignUpViewModel @Inject constructor(
                     mobile = mobileNumber,
                     password = password,
                     userGroup = userGroup,
-                    username = username,
                     nationalId = nationalId
                 )
             ).collect { response ->

@@ -16,7 +16,7 @@ class CustomSeekBar @JvmOverloads constructor(
 
     init {
         paint.color = resources.getColor(android.R.color.white)
-        paint.textSize = 40f
+        paint.textSize = 30f
         // paint.textAlign = Paint.Align.CENTER
     }
 
@@ -35,7 +35,7 @@ class CustomSeekBar @JvmOverloads constructor(
         if (thumbX < 500)
             canvas.drawText(progressText, thumbX.toFloat() + 15, thumbY + 15, paint)
         else
-            canvas.drawText(progressText, 400F, thumbY + 15, paint)
+            canvas.drawText(progressText, 300F, thumbY + 15, paint)
 
     }
 
