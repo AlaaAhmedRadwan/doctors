@@ -19,8 +19,7 @@
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="#F2F2F2"
-        >
+        android:background="#F2F2F2">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -105,8 +104,7 @@
                                 android:src="@drawable/img_test_user"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintStart_toStartOf="parent"
-                                app:layout_constraintTop_toTopOf="@id/constraintLayout1"
-                                />
+                                app:layout_constraintTop_toTopOf="@id/constraintLayout1" />
 
                         </androidx.cardview.widget.CardView>
 
@@ -136,10 +134,10 @@
                                 android:id="@+id/age"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
+                                android:text=",29 Years"
                                 android:textColor="@android:color/white"
                                 android:textSize="@dimen/_11sdp"
                                 app:layout_constraintEnd_toEndOf="parent"
-                                android:text=",29 Years"
                                 app:layout_constraintStart_toEndOf="@+id/gender"
                                 app:layout_constraintTop_toTopOf="@+id/gender"
                                 tools:text=",42 Years" />
@@ -174,7 +172,6 @@
                     </androidx.constraintlayout.widget.ConstraintLayout>
 
 
-
                     <!-- Main ConstraintLayout -->
 
 
@@ -199,9 +196,9 @@
                     <androidx.constraintlayout.widget.ConstraintLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:layout_marginVertical="@dimen/_8sdp"
                         android:background="@android:color/transparent"
                         android:padding="16dp"
-                        android:layout_marginVertical="@dimen/_8sdp"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent">
@@ -211,8 +208,8 @@
                             android:id="@+id/bpLayout"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:orientation="vertical"
                             android:gravity="center"
+                            android:orientation="vertical"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent">
 
@@ -226,8 +223,8 @@
                                     android:id="@+id/bpIcon"
                                     android:layout_width="24dp"
                                     android:layout_height="24dp"
-                                    android:visibility="gone"
-                                    android:src="@drawable/ic_bp" />
+                                    android:src="@drawable/ic_bp"
+                                    android:visibility="gone" />
 
                                 <TextView
                                     android:id="@+id/bpLabel"
@@ -235,13 +232,14 @@
                                     android:layout_height="wrap_content"
                                     android:text="BP"
                                     android:textColor="@color/primary_color"
-                                    android:textSize="@dimen/_12sdp" />
+                                    android:textSize="@dimen/_10sdp" />
+
                                 <ImageView
                                     android:id="@+id/bPIcon"
-                                    android:layout_width="@dimen/_12sdp"
-                                    android:layout_height="@dimen/_12sdp"
-                                    app:setArrowIcon="@{homeReportsData.arrawStatus.latestBeats}"
+                                    android:layout_width="@dimen/_14sdp"
+                                    android:layout_height="@dimen/_14sdp"
                                     android:layout_marginHorizontal="@dimen/_8sdp"
+                                    app:setArrowIcon="@{homeReportsData.arrawStatus.latestBeats}"
                                     tools:src="@drawable/arrow_rise" />
 
                             </LinearLayout>
@@ -252,7 +250,7 @@
                                 android:layout_height="wrap_content"
                                 android:gravity="start"
                                 android:textColor="@color/orange"
-                                android:textSize="@dimen/_12sdp"
+                                android:textSize="@dimen/_10sdp"
                                 app:doubleToString="@{homeReportsData.latestBeats }"
                                 app:setTextColorByValue="@{homeReportsData.arrawStatus.latestBeats}"
                                 tools:text="120/80" />
@@ -286,15 +284,14 @@
                                     android:id="@+id/hrLabel"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-
                                     android:text="HR"
                                     android:textColor="@color/primary_color"
-                                    android:textSize="@dimen/_12sdp" />
+                                    android:textSize="@dimen/_10sdp" />
 
                                 <ImageView
                                     android:id="@+id/hrcon"
-                                    android:layout_width="@dimen/_12sdp"
-                                    android:layout_height="@dimen/_12sdp"
+                                    android:layout_width="@dimen/_14sdp"
+                                    android:layout_height="@dimen/_14sdp"
                                     android:layout_marginHorizontal="@dimen/_8sdp"
 
                                     app:setArrowIcon="@{homeReportsData.arrawStatus.latestBeats}"
@@ -306,7 +303,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:gravity="start"
-                                android:textSize="@dimen/_12sdp"
+                                android:textSize="@dimen/_10sdp"
                                 app:doubleToString="@{homeReportsData.latestBeats }"
                                 app:setTextColorByValue="@{homeReportsData.arrawStatus.latestBeats}"
                                 tools:text="58" />
@@ -342,12 +339,12 @@
                                     android:layout_height="wrap_content"
                                     android:text="WT"
                                     android:textColor="@color/primary_color"
-                                    android:textSize="@dimen/_12sdp" />
+                                    android:textSize="@dimen/_10sdp" />
 
                                 <ImageView
                                     android:id="@+id/wtIcon"
-                                    android:layout_width="@dimen/_12sdp"
-                                    android:layout_height="@dimen/_12sdp"
+                                    android:layout_width="@dimen/_14sdp"
+                                    android:layout_height="@dimen/_14sdp"
                                     android:layout_marginHorizontal="@dimen/_8sdp"
 
                                     app:setArrowIcon="@{homeReportsData.arrawStatus.latestWeight}"
@@ -361,14 +358,13 @@
                                 android:layout_height="wrap_content"
                                 android:gravity="start"
                                 android:textColor="@color/red"
-                                android:textSize="@dimen/_12sdp"
+                                android:textSize="@dimen/_10sdp"
                                 app:doubleToString="@{homeReportsData.latestWeight }"
                                 app:setTextColorByValue="@{homeReportsData.arrawStatus.latestWeight}"
                                 tools:text="21" />
 
 
                         </LinearLayout>
-
 
 
                         <!-- RBS Layout -->
@@ -399,16 +395,14 @@
                                     android:id="@+id/rbsLabel"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-
                                     android:text="RBS"
-
                                     android:textColor="@color/primary_color"
-                                    android:textSize="@dimen/_12sdp" />
+                                    android:textSize="@dimen/_10sdp" />
 
                                 <ImageView
                                     android:id="@+id/Icon"
-                                    android:layout_width="@dimen/_12sdp"
-                                    android:layout_height="@dimen/_12sdp"
+                                    android:layout_width="@dimen/_14sdp"
+                                    android:layout_height="@dimen/_14sdp"
                                     android:layout_marginHorizontal="@dimen/_8sdp"
 
                                     app:setArrowIcon="@{homeReportsData.arrawStatus.latestRBS}"
@@ -420,9 +414,8 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:gravity="start"
-
                                 android:textColor="@color/green"
-                                android:textSize="@dimen/_12sdp"
+                                android:textSize="@dimen/_10sdp"
                                 app:doubleToString="@{homeReportsData.latestRBS }"
                                 app:setTextColorByValue="@{homeReportsData.arrawStatus.latestRBS}"
                                 tools:text="50" />
@@ -434,8 +427,8 @@
                             android:id="@+id/fbLayout"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:orientation="vertical"
                             android:layout_marginTop="@dimen/_8sdp"
+                            android:orientation="vertical"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintTop_toBottomOf="@+id/satsLayout">
 
@@ -459,12 +452,12 @@
                                     android:layout_height="wrap_content"
                                     android:text="Balance"
                                     android:textColor="@color/primary_color"
-                                    android:textSize="@dimen/_12sdp" />
+                                    android:textSize="@dimen/_10sdp" />
 
                                 <ImageView
                                     android:id="@+id/fbRiseIcon"
-                                    android:layout_width="@dimen/_12sdp"
-                                    android:layout_height="@dimen/_12sdp"
+                                    android:layout_width="@dimen/_14sdp"
+                                    android:layout_height="@dimen/_14sdp"
                                     android:layout_marginHorizontal="@dimen/_8sdp"
                                     app:setArrowIcon="@{homeReportsData.arrawStatus.latestFluids}"
                                     tools:src="@drawable/arrow_rise" />
@@ -476,9 +469,8 @@
                                 android:layout_height="wrap_content"
                                 android:gravity="start"
                                 android:textColor="@color/green"
-                                android:textSize="@dimen/_12sdp"
+                                android:textSize="@dimen/_10sdp"
                                 app:doubleToString="@{homeReportsData.latestFluids }"
-
                                 app:setTextColorByValue="@{homeReportsData.arrawStatus.latestFluids}"
                                 tools:text="50" />
 
@@ -509,16 +501,14 @@
                                     android:id="@+id/satsLabel"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-
                                     android:text="SATS"
-
                                     android:textColor="@color/primary_color"
-                                    android:textSize="@dimen/_12sdp" />
+                                    android:textSize="@dimen/_10sdp" />
 
                                 <ImageView
                                     android:id="@+id/satsRiseIcon"
-                                    android:layout_width="@dimen/_12sdp"
-                                    android:layout_height="@dimen/_12sdp"
+                                    android:layout_width="@dimen/_14sdp"
+                                    android:layout_height="@dimen/_14sdp"
                                     android:layout_marginHorizontal="@dimen/_8sdp"
                                     app:setArrowIcon="@{homeReportsData.arrawStatus.latestOxygen}"
 
@@ -531,21 +521,17 @@
                                 android:layout_height="wrap_content"
                                 android:gravity="start"
                                 android:textColor="@color/green"
-                                android:textSize="@dimen/_12sdp"
+                                android:textSize="@dimen/_10sdp"
                                 app:doubleToString="@{homeReportsData.latestPressure}"
                                 app:setTextColorByValue="@{homeReportsData.arrawStatus.latestPressure}"
                                 tools:text="40" />
                         </LinearLayout>
 
 
-
-
                     </androidx.constraintlayout.widget.ConstraintLayout>
 
 
-
                 </androidx.constraintlayout.widget.ConstraintLayout>
-
 
 
             </androidx.constraintlayout.widget.ConstraintLayout>
@@ -600,8 +586,8 @@
 
                             <ImageView
                                 android:id="@+id/imageViewVitals"
-                                android:layout_width="@dimen/_36sdp"
-                                android:layout_height="@dimen/_36sdp"
+                                android:layout_width="@dimen/_30sdp"
+                                android:layout_height="@dimen/_30sdp"
                                 android:src="@drawable/vitals_ic"
                                 app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintStart_toStartOf="parent"
@@ -613,8 +599,8 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="@dimen/_4sdp"
                                 android:text="Vitals"
-                                android:textColor="@color/primary_color"
                                 android:textAlignment="center"
+                                android:textColor="@color/primary_color"
                                 android:textSize="@dimen/_10sdp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintEnd_toEndOf="@+id/imageViewVitals"
@@ -645,8 +631,8 @@
 
                             <ImageView
                                 android:id="@+id/imageViewMedications"
-                                android:layout_width="@dimen/_36sdp"
-                                android:layout_height="@dimen/_36sdp"
+                                android:layout_width="@dimen/_30sdp"
+                                android:layout_height="@dimen/_30sdp"
                                 android:src="@drawable/medication_icon"
                                 app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintStart_toStartOf="parent"
@@ -693,8 +679,8 @@
 
                             <ImageView
                                 android:id="@+id/imageViewImages"
-                                android:layout_width="@dimen/_36sdp"
-                                android:layout_height="@dimen/_36sdp"
+                                android:layout_width="@dimen/_30sdp"
+                                android:layout_height="@dimen/_30sdp"
                                 android:src="@drawable/images_ic"
                                 app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintStart_toStartOf="parent"
@@ -706,9 +692,9 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="@dimen/_4sdp"
                                 android:text="Images"
-                                android:textColor="@color/primary_color"
-
                                 android:textAlignment="center"
+
+                                android:textColor="@color/primary_color"
                                 android:textSize="@dimen/_10sdp"
                                 app:layout_constraintEnd_toEndOf="@+id/imageViewImages"
                                 app:layout_constraintStart_toStartOf="@+id/imageViewImages"
@@ -747,8 +733,8 @@
 
                             <ImageView
                                 android:id="@+id/imageViewAppointments"
-                                android:layout_width="@dimen/_36sdp"
-                                android:layout_height="@dimen/_36sdp"
+                                android:layout_width="@dimen/_30sdp"
+                                android:layout_height="@dimen/_30sdp"
                                 android:src="@drawable/appointment_ic"
                                 app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintStart_toStartOf="parent"
@@ -771,6 +757,7 @@
                                 app:layout_constraintTop_toBottomOf="@+id/imageViewAppointments" />
                         </androidx.constraintlayout.widget.ConstraintLayout>
                     </androidx.cardview.widget.CardView>
+
                     <androidx.cardview.widget.CardView
                         android:id="@+id/cardViewLabs"
                         android:layout_width="0dp"
@@ -792,8 +779,8 @@
 
                             <ImageView
                                 android:id="@+id/imageViewLabs"
-                                android:layout_width="@dimen/_36sdp"
-                                android:layout_height="@dimen/_36sdp"
+                                android:layout_width="@dimen/_30sdp"
+                                android:layout_height="@dimen/_30sdp"
                                 android:src="@drawable/labs_ic"
                                 app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintStart_toStartOf="parent"
@@ -805,9 +792,9 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="@dimen/_4sdp"
                                 android:text="Labs"
-                                android:textColor="@color/primary_color"
-
                                 android:textAlignment="center"
+
+                                android:textColor="@color/primary_color"
                                 android:textSize="@dimen/_10sdp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintEnd_toEndOf="@+id/imageViewLabs"
@@ -817,7 +804,6 @@
                     </androidx.cardview.widget.CardView>
 
                     <!-- Row 3 -->
-
 
 
                     <!-- CardView 6 (Reports) -->
@@ -843,8 +829,8 @@
 
                             <ImageView
                                 android:id="@+id/imageViewReports"
-                                android:layout_width="@dimen/_36sdp"
-                                android:layout_height="@dimen/_36sdp"
+                                android:layout_width="@dimen/_30sdp"
+                                android:layout_height="@dimen/_30sdp"
                                 android:src="@drawable/reports_ic"
                                 app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintStart_toStartOf="parent"
@@ -858,7 +844,6 @@
                                 android:text="Reports"
                                 android:textAlignment="center"
                                 android:textColor="@color/primary_color"
-
                                 android:textSize="@dimen/_10sdp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintEnd_toEndOf="@+id/imageViewReports"

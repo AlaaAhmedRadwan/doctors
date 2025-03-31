@@ -4,10 +4,12 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
+
         <import type="android.view.View" />
-      <variable
-          name="data"
-          type="com.codesroots.data.models.response.medicine_details.MedicineDetailsData" />
+
+        <variable
+            name="data"
+            type="com.codesroots.data.models.response.medicine_details.MedicineDetailsData" />
     </data>
 
     <androidx.core.widget.NestedScrollView
@@ -61,7 +63,7 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/poppins"
                     android:text="Medications / Details"
-                    android:textColor="#A3ADBC"
+                    android:textColor="@color/navy"
                     android:textSize="@dimen/_12sdp"
                     app:layout_constraintStart_toStartOf="@+id/middleText"
                     app:layout_constraintTop_toBottomOf="@+id/middleText" />
@@ -72,20 +74,19 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:padding="@dimen/_8sdp"
                 android:layout_margin="@dimen/_12sdp"
-                >
+                android:padding="@dimen/_8sdp">
 
                 <!-- Pill Image -->
                 <ImageView
                     android:id="@+id/imagePill"
+                    imageUrl="@{data.photo}"
                     android:layout_width="@dimen/_128sdp"
                     android:layout_height="@dimen/_150sdp"
                     android:layout_alignParentTop="true"
-                    imageUrl="@{data.photo}"
-                    android:scaleType="fitXY"
                     android:contentDescription="Pill Image"
                     android:elevation="@dimen/_8sdp"
+                    android:scaleType="fitXY"
                     android:src="@drawable/pill_image"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
@@ -98,7 +99,7 @@
                     android:id="@+id/infoSection"
                     android:layout_width="0dp"
                     android:layout_height="0dp"
-                    android:layout_marginStart="@dimen/_8sdp"
+                    android:layout_marginStart="@dimen/_15sdp"
                     android:orientation="vertical"
                     app:layout_constraintBottom_toBottomOf="@+id/imagePill"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -112,7 +113,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Name"
-                        android:textColor="#AAAAAA"
+                        android:textColor="@color/navy"
                         android:textSize="@dimen/_10sdp" />
 
                     <TextView
@@ -120,7 +121,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@{data.name}"
-                        android:textColor="#06283D"
+                        android:textColor="@color/primary_color"
                         android:textSize="@dimen/_12sdp"
                         android:textStyle="bold" />
 
@@ -130,15 +131,15 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_8sdp"
                         android:text="Dose"
-                        android:textColor="#AAAAAA"
+                        android:textColor="@color/navy"
                         android:textSize="@dimen/_10sdp" />
 
                     <TextView
                         android:id="@+id/medicineDose"
+                        intToString="@{data.totalDoses}"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        intToString="@{data.totalDoses}"
-                        android:textColor="#06283D"
+                        android:textColor="@color/primary_color"
                         android:textSize="@dimen/_12sdp"
                         android:textStyle="bold" />
 
@@ -148,7 +149,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_8sdp"
                         android:text="Next Dose"
-                        android:textColor="#AAAAAA"
+                        android:textColor="@color/navy"
                         android:textSize="@dimen/_10sdp" />
 
                     <TextView
@@ -165,7 +166,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_8sdp"
                         android:text="By: Dr. Walid Ahmed"
-                        android:textColor="#666666"
+                        android:textColor="@color/navy"
                         android:textSize="14sp" />
 
 
@@ -178,8 +179,7 @@
                     android:layout_marginTop="16dp"
                     android:gravity="center"
                     android:orientation="vertical"
-                    app:layout_constraintTop_toBottomOf="@+id/imagePill"
-                   >
+                    app:layout_constraintTop_toBottomOf="@+id/imagePill">
 
                     <!-- Steps Row -->
                     <LinearLayout
@@ -307,91 +307,94 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal">
-<LinearLayout
-    android:id="@+id/step1_label"
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-   android:layout_marginHorizontal="@dimen/_8sdp"
- android:layout_weight="1"
-    android:orientation="vertical">
 
-    <!-- Label 1 -->
-    <TextView
-        android:id="@+id/step1_text"
+                        <LinearLayout
+                            android:id="@+id/step1_label"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="@dimen/_8sdp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
 
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:gravity="start"
-        android:text="Dose 1"
-        android:paddingHorizontal="2dp"
-        android:textColor="#386DD8"
-        android:textSize="@dimen/_10sdp"
-        android:textStyle="bold" />
-    <!-- Label 1 -->
-    <TextView
-        android:id="@+id/dose_time_1"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:text='@{(data.dosetimes != null &amp;&amp; !data.dosetimes.isEmpty() &amp;&amp; data.dosetimes.size() > 0) ? data.dosetimes.get(0).time : "N/A"}'
-        android:textColor="#386DD8"
-        android:textSize="@dimen/_8sdp"
-        android:textStyle="bold" />
-</LinearLayout>
+                            <!-- Label 1 -->
+                            <TextView
+                                android:id="@+id/step1_text"
 
-               <LinearLayout
-    android:id="@+id/step2_label"
-    android:layout_weight="0.3"
-android:gravity="center"
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:orientation="vertical">
-    <!-- Label 2 -->
-    <TextView
-        android:id="@+id/step2_text"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:gravity="start"
+                                android:paddingHorizontal="2dp"
+                                android:text="Dose 1"
+                                android:textColor="#386DD8"
+                                android:textSize="@dimen/_10sdp"
+                                android:textStyle="bold" />
+                            <!-- Label 1 -->
+                            <TextView
+                                android:id="@+id/dose_time_1"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:text='@{(data.dosetimes != null &amp;&amp; !data.dosetimes.isEmpty() &amp;&amp; data.dosetimes.size() > 0) ? data.dosetimes.get(0).time : "N/A"}'
+                                android:textColor="#386DD8"
+                                android:textSize="@dimen/_8sdp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
 
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:gravity="start"
-        android:text="Dose 2"
-        android:textColor="#BCC3CF"
-        android:textSize="@dimen/_10sdp" />
-    <TextView
-        android:id="@+id/dose_time_2"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:gravity="start"
-        android:text='@{(data.dosetimes != null &amp;&amp; !data.dosetimes.isEmpty() &amp;&amp; data.dosetimes.size() > 0) ? data.dosetimes.get(0).time : "N/A"}'
-        android:textSize="@dimen/_8sdp"
-        android:textStyle="bold" />
-</LinearLayout>
+                        <LinearLayout
+                            android:id="@+id/step2_label"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0.3"
+                            android:gravity="center"
+                            android:orientation="vertical">
+                            <!-- Label 2 -->
+                            <TextView
+                                android:id="@+id/step2_text"
 
-               <LinearLayout
-                   android:layout_width="wrap_content"
-                   android:layout_height="wrap_content"
-                   android:orientation="vertical"
-                   android:gravity="end"
-                  android:layout_marginHorizontal="@dimen/_8sdp"
- android:layout_weight="1">
-                   <!-- Label 3 -->
-                   <TextView
-                       android:id="@+id/step3_label"
-                       android:layout_width="wrap_content"
-                       android:layout_height="wrap_content"
-                       android:gravity="end"
-                       android:text="Dose 3"
-                       android:textColor="#BCC3CF"
-                       android:textSize="@dimen/_10sdp" />
-                   <TextView
-                       android:id="@+id/dose_time_3"
-                       android:layout_width="wrap_content"
-                       android:layout_height="wrap_content"
-                       android:gravity="center"
-                       android:text='@{(data.dosetimes != null &amp;&amp; !data.dosetimes.isEmpty() &amp;&amp; data.dosetimes.size() > 1) ? data.dosetimes.get(1).time : "N/A"}'
-                       android:textSize="@dimen/_8sdp"
-                       android:textStyle="bold" />
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:gravity="start"
+                                android:text="Dose 2"
+                                android:textColor="#BCC3CF"
+                                android:textSize="@dimen/_10sdp" />
 
-               </LinearLayout>
+                            <TextView
+                                android:id="@+id/dose_time_2"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:gravity="start"
+                                android:text='@{(data.dosetimes != null &amp;&amp; !data.dosetimes.isEmpty() &amp;&amp; data.dosetimes.size() > 0) ? data.dosetimes.get(0).time : "N/A"}'
+                                android:textSize="@dimen/_8sdp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="@dimen/_8sdp"
+                            android:layout_weight="1"
+                            android:gravity="end"
+                            android:orientation="vertical">
+                            <!-- Label 3 -->
+                            <TextView
+                                android:id="@+id/step3_label"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:gravity="end"
+                                android:text="Dose 3"
+                                android:textColor="#BCC3CF"
+                                android:textSize="@dimen/_10sdp" />
+
+                            <TextView
+                                android:id="@+id/dose_time_3"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:text='@{(data.dosetimes != null &amp;&amp; !data.dosetimes.isEmpty() &amp;&amp; data.dosetimes.size() > 1) ? data.dosetimes.get(1).time : "N/A"}'
+                                android:textSize="@dimen/_8sdp"
+                                android:textStyle="bold" />
+
+                        </LinearLayout>
 
 
                     </LinearLayout>
@@ -403,10 +406,9 @@ android:gravity="center"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:gravity="center"
-                    android:visibility="gone"
                     android:orientation="vertical"
-                    app:layout_constraintTop_toBottomOf="@+id/imagePill"
-                  >
+                    android:visibility="gone"
+                    app:layout_constraintTop_toBottomOf="@+id/imagePill">
 
                     <!-- Steps Row -->
                     <LinearLayout
@@ -443,10 +445,9 @@ android:gravity="center"
                             android:id="@+id/step1_line_complete_two"
                             android:layout_width="0dp"
                             android:layout_height="4dp"
-                           android:layout_marginHorizontal="@dimen/_8sdp"
- android:layout_weight="1"
-                            android:background="#06283D"
-                          />
+                            android:layout_marginHorizontal="@dimen/_8sdp"
+                            android:layout_weight="1"
+                            android:background="#06283D" />
 
                         <!-- Step 2 -->
                         <LinearLayout
@@ -468,8 +469,6 @@ android:gravity="center"
                                 android:textSize="@dimen/_11sdp" />
 
 
-
-
                         </LinearLayout>
                     </LinearLayout>
 
@@ -480,46 +479,47 @@ android:gravity="center"
                         android:layout_height="wrap_content"
                         android:gravity="center"
                         android:orientation="horizontal">
-<LinearLayout
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:orientation="vertical">
-    <!-- Label 1 -->
-    <TextView
-        android:id="@+id/step1_label_two"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
- android:layout_weight="1"
-        android:gravity="start"
-        android:layout_marginHorizontal="@dimen/_14sdp"
-        android:text="Dose 1"
-        android:textColor="#386DD8"
-        android:textSize="@dimen/_10sdp"
-        android:textStyle="bold" />
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:text='@{(data.dosetimes != null &amp;&amp; !data.dosetimes.isEmpty() &amp;&amp; data.dosetimes.size() > 2) ? data.dosetimes.get(2).time : "N/A"}'
-        android:textSize="@dimen/_8sdp"
-        android:textStyle="bold" />
-</LinearLayout>
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+                            <!-- Label 1 -->
+                            <TextView
+                                android:id="@+id/step1_label_two"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginHorizontal="@dimen/_14sdp"
+                                android:layout_weight="1"
+                                android:gravity="start"
+                                android:text="Dose 1"
+                                android:textColor="#386DD8"
+                                android:textSize="@dimen/_10sdp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:text='@{(data.dosetimes != null &amp;&amp; !data.dosetimes.isEmpty() &amp;&amp; data.dosetimes.size() > 2) ? data.dosetimes.get(2).time : "N/A"}'
+                                android:textSize="@dimen/_8sdp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
 
                         <!-- Spacer View to maintain alignment -->
                         <View
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                           android:layout_marginHorizontal="@dimen/_8sdp"
- android:layout_weight="1" />
+                            android:layout_marginHorizontal="@dimen/_8sdp"
+                            android:layout_weight="1" />
 
                         <!-- Label 2 -->
                         <TextView
                             android:id="@+id/step2_label_two"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                           android:layout_marginHorizontal="@dimen/_8sdp"
- android:layout_weight="1"
+                            android:layout_marginHorizontal="@dimen/_8sdp"
+                            android:layout_weight="1"
                             android:gravity="end"
                             android:text="Dose 2"
                             android:textColor="#BCC3CF"
@@ -534,8 +534,8 @@ android:gravity="center"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:layout_marginTop="@dimen/_8sdp"
-                android:padding="@dimen/_8sdp"
-                android:background="@drawable/top_background_shadow_white">
+                android:background="@drawable/top_background_shadow_white"
+                android:padding="@dimen/_8sdp">
 
                 <!-- Progress Bar -->
                 <androidx.constraintlayout.widget.ConstraintLayout
@@ -557,7 +557,7 @@ android:gravity="center"
                         android:clickable="false"
                         android:indeterminate="false"
                         android:max="100"
-                        android:maxHeight="@dimen/_16sdp"
+                        android:maxHeight="@dimen/_20sdp"
                         android:minHeight="@dimen/_16sdp"
                         android:progress="70"
                         android:progressDrawable="@drawable/progress_limit"
@@ -590,23 +590,22 @@ android:gravity="center"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    app:layout_constraintTop_toBottomOf="@+id/progressBarLayout"
-               >
+                    app:layout_constraintTop_toBottomOf="@+id/progressBarLayout">
 
                     <!-- Row 1: Dose, Frequency -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
                         android:layout_margin="@dimen/_8sdp"
+                        android:orientation="horizontal"
                         android:weightSum="2">
 
                         <LinearLayout
                             android:id="@+id/doseLayout"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_weight="1"
                             android:layout_marginEnd="@dimen/_4sdp"
+                            android:layout_weight="1"
                             android:background="@drawable/item_background"
                             android:orientation="vertical"
                             android:padding="@dimen/_12sdp">
@@ -615,54 +614,21 @@ android:gravity="center"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Dose"
-                                android:textColor="@color/primary_color"
+                                android:textColor="@color/light_gray5"
                                 android:textStyle="bold" />
 
                             <TextView
                                 intToString="@{data.totalDoses}"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textColor="@color/gray" />
+                                android:textColor="@color/navy" />
                         </LinearLayout>
 
                         <LinearLayout
                             android:id="@+id/frequencyLayout"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                             android:layout_weight="1"
                             android:layout_marginStart="@dimen/_4sdp"
-                            android:background="@drawable/item_background"
-                            android:orientation="vertical"
-                            android:padding="@dimen/_12sdp">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Frequency"
-                                android:textColor="@color/primary_color"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text=""
-                                android:textColor="@color/gray" />
-                        </LinearLayout>
-                    </LinearLayout>
-
-                    <!-- Row 2: Duration, Route -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:layout_marginHorizontal="@dimen/_8sdp"
-                        android:weightSum="2">
-
-                        <LinearLayout
-                            android:id="@+id/durationLayout"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginEnd="@dimen/_4sdp"
                             android:layout_weight="1"
                             android:background="@drawable/item_background"
                             android:orientation="vertical"
@@ -671,16 +637,25 @@ android:gravity="center"
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Duration"
-                                android:textColor="@color/primary_color"
+                                android:text="Frequency"
+                                android:textColor="@color/light_gray5"
                                 android:textStyle="bold" />
 
                             <TextView
-                                intToString="@{data.duration}"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textColor="@color/gray" />
+                                android:text=""
+                                android:textColor="@color/navy" />
                         </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Row 2: Duration, Route -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="@dimen/_8sdp"
+                        android:orientation="horizontal"
+                        android:weightSum="2">
 
                         <LinearLayout
                             android:id="@+id/routeLayout"
@@ -696,48 +671,14 @@ android:gravity="center"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Route"
-                                android:textColor="@color/primary_color"
+                                android:textColor="@color/light_gray5"
                                 android:textStyle="bold" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@{data.route}"
-                                android:textColor="@color/gray" />
-                        </LinearLayout>
-                    </LinearLayout>
-
-                    <!-- Row 4: Instructions, Date -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:layout_margin="@dimen/_8sdp"
-                        android:weightSum="2">
-
-                        <LinearLayout
-                            android:id="@+id/preferredTimeLayout"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:background="@drawable/item_background"
-                            android:orientation="vertical"
-                            android:layout_marginEnd="@dimen/_4sdp"
-                             android:layout_weight="1"
-                            android:padding="@dimen/_12sdp">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:lines="1"
-                                android:text="Preferred Time"
-                                android:textColor="@color/primary_color"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="AM/PM"
-                                android:textColor="@color/gray" />
+                                android:textColor="@color/navy" />
                         </LinearLayout>
 
                         <LinearLayout
@@ -753,15 +694,85 @@ android:gravity="center"
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Date"
-                                android:textColor="@color/primary_color"
+                                android:text="Timing"
+                                android:textColor="@color/light_gray5"
                                 android:textStyle="bold" />
 
                             <TextView
                                 formattedDate="@{data.createdAt}"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textColor="@color/gray" />
+                                android:textColor="@color/navy" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Row 4: Instructions, Date -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="@dimen/_8sdp"
+                        android:orientation="horizontal"
+                        android:weightSum="2">
+
+                        <LinearLayout
+                            android:id="@+id/preferredTimeLayout"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="@dimen/_4sdp"
+                            android:layout_weight="1"
+                            android:background="@drawable/item_background"
+                            android:orientation="vertical"
+                            android:padding="@dimen/_12sdp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:lines="1"
+                                android:text="Form"
+                                android:textColor="@color/light_gray5"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                formattedDate="@{data.form}"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/navy" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/durationLayout"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="@dimen/_4sdp"
+                            android:layout_weight="1"
+                            android:background="@drawable/item_background"
+                            android:orientation="vertical"
+                            android:padding="@dimen/_12sdp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Duration"
+                                android:textColor="@color/light_gray5"
+                                android:textStyle="bold" />
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    intToString="@{data.duration}"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:textColor="@color/navy" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="@dimen/_5sdp"
+                                    android:text="(Days)"></TextView>
+                            </LinearLayout>
                         </LinearLayout>
                     </LinearLayout>
 
@@ -779,14 +790,14 @@ android:gravity="center"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Special Instructions"
-                            android:textColor="@color/primary_color"
+                            android:textColor="@color/light_gray5"
                             android:textStyle="bold" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Should be taken after food"
-                            android:textColor="@color/gray" />
+                            android:textColor="@color/navy" />
                     </LinearLayout>
 
                     <!-- Description -->
@@ -794,23 +805,23 @@ android:gravity="center"
                         android:id="@+id/DescriptionLayout"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:layout_margin="@dimen/_8sdp"
                         android:background="@drawable/item_background"
                         android:orientation="vertical"
-                        android:layout_margin="@dimen/_8sdp"
                         android:padding="@dimen/_8sdp">
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Description"
-                            android:textColor="@color/primary_color"
+                            android:textColor="@color/light_gray5"
                             android:textStyle="bold" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@{data.notes}"
-                            android:textColor="@color/gray" />
+                            android:textColor="@color/navy" />
                     </LinearLayout>
 
                     <!-- Bottom Buttons -->
@@ -820,31 +831,31 @@ android:gravity="center"
                         android:id="@+id/bottomButtons"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="24dp"
-                        android:padding="@dimen/_8sdp"
-
                         android:gravity="center_horizontal"
                         android:orientation="horizontal"
+                        android:padding="@dimen/_8sdp"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@+id/DescriptionLayout">
 
                         <ImageView
                             android:id="@+id/deleteIcon"
-                            android:layout_width="@dimen/_32sdp"
-                            android:layout_height="@dimen/_48sdp"
+                            android:layout_width="@dimen/_55sdp"
+                            android:layout_height="@dimen/_40sdp"
                             android:layout_marginHorizontal="@dimen/_8sdp"
+                            android:layout_marginEnd="@dimen/_5sdp"
                             android:layout_weight="1"
                             android:contentDescription="Delete Icon"
                             android:src="@drawable/delete_icon" />
 
                         <ImageView
                             android:id="@+id/editIcon"
-                            android:layout_width="@dimen/_32sdp"
-                            android:layout_height="@dimen/_48sdp"
-                            android:layout_marginStart="16dp"
-                            android:layout_weight="1"
+                            android:layout_width="@dimen/_70sdp"
+                            android:layout_height="@dimen/_40sdp"
                             android:layout_marginHorizontal="@dimen/_8sdp"
+                            android:layout_marginStart="16dp"
+                            android:layout_marginEnd="@dimen/_10sdp"
+                            android:layout_weight="1"
                             android:contentDescription="Edit Icon"
                             android:src="@drawable/edit_icon" />
 
@@ -852,13 +863,11 @@ android:gravity="center"
                             android:id="@+id/checkDonBtn"
                             android:layout_width="wrap_content"
                             android:layout_height="@dimen/_48sdp"
+                            android:layout_marginHorizontal="@dimen/_8sdp"
                             android:layout_marginStart="16dp"
-                           android:layout_marginHorizontal="@dimen/_8sdp"
-                            android:paddingHorizontal="@dimen/_8sdp"
                             android:background="@drawable/item_background"
                             android:gravity="center"
-
-                            >
+                            android:paddingHorizontal="@dimen/_8sdp">
 
                             <ImageView
                                 android:id="@+id/check_done_ic"
@@ -878,19 +887,19 @@ android:gravity="center"
 
 
                         </LinearLayout>
+
                         <LinearLayout
                             android:id="@+id/checkDoneView"
                             android:layout_width="wrap_content"
-                            android:layout_height="@dimen/_48sdp"
-                           android:layout_marginHorizontal="@dimen/_8sdp"
- android:layout_weight="1"
-                            android:visibility="gone"
-
+                            android:layout_height="@dimen/_40sdp"
+                            android:layout_marginHorizontal="@dimen/_8sdp"
+                            android:layout_marginStart="15dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/item_background"
                             android:backgroundTint="#EDFCF4"
                             android:gravity="center"
                             android:paddingHorizontal="@dimen/_8sdp"
-                            android:layout_marginStart="16dp"
-                            android:background="@drawable/item_background">
+                            android:visibility="gone">
 
 
                             <TextView
@@ -898,7 +907,7 @@ android:gravity="center"
                                 android:layout_height="wrap_content"
                                 android:text="Done 💪"
                                 android:textColor="@color/primary_color"
-                                android:textSize="@dimen/_16sdp" />
+                                android:textSize="@dimen/_10sdp" />
 
 
                         </LinearLayout>

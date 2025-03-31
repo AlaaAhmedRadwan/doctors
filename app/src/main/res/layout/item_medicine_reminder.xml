@@ -8,7 +8,7 @@
         <variable
             name="data"
             type="com.codesroots.data.models.response.medicine_list.MedicineListData" />
-   </data>
+    </data>
 
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -26,9 +26,9 @@
             android:fontFamily="@font/poppins"
             android:gravity="start"
             android:text="@{data.name}"
-            android:textColor="#444F5F"
-            android:textStyle="bold"
+            android:textColor="#2D343F"
             android:textSize="@dimen/_14sdp"
+            android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@+id/medicineCard"
             app:layout_constraintTop_toTopOf="@+id/medicineCard"
@@ -59,7 +59,6 @@
             android:id="@+id/medicineTime"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textColor="#444F5F"
             android:textSize="@dimen/_10sdp"
             android:textStyle="bold"
             app:layout_constraintStart_toEndOf="@+id/tvTime"
@@ -67,11 +66,34 @@
             tools:text="11:00 P.M" />
 
         <TextView
+            android:id="@+id/line"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_2sdp"
+            android:text="|"
+            android:textColor="@color/navy"
+            android:textSize="@dimen/_10sdp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toEndOf="@+id/medicineTime"
+            app:layout_constraintTop_toTopOf="@+id/tvTime" />
+
+        <TextView
+            android:id="@+id/medicineTime2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_2sdp"
+            android:textColor="@color/navy"
+            android:textSize="@dimen/_10sdp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toEndOf="@+id/line"
+            app:layout_constraintTop_toTopOf="@+id/tvTime" />
+
+        <TextView
             android:id="@+id/tvTime"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
-            android:layout_marginTop="@dimen/_8sdp"
+            android:layout_marginTop="@dimen/_5sdp"
             android:text="Time : "
             android:textColor="#5C6C84"
             app:layout_constraintStart_toEndOf="@+id/medicineCard"
@@ -83,10 +105,10 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
-            android:layout_marginTop="@dimen/_6sdp"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:text="Dose :  "
             android:textColor="#5C6C84"
             android:textSize="@dimen/_10sdp"
-            android:text="Dose :  "
             app:layout_constraintStart_toEndOf="@+id/medicineCard"
             app:layout_constraintTop_toBottomOf="@+id/tvTime"
             tools:text="Dose  :  " />
@@ -105,12 +127,11 @@
             tools:text="1 tablet " />
 
 
-
         <TextView
             android:id="@+id/route"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_6sdp"
+            android:layout_marginTop="@dimen/_5sdp"
             android:text="Route : "
             android:textColor="#5C6C84"
             android:textSize="@dimen/_10sdp"
@@ -134,7 +155,7 @@
             android:id="@+id/description"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_6sdp"
+            android:layout_marginTop="@dimen/_5sdp"
             android:text="Description : "
             android:textColor="#5C6C84"
             android:textSize="@dimen/_10sdp"
@@ -144,18 +165,14 @@
 
         <TextView
             android:id="@+id/descriptionText"
-            android:layout_width="0dp"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:maxLength="32"
             android:text="@{` `+data.notes.toString()}"
             android:textColor="#444F5F"
-            android:maxLines="2"
             android:textSize="@dimen/_10sdp"
             android:textStyle="bold"
-            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@+id/description"
-            app:layout_constraintTop_toTopOf="@+id/description"
-            tools:text="no description" />
+            app:layout_constraintTop_toTopOf="@+id/description" />
 
         <LinearLayout
             android:id="@+id/checkDonBtn"
@@ -175,8 +192,9 @@
             <ImageView
                 android:id="@+id/check_done_ic"
                 android:layout_width="@dimen/_16sdp"
-                android:layout_height="@dimen/_16sdp"
-                android:layout_marginEnd="16dp"
+                android:layout_height="@dimen/_12sdp"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:layout_marginEnd="5dp"
                 android:contentDescription="Edit Icon"
                 android:src="@drawable/check_done_ic" />
 
@@ -185,8 +203,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Check Done "
-                android:textColor="@color/black"
-                android:textSize="16sp" />
+                android:textColor="@color/primary_color"
+                android:textSize="12sp" />
 
         </LinearLayout>
 
@@ -196,8 +214,7 @@
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/_8sdp"
             android:background="@drawable/rounded_edittext_background"
-            android:backgroundTint="#EDFCF4"
-
+            android:backgroundTint="#F1F6FD"
             android:padding="@dimen/_8sdp"
             android:text="Done 💪"
             android:textAlignment="center"
@@ -214,7 +231,7 @@
             android:id="@+id/progressBarLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_52sdp"
+            android:layout_marginTop="@dimen/_45sdp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/medicineCard">
@@ -224,8 +241,8 @@
                 android:id="@+id/progressBar"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_marginEnd="8dp"
+                android:layout_marginStart="12dp"
+                android:layout_marginEnd="12dp"
                 android:clickable="false"
                 android:indeterminate="false"
                 android:max="100"
@@ -244,17 +261,15 @@
                 android:id="@+id/tvRemainingCapsules"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="16dp"
+                android:layout_marginEnd="38dp"
                 android:gravity="center"
                 android:text="12 Capsules left"
-                android:textColor="#BCC3CF"
+                android:textColor="#444F5F"
                 android:textSize="@dimen/_8sdp"
-                android:textStyle="bold"
                 app:layout_constraintBottom_toBottomOf="@+id/progressBar"
                 app:layout_constraintEnd_toEndOf="@+id/progressBar"
                 app:layout_constraintTop_toTopOf="@+id/progressBar" />
         </androidx.constraintlayout.widget.ConstraintLayout>
-
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>

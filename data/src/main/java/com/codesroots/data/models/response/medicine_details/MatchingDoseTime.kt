@@ -7,5 +7,6 @@ import kotlinx.parcelize.Parcelize
 
 data class MatchingDoseTime(
     val _id: String,
-    val time: String
-): Parcelable
+    val time: String,
+    val took: Int
+) : Parcelable

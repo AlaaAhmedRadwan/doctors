@@ -10,6 +10,7 @@
         <color name="white">#FFFFFFFF</color>
         <color name="primary_color">#06283D</color>
         <color name="primary_color1">#386DD8</color>
+        <color name="navy">#444F5F</color>
 
         <color name="dark_gray">#3f4554</color>
         <color name="blackTransparent">#80000000</color>
@@ -24,6 +25,8 @@
         <color name="light_gray3">#d6d4d5</color>
         <color name="light_gray4">#ced1da</color>
         <color name="coral_red">#F44336</color>
+        <color name="light_gray6">#F1F3F6</color>
+        <color name="light_gray5">#2D343F</color>
 
         <color name="orange">#E8734B</color>
 

@@ -149,7 +149,8 @@ class MedicationFragment : BaseFragment(true) {
                     matchingDoseTime = it.matchingDoseTime,
                     photo = it.photo,
                     lastalarmdate = it.lastalarmdate,
-                    took = it.took
+                    took = it.took,
+                    dosetimes = it.dosetimes
                 )
 
                 val action = MedicationFragmentDirections.actionMedicationFragmentToMedicineDetailsFragment(medicineModel)
