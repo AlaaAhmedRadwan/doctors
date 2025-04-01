@@ -134,12 +134,12 @@
                                 android:id="@+id/age"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
+                                android:text='@{String.format("%s %s ", userInfoData.age, @string/years)}'
                                 android:textColor="@android:color/white"
                                 android:textSize="@dimen/_11sdp"
                                 app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintStart_toEndOf="@+id/gender"
-                                app:layout_constraintTop_toTopOf="@+id/gender"
-                                 />
+                                app:layout_constraintTop_toTopOf="@+id/gender" />
 
                         </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -160,6 +160,7 @@
                             android:id="@+id/textView10"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:text='@{String.format("%s %s ", @string/Dx, userInfoData.first_diagnosis.name)}'
                             android:textColor="@android:color/white"
                             android:textSize="@dimen/_11sdp"
                             app:layout_constraintBottom_toBottomOf="parent"

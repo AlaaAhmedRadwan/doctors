@@ -17,6 +17,8 @@ data class GetUserInfoRequest(val id: String) {
                 gender
                 nationalId
                 address
+                age
+                first_diagnosis { name }
             }
         }
         """.trimIndent()
