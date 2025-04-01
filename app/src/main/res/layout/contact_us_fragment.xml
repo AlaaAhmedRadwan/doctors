@@ -36,7 +36,20 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
+
         <ImageView
+            android:layout_marginStart="@dimen/_90sdp"
+            android:id="@+id/call"
+            android:layout_width="@dimen/_48sdp"
+            android:layout_height="@dimen/_48sdp"
+            android:src="@drawable/call_ic"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/logoImageView" />
+
+
+        <ImageView
+            android:layout_marginEnd="@dimen/_70sdp"
             android:id="@+id/message_ic"
             android:layout_width="@dimen/_48sdp"
             android:layout_height="@dimen/_48sdp"

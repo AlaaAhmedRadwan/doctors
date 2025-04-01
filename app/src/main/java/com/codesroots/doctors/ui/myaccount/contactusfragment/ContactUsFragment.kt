@@ -1,6 +1,9 @@
 package com.codesroots.doctors.ui.myaccount.contactusfragment
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -36,10 +39,26 @@ class ContactUsFragment :Fragment(){
             findNavController().navigateUp()
         }
 
+        binding.call.setOnClickListener {
+            makePhoneCall("+20 11 11101712")
+        }
         return binding.root
 
     }
 
+
+    fun makePhoneCall(number: String) : Boolean {
+        try {
+            val intent = Intent(Intent.ACTION_DIAL)
+            intent.setData(Uri.parse("tel:$number"))
+            startActivity(intent)
+            return true
+        } catch (e: Exception) {
+            Log.i("call",e.message.toString())
+            e.printStackTrace()
+            return false
+        }
+    }
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 

@@ -394,7 +394,7 @@
                                     android:id="@+id/rbsLabel"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="RBS"
+                                    android:text="R.B.S"
                                     android:textColor="@color/primary_color"
                                     android:textSize="@dimen/_10sdp" />
 
@@ -449,7 +449,7 @@
                                     android:id="@+id/fbLabel"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="Balance"
+                                    android:text="F/B"
                                     android:textColor="@color/primary_color"
                                     android:textSize="@dimen/_10sdp" />
 

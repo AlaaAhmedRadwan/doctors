@@ -50,6 +50,13 @@ class HomeFragment : BaseFragment(true) {
             cardViewLabs.setOnClickListener { navigateTo(R.id.action_home_to_labs) }
             cardViewReports.setOnClickListener { navigateTo(R.id.action_home_to_vitals) }
             cardView.setOnClickListener{navigateTo(R.id.action_home_to_patient_info)}
+            bpLayout.setOnClickListener { navigateTo(R.id.action_home_to_vitals) }
+            hrLayout.setOnClickListener { navigateTo(R.id.action_home_to_vitals) }
+            wtLayout.setOnClickListener { navigateTo(R.id.action_home_to_vitals) }
+            rbsLayout.setOnClickListener { navigateTo(R.id.action_home_to_vitals) }
+            fbLayout.setOnClickListener { navigateTo(R.id.action_home_to_vitals) }
+            satsLayout.setOnClickListener { navigateTo(R.id.action_home_to_vitals) }
+
         }
     }
 
