@@ -88,6 +88,8 @@
     <string name="medication">medication</string>
     <string name="vital">Vital</string>
     <string name="welcome_user">Welcome  ,</string>
+    <string name="Dx">DX:</string>
+    <string name="years">Years</string>
     <string name="add_reminder">Add Reminder</string>
     <string name="message">message</string>
     <string name="vital_signs">Vital signs</string>

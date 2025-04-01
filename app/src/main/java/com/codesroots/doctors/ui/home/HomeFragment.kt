@@ -49,7 +49,7 @@ class HomeFragment : BaseFragment(true) {
           //  cardViewAppointments.setOnClickListener { navigateTo(R.id.aaction_home_to_appointments) }
             cardViewLabs.setOnClickListener { navigateTo(R.id.action_home_to_labs) }
             cardViewReports.setOnClickListener { navigateTo(R.id.action_home_to_vitals) }
-
+            cardView.setOnClickListener{navigateTo(R.id.action_home_to_patient_info)}
         }
     }
 

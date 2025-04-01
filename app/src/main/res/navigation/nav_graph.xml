@@ -193,6 +193,10 @@
             app:destination="@id/AppointmentsFragment" />
 
         <action
+            android:id="@+id/action_home_to_patient_info"
+            app:destination="@id/AddPatientFragment" />
+
+        <action
             android:id="@+id/action_home_to_labs"
             app:destination="@id/LabsFragment" />
         <action
