@@ -19,14 +19,14 @@ class ImageSliderAdapter(
 
     inner class ImageViewHolder(onItemClick: (Int) -> Unit,itemView: View) : RecyclerView.ViewHolder(itemView) {
         val imageView: ImageView = itemView.findViewById(R.id.OnBoardBg)
-        val dashView: ImageView = itemView.findViewById(R.id.dash1)
+      //  val dashView: ImageView = itemView.findViewById(R.id.dash1)
         val titleView: TextView = itemView.findViewById(R.id.titleTextView)
-        val textView: TextView = itemView.findViewById(R.id.descriptionTextView)
-        val btnView: AppCompatButton = itemView.findViewById(R.id.next)
+     //   val textView: TextView = itemView.findViewById(R.id.descriptionTextView)
+    //    val btnView: AppCompatButton = itemView.findViewById(R.id.next)
         init {
-            btnView.setOnClickListener {
-                onItemClick(adapterPosition)
-            }
+//            btnView.setOnClickListener {
+//                onItemClick(adapterPosition)
+//            }
         }
 
     }
@@ -38,11 +38,11 @@ class ImageSliderAdapter(
 
     override fun onBindViewHolder(holder: ImageViewHolder, position: Int) {
         val imageResId = imageList[position]
-        holder.dashView.setImageResource(dashList[position])
+    //    holder.dashView.setImageResource(dashList[position])
         holder.imageView.setImageResource(imageResId)
         holder.titleView.text = titleList[position]
 //        holder.textView.text =textList[position]
-        holder.btnView.text = btnList[position]
+  //      holder.btnView.text = btnList[position]
 
     }
 

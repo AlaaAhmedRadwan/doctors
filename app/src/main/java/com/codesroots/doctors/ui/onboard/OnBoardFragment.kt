@@ -1,6 +1,7 @@
 package com.codesroots.doctors.ui.onboard
 
 import ImageSliderAdapter
+import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -12,6 +13,8 @@ import com.codesroots.doctors.R
 import com.codesroots.doctors.base.BaseFragment
 import com.codesroots.doctors.databinding.OnboardFragmentBinding
 import com.codesroots.doctors.ui.myaccount.auth.signup.SignUpFieldsObservable
+import com.zhpan.indicator.enums.IndicatorSlideMode
+import com.zhpan.indicator.enums.IndicatorStyle
 
 
 /**
@@ -23,6 +26,7 @@ class OnBoardFragment : BaseFragment(false) {
     private val binding get() = _binding!!
     private lateinit var viewPager: ViewPager2
 
+    @SuppressLint("ResourceAsColor")
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -30,6 +34,16 @@ class OnBoardFragment : BaseFragment(false) {
 
         _binding = OnboardFragmentBinding.inflate(inflater, container, false)
         viewPager = binding.viewPager
+
+        binding.indicator.apply {
+            setSliderColor(R.color.slider, R.color.primary_color)
+            setSliderWidth(resources.getDimension(R.dimen.dp_10))
+            setSliderHeight(resources.getDimension(R.dimen.dp_5))
+            setIndicatorStyle(IndicatorStyle.DASH)
+            setPageSize(5)
+            notifyDataChanged()
+        }
+
 
         // Sample images
         val imageList = listOf(
@@ -73,13 +87,13 @@ class OnBoardFragment : BaseFragment(false) {
 
         // Set up ViewPager2 with adapter
         val adapter = ImageSliderAdapter(onItemClick = {
-            if (it > 3){
+            if (it > 3) {
                 findNavController().navigate(R.id.action_OnBoardFragment_to_Login)
-            }else {
+            } else {
                 viewPager.currentItem++
             }
 
-        },imageList, dashList, titleList,textList,buttonList)
+        }, imageList, dashList, titleList, textList, buttonList)
 
 
         viewPager.adapter = adapter
