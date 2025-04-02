@@ -11,17 +11,25 @@
     </data>
 
     <!-- slider_item.xml -->
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+       >
 
-        <!-- ViewPager2 for Slider -->
         <androidx.viewpager2.widget.ViewPager2
             android:id="@+id/viewPager"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
 
+        <com.zhpan.indicator.IndicatorView
+            android:id="@+id/indicator_view"
+            android:layout_width="10dp"
+            android:layout_height="5dp"
+            android:layout_marginBottom="@dimen/_120sdp"
+            android:layout_alignParentBottom="true"
+            android:layout_centerHorizontal="true"
+             />
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
+    </RelativeLayout>
 
 </layout>

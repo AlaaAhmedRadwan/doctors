@@ -11,99 +11,101 @@
             type="com.codesroots.doctors.ui.myaccount.auth.signup.SignUpFieldsObservable" />
 
     </data>
-<androidx.core.widget.NestedScrollView
-    android:layout_width="match_parent"
-    android:layout_height="match_parent">
->
-    <!-- slider_item.xml -->
-    <androidx.constraintlayout.widget.ConstraintLayout
+
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="#F1F6FD"
+        android:layout_height="match_parent">
         >
-
-        <ImageView
-            android:id="@+id/OnBoardBg"
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/_400sdp"
-            android:src="@drawable/onboardbg1"
-            android:scaleType="centerCrop"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <!-- Container for Title, TextView, Slider Indicator, and Button -->
+        <!-- slider_item.xml -->
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
-            android:layout_height="@dimen/_200sdp"
-            android:layout_alignParentBottom="true"
-            android:layout_marginStart="16dp"
-            android:layout_marginTop="@dimen/_350sdp"
-            android:layout_marginEnd="16dp"
-            android:layout_marginBottom="32dp"
-            android:background="@drawable/info_rounded_background"
-            android:gravity="center"
-            android:padding="16dp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
+            android:layout_height="match_parent"
+            android:background="#F1F6FD">
 
-            <!-- Title TextView -->
-            <TextView
-                android:id="@+id/titleTextView"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:text="Advice Nearest Doctor"
-                android:textAlignment="center"
-                android:textColor="@color/queen_blue"
-                android:textSize="24sp"
-                android:textStyle="bold"
+            <ImageView
+                android:id="@+id/OnBoardBg"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_400sdp"
+                android:scaleType="centerCrop"
+                android:src="@drawable/onboardbg1"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
-            <!-- Description TextView -->
-            <TextView
-                android:id="@+id/descriptionTextView"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_below="@id/titleTextView"
-                android:layout_marginTop="16dp"
-                android:text=""
-                android:textColor="@color/queen_blue"
-                app:layout_constraintEnd_toEndOf="@+id/titleTextView"
-                app:layout_constraintStart_toStartOf="@+id/titleTextView"
-                app:layout_constraintTop_toBottomOf="@+id/titleTextView" />
-
-            <!-- Slider Indicator -->
-
-            <ImageView
-                android:id="@+id/dash1"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
-                android:src="@drawable/dash1"
-                app:layout_constraintBottom_toTopOf="@+id/next"
-                app:layout_constraintEnd_toEndOf="@+id/descriptionTextView"
-                app:layout_constraintStart_toStartOf="@+id/descriptionTextView" />
-            <!-- Button -->
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/next"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
+            <!-- Container for Title, TextView, Slider Indicator, and Button -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_200sdp"
                 android:layout_alignParentBottom="true"
-                android:layout_centerHorizontal="true"
-                android:background="@drawable/login_button_background"
-                android:textColor="@color/white"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="@dimen/_350sdp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginBottom="32dp"
+                android:background="@drawable/info_rounded_background"
+                android:gravity="center"
+                android:padding="16dp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent" />
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <!-- Title TextView -->
+                <TextView
+                    android:id="@+id/titleTextView"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_30sdp"
+                    android:gravity="center"
+                    android:text="Advice Nearest Doctor"
+                    android:textAlignment="center"
+                    android:textColor="@color/queen_blue"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <!-- Description TextView -->
+                <TextView
+                    android:id="@+id/descriptionTextView"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/titleTextView"
+                    android:layout_marginTop="16dp"
+                    android:text=""
+                    android:textColor="@color/queen_blue"
+                    app:layout_constraintEnd_toEndOf="@+id/titleTextView"
+                    app:layout_constraintStart_toStartOf="@+id/titleTextView"
+                    app:layout_constraintTop_toBottomOf="@+id/titleTextView" />
+
+                <!-- Slider Indicator -->
+
+                <ImageView
+                    android:id="@+id/dash1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    android:src="@drawable/dash1"
+                    android:visibility="invisible"
+                    app:layout_constraintBottom_toTopOf="@+id/next"
+                    app:layout_constraintEnd_toEndOf="@+id/descriptionTextView"
+                    app:layout_constraintStart_toStartOf="@+id/descriptionTextView" />
+                <!-- Button -->
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/next"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentBottom="true"
+                    android:layout_centerHorizontal="true"
+                    android:background="@drawable/login_button_background"
+                    android:textColor="@color/white"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
-</androidx.core.widget.NestedScrollView>
+    </androidx.core.widget.NestedScrollView>
 </layout>

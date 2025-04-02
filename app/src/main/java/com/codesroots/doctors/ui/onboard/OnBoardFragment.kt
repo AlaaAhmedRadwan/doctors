@@ -12,6 +12,8 @@ import com.codesroots.doctors.R
 import com.codesroots.doctors.base.BaseFragment
 import com.codesroots.doctors.databinding.OnboardFragmentBinding
 import com.codesroots.doctors.ui.myaccount.auth.signup.SignUpFieldsObservable
+import com.zhpan.indicator.enums.IndicatorSlideMode
+import com.zhpan.indicator.enums.IndicatorStyle
 
 
 /**
@@ -88,6 +90,16 @@ class OnBoardFragment : BaseFragment(false) {
             //     loginFieldsObservable = LoginFieldsObservable()
         }
 
+        binding.indicatorView.apply {
+            setSliderColor(context.getColor(R.color.slidder), context.getColor(R.color.primary_color))
+            setSliderWidth(resources.getDimension(R.dimen.dp_10))
+            setSliderHeight(resources.getDimension(R.dimen.dp_5))
+            setSlideMode(IndicatorSlideMode.WORM)
+            setIndicatorStyle(IndicatorStyle.DASH)
+            setPageSize(binding.viewPager!!.adapter!!.itemCount)
+            setupWithViewPager(binding.viewPager)
+
+        }
 
 
         return binding.root
