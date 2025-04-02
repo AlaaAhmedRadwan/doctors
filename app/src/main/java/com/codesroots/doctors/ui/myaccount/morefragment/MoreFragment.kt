@@ -15,7 +15,7 @@ import com.codesroots.doctors.databinding.ProfileFragmentBinding
 /**
  * A simple [Fragment] subclass as the default destination in the navigation.
  */
-class MoreFragment : BaseFragment(false) {
+class MoreFragment : BaseFragment(true) {
 
     private var _binding: ProfileFragmentBinding? = null
 

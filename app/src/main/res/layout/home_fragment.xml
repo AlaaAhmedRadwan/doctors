@@ -292,9 +292,8 @@
                                     android:layout_width="@dimen/_14sdp"
                                     android:layout_height="@dimen/_14sdp"
                                     android:layout_marginHorizontal="@dimen/_8sdp"
-
                                     app:setArrowIcon="@{homeReportsData.arrawStatus.latestBeats}"
-                                    tools:src="@drawable/arrow_rise" />
+                                    tools:src="@drawable/arrow_zero" />
                             </LinearLayout>
 
                             <TextView
@@ -302,6 +301,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:gravity="start"
+                                android:textColor="@color/green"
                                 android:textSize="@dimen/_10sdp"
                                 app:doubleToString="@{homeReportsData.latestBeats }"
                                 app:setTextColorByValue="@{homeReportsData.arrawStatus.latestBeats}"
@@ -342,12 +342,11 @@
 
                                 <ImageView
                                     android:id="@+id/wtIcon"
-                                    android:layout_width="@dimen/_14sdp"
-                                    android:layout_height="@dimen/_14sdp"
+                                    android:layout_width="17dp"
+                                    android:layout_height="match_parent"
                                     android:layout_marginHorizontal="@dimen/_8sdp"
-
                                     app:setArrowIcon="@{homeReportsData.arrawStatus.latestWeight}"
-                                    tools:src="@drawable/arrow_rise" />
+                                    tools:src="@drawable/arrow_down" />
 
                             </LinearLayout>
 
@@ -403,9 +402,8 @@
                                     android:layout_width="@dimen/_14sdp"
                                     android:layout_height="@dimen/_14sdp"
                                     android:layout_marginHorizontal="@dimen/_8sdp"
-
                                     app:setArrowIcon="@{homeReportsData.arrawStatus.latestRBS}"
-                                    tools:src="@drawable/arrow_down" />
+                                    tools:src="@drawable/arrow_zero" />
                             </LinearLayout>
 
                             <TextView
@@ -449,7 +447,7 @@
                                     android:id="@+id/fbLabel"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="F/B"
+                                    android:text="BALANCE"
                                     android:textColor="@color/primary_color"
                                     android:textSize="@dimen/_10sdp" />
 
@@ -459,7 +457,7 @@
                                     android:layout_height="@dimen/_14sdp"
                                     android:layout_marginHorizontal="@dimen/_8sdp"
                                     app:setArrowIcon="@{homeReportsData.arrawStatus.latestFluids}"
-                                    tools:src="@drawable/arrow_rise" />
+                                    tools:src="@drawable/arrow_zero" />
                             </LinearLayout>
 
                             <TextView
@@ -510,8 +508,7 @@
                                     android:layout_height="@dimen/_14sdp"
                                     android:layout_marginHorizontal="@dimen/_8sdp"
                                     app:setArrowIcon="@{homeReportsData.arrawStatus.latestOxygen}"
-
-                                    tools:src="@drawable/arrow_rise" />
+                                    tools:src="@drawable/arrow_zero" />
                             </LinearLayout>
 
                             <TextView
