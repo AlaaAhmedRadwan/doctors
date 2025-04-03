@@ -27,7 +27,7 @@
         android:layout_height="@dimen/_59sdp"
         android:animateLayoutChanges="true"
         android:background="@drawable/nav_background_white"
-        android:textSize="@dimen/_6sdp"
+        android:textSize="@dimen/_3sdp"
         app:elevation="@dimen/_5sdp"
         app:itemIconSize="@dimen/_21sdp"
         app:itemActiveIndicatorStyle="@style/BottomNavIndicatorStyle"

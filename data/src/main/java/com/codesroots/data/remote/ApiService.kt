@@ -46,6 +46,7 @@ import com.codesroots.data.models.response.doctordetails.DoctorDetailsData
 import com.codesroots.data.models.response.forgotpassword.ForgotPasswordResponse
 import com.codesroots.data.models.response.homereport.HomeReportResponse
 import com.codesroots.data.models.response.homereport.UserInfoResponse
+import com.codesroots.data.models.response.homereport.change_profile_image.ChangeProfileImageResponse
 import com.codesroots.data.models.response.images.category.ImagesCategoryResponse
 import com.codesroots.data.models.response.images.category.ImagesCategoryResponseX
 import com.codesroots.data.models.response.images.delete.DeleteXrayResponse
@@ -120,6 +121,13 @@ interface ApiService {
         @Url url: String = "https://imake-app.com:4001/graphql",
         @Body body: GraphqlRequest<GetUserInfoRequest>
     ): Response<UserInfoResponse>
+
+    @Multipart
+    @POST("users/changePatientIamge")
+    suspend fun changePatientImage(
+        @Header("patientId") patientId: String,
+        @Part photo:MultipartBody.Part// Accepts both PDFs and images
+    ): Response<ChangeProfileImageResponse>
 
     @POST
     suspend fun addPatient(
@@ -355,6 +363,9 @@ interface ApiService {
         @Part("data") data: RequestBody,
         @Part files: List<MultipartBody.Part> // Accepts both PDFs and images
     ): Response<UploadFilesResponse>
+
+
+
 }
 
 

@@ -10,6 +10,7 @@ data class GetUserInfoRequest(val id: String) {
             users(id_Eq:  "$id" address_orderBy: "1") {
                 first_name
                 last_name
+                photo
                 email
                 mobile
                 photo
