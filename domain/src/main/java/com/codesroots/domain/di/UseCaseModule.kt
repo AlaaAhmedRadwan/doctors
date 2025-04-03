@@ -1,9 +1,12 @@
 package com.codesroots.domain.di
 
+import com.codesroots.data.models.response.homereport.change_profile_image.ChangeProfileImageResponse
 import com.codesroots.data.repo.auth.AuthDataSourceImpl
 import com.codesroots.data.repo.auth.AuthRepositoryImpl
 import com.codesroots.data.repo.doctordetails.DoctorDetailsRepositoryImpl
 import com.codesroots.data.repo.doctors.DoctorsRepositoryImpl
+import com.codesroots.data.repo.home.HomeDataSource
+import com.codesroots.data.repo.home.HomeDataSourceImpl
 import com.codesroots.data.repo.home.HomeRepositoryImpl
 import com.codesroots.data.repo.images.ImagesDataSource
 import com.codesroots.data.repo.images.ImagesDataSourceImpl
@@ -25,6 +28,7 @@ import com.codesroots.domain.usecase.category.DoctorCategoriesUseCase
 import com.codesroots.domain.usecase.doctordetails.DoctorDetailsUseCase
 import com.codesroots.domain.usecase.doctors.DoctorsUseCase
 import com.codesroots.domain.usecase.doctors.FilterDoctorsUseCase
+import com.codesroots.domain.usecase.home.ChangeProfileUseCase
 import com.codesroots.domain.usecase.home.HomeUseCase
 import com.codesroots.domain.usecase.home.UserInfoUseCase
 import com.codesroots.domain.usecase.images.DeleteXrayUseCase
@@ -199,6 +203,12 @@ object UseCaseModule {
     @Provides
     fun provideHomeUseCase(repository: HomeRepositoryImpl) =
      HomeUseCase(repository)
+
+    @Singleton
+    @Provides
+    fun provideChangeProfileUseCase(repository: HomeDataSourceImpl) =
+     ChangeProfileUseCase(repository)
+
  @Singleton
     @Provides
     fun provideUserInfoUseCase(repository: HomeRepositoryImpl) =

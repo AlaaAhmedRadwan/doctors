@@ -1,27 +1,47 @@
 package com.codesroots.doctors.ui.home
 
+import android.app.Activity
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
+import android.provider.MediaStore
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.codesroots.data.models.response.homereport.HomeReportResponse
 import com.codesroots.data.models.response.homereport.UserInfoModel
+import com.codesroots.data.models.response.homereport.change_profile_image.ChangeProfileImageResponse
 import com.codesroots.doctors.R
 import com.codesroots.doctors.base.BaseFragment
 import com.codesroots.doctors.databinding.HomeFragmentBinding
 import com.codesroots.doctors.ui.home.viewmodel.HomeIntent
 import com.codesroots.doctors.ui.home.viewmodel.HomeViewModel
 import kotlinx.coroutines.launch
+import java.io.File
+import java.io.FileOutputStream
 
 class HomeFragment : BaseFragment(true) {
 
     private var _binding: HomeFragmentBinding? = null
     private val binding get() = _binding!!
     private val viewModel: HomeViewModel by viewModels()
+    private val pickImageLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == Activity.RESULT_OK) {
+                val uri: Uri? = result.data?.data
+                uri?.let {
+                    binding.userImage.setImageURI(it) // Display selected image in ImageView
+                    val file = getFileFromUri(it) // Convert URI to File
+                    uploadProfileImage(file) // Upload the file
+                }
+            }
+        }
+
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -31,7 +51,10 @@ class HomeFragment : BaseFragment(true) {
 
 
         setupUI()
-
+        binding.editProfileImage.setOnClickListener {
+            val intent = Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
+            pickImageLauncher.launch(intent) // Launch the image picker
+        }
 
         // Example to reset to Step 1
 
@@ -67,6 +90,7 @@ class HomeFragment : BaseFragment(true) {
         lifecycleScope.launch {
             viewModel.intentChannel.send(HomeIntent.HomeReports(prefUtil.getUserID() ?: "0"))
             viewModel.intentChannel.send(HomeIntent.UserInfo(prefUtil.getUserID() ?: "0"))
+
         }
     }
 
@@ -102,6 +126,9 @@ class HomeFragment : BaseFragment(true) {
                         onFullScreenLoading(false)
                         onLoading(false)
                     }
+                    state.changeUserImage != null ->{
+                        observeUploadPhotoResponse(state.changeUserImage)
+                    }
                     state.userMessage?.errorEntity != null -> {
                         handleError(state.userMessage.errorEntity)?.let {
                             lifecycleScope.launch {
@@ -130,14 +157,38 @@ class HomeFragment : BaseFragment(true) {
             showToast("Failed to load reports data")
         }
     }
+    private fun observeUploadPhotoResponse(data: ChangeProfileImageResponse?) {
+        data?.let {
+           prefUtil.setUserPhoto(it.data.user.image)
+
+        } ?: run {
+            showToast("Failed to load reports data")
+        }
+    }
 
     private fun observeUserInfoResponse(data: List<UserInfoModel>?) {
         data?.firstOrNull()?.let {
             binding.userInfoData = it
-
+            prefUtil.setUserPhoto(it.photo)
+            prefUtil.setUserName(it.first_name+" "+it.last_name)
 
         } ?: run {
             showToast("Failed to load user info data")
+        }
+    }
+    private fun getFileFromUri(uri: Uri): File {
+        val inputStream =requireActivity(). contentResolver.openInputStream(uri)
+        val file = File(requireActivity(). cacheDir, "profile_image.jpg")
+        val outputStream = FileOutputStream(file)
+        inputStream?.copyTo(outputStream)
+        inputStream?.close()
+        outputStream.close()
+        return file
+    }
+    private fun uploadProfileImage(file: File) {
+        val userId = prefUtil.getUserID() ?: "0"
+        lifecycleScope.launch {
+            viewModel.intentChannel.send(HomeIntent.ChangeProfileImage(userId, file))
         }
     }
 

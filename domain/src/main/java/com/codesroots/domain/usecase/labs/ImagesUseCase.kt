@@ -21,4 +21,6 @@ class LabsCategoriesUseCase(private val repository: LabsRepository) {
 class UploadLabsUseCase(private val repository: LabsDataSource) {
     suspend operator fun invoke(patientId: String,xRaycatID: String, patient: String, name: String, photoFiles: List<File>) =
         repository.uploadFiles(patientId = patientId, name =  name, patient = patient, labcat = xRaycatID, photoFiles =  photoFiles)
+
+
 }

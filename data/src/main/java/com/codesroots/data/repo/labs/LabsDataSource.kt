@@ -24,6 +24,7 @@ interface LabsDataSource {
     suspend fun deleteLabs(requestBody: DeleteXrayRequest): DataState<DeleteXrayResponse>
 
     suspend fun getLabsCategories(requestBody: GraphqlQueryRequest): DataState<List<Labcat?>>
+
     suspend fun uploadFiles(
         patientId: String,
         name: String,

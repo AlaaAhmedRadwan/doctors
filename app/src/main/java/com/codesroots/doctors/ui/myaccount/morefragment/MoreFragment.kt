@@ -10,6 +10,7 @@ import androidx.navigation.fragment.findNavController
 import com.codesroots.doctors.R
 import com.codesroots.doctors.base.BaseFragment
 import com.codesroots.doctors.databinding.ProfileFragmentBinding
+import com.codesroots.doctors.util.image.bindImage
 
 
 /**
@@ -60,7 +61,8 @@ class MoreFragment : BaseFragment(false) {
             prefUtil.setToken("")
             findNavController().navigate(R.id.action_more_to_login)
         }
-
+      bindImage(binding.profileImageView,prefUtil.getUserPhoto())
+        binding.name.text = prefUtil.getUserName()
         return binding.root
 
     }

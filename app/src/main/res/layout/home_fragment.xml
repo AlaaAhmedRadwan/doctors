@@ -98,14 +98,22 @@
 
                             <!-- ImageView for Logo or Illustration -->
                             <ImageView
+                                android:id="@+id/userImage"
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
                                 android:scaleType="fitXY"
+                                imageUrl="@{userInfoData.photo}"
                                 android:src="@drawable/img_test_user"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintStart_toStartOf="parent"
                                 app:layout_constraintTop_toTopOf="@id/constraintLayout1" />
-
+<ImageView
+    android:id="@+id/edit_profile_image"
+    android:layout_width="@dimen/_16sdp"
+    android:layout_height="@dimen/_16sdp"
+    android:src="@drawable/edit_image"
+    android:layout_margin="@dimen/_2sdp"
+    android:layout_gravity="bottom|end"/>
                         </androidx.cardview.widget.CardView>
 
 
