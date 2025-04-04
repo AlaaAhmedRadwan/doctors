@@ -138,7 +138,7 @@
     <string name="dismiss" />
     <string name="remind_me" />
     <string name="check_done" />
-    <string name="care_givers">Care Givers</string>
+    <string name="care_givers">Care\nGivers</string>
     <string name="user">User</string>
     <string name="check_the_message_we_sent">Check the message we sent</string>
 

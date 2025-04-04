@@ -3,30 +3,26 @@
     <item
         android:id="@+id/navigation_home"
         android:icon="@drawable/nav_home_ic"
-        android:title="@string/home"
-        android:layout="@layout/bottom_nav_item" />
-
+        android:title="@string/home" />
 
     <item
         android:id="@+id/care_givers"
         android:icon="@drawable/nav_care_ic"
-        android:title="@string/care_givers"
-        android:layout="@layout/bottom_nav_item" />
+        android:title="@string/care_givers" />
 
     <item
         android:id="@+id/medicationsFragment"
         android:icon="@drawable/nav_user_ic"
-        android:title="@string/user"
-        android:layout="@layout/bottom_nav_item" />
+        android:title="@string/user" />
+
     <item
         android:id="@+id/contact_us"
         android:icon="@drawable/phone_ic"
-        android:title="@string/contact_us"
-        android:layout="@layout/bottom_nav_item" />
+        android:title="@string/contact_us" />
 
     <item
         android:id="@+id/moreFragment"
         android:icon="@drawable/nav_more_ic"
-        android:title="@string/more"
-        android:layout="@layout/bottom_nav_item" />
+        android:title="@string/more" />
+
 </menu>

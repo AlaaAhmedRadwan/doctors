@@ -21,6 +21,8 @@ import com.codesroots.doctors.base.BaseFragment
 import com.codesroots.doctors.databinding.HomeFragmentBinding
 import com.codesroots.doctors.ui.home.viewmodel.HomeIntent
 import com.codesroots.doctors.ui.home.viewmodel.HomeViewModel
+import com.codesroots.doctors.util.image.bindImage
+import com.codesroots.doctors.util.image.loadImage
 import kotlinx.coroutines.launch
 import java.io.File
 import java.io.FileOutputStream
@@ -30,12 +32,15 @@ class HomeFragment : BaseFragment(true) {
     private var _binding: HomeFragmentBinding? = null
     private val binding get() = _binding!!
     private val viewModel: HomeViewModel by viewModels()
+
     private val pickImageLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             if (result.resultCode == Activity.RESULT_OK) {
                 val uri: Uri? = result.data?.data
                 uri?.let {
-                    binding.userImage.setImageURI(it) // Display selected image in ImageView
+                    viewModel.selectedImageUri = it // Save in ViewModel
+                    binding.userImage.setImageURI(it)
+
                     val file = getFileFromUri(it) // Convert URI to File
                     uploadProfileImage(file) // Upload the file
                 }
@@ -43,11 +48,14 @@ class HomeFragment : BaseFragment(true) {
         }
 
 
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
         _binding = HomeFragmentBinding.inflate(inflater, container, false)
+
+        // Restore selected image URI if available
 
 
         setupUI()
@@ -123,11 +131,7 @@ class HomeFragment : BaseFragment(true) {
                         onFullScreenLoading(false)
                         onLoading(false)
                     }
-                    state.userInfoData != null -> {
-                        observeUserInfoResponse(state.userInfoData)
-                        onFullScreenLoading(false)
-                        onLoading(false)
-                    }
+
                     state.data != null -> {
                         observeReportsResponse(state.data)
                         onFullScreenLoading(false)
@@ -166,23 +170,32 @@ class HomeFragment : BaseFragment(true) {
     }
     private fun observeUploadPhotoResponse(data: ChangeProfileImageResponse?) {
         data?.let {
-           prefUtil.setUserPhoto(it.data.user.image)
 
         } ?: run {
             showToast("Failed to load reports data")
         }
     }
 
+
     private fun observeUserInfoResponse(data: List<UserInfoModel>?) {
         data?.firstOrNull()?.let {
             binding.userInfoData = it
             prefUtil.setUserPhoto(it.photo)
-            prefUtil.setUserName(it.first_name+" "+it.last_name)
+            prefUtil.setUserName(it.first_name + " " + it.last_name)
 
+            // If user has selected a new image, keep showing it instead of backend photo
+            if (viewModel.selectedImageUri != null) {
+                loadImage(binding.userImage,it.photo,viewModel.selectedImageUri)
+
+            } else {
+                bindImage(binding.userImage, it.photo)
+            }
         } ?: run {
             showToast("Failed to load user info data")
         }
     }
+
+
     private fun getFileFromUri(uri: Uri): File {
         val inputStream =requireActivity(). contentResolver.openInputStream(uri)
         val file = File(requireActivity(). cacheDir, "profile_image.jpg")

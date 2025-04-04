@@ -1,6 +1,7 @@
 package com.codesroots.doctors.ui.home.viewmodel
 
 import GetVitalRequest
+import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.codesroots.data.models.request.doctordetails.GetDoctorsRequest
@@ -23,10 +24,12 @@ import javax.inject.Inject
 class HomeViewModel @Inject constructor(
     val homeUseCase: HomeUseCase,
     val userInfoUseCase: UserInfoUseCase,
+
     val changeProfileUseCase: ChangeProfileUseCase
 ) : ViewModel() {
 
     private var viewModelJob: Job? = null
+    var selectedImageUri: Uri? = null
 
     val intentChannel = Channel<HomeIntent>(Channel.UNLIMITED)
 

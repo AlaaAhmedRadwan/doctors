@@ -1,6 +1,7 @@
 package com.codesroots.doctors
 
 
+import android.annotation.SuppressLint
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
@@ -11,8 +12,10 @@ import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
+import android.view.ViewGroup
 import android.view.Window
 import android.view.WindowManager
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.navigation.findNavController
@@ -23,6 +26,8 @@ import com.codesroots.doctors.databinding.ActivityMainBinding
 import com.codesroots.doctors.databinding.ProgressBarBinding
 import com.codesroots.doctors.ui.medicationfragments.MedicationFragmentDirections
 import com.codesroots.doctors.ui.medicinedetailsfragment.MedicineDetailsFragmentDirections
+import com.google.android.material.bottomnavigation.BottomNavigationItemView
+import com.google.android.material.bottomnavigation.BottomNavigationMenuView
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import dagger.hilt.android.AndroidEntryPoint
 import java.util.Locale
@@ -44,12 +49,19 @@ class MainActivity : AppCompatActivity(), BottomNavigationView.OnNavigationItemS
         val navController = findNavController(R.id.nav_host_fragment_content_main)
         binding.activityMainBottomNavigationView.setOnNavigationItemSelectedListener(this)
 
+
+
+
+
+
+
         // Extract intent data
         val title = intent.getStringExtra("title")?:""
         val body = intent.getStringExtra("body")?:""
         val medicineID = intent.getStringExtra("medicineid")
         val doseTime = intent.getStringExtra("dosetime")
         val doseTimeID = intent.getStringExtra("dosetimeId")
+
 
         // Handle fragment navigation based on intent
         if (intent.getStringExtra("open_fragment") == "reminder_fragment") {
@@ -132,7 +144,25 @@ class MainActivity : AppCompatActivity(), BottomNavigationView.OnNavigationItemS
             else -> false
         }
     }
-
+    @SuppressLint("RestrictedApi")
+    fun BottomNavigationView.removeShiftMode(){
+        val menuView = this.getChildAt(0) as BottomNavigationMenuView
+        try {
+            val shiftingMode = menuView.javaClass.getDeclaredField("mShiftingMode")
+            shiftingMode.isAccessible = true
+            shiftingMode.setBoolean(menuView, false)
+            shiftingMode.isAccessible = false
+            for (i in 0 until menuView.childCount) {
+                val item = menuView.getChildAt(i) as BottomNavigationItemView
+                item.setShifting(false)
+                // set once again checked value, so view will be updated
+                item.setChecked(item.itemData!!.isChecked)
+            }
+        } catch (e: NoSuchFieldException) {
+            e.printStackTrace()
+        } catch (e: IllegalAccessException) {
+        }
+    }
     private fun showReminderPopup(title: String, body: String, medicineID: String, doseTime: String, doseTimeID: String) {
         Log.d("MainActivity", "Notification received: $title - $body")
 

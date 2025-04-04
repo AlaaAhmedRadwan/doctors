@@ -5,6 +5,14 @@
         <item name="colorPrimary">@color/primary_color</item>
         <item name="fontFamily">@font/jakrata</item>
     </style>
+
+    <style name="BottomNavText" parent="TextAppearance.AppCompat.Caption">
+        <item name="android:textSize">10sp</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:lineSpacingExtra">2sp</item>
+    </style>
+
+
     <!-- Custom style for SpinKitView to ensure it has a transparent background -->
     <style name="CustomSpinKitView" parent="SpinKitView.Large.Pulse">
         <item name="android:background">@android:color/transparent</item>

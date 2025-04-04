@@ -50,7 +50,13 @@
                     android:background="@drawable/circle_background"
                     android:scaleType="centerCrop"
                     android:src="@drawable/test" />
-
+                <ImageView
+                    android:id="@+id/change_profile_image"
+                    android:layout_width="@dimen/_16sdp"
+                    android:layout_height="@dimen/_16sdp"
+                    android:src="@drawable/edit_image"
+                    android:layout_margin="@dimen/_2sdp"
+                    android:layout_gravity="bottom|end"/>
 
             </androidx.cardview.widget.CardView>
 

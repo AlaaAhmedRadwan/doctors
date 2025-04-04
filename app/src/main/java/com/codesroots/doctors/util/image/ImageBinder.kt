@@ -1,5 +1,6 @@
 package com.codesroots.doctors.util.image
 
+import android.net.Uri
 import android.view.View
 import android.widget.ImageView
 import android.widget.ProgressBar
@@ -18,6 +19,19 @@ import java.text.DecimalFormat
 import java.text.ParseException
 import java.text.SimpleDateFormat
 import java.util.*
+@BindingAdapter("imageUrl", "selectedUri", requireAll = false)
+fun loadImage(view: ImageView, url: String?, selectedUri: Uri?) {
+    if (selectedUri != null) {
+        view.setImageURI(selectedUri)
+    } else if (!url.isNullOrEmpty()) {
+        Glide.with(view.context)
+            .load(url)
+            .placeholder(R.drawable.img_test_user)
+            .into(view)
+    } else {
+        view.setImageResource(R.drawable.img_test_user)
+    }
+}
 
 
 @BindingAdapter("imageUrl")
