@@ -13,9 +13,9 @@
             name="userInfoData"
             type="com.codesroots.data.models.response.homereport.UserInfoModel" />
 
-<variable
-    name="viewModel"
-    type="com.codesroots.doctors.ui.home.viewmodel.HomeViewModel" />
+        <variable
+            name="viewModel"
+            type="com.codesroots.doctors.ui.home.viewmodel.HomeViewModel" />
     </data>
 
     <androidx.core.widget.NestedScrollView
@@ -108,13 +108,15 @@
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintStart_toStartOf="parent"
                                 app:layout_constraintTop_toTopOf="@id/constraintLayout1" />
-<ImageView
-    android:id="@+id/edit_profile_image"
-    android:layout_width="@dimen/_16sdp"
-    android:layout_height="@dimen/_16sdp"
-    android:src="@drawable/edit_image"
-    android:layout_margin="@dimen/_2sdp"
-    android:layout_gravity="bottom|end"/>
+
+                            <ImageView
+                                android:id="@+id/edit_profile_image"
+                                android:layout_width="@dimen/_16sdp"
+                                android:layout_height="@dimen/_16sdp"
+                                android:layout_gravity="bottom|end"
+                                android:layout_margin="@dimen/_2sdp"
+                                android:src="@drawable/edit_image"
+                                android:visibility="gone" />
                         </androidx.cardview.widget.CardView>
 
 
@@ -314,10 +316,10 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:gravity="start"
-                                android:textStyle="bold"
-
                                 android:textColor="@color/green"
+
                                 android:textSize="@dimen/_11sdp"
+                                android:textStyle="bold"
                                 app:doubleToString="@{homeReportsData.latestBeats }"
                                 app:setTextColorByValue="@{homeReportsData.arrawStatus.latestBeats}"
                                 tools:text="58" />
@@ -430,10 +432,10 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:gravity="start"
-                                android:textStyle="bold"
-
                                 android:textColor="@color/green"
+
                                 android:textSize="@dimen/_11sdp"
+                                android:textStyle="bold"
                                 app:doubleToString="@{homeReportsData.latestRBS }"
                                 app:setTextColorByValue="@{homeReportsData.arrawStatus.latestRBS}"
                                 tools:text="50" />
@@ -488,9 +490,9 @@
                                 android:layout_height="wrap_content"
                                 android:gravity="start"
                                 android:textColor="@color/green"
-                                android:textStyle="bold"
-
                                 android:textSize="@dimen/_11sdp"
+
+                                android:textStyle="bold"
                                 app:doubleToString="@{homeReportsData.latestFluids }"
                                 app:setTextColorByValue="@{homeReportsData.arrawStatus.latestFluids}"
                                 tools:text="50" />
@@ -542,9 +544,9 @@
                                 android:layout_height="wrap_content"
                                 android:gravity="start"
                                 android:textColor="@color/green"
-                                android:textStyle="bold"
-
                                 android:textSize="@dimen/_11sdp"
+
+                                android:textStyle="bold"
                                 app:doubleToString="@{homeReportsData.latestPressure}"
                                 app:setTextColorByValue="@{homeReportsData.arrawStatus.latestPressure}"
                                 tools:text="40" />
