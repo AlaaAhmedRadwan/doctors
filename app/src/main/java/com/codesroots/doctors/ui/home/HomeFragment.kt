@@ -48,7 +48,6 @@ class HomeFragment : BaseFragment(true) {
         }
 
 
-
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -77,10 +76,10 @@ class HomeFragment : BaseFragment(true) {
             cardViewVitals.setOnClickListener { navigateTo(R.id.action_home_to_reports) }
             cardViewMedications.setOnClickListener { navigateTo(R.id.action_home_to_medication) }
             cardViewImages.setOnClickListener { navigateTo(R.id.action_home_to_images) }
-          //  cardViewAppointments.setOnClickListener { navigateTo(R.id.aaction_home_to_appointments) }
+            //  cardViewAppointments.setOnClickListener { navigateTo(R.id.aaction_home_to_appointments) }
             cardViewLabs.setOnClickListener { navigateTo(R.id.action_home_to_labs) }
             cardViewReports.setOnClickListener { navigateTo(R.id.action_home_to_vitals) }
-            cardView.setOnClickListener{navigateTo(R.id.action_home_to_patient_info)}
+            cardView.setOnClickListener { navigateTo(R.id.action_home_to_patient_info) }
             bpLayout.setOnClickListener { navigateTo(R.id.action_home_to_vitals) }
             hrLayout.setOnClickListener { navigateTo(R.id.action_home_to_vitals) }
             wtLayout.setOnClickListener { navigateTo(R.id.action_home_to_vitals) }
@@ -116,14 +115,17 @@ class HomeFragment : BaseFragment(true) {
                     state.isLoadingFullScreen -> {
                         onFullScreenLoading(true)
                     }
+
                     state.isLoading -> {
                         onLoading(true)
                     }
+
                     state.message != null -> {
                         onMessageError(state.message)
                         onFullScreenLoading(false)
                         onLoading(false)
                     }
+
                     state.userInfoData != null && state.data != null -> {
                         // Both userInfoData and data exist, so display them together
                         observeUserInfoResponse(state.userInfoData)
@@ -137,9 +139,11 @@ class HomeFragment : BaseFragment(true) {
                         onFullScreenLoading(false)
                         onLoading(false)
                     }
-                    state.changeUserImage != null ->{
+
+                    state.changeUserImage != null -> {
                         observeUploadPhotoResponse(state.changeUserImage)
                     }
+
                     state.userMessage?.errorEntity != null -> {
                         handleError(state.userMessage.errorEntity)?.let {
                             lifecycleScope.launch {
@@ -149,6 +153,7 @@ class HomeFragment : BaseFragment(true) {
                         onFullScreenLoading(false)
                         onLoading(false)
                     }
+
                     else -> {
                         onFullScreenLoading(false)
                         onLoading(false)
@@ -168,6 +173,7 @@ class HomeFragment : BaseFragment(true) {
             showToast("Failed to load reports data")
         }
     }
+
     private fun observeUploadPhotoResponse(data: ChangeProfileImageResponse?) {
         data?.let {
 
@@ -180,12 +186,16 @@ class HomeFragment : BaseFragment(true) {
     private fun observeUserInfoResponse(data: List<UserInfoModel>?) {
         data?.firstOrNull()?.let {
             binding.userInfoData = it
+            binding.gender.text = it.gender + " " + ","
+            binding.username.text = resources.getString(R.string.welcome_user) + " " + it.first_name
+            binding.textView10.text = resources.getString(R.string.Dx) + " " + it.first_diagnosis!!.name
+            binding.age.text = it.age + " " + resources.getString(R.string.age)
             prefUtil.setUserPhoto(it.photo)
             prefUtil.setUserName(it.first_name + " " + it.last_name)
 
             // If user has selected a new image, keep showing it instead of backend photo
             if (viewModel.selectedImageUri != null) {
-                loadImage(binding.userImage,it.photo,viewModel.selectedImageUri)
+                loadImage(binding.userImage, it.photo, viewModel.selectedImageUri)
 
             } else {
                 bindImage(binding.userImage, it.photo)
@@ -197,14 +207,15 @@ class HomeFragment : BaseFragment(true) {
 
 
     private fun getFileFromUri(uri: Uri): File {
-        val inputStream =requireActivity(). contentResolver.openInputStream(uri)
-        val file = File(requireActivity(). cacheDir, "profile_image.jpg")
+        val inputStream = requireActivity().contentResolver.openInputStream(uri)
+        val file = File(requireActivity().cacheDir, "profile_image.jpg")
         val outputStream = FileOutputStream(file)
         inputStream?.copyTo(outputStream)
         inputStream?.close()
         outputStream.close()
         return file
     }
+
     private fun uploadProfileImage(file: File) {
         val userId = prefUtil.getUserID() ?: "0"
         lifecycleScope.launch {
