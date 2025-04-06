@@ -7,7 +7,7 @@
     </style>
 
     <style name="BottomNavText" parent="TextAppearance.AppCompat.Caption">
-        <item name="android:textSize">10sp</item>
+        <item name="android:textSize">9sp</item>
         <item name="android:maxLines">2</item>
         <item name="android:lineSpacingExtra">2sp</item>
     </style>

@@ -1,12 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    tools:context=".ui.myaccount.auth.login.LoginFragment">
+    xmlns:tools="http://schemas.android.com/tools">
 
-    <data>
-        <!-- Data binding variables -->
-    </data>
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
@@ -38,15 +34,36 @@
                 app:layout_constraintTop_toTopOf="parent" />
 
 
-            <ImageView
+            <RelativeLayout
                 android:id="@+id/call"
                 android:layout_width="@dimen/_40sdp"
                 android:layout_height="@dimen/_40sdp"
                 android:layout_marginStart="@dimen/_90sdp"
-                android:src="@drawable/call_ic"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/logoImageView" />
+                app:layout_constraintTop_toBottomOf="@+id/logoImageView">
+
+                <ImageView
+                    android:id="@+id/inside_imageview"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:src="@drawable/call_rectangle" />
+
+                <ImageView
+                    android:id="@+id/outside_imageview"
+                    android:layout_width="20dp"
+                    android:layout_height="@dimen/_20sdp"
+                    android:layout_alignLeft="@id/inside_imageview"
+                    android:layout_alignTop="@id/inside_imageview"
+                    android:layout_alignRight="@id/inside_imageview"
+                    android:layout_alignBottom="@id/inside_imageview"
+                    android:layout_margin="@dimen/_10sdp"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/telephone"
+                    android:tint="@color/white"
+                    tools:ignore="UseAppTint" />
+
+            </RelativeLayout>
 
 
             <ImageView
@@ -55,7 +72,7 @@
                 android:layout_height="@dimen/_40sdp"
                 android:layout_marginEnd="@dimen/_60sdp"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:src="@drawable/message_ic"
+                android:src="@drawable/mail"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/logoImageView" />
@@ -132,7 +149,6 @@
                             android:id="@+id/fullNameEditText"
                             android:layout_width="match_parent"
                             android:layout_height="@dimen/_45sdp"
-                            android:hint="Enter your first name"
                             android:textColor="@color/contact_border"
                             android:textColorHint="@color/contact_border"
                             android:textSize="@dimen/_10sdp" />
@@ -205,7 +221,6 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:hint="Please add your mobile number"
                             android:inputType="phone"
                             android:textColor="@color/contact_border"
                             android:textColorHint="@color/contact_border"
@@ -252,7 +267,6 @@
                             android:id="@+id/emailEditText"
                             android:layout_width="match_parent"
                             android:layout_height="@dimen/_45sdp"
-                            android:hint="Please add your email"
                             android:inputType="textEmailAddress"
                             android:textColor="@color/contact_border"
                             android:textColorHint="@color/contact_border"
@@ -297,7 +311,6 @@
                             android:id="@+id/messageEditText"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:hint="Write your message"
                             android:textColor="@color/contact_border"
                             android:textColorHint="@color/contact_border"
                             android:textSize="@dimen/_10sdp" />
