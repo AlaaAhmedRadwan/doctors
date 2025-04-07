@@ -135,7 +135,7 @@
     <string name="remind_me" >Remind me</string>
     <string name="check_done">Check done</string>
     <string name="msg_token_fmt" />
-    <string name="care_givers">CareGivers</string>
+    <string name="care_givers">Caregivers</string>
     <string name="user">User</string>
     <string name="check_the_message_we_sent">Check the message we sent</string>
     <string-array name="vital_categories">
