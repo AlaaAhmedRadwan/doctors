@@ -16,7 +16,7 @@
         android:height="@dimen/_18sdp"
         android:gravity="center">
         <shape android:shape="oval">
-            <solid android:color="@color/primary_color1" />
+            <solid android:color="@color/primary_color" />
         </shape>
     </item>
 </layer-list>

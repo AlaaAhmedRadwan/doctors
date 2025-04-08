@@ -12,7 +12,8 @@
         <color name="primary_color1">#386DD8</color>
         <color name="navy">#444F5F</color>
         <color name="slidder">#DAD5D5</color>
-
+        <color name="dark_blue">#4D89E4</color>
+        <color name="dark_blue2">#001077</color>
         <color name="dark_gray">#3f4554</color>
         <color name="blackTransparent">#80000000</color>
         <color name="contact_border">#9CA4AB</color>
