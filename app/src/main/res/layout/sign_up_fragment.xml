@@ -93,6 +93,7 @@
                     android:layout_marginTop="@dimen/_8sdp"
                     android:text="@string/frist_name"
                     android:textColor="@color/primary_color"
+                    android:textStyle="bold"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
@@ -120,9 +121,10 @@
                         android:layout_height="wrap_content"
                         android:background="@drawable/selected_category_background"
                         android:hint="@string/enterFirstName"
-                        android:textColor="@color/dark_blue2"
                         android:inputType="text"
-                        android:text="@={signupFieldsObservable.firstName}" />
+                        android:text="@={signupFieldsObservable.firstName}"
+                        android:textColor="@color/dark_blue2"
+                        android:textColorHint="@color/dark_blue2" />
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <TextView
@@ -132,6 +134,7 @@
                     android:layout_marginTop="16dp"
                     android:text="@string/lastName"
                     android:textColor="@color/primary_color"
+                    android:textStyle="bold"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/textInputLayoutFirstName" />
 
@@ -157,11 +160,12 @@
                         android:id="@+id/editTextPassword"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/dark_blue2"
                         android:background="@drawable/selected_category_background"
                         android:hint="@string/enterLastName"
                         android:inputType="textEmailAddress"
-                        android:text="@={signupFieldsObservable.lastName}" />
+                        android:text="@={signupFieldsObservable.lastName}"
+                        android:textColor="@color/dark_blue2"
+                        android:textColorHint="@color/dark_blue2" />
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <TextView
@@ -171,18 +175,20 @@
                     android:layout_marginTop="16dp"
                     android:text="@string/mobile"
                     android:textColor="@color/primary_color"
+                    android:textStyle="bold"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/inputLayoutLastName" />
+
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/inputLayoutMobile"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
+                    android:maxLength="13"
                     app:boxStrokeErrorColor="@color/coral_red"
                     app:endIconTint="@color/spanish_gray"
                     app:errorIconTint="@color/red"
-                    android:maxLength="13"
                     app:errorTextColor="@color/red"
                     app:hintEnabled="false"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -199,18 +205,18 @@
                             android:id="@+id/countryCodePicker"
                             android:layout_width="wrap_content"
                             android:layout_height="match_parent"
-                            app:ccp_defaultNameCode="EG"
-                            app:ccpDialog_textColor="@color/spanish_gray"
-                            app:ccp_textSize="@dimen/_12sdp"
                             android:layout_gravity="center_vertical"
                             android:layout_margin="8dp"
-                            app:ccp_showFullName="false"
-                            app:ccp_showNameCode="false"
                             app:ccpDialog_showFlag="false"
                             app:ccpDialog_showPhoneCode="false"
+                            app:ccpDialog_textColor="@color/spanish_gray"
+                            app:ccp_defaultNameCode="EG"
+                            app:ccp_hintExampleNumber="true"
                             app:ccp_showFlag="false"
+                            app:ccp_showFullName="false"
+                            app:ccp_showNameCode="false"
                             app:ccp_showPhoneCode="true"
-                            app:ccp_hintExampleNumber="true"/>
+                            app:ccp_textSize="@dimen/_12sdp" />
 
                         <!-- Divider Line -->
                         <View
@@ -227,12 +233,12 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:maxLength="15"
-                            android:textColor="@color/dark_blue2"
-                            android:textSize="@dimen/_9sdp"
                             android:hint="@string/enterMobileNum"
                             android:inputType="phone"
-                            android:text="@={signupFieldsObservable.mobileNumber}" />
+                            android:maxLength="15"
+                            android:text="@={signupFieldsObservable.mobileNumber}"
+                            android:textColor="@color/dark_blue2"
+                            android:textColorHint="@color/dark_blue2" />
                     </LinearLayout>
 
                 </com.google.android.material.textfield.TextInputLayout>
@@ -252,19 +258,19 @@
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/inputUserName"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                   android:layout_width="match_parent"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:visibility="gone"
-
                     android:background="@android:color/transparent"
+
+                    android:visibility="gone"
                     app:boxStrokeErrorColor="@color/coral_red"
                     app:endIconMode="clear_text"
                     app:endIconTint="@color/spanish_gray"
+                    app:errorEnabled="true"
                     app:errorIconTint="@color/red"
                     app:errorTextColor="@color/red"
                     app:hintEnabled="false"
-                    app:errorEnabled="true"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/tvUserName">
@@ -274,10 +280,10 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:background="@drawable/selected_category_background"
-                        android:textColor="#9CA4AB"
-                       android:visibility="gone"
                         android:hint="@string/user_name"
-                        android:inputType="textPersonName" />
+                        android:inputType="textPersonName"
+                        android:textColor="#9CA4AB"
+                        android:visibility="gone" />
 
                 </com.google.android.material.textfield.TextInputLayout>
 
@@ -288,6 +294,7 @@
                     android:layout_marginTop="16dp"
                     android:text="@string/email"
                     android:textColor="@color/primary_color"
+                    android:textStyle="bold"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/inputUserName" />
 
@@ -315,10 +322,11 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:background="@drawable/selected_category_background"
-                        android:textColor="@color/dark_blue2"
                         android:hint="@string/enterEmail"
                         android:inputType="textEmailAddress"
-                        android:text="@={signupFieldsObservable.email}" />
+                        android:text="@={signupFieldsObservable.email}"
+                        android:textColor="@color/dark_blue2"
+                        android:textColorHint="@color/dark_blue2" />
 
                 </com.google.android.material.textfield.TextInputLayout>
 
@@ -327,9 +335,9 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:textSize="@dimen/_10sdp"
-                    android:textColor="#6A6565"
                     android:text="@string/clicking_next_means_you_agree_to"
+                    android:textColor="#6A6565"
+                    android:textSize="@dimen/_10sdp"
                     app:layout_constraintStart_toStartOf="@+id/inputLayoutEmail"
                     app:layout_constraintTop_toBottomOf="@+id/inputLayoutEmail" />
 
@@ -337,11 +345,11 @@
                     android:id="@+id/textViewTerms"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/terms"
-                    android:textStyle="bold"
                     android:layout_marginHorizontal="@dimen/_2sdp"
-                    android:textSize="@dimen/_10sdp"
+                    android:text="@string/terms"
                     android:textColor="@color/black"
+                    android:textSize="@dimen/_10sdp"
+                    android:textStyle="bold"
                     app:layout_constraintBottom_toBottomOf="@+id/checkBoxAgree"
                     app:layout_constraintStart_toEndOf="@+id/checkBoxAgree"
                     app:layout_constraintTop_toTopOf="@+id/checkBoxAgree" />
@@ -359,8 +367,7 @@
                     android:textSize="@dimen/_16sdp"
                     app:layout_constraintEnd_toEndOf="@+id/inputLayoutEmail"
                     app:layout_constraintStart_toStartOf="@+id/inputLayoutEmail"
-                    app:layout_constraintTop_toBottomOf="@+id/checkBoxAgree"
-                    />
+                    app:layout_constraintTop_toBottomOf="@+id/checkBoxAgree" />
 
 
                 <LinearLayout

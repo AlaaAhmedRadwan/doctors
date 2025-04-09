@@ -54,7 +54,7 @@ class LoginFragment : BaseFragment(false) {
     private lateinit var executor: Executor
     private lateinit var biometricPrompt: BiometricPrompt
     private lateinit var promptInfo: BiometricPrompt.PromptInfo
-private var FCM_ID : String ?=""
+    private var FCM_ID: String? = ""
     private val binding get() = _binding!!
 
     override fun onCreateView(
@@ -80,7 +80,8 @@ private var FCM_ID : String ?=""
             tvForgotPW.setOnClickListener {
                 findNavController().navigate(R.id.action_LoginToOTPFragment)
             }
-            ivBack.setOnClickListener {     requireActivity().finishAffinity()
+            ivBack.setOnClickListener {
+                requireActivity().finishAffinity()
             }
 
             googleBtn.setOnClickListener {
@@ -88,7 +89,7 @@ private var FCM_ID : String ?=""
             }
 
             faceIdBtn.setOnClickListener {
-            //    setupBiometricPrompt()
+                //    setupBiometricPrompt()
             }
 
             loginBtn.setOnClickListener {
@@ -100,6 +101,7 @@ private var FCM_ID : String ?=""
             }
         }
     }
+
     fun getFcmToken() {
         FirebaseMessaging.getInstance().token
             .addOnCompleteListener { task ->
@@ -114,6 +116,7 @@ private var FCM_ID : String ?=""
                 FCM_ID = token
             }
     }
+
     private fun configureGoogleSignIn() {
         val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
             .requestEmail()
@@ -144,16 +147,19 @@ private var FCM_ID : String ?=""
                 onLoading(true)
                 onFullScreenLoading(true)
             }
+
             uiState.user != null -> {
                 onFullScreenLoading(false)
                 observeLoginResponse(uiState.user)
             }
+
             uiState.userMessage?.errorEntity != null -> {
                 onFullScreenLoading(false)
                 uiState.userMessage.errorEntity.errorResponse?.message?.let { error ->
                     showErrorToast(error)
                 }
             }
+
             uiState.googleLoginData != null -> {
                 onFullScreenLoading(false)
                 observeGoogleLoginResponse(uiState.googleLoginData)
@@ -222,7 +228,8 @@ private var FCM_ID : String ?=""
                 binding.inputLayoutPassword.requestFocus()
                 return
             } else if (password.length < MIN_PASSWORD_LENGTH) {
-                binding.inputLayoutPassword.error = "Password must be at least $MIN_PASSWORD_LENGTH characters"
+                binding.inputLayoutPassword.error =
+                    "Password must be at least $MIN_PASSWORD_LENGTH characters"
                 binding.inputLayoutPassword.requestFocus()
                 return
             } else {
@@ -231,7 +238,7 @@ private var FCM_ID : String ?=""
 
             lifecycleScope.launch {
                 viewModel.intentChannel.send(
-                    LoginIntent.Login(username, password,FCM_ID!!)
+                    LoginIntent.Login(username, password, FCM_ID!!)
                 )
             }
         }
@@ -269,7 +276,17 @@ private var FCM_ID : String ?=""
                 Log.i(ContentValues.TAG, "observeUiStateaccount: ${account.email}")
 
                 lifecycleScope.launch {
-                    signUpWithGoogle(email, firstName, googleId, lastName, mobile, nationalId, password, userGroup, username)
+                    signUpWithGoogle(
+                        email,
+                        firstName,
+                        googleId,
+                        lastName,
+                        mobile,
+                        nationalId,
+                        password,
+                        userGroup,
+                        username
+                    )
                 }
             }
         } catch (e: ApiException) {
@@ -321,23 +338,30 @@ private var FCM_ID : String ?=""
     }
 
     private fun setupBiometricPrompt() {
-        biometricPrompt = BiometricPrompt(requireActivity(), executor, object : BiometricPrompt.AuthenticationCallback() {
-            override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
-                super.onAuthenticationError(errorCode, errString)
-                showErrorToast("Authentication error: $errString")
-            }
+        biometricPrompt = BiometricPrompt(
+            requireActivity(),
+            executor,
+            object : BiometricPrompt.AuthenticationCallback() {
+                override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
+                    super.onAuthenticationError(errorCode, errString)
+                    showErrorToast("Authentication error: $errString")
+                }
 
-            override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
-                super.onAuthenticationSucceeded(result)
-                Toast.makeText(requireContext(), "Authentication succeeded!", Toast.LENGTH_SHORT).show()
-                retrieveUserInfo()
-            }
+                override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
+                    super.onAuthenticationSucceeded(result)
+                    Toast.makeText(
+                        requireContext(),
+                        "Authentication succeeded!",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    retrieveUserInfo()
+                }
 
-            override fun onAuthenticationFailed() {
-                super.onAuthenticationFailed()
-                showErrorToast("Authentication failed")
-            }
-        })
+                override fun onAuthenticationFailed() {
+                    super.onAuthenticationFailed()
+                    showErrorToast("Authentication failed")
+                }
+            })
 
         promptInfo = BiometricPrompt.PromptInfo.Builder()
             .setTitle("Biometric Sign-Up")
@@ -356,22 +380,27 @@ private var FCM_ID : String ?=""
                 showErrorToast("No biometric features available on this device.")
                 false
             }
+
             BiometricManager.BIOMETRIC_ERROR_HW_UNAVAILABLE -> {
                 showErrorToast("Biometric features are currently unavailable.")
                 false
             }
+
             BiometricManager.BIOMETRIC_ERROR_NONE_ENROLLED -> {
                 promptUserToEnrollFace()
                 false
             }
+
             else -> false
         }
     }
 
     private fun promptUserToEnrollFace() {
         val enrollIntent = Intent(Settings.ACTION_BIOMETRIC_ENROLL).apply {
-            putExtra(Settings.EXTRA_BIOMETRIC_AUTHENTICATORS_ALLOWED,
-                BiometricManager.Authenticators.BIOMETRIC_STRONG or BiometricManager.Authenticators.BIOMETRIC_WEAK)
+            putExtra(
+                Settings.EXTRA_BIOMETRIC_AUTHENTICATORS_ALLOWED,
+                BiometricManager.Authenticators.BIOMETRIC_STRONG or BiometricManager.Authenticators.BIOMETRIC_WEAK
+            )
         }
         startActivityForResult(enrollIntent, ENROLL_FACE_REQUEST_CODE)
     }
@@ -381,14 +410,26 @@ private var FCM_ID : String ?=""
         val email = "user@example.com"
         val username = "Username"
 
-        Toast.makeText(requireContext(), "Email: $email, Username: $username", Toast.LENGTH_SHORT).show()
+        Toast.makeText(requireContext(), "Email: $email, Username: $username", Toast.LENGTH_SHORT)
+            .show()
     }
 
     private val PERMISSIONS_REQUEST_CODE = 1001
     private fun retrieveEmailFromDevice() {
-        if (ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.GET_ACCOUNTS) != PackageManager.PERMISSION_GRANTED ||
-            ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.READ_CONTACTS) != PackageManager.PERMISSION_GRANTED) {
-            ActivityCompat.requestPermissions(requireActivity(), arrayOf(Manifest.permission.GET_ACCOUNTS, Manifest.permission.READ_CONTACTS), PERMISSIONS_REQUEST_CODE)
+        if (ContextCompat.checkSelfPermission(
+                requireContext(),
+                Manifest.permission.GET_ACCOUNTS
+            ) != PackageManager.PERMISSION_GRANTED ||
+            ContextCompat.checkSelfPermission(
+                requireContext(),
+                Manifest.permission.READ_CONTACTS
+            ) != PackageManager.PERMISSION_GRANTED
+        ) {
+            ActivityCompat.requestPermissions(
+                requireActivity(),
+                arrayOf(Manifest.permission.GET_ACCOUNTS, Manifest.permission.READ_CONTACTS),
+                PERMISSIONS_REQUEST_CODE
+            )
         } else {
             val accountManager = AccountManager.get(requireContext())
             val accounts: Array<Account> = accountManager.getAccountsByType("com.google")
@@ -403,7 +444,11 @@ private var FCM_ID : String ?=""
         }
     }
 
-    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray
+    ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode == PERMISSIONS_REQUEST_CODE) {
             if ((grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) && (grantResults[1] == PackageManager.PERMISSION_GRANTED)) {
