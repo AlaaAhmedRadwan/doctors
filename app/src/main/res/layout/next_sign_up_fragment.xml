@@ -96,14 +96,14 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/hospital_id"
-                    android:textColor="@color/black"
+                    android:textColor="@color/primary_color"
+                    android:textStyle="bold"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/textInputLayoutHospitalID"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                    app:error="@{signUpFragment.signUpFields.nationalIDError}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
@@ -113,6 +113,7 @@
                     app:boxStrokeErrorColor="@color/coral_red"
                     app:endIconMode="clear_text"
                     app:endIconTint="@color/spanish_gray"
+                    app:error="@{signUpFragment.signUpFields.nationalIDError}"
                     app:errorIconTint="@color/red"
                     app:errorTextColor="@color/red"
                     app:hintEnabled="false"
@@ -126,10 +127,10 @@
                         android:layout_height="wrap_content"
                         android:background="@drawable/selected_category_background"
                         android:hint="@string/hospital_id"
-                        android:textColor="#9CA4AB"
-
                         android:inputType="textEmailAddress"
-                        android:text="@={signUpFragment.signUpFields.nationalID}" />
+                        android:text="@={signUpFragment.signUpFields.nationalID}"
+                        android:textColor="@color/dark_blue2"
+                        android:textColorHint="@color/dark_blue2" />
                 </com.google.android.material.textfield.TextInputLayout>
 
 
@@ -139,14 +140,14 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:text="@string/password"
-                    android:textColor="@color/black"
+                    android:textColor="@color/primary_color"
+                    android:textStyle="bold"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/textInputLayoutHospitalID" />
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/inputLayoutPassword"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                    app:error="@{signUpFragment.signUpFields.passwordError}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
@@ -155,6 +156,7 @@
                     android:background="@android:color/transparent"
                     app:boxStrokeErrorColor="@color/coral_red"
                     app:endIconTint="@color/spanish_gray"
+                    app:error="@{signUpFragment.signUpFields.passwordError}"
                     app:errorIconTint="@color/red"
                     app:errorTextColor="@color/red"
                     app:hintEnabled="false"
@@ -167,11 +169,12 @@
                         android:id="@+id/passwordEditText"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textColor="#9CA4AB"
                         android:background="@drawable/selected_category_background"
                         android:hint="@string/password"
                         android:inputType="textVisiblePassword"
-                        android:text="@={signUpFragment.signUpFields.password}" />
+                        android:text="@={signUpFragment.signUpFields.password}"
+                        android:textColor="@color/dark_blue2"
+                        android:textColorHint="@color/dark_blue2" />
 
                 </com.google.android.material.textfield.TextInputLayout>
 
@@ -181,14 +184,14 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:text="@string/confirmPW"
-                    android:textColor="@color/black"
+                    android:textColor="@color/primary_color"
+                    android:textStyle="bold"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/inputLayoutPassword" />
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/inputLayoutConfirmPassword"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                    app:error="@{signUpFragment.signUpFields.rePasswordError}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
@@ -197,24 +200,25 @@
                     android:background="@android:color/transparent"
                     app:boxStrokeErrorColor="@color/coral_red"
                     app:endIconTint="@color/spanish_gray"
+                    app:error="@{signUpFragment.signUpFields.rePasswordError}"
                     app:errorIconTint="@color/red"
                     app:errorTextColor="@color/red"
                     app:hintEnabled="false"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/tvConfirmPassword"
-                    app:passwordToggleEnabled="true"
-                    >
+                    app:passwordToggleEnabled="true">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/enterEmail"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textColor="#9CA4AB"
                         android:background="@drawable/selected_category_background"
                         android:hint="@string/confirmPW"
                         android:inputType="textVisiblePassword"
-                        android:text="@={signUpFragment.signUpFields.rePassword}" />
+                        android:text="@={signUpFragment.signUpFields.rePassword}"
+                        android:textColor="@color/dark_blue2"
+                        android:textColorHint="@color/dark_blue2" />
 
                 </com.google.android.material.textfield.TextInputLayout>
 
@@ -232,8 +236,7 @@
                     android:textStyle="bold"
                     app:layout_constraintEnd_toEndOf="@+id/inputLayoutConfirmPassword"
                     app:layout_constraintStart_toStartOf="@+id/inputLayoutConfirmPassword"
-                    app:layout_constraintTop_toBottomOf="@+id/inputLayoutConfirmPassword"
-                     />
+                    app:layout_constraintTop_toBottomOf="@+id/inputLayoutConfirmPassword" />
 
 
             </androidx.constraintlayout.widget.ConstraintLayout>
