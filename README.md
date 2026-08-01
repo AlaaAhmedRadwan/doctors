@@ -2,11 +2,11 @@
 
 | Home | Appointments |
 |------|--------------|
-| ![](screenshots/home.png) | ![](screenshots/appointments.png) |
+| ![](screenshots/home.png) | ![](screenshots/appointment.png) |
 
-| Vital Signs | Reports |
-|-------------|---------|
-| ![](screenshots/chart.png) | ![](screenshots/reports.png) |
+| Vital Signs                       | Reports |
+|-----------------------------------|---------|
+| ![](screenshots/notification.png) | ![](screenshots/reports.png) |
 
 | Medications |
 |-------------|
