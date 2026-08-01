@@ -4,9 +4,9 @@
 |------|--------------|
 | ![](screenshots/home.png) | ![](screenshots/appointment.png) |
 
-| Vital Signs                       | Reports |
-|-----------------------------------|---------|
-| ![](screenshots/notification.png) | ![](screenshots/reports.png) |
+| Vital Signs                       | Doctors                      |
+|-----------------------------------|------------------------------|
+| ![](screenshots/notification.png) | ![](screenshots/doctors.png) |
 
 | Medications |
 |-------------|
